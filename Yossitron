@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך העיר</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            background-color: #2196F3;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            border-bottom: 2px solid #2196F3;
+        }
+        .tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            background-color: #ffffff;
+            color: #2196F3;
+            border: 1px solid #2196F3;
+            border-radius: 10px 10px 0 0;
+            margin: 0 5px;
+            transition: background-color 0.3s;
+        }
+        .tab:hover {
+            background-color: #2196F3;
+            color: white;
+        }
+        .active-tab {
+            background-color: #2196F3;
+            color: white;
+            border-color: #0b7dda;
+        }
+        .content {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            transition: opacity 0.5s;
+        }
+        .category {
+            margin-bottom: 20px;
+        }
+        .category h2 {
+            color: #4CAF50;
+            font-size: 20px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .category ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .category ul li {
+            padding: 8px 10px;
+            background-color: #f0f0f0;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .category ul li:hover {
+            background-color: #e4e4e4;
+        }
+        .subcategory, .subsubcategory {
+            list-style-type: none;
+            padding: 0;
+            margin-left: 20px;
+            display: none;
+        }
+        .subcategory li, .subsubcategory li {
+            padding: 8px;
+            background-color: #e0f7fa;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .subcategory li:hover, .subsubcategory li:hover {
+            background-color: #b2ebf2;
+        }
+        .details {
+            margin-left: 40px;
+            display: none;
+        }
+        .details p {
+            margin: 5px 0;
+        }
+        .details button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .details button:hover {
+            background-color: #388E3C;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-title">מדריך העיר</h1>
+    <div class="tabs">
+        <div class="tab" onclick="showContent('business', 'עסקים ועדכונים')">עסקים ועדכונים</div>
+        <div class="tab" onclick="showContent('culture', 'תרבות ואירועים')">תרבות ואירועים</div>
+        <div class="tab" onclick="showContent('forum', 'פורום דיונים')">פורום דיונים</div>
+    </div>
+
+    <div id="business" class="content">
+        <div class="category">
+            <h2 onclick="toggleSubcategory('business-services')">שירותים</h2>
+            <ul id="business-services" class="subcategory">
+                <li onclick="toggleDetails('business-services-cleaning')">ניקיון</li>
+                <li onclick="toggleDetails('business-services-repair')">תיקונים</li>
+            </ul>
+            <div id="business-services-cleaning" class="details">
+                <p>שירותי ניקיון מומלצים באזור</p>
+                <button onclick="alert('הזמנת שירות ניקיון בוצעה בהצלחה!')">הזמן שירות</button>
+            </div>
+            <div id="business-services-repair" class="details">
+                <p>שירותי תיקון מקצועיים</p>
+                <button onclick="alert('הזמנת שירות תיקון בוצעה בהצלחה!')">הזמן שירות</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="culture" class="content">
+        <div class="category">
+            <h2 onclick="toggleSubcategory('culture-events')">אירועים</h2>
+            <ul id="culture-events" class="subcategory">
+                <li onclick="toggleDetails('culture-events-music')">מוזיקה</li>
+                <li onclick="toggleDetails('culture-events-theater')">תיאטרון</li>
+            </ul>
+            <div id="culture-events-music" class="details">
+                <p>הופעות מוזיקה חיות באזורכם</p>
+                <button onclick="alert('הזמנת כרטיסים להופעת מוזיקה בוצעה בהצלחה!')">הזמן כרטיסים</button>
+            </div>
+            <div id="culture-events-theater" class="details">
+                <p>מופעי תיאטרון מעולים</p>
+                <button onclick="alert('הזמנת כרטיסים לתיאטרון בוצעה בהצלחה!')">הזמן כרטיסים</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="forum" class="content">
+        <p>פורום דיונים פתוח לשאלות והצעות</p>
+        <form id="forum-form">
+            <textarea id="forum-message" rows="4" cols="50" placeholder="הוסף הודעה"></textarea><br>
+            <button type="button" onclick="addPost()">שלח הודעה</button>
+        </form>
+        <div id="forum-posts"></div>
+    </div>
+
+    <script>
+        function showContent(id, title) {
+            document.querySelectorAll('.content').forEach(content => {
+                content.style.display = 'none';
+                content.style.opacity = '0';
+            });
+            const element = document.getElementById(id);
+            element.style.display = 'block';
+            setTimeout(() => element.style.opacity = '1', 10);
+            document.getElementById('main-title').textContent = title;
+        }
+
+        function toggleSubcategory(id) {
+            const element = document.getElementById(id);
+            element.style.display = element.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            element.style.display = element.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function addPost() {
+            const message = document.getElementById('forum-message').value;
+            if (message.trim() === '') return;
+            const post = document.createElement('div');
+            post.textContent = message;
+            post.style.padding = '10px';
+            post.style.marginTop = '10px';
+            post.style.border = '1px solid #ddd';
+            post.style.borderRadius = '5px';
+            post.style.backgroundColor = '#f0f0f0';
+            document.getElementById('forum-posts').appendChild(post);
+            document.getElementById('forum-message').value = '';
+        }
+    </script>
+</body>
+</html>
