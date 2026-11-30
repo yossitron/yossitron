@@ -105,7 +105,8 @@ function trio(lit){
   return '<figure class="ab-ch'+(on?' on':'')+'"><img src="img/'+h.img+'-'+(on?'glow':'sad')+'.webp" alt="'+h.n+(on?' זוהר':' עצוב')+'" width="720" height="1024"><figcaption>'+h.n+'</figcaption></figure>'}).join('')+'</div>'}
 
 function intro(){
- root.innerHTML='<div class="ab-intro">'+road('intro')+'<div class="ab-intro-t">'+
+ root.innerHTML='<div class="ab-intro">'+road('intro')+
+ '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="img/citi-car.webp" alt="" width="467" height="720"></div>'+'<div class="ab-intro-t">'+
  '<p class="ab-kick">לילה אחד בירושלים</p><h2 class="serif" tabindex="-1">העיר איבדה את הקול</h2>'+
  '<p>ר׳ משה תלה שלט שאף אחד לא קורא. מיקי מדבר, ואף אחד לא קונה. מודי מדפיס מודעות שאף אחד לא רואה. ציטי מניע את המכונית ויוצא לדרך. בכל צומת תבחרו לאן לנסוע, ותגלו מה באמת מוכר.</p>'+trio(null)+
  '<ul class="ab-how"><li><b>'+N+'</b> צמתים</li><li><b>1</b> או <b>2</b> במקלדת לבחירה</li><li><b>רצף</b> = בונוס נקודות</li></ul>'+
