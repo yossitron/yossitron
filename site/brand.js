@@ -23,7 +23,7 @@ function byId(id){for(var k=0;k<P.length;k++)if(P[k][0]===id)return P[k];return 
 
 /* המיתוג שמוצג על המוצרים. ברירת המחדל: המיתוג של יוסי ציטרון עם ציטי.
    מחולל המיתוג (brandkit.js) מחליף אותו דרך window.BrandCat.set() */
-var YOSSI={name:'יוסי ציטרון',font:'"Rubik","Heebo",sans-serif',weight:800,fg:'#FFD24A',bg:'#17123F',ring:'#FFD24A',mark:'<img src="img/citi-badge.webp" alt="">',primary:null,yossi:true};
+var YOSSI={inkL:'#FFD24A',inkD:'#17123F',name:'יוסי ציטרון',font:'"Rubik","Heebo",sans-serif',weight:800,fg:'#FFD24A',bg:'#17123F',ring:'#FFD24A',mark:'<img src="img/citi-badge.webp" alt="">',primary:null,yossi:true};
 var BRAND=YOSSI,SPR={};
 /* אזורי ההדפסה המדויקים על כל זווית: 4 פינות באחוזים מהפריים, האם המשטח גלילי, ובהירות האזור (להצללה) */
 var QD={"mug":{"0":{"q":[[14.2,43.2],[63.8,43.2],[63.8,71],[14.2,71]],"c":1,"l":0.542},"1":{"q":[[24.5,49.5],[71.5,47],[71.5,71.5],[24.5,74.5]],"c":1,"l":0.529}},"thermo":{"0":{"q":[[26,47],[74,47],[74,63],[26,63]],"c":1,"l":0.181},"1":{"q":[[24,47],[70,47],[70,63],[24,63]],"c":1,"l":0.141}},"tote":{"0":{"q":[[24,56],[76,56],[76,74],[24,74]],"c":0,"l":0.757},"1":{"q":[[26,55],[72,54],[72,72],[26,74]],"c":0,"l":0.838}},"bag":{"0":{"q":[[34,60],[84,60],[84,78],[34,78]],"c":0,"l":0.361},"1":{"q":[[32,58],[84,58],[84,76],[32,76]],"c":0,"l":0.38}},"cards":{"0":{"q":[[30.5,39.5],[72.5,40.5],[72,61.5],[29.8,60.5]],"c":0,"l":0.693},"1":{"q":[[29.5,36.5],[66,26.5],[70.5,46.5],[33.3,56.5]],"c":0,"l":0.698}},"tshirt":{"0":{"q":[[34,27],[66,27],[66,39],[34,39]],"c":0,"l":0.2},"1":{"q":[[37,27],[66,25],[66,37],[37,39]],"c":0,"l":0.31}},"cap":{"0":{"q":[[37,36],[63,36],[63,51],[37,51]],"c":1,"l":0.257},"1":{"q":[[31,40],[53,37],[53,52],[31,56]],"c":1,"l":0.225}},"pen":{"0":{"q":[[39.4,57.4],[62,37.2],[63.8,41.8],[41.2,62]],"c":1,"l":0.426}},"power":{"0":{"q":[[26,30],[74,30],[74,44],[26,44]],"c":0,"l":0.194}},"keys":{"0":{"q":[[27,70],[73,70],[73,80],[27,80]],"c":0,"l":0.151},"1":{"q":[[33,70],[67,70],[67,80],[33,80]],"c":0,"l":0.259}}};
@@ -31,11 +31,13 @@ var BW=400;
 /* תווית: הסמל והשם בצבעי המותג, נבנית ישרה ואז "נמתחת" אל ארבע הפינות של אזור ההדפסה */
 function ratio(p,d){var q=d.q,W=p[5],H=p[6];function dist(a,b){var dx=(a[0]-b[0])*W,dy=(a[1]-b[1])*H;return Math.sqrt(dx*dx+dy*dy)}
  return (dist(q[0],q[3])+dist(q[1],q[2]))/(dist(q[0],q[1])+dist(q[3],q[2]))}
+var LIGHT={tote:1};
 function label(p,d){
  var nm=BRAND.name||'',t=nm.length>16?nm.slice(0,15)+'…':nm,BH=Math.round(BW*ratio(p,d));
- var fs=Math.min(BH*.56,(BW-BH*1.0)/Math.max(3,t.length)*1.85);
- return '<i class="bp-lb'+(d.c?' cyl':'')+'" data-q="'+d.q.join(';')+'" style="width:'+BW+'px;height:'+BH+'px;border-radius:'+Math.round(BH*.2)+'px;font-size:'+fs.toFixed(1)+'px;--lbg:'+BRAND.bg+';--lfg:'+BRAND.fg+';--lring:'+BRAND.ring+';font-family:'+BRAND.font+';font-weight:'+BRAND.weight+'">'+
-  '<span class="bp-mk" style="width:'+Math.round(BH*.74)+'px;height:'+Math.round(BH*.74)+'px">'+BRAND.mark+'</span><b>'+esc(t)+'</b></i>'}
+ var ink=LIGHT[p[0]]?(BRAND.inkD||BRAND.bg):(BRAND.inkL||BRAND.fg),mk=BRAND.markInk?BRAND.markInk(ink):BRAND.mark;
+ var fs=Math.min(BH*.62,(BW-BH*1.0)/Math.max(3,t.length)*1.9);
+ return '<i class="bp-lb'+(d.c?' cyl':'')+(LIGHT[p[0]]?' dk':'')+'" data-q="'+d.q.join(';')+'" style="width:'+BW+'px;height:'+BH+'px;font-size:'+fs.toFixed(1)+'px;color:'+ink+';font-family:'+BRAND.font+';font-weight:'+BRAND.weight+'">'+
+  '<span class="bp-mk" style="width:'+Math.round(BH*.86)+'px;height:'+Math.round(BH*.86)+'px">'+mk+'</span><b>'+esc(t)+'</b></i>'}
 /* הצללה: אותה תמונה בגווני אפור, רק בתוך אזור ההדפסה, במצב הכפלה. כך ההדפס מקבל את האור והקפלים של המוצר */
 function shade(p,d,k){var b=Math.min(4.2,.93/Math.max(.12,d.l)),o=d.l>.45?.9:.6;
  return '<i class="bp-sh" style="clip-path:polygon('+d.q.map(function(x){return x[0]+'% '+x[1]+'%'}).join(',')+');background-image:url(img/prod/'+p[0]+'.webp);background-position:'+(k*100/3)+'% 0;filter:grayscale(1) brightness('+b.toFixed(2)+') contrast(1.15);opacity:'+o+'"></i>'}
@@ -51,7 +53,7 @@ var RO=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function
 function watch(scope){[].forEach.call(scope.querySelectorAll('.bp-st'),function(st){if(RO)RO.observe(st);place(st)})}
 addEventListener('resize',function(){watch(document)});
 function stage(p,cls){
- var f='',Q=QD[p[0]]||{};for(var k=0;k<4;k++){var d=Q[k];f+='<span class="bp-f'+(k===0?' on':'')+'"><i class="bp-im" style="background-position:'+(k*100/3)+'% 0"></i>'+(d?label(p,d)+shade(p,d,k):'')+'</span>'}
+ var f='',Q=QD[p[0]]||{};for(var k=0;k<4;k++){var d=Q[k];f+='<span class="bp-f'+(k===0?' on':'')+'"><i class="bp-im" style="background-position:'+(k*100/3)+'% 0"></i>'+(d?label(p,d):'')+'</span>'}
  var r=p[5]/p[6],src=SPR[p[0]]||'img/prod/'+p[0]+'.webp';
  return '<div class="bp-st'+(cls?' '+cls:'')+'" style="aspect-ratio:'+p[5]+'/'+p[6]+';--w:min(86%,'+(58.5*r).toFixed(2)+'%);--mw:'+Math.min(100,100*r).toFixed(1)+'%;--img:url('+src+')">'+f+'</div>'}
 

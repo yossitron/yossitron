@@ -44,10 +44,21 @@ function emblem(c,st,pal,big){
   default:sh='<path d="M2 22V12C2 6.5 6.5 2 12 2h10v10c0 5.5-4.5 10-10 10z" fill="'+pal.p+'"/>'}
  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+sh+ic+'</svg>'}
 
+var INK={classic:function(p){return p.a},modern:function(){return '#FFFFFF'},playful:function(){return '#FFFFFF'},luxury:function(p){return p.a},natural:function(p){return p.a}};
+/* סמל בצבע אחד, כמו הדפס אמיתי: קו המתאר והאייקון בצבע הדיו */
+function emblemInk(c,st,ink){
+ var sw=1.1,ic='<path d="'+c[3]+'" fill="none" stroke="'+ink+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(12 12) scale(.6) translate(-12 -12)"/>',sh;
+ switch(st[4]){
+  case 'square':sh='<rect x="1.4" y="1.4" width="21.2" height="21.2" rx="6" fill="none" stroke="'+ink+'" stroke-width="'+sw+'"/>';break;
+  case 'blob':sh='<path d="M12 1.6c5.4 0 10.4 3.5 10.4 9.8S18.2 22.4 12 22.4 1.6 18.4 1.6 12.6 6.6 1.6 12 1.6z" fill="none" stroke="'+ink+'" stroke-width="'+sw+'" transform="rotate(-8 12 12)"/>';break;
+  case 'ring':sh='<circle cx="12" cy="12" r="10.8" fill="none" stroke="'+ink+'" stroke-width=".7"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="'+ink+'" stroke-width=".4"/>';break;
+  case 'leaf':sh='<path d="M2.4 21.6V12C2.4 6.7 6.7 2.4 12 2.4h9.6V12c0 5.3-4.3 9.6-9.6 9.6z" fill="none" stroke="'+ink+'" stroke-width="'+sw+'"/>';break;
+  default:sh='<circle cx="12" cy="12" r="10.8" fill="none" stroke="'+ink+'" stroke-width="'+sw+'"/>'}
+ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+sh+ic+'</svg>'}
 function build(){
  var c=CATS[S.cat],st=STYLES[S.sty],h=c[2]+[0,14,-14,26,-26,40][S.jit%6],pal=st[5](h),name=S.name.trim()||'העסק שלך',slog=c[4][S.slog%3];
  return {c:c,st:st,pal:pal,name:name,slog:slog,
-  brand:{name:name,font:st[2],weight:st[3],fg:pal.lfg,bg:pal.lbg,ring:pal.a,mark:emblem(c,st,pal),primary:S.tint?pal.p:null,yossi:false,
+  brand:{inkL:INK[st[0]](pal),inkD:pal.p,markInk:function(ink){return emblemInk(c,st,ink)},name:name,font:st[2],weight:st[3],fg:pal.lfg,bg:pal.lbg,ring:pal.a,mark:emblem(c,st,pal),primary:S.tint?pal.p:null,yossi:false,
    desc:name+' · '+c[1]+' · סגנון '+st[1]+' · צבעים '+pal.p+', '+pal.a+' · גופן '+st[2].split(',')[0].replace(/"/g,'')+' · סלוגן: "'+slog+'"'}}}
 function save(){try{localStorage.setItem('bkit',JSON.stringify({name:S.name,cat:S.cat,sty:S.sty,slog:S.slog,jit:S.jit,tint:S.tint,on:!!S.kit}))}catch(e){}}
 

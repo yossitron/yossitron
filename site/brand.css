@@ -238,3 +238,12 @@
 .bp-lb b{font-size:1em}
 .bp-lb.cyl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,.04) 24%,rgba(255,255,255,.06) 50%,rgba(0,0,0,.04) 76%,rgba(0,0,0,.32))}
 .bp-sh{position:absolute;inset:0;background-size:400% 100%;background-repeat:no-repeat;mix-blend-mode:multiply;pointer-events:none}
+
+/* ===== הדפס ישיר על המוצר: בלי רקע, הדיו נטמע במרקם ובאור של המשטח ===== */
+.bp-lb{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0 2%!important;gap:6%!important;mix-blend-mode:hard-light;opacity:.93}
+.bp-lb.dk{mix-blend-mode:multiply;opacity:.95}
+.bp-lb b{color:inherit!important;letter-spacing:.01em}
+.bp-lb .bp-mk{border-radius:50%}
+.bp-lb.cyl{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.45),#000 20%,#000 80%,rgba(0,0,0,.45));mask-image:linear-gradient(90deg,rgba(0,0,0,.45),#000 20%,#000 80%,rgba(0,0,0,.45))}
+.bp-lb.cyl::after{display:none}
+.bp-sh{display:none}
