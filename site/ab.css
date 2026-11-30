@@ -508,3 +508,32 @@
  .vd-body .sh-front,.vd-body .sh-street{display:grid}
  .vd-body .sh-front{height:90px}
 }
+
+/* ===== בחירה בלחיצה ישירה, דלת שנפתחת, פרספקטיבה של רחוב ===== */
+.vn{perspective:900px}
+.vn-box{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.vn[data-k="0"] .vn-box{transform:rotateY(-24deg);transform-origin:100% 100%}
+.vn[data-k="1"] .vn-box{transform:rotateY(24deg);transform-origin:0 100%}
+.vn:hover .vn-box,.vn.reading .vn-box{transform:rotateY(0)}
+.vn-hit{position:absolute;inset:-6% -4% 0;z-index:6;border:0;padding:0;background:none;cursor:pointer;border-radius:14px}
+.vn-hit:focus-visible{outline:3px solid #FFE08A;outline-offset:4px}
+.st2.done .vn-hit{cursor:zoom-in}
+.vn:focus-within{filter:drop-shadow(0 0 18px rgba(255,210,74,.55))}
+.vn-tap{z-index:8;cursor:pointer;font-family:inherit}
+.vn-tap:hover{background:#FFC846;color:#2A1A0E}
+.vn-tap:focus-visible{outline:3px solid #FFE08A;outline-offset:2px}
+.st2.done .vn-tap{display:block}
+.st2.done .vn-tap::before{content:"📖 "}
+.vn-num{z-index:7}
+/* הדלת: עלה הדלת חתוך מהתמונה, נפתח על הצירים */
+.vn-hole,.vn-leaf{position:absolute;left:38%;top:23%;width:35%;height:62.5%;border-radius:50% 50% 0 0/22% 22% 0 0}
+.vn-hole{background:radial-gradient(80% 70% at 50% 60%,#FFE9A6,#F0A532 45%,#5A3300 100%);box-shadow:inset 0 0 24px rgba(0,0,0,.6);opacity:.95}
+.vn-leaf{background:url(img/door-dim.webp) 58.46% 61.33%/285.7% 160% no-repeat;transform-origin:100% 50%;transition:transform .9s cubic-bezier(.3,.7,.2,1),filter .5s;box-shadow:-4px 0 8px rgba(0,0,0,.35)}
+.vn:hover .vn-leaf,.vn.reading .vn-leaf,.vn.good .vn-leaf{background-image:url(img/door-lit.webp)}
+.vn.open .vn-leaf{transform:perspective(500px) rotateY(-78deg)}
+.vn.open .vn-hole{animation:abglow 1.6s ease-in-out infinite alternate}
+@keyframes abglow{to{filter:brightness(1.25)}}
+.st2.done .vn.bad .vn-leaf{filter:grayscale(.6) brightness(.65)}
+@media (prefers-reduced-motion:reduce){.vn-box,.vn-leaf{transition:none}.vn.open .vn-hole{animation:none}}
+
+.vn-box{transform-style:flat}

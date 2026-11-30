@@ -191,10 +191,12 @@ function venue(o,k,tp){
  if(tp==='sign')prev='<span class="vn-sign'+(o.fancy?' fancy':'')+(o.big?'':' busy')+'">'+(o.big?'<b>'+esc(o.big)+'</b>'+(o.sm?'<small>'+fmt(o.sm)+'</small>':''):'<b>'+esc(o.busy)+'</b><small>'+fmt(o.sm)+'</small>')+'</span>';
  if(tp==='chat'){var s=o.m.filter(function(x){return x[0]==='s'})[0][1];prev='<span class="vn-bub">״'+fmt(s.length>64?s.slice(0,62)+'…':s)+'״</span><img class="vn-guy" data-g="'+CAST[k]+'" src="img/sales-'+CAST[k]+'-happy.webp" alt="" width="240" height="400">'}
  if(tp==='ad')prev='<span class="vn-ad"><b>'+o.h+'</b><i>'+fmt(o.cta)+'</i></span>';
- return '<button type="button" class="vn vt-'+tp+'" data-k="'+k+'" aria-label="'+ONE[tp]+' '+(k+1)+'. לחצו לקריאה ולבחירה">'+
- '<span class="vn-box"><img class="vn-im dim" src="img/'+VIMG[tp]+'-dim.webp" alt=""><img class="vn-im lit" src="img/'+VIMG[tp]+'-lit.webp" alt="">'+prev+
+ return '<div class="vn vt-'+tp+'" data-k="'+k+'">'+
+ '<span class="vn-box"><img class="vn-im dim" src="img/'+VIMG[tp]+'-dim.webp" alt=""><img class="vn-im lit" src="img/'+VIMG[tp]+'-lit.webp" alt="">'+
+ (tp==='chat'?'<span class="vn-hole"></span><span class="vn-leaf"></span>':'')+prev+
  '<img class="vn-bar" src="img/barrier.webp" alt="" width="292" height="300"><span class="vn-star">★</span></span>'+
- '<span class="vn-num">'+(k+1)+'</span><span class="vn-tap">לקרוא</span></button>'}
+ '<button type="button" class="vn-hit" aria-label="בוחרים ב'+ONE[tp]+' '+(k+1)+'"></button>'+
+ '<span class="vn-num" aria-hidden="true">'+(k+1)+'</span><button type="button" class="vn-tap" aria-label="לקרוא את '+ONE[tp]+' '+(k+1)+' מקרוב">לקרוא</button></div>'}
 
 function scene(r,d){
  return '<div class="st2" data-t="'+r.t+'"><img class="st2-bg" src="img/road-bg.webp" alt="" width="1376" height="768"><span class="st2-street" aria-hidden="true"></span>'+
@@ -225,10 +227,10 @@ function round(first){
  root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+dots()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
  '<div class="ab-host"><img src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="ab-say"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'</small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+
  scene(r,d)+
- '<p class="st2-help">לחצו על '+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' כדי לקרוא מקרוב, ובחרו לאן ציטי ייכנס.</p>'+
+ '<p class="st2-help">לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס. רוצים לקרוא קודם? "לקרוא".</p>'+
  '<div class="vd" id="ab-vd" hidden role="dialog" aria-modal="true" aria-label="קריאה מקרוב"><div class="vd-bg" data-x></div><div class="vd-card"><div class="vd-top"><b class="vd-t"></b><button type="button" class="vd-x" data-x aria-label="סגור">✕</button></div><div class="vd-body"></div><div class="vd-act"><button type="button" class="btn vd-other"></button><button type="button" class="btn p vd-go"></button></div></div></div>'+
  '<div id="ab-why" aria-live="polite"></div>';
- [].forEach.call(root.querySelectorAll('.vn'),function(v){v.onclick=function(){openD(+v.dataset.k)}});
+ [].forEach.call(root.querySelectorAll('.vn'),function(v){var k=+v.dataset.k;v.querySelector('.vn-hit').onclick=function(){if(busy)openD(k);else pick(k)};v.querySelector('.vn-tap').onclick=function(e){e.stopPropagation();openD(k)}});
  var vd=document.getElementById('ab-vd');
  vd.addEventListener('click',function(e){if(e.target.closest('[data-x]'))closeD()});
  vd.querySelector('.vd-other').onclick=function(){openD(1-vdK)};
@@ -275,7 +277,8 @@ function pick(k){
  var st=root.querySelector('.st2');st.classList.add('done');
  [].forEach.call(st.querySelectorAll('.vn'),function(v,j){v.classList.add(j===d.good?'good':'bad');if(j===k)v.classList.add('picked');
   var g=v.querySelector('.vn-guy');if(g){g.src='img/sales-'+g.dataset.g+'-'+(j===d.good?'happy':'sad')+'.webp';g.classList.add(j===d.good?'hop':'droop')}
-  v.setAttribute('aria-label',ONE[d.r.t]+' '+(j+1)+(j===d.good?', זה מה שמוכר':', פחות מוכר')+'. לחצו כדי לקרוא שוב')});
+  v.querySelector('.vn-hit').setAttribute('aria-label',ONE[d.r.t]+' '+(j+1)+(j===d.good?', זה מה שמוכר':', פחות מוכר')+'. לחצו כדי לקרוא שוב')});
+ st.querySelectorAll('.vn')[k].classList.add('open');
  if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0);score+=add;bump('+'+add)}else{streak=0}
  learned.push(d.r.l);
  var host=root.querySelector('.ab-host img');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
@@ -299,7 +302,7 @@ document.addEventListener('keydown',function(e){
  var tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
  if(e.key==='Escape'){closeD();return}
  if(busy)return;
- if(e.key==='1'||e.key==='2'){e.preventDefault();openD(+e.key-1)}});
+ if(e.key==='1'||e.key==='2'){e.preventDefault();pick(+e.key-1)}});
 
 function end(){
  var n=deck.length,lit={},litN=0;['sign','chat','ad'].forEach(function(t){var s=stat[t];lit[t]=s[1]>0&&s[0]/s[1]>=.5;if(lit[t])litN++});
