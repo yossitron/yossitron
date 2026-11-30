@@ -239,13 +239,15 @@ function dots(){return '<ol class="ab-dots" aria-hidden="true">'+deck.map(functi
 /* ===== הסבב: שני מקומות בתוך הסצנה, ציטי בוחר לאן להיכנס ===== */
 var VIMG={sign:'shop',chat:'door',ad:'board'};
 var VSK={sign:'לאיזו חנות להיכנס?',chat:'באיזו דלת להיכנס?',ad:'איזה שלט יעצור אתכם?'};
+/* תמונות בזווית: הימנית פונה שמאלה, השמאלית היא תמונת מראה, כך ששתיהן פונות אל השביל */
+function vimg(tp,k){return tp==='sign'?(k===0?'shop3':'shop3m'):VIMG[tp]}
 function venue(o,k,tp){
  var prev='';
  if(tp==='sign')prev='<span class="vn-sign'+(o.fancy?' fancy':'')+(o.big?'':' busy')+'">'+(o.big?'<b>'+esc(o.big)+'</b>'+(o.sm?'<small>'+fmt(o.sm)+'</small>':''):'<b>'+esc(o.busy)+'</b><small>'+fmt(o.sm)+'</small>')+'</span>';
  if(tp==='chat'){var s=o.m.filter(function(x){return x[0]==='s'})[0][1];prev='<span class="vn-bub">״'+fmt(s.length>64?s.slice(0,62)+'…':s)+'״</span><img class="vn-guy" data-g="'+CAST[k]+'" src="img/sales-'+CAST[k]+'-happy.webp" alt="" width="240" height="400">'}
  if(tp==='ad')prev='<span class="vn-ad"><b>'+o.h+'</b><i>'+fmt(o.cta)+'</i></span>';
  return '<div class="vn vt-'+tp+'" data-k="'+k+'">'+
- '<span class="vn-box"><img class="vn-im dim" src="img/'+VIMG[tp]+'-dim.webp" alt=""><img class="vn-im lit" src="img/'+VIMG[tp]+'-lit.webp" alt="">'+
+ '<span class="vn-box"><img class="vn-im dim" src="img/'+vimg(tp,k)+'-dim.webp" alt=""><img class="vn-im lit" src="img/'+vimg(tp,k)+'-lit.webp" alt="">'+
  (tp==='chat'?'<span class="vn-hole"></span><span class="vn-leaf"></span>':'')+prev+
  '<img class="vn-bar" src="img/barrier.webp" alt="" width="292" height="300"><span class="vn-star">★</span></span>'+
  '<button type="button" class="vn-hit" aria-label="בוחרים ב'+ONE[tp]+' '+(k+1)+'"></button>'+

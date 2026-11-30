@@ -604,3 +604,9 @@
 .ab-snd{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,236,160,.35);background:rgba(255,255,255,.06);font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .ab-snd:hover{background:rgba(255,200,70,.2)}
 .ab-snd:focus-visible{outline:3px solid #FFE08A;outline-offset:2px}
+
+/* חנות בזווית אמיתית: השלט נתלה מעל החזית */
+.st2[data-t="sign"] .vn{width:42%}
+.st2[data-t="sign"] .vn[data-k="0"] .vn-sign{left:8%;right:16%}
+.st2[data-t="sign"] .vn[data-k="1"] .vn-sign{left:16%;right:8%}
+@media (max-width:760px){.st2[data-t="sign"] .vn{width:48%}}
