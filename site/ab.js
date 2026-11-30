@@ -92,6 +92,11 @@ var LENS={short:{n:'מקוצר',c:6},mid:{n:'ממוצע',c:10},long:{n:'מורח
 var TOPICS={all:{n:'הכול',ic:'🎲'},sign:{n:'שלטים',ic:'🪧'},chat:{n:'שיחות מכירה',ic:'💬'},ad:{n:'מודעות',ic:'📰'}};
 var CTLS={drag:{n:'גרירה',ic:'👆',d:'אצבע או עכבר'},tilt:{n:'הטיה',ic:'📱',d:'מטים את הטלפון, בלי מגע'}};
 var CAN_TILT='DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches;
+/* בתוך מסגרת (כמו התצוגה ב־claude.ai) הדפדפן חוסם את חיישן התנועה. מציגים הטיה רק כשהיא באמת זמינה */
+var IN_FRAME=true;try{IN_FRAME=window.self!==window.top}catch(e){}
+var TILT_LIVE=false;
+if(CAN_TILT)addEventListener('deviceorientation',function probe(e){if(e.gamma!=null){TILT_LIVE=true;removeEventListener('deviceorientation',probe);var cg=root&&root.querySelectorAll('.ab-grp')[3];if(cg&&CFG.lv==='drive')cg.hidden=false}});
+function tiltOK(){return CAN_TILT&&(TILT_LIVE||!IN_FRAME)}
 var CFG={lv:'classic',len:'mid',tp:'all',ctl:'drag'};
 try{var sv=JSON.parse(localStorage.getItem('ab-cfg')||'{}');if(LEVELS[sv.lv])CFG.lv=sv.lv;if(LENS[sv.len])CFG.len=sv.len;if(TOPICS[sv.tp])CFG.tp=sv.tp;if(CTLS[sv.ctl])CFG.ctl=sv.ctl}catch(e){}
 function saveCfg(){try{localStorage.setItem('ab-cfg',JSON.stringify(CFG))}catch(e){}}
@@ -182,7 +187,7 @@ function intro(){preload();
  '<p class="ab-sum" aria-live="polite"></p>'+
  '<div class="ab-modes one"><button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button></div></div></div>';
  function grp(key,label,set,lab){return '<fieldset class="ab-grp"><legend>'+label+'</legend><div class="ab-chips">'+Object.keys(set).map(function(k){return '<label class="ab-chip"><input type="radio" name="ab-'+key+'" value="'+k+'"'+(CFG[key]===k?' checked':'')+'><span>'+lab(k,set[k])+'</span></label>'}).join('')+'</div></fieldset>'}
- function sum(){var L=LEVELS[CFG.lv],n=deckLen();var cg=root.querySelectorAll('.ab-grp')[3];if(cg)cg.hidden=CFG.lv!=='drive';root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+n+' צמתים'+(CFG.tp==='all'?'':' של '+TOPICS[CFG.tp].n)+' · '+'❤'.repeat(L.lives)+(L.t?' · ⏱ '+L.t+' ש׳':'')+(CFG.lv==='drive'&&CAN_TILT&&CFG.ctl==='tilt'?' · 📱 הטיה':'')+(LENS[CFG.len].c>poolSize()&&CFG.len!=='long'?' <small>(בנושא הזה יש רק '+poolSize()+')</small>':'')}
+ function sum(){var L=LEVELS[CFG.lv],n=deckLen();var cg=root.querySelectorAll('.ab-grp')[3];if(cg)cg.hidden=CFG.lv!=='drive'||!tiltOK();root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+n+' צמתים'+(CFG.tp==='all'?'':' של '+TOPICS[CFG.tp].n)+' · '+'❤'.repeat(L.lives)+(L.t?' · ⏱ '+L.t+' ש׳':'')+(CFG.lv==='drive'&&tiltOK()&&CFG.ctl==='tilt'?' · 📱 הטיה':'')+(LENS[CFG.len].c>poolSize()&&CFG.len!=='long'?' <small>(בנושא הזה יש רק '+poolSize()+')</small>':'')}
  root.querySelector('.ab-cfg').addEventListener('change',function(e){var t=e.target;if(t.name){CFG[t.name.slice(3)]=t.value;saveCfg();sum()}});
  sum();
  document.getElementById('ab-go').onclick=function(){start()}}
@@ -194,7 +199,7 @@ function useTilt(){
  if(!tiltOn){tiltOn=true;addEventListener('deviceorientation',onOri)}
  var D=window.DeviceOrientationEvent;
  if(D&&typeof D.requestPermission==='function')D.requestPermission().then(function(r){if(r!=='granted')TILT=false}).catch(function(){TILT=false})}
-function start(){var L=LEVELS[CFG.lv];TILT=CAN_TILT&&CFG.lv==='drive'&&CFG.ctl==='tilt';if(TILT)useTilt();MODE=CFG.lv==='drive'?'drive':L.t?'pro':CFG.lv;LIVES=L.lives;TSEC=L.t||15;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
+function start(){var L=LEVELS[CFG.lv];TILT=tiltOK()&&CFG.lv==='drive'&&CFG.ctl==='tilt';if(TILT)useTilt();MODE=CFG.lv==='drive'?'drive':L.t?'pro':CFG.lv;LIVES=L.lives;TSEC=L.t||15;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
 
 function signHTML(o){
  var txt=o.big?'<span class="big">'+esc(o.big)+'</span>'+(o.sm?'<span class="sm">'+fmt(o.sm)+'</span>':''):'<span class="busy"><b>'+esc(o.busy)+'</b>'+fmt(o.sm)+'</span>';
@@ -379,7 +384,7 @@ var drv=null;
 function startDrive(delay){
  stopDrive();var st=root.querySelector('.st2');if(!st)return;
  var c=st.querySelector('.st2-car'),el=st.querySelector('.st2-timer'),vns=st.querySelectorAll('.vn');
- var D={x:50,tx:50,st:st,down:false};drv=D;st.classList.add('drivemode');if(TILT)st.classList.add('tiltmode');else if(CAN_TILT&&CFG.lv==='drive'&&CFG.ctl==='tilt')st.classList.add('notilt');D.base=null;D.hold=0;D.hs=-1;
+ var D={x:50,tx:50,st:st,down:false};drv=D;st.classList.add('drivemode');if(TILT)st.classList.add('tiltmode');else if(tiltOK()&&CFG.lv==='drive'&&CFG.ctl==='tilt')st.classList.add('notilt');D.base=null;D.hold=0;D.hs=-1;
  function aim(px){D.tx=Math.max(20,Math.min(80,px))}
  function fromEv(e){var r=st.getBoundingClientRect();aim((e.clientX-r.left)/r.width*100)}
  D.h={down:function(e){if(busy||e.target.closest('.st2-q'))return;if(e.pointerType==='mouse'&&!e.target.closest('button'))e.preventDefault();D.down=true;try{st.setPointerCapture(e.pointerId)}catch(_){}fromEv(e);st.classList.add('touched')},
