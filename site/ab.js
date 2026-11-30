@@ -4,6 +4,7 @@
 var root=document.getElementById('ab');if(!root)return;
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var MOB=matchMedia('(max-width:760px)');
+var CAR=rm?'img/citi-car.webp':'img/citi-car-anim.webp';
 var fine=matchMedia('(pointer:fine)').matches;
 var WA='https://wa.me/972585671970?text=';
 var ONE={sign:'שלט',chat:'שיחה',ad:'מודעה'};
@@ -106,7 +107,7 @@ function trio(lit){
 
 function intro(){
  root.innerHTML='<div class="ab-intro">'+road('intro')+
- '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="img/citi-car.webp" alt="" width="467" height="720"></div>'+'<div class="ab-intro-t">'+
+ '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="'+CAR+'" alt="" width="220" height="335"></div>'+'<div class="ab-intro-t">'+
  '<p class="ab-kick">לילה אחד בירושלים</p><h2 class="serif" tabindex="-1">העיר איבדה את הקול</h2>'+
  '<p>ר׳ משה תלה שלט שאף אחד לא קורא. מיקי מדבר, ואף אחד לא קונה. מודי מדפיס מודעות שאף אחד לא רואה. ציטי מניע את המכונית ויוצא לדרך. בכל צומת תבחרו לאן לנסוע, ותגלו מה באמת מוכר.</p>'+trio(null)+
  '<ul class="ab-how"><li><b>'+N+'</b> צמתים</li><li><b>1</b> או <b>2</b> במקלדת לבחירה</li><li><b>רצף</b> = בונוס נקודות</li></ul>'+
@@ -167,7 +168,7 @@ function road(tp){
  '<svg class="rd-svg" viewBox="0 0 1376 768" preserveAspectRatio="none">'+
  '<path class="rd-trail" data-k="0" d="M688 768L736 552Q820 520 908 460L1025 383"/><path class="rd-trail" data-k="1" d="M688 768L640 552Q560 520 467 460L345 336"/>'+
  dest(0,tp,1040,368,2)+dest(1,tp,336,322,2)+'</svg>'+
- '<div class="rd-car"><img class="car" src="img/citi-car.webp" alt="" width="467" height="720"><i class="pf"></i><i class="pf p2"></i></div>'+
+ '<div class="rd-car"><img class="car" src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div>'+
  '<span class="rd-chip">'+ASK[tp]+'</span></div>'}
 
 function drive(k,ok,done){
