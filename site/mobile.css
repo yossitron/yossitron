@@ -1,0 +1,54 @@
+/* ===== תצוגת טלפון (עד 760px): ניווט תחתון כמו אפליקציה ===== */
+.tabbar,.msheet{display:none}
+
+@media (max-width:760px){
+ :root{--tb:64px}
+ body{padding-bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px))}
+ html.ms-open{overflow:hidden}
+
+ /* הכותרת העליונה: רק לוגו ופעולות. הניווט עובר למטה */
+ #burger,.links{display:none!important}
+ .top .nav{min-height:58px}
+ .logo{font-size:24px}
+
+ /* סרגל לשוניות */
+ .tabbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:70;height:calc(var(--tb) + env(safe-area-inset-bottom,0px));padding:6px 8px env(safe-area-inset-bottom,0px);background:rgba(23,18,63,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,236,160,.18);box-shadow:0 -10px 30px -12px rgba(0,0,0,.55)}
+ .tabbar a,.tabbar button{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;border:0;background:none;color:#B6B1DA;font:700 11.5px/1.1 "Heebo",system-ui,sans-serif;text-decoration:none;border-radius:16px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+ .tabbar .i{width:24px;height:24px;transition:transform .2s}
+ .tabbar [aria-current="page"],.tabbar button.cur,.tabbar button[aria-expanded="true"]{color:#FFD24A}
+ .tabbar [aria-current="page"]::before,.tabbar button.cur::before{content:"";position:absolute;top:-6px;width:28px;height:3px;border-radius:0 0 4px 4px;background:#FFD24A;box-shadow:0 0 12px #FFD24A}
+ .tabbar [aria-current="page"] .i{transform:translateY(-1px) scale(1.08)}
+ .tabbar a:active .i,.tabbar button:active .i{transform:scale(.9)}
+ .tabbar :focus-visible{outline:2px solid #FFE08A;outline-offset:-2px}
+
+ /* גיליון "עוד" */
+ .msheet{display:block;position:fixed;inset:0;z-index:90}
+ .msheet[hidden]{display:none}
+ .ms-bg{position:absolute;inset:0;background:rgba(8,6,24,.55);opacity:0;transition:opacity .25s}
+ .ms-panel{position:absolute;inset-inline:0;bottom:0;max-height:86vh;overflow:auto;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:linear-gradient(180deg,#1B2150,#12163A);color:#FFF3CF;box-shadow:0 -20px 50px -10px rgba(0,0,0,.6);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+ .msheet.on .ms-bg{opacity:1}.msheet.on .ms-panel{transform:none}
+ .ms-grip{display:block;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:0 auto 12px}
+ .ms-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+ .ms-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2px solid #FFC846;background:#0F1B3D}
+ .ms-head b{display:block;font-size:19px;color:#FFF6DE}.ms-head small{color:#B6B1DA;font-size:13px}
+ .ms-x{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,236,160,.25);background:rgba(255,255,255,.06);color:#FFF3CF;display:grid;place-items:center;cursor:pointer}
+ .ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .ms-grid a{display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 6px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,236,160,.14);color:#FFF6DE;text-decoration:none;-webkit-tap-highlight-color:transparent}
+ .ms-grid a:active{transform:scale(.97)}
+ .ms-grid a[aria-current="page"]{border-color:#FFC846;background:rgba(255,200,70,.14)}
+ .ms-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#FFD24A,#F0A532);color:#17123F;margin-bottom:2px}
+ .ms-ic .i{width:24px;height:24px}
+ .ms-grid b{font-size:14.5px;line-height:1.25}.ms-grid small{font-size:11.5px;color:#B6B1DA;line-height:1.3}
+ .ms-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+ .ms-cta .btn{justify-content:center;min-height:50px}
+ .ms-cta .btn:not(.wa){background:rgba(255,255,255,.08);color:#FFF3CF;border-color:rgba(255,236,160,.3)}
+
+ /* כפתורים צפים: מעל הסרגל. כפתור "למעלה" מיותר כאן */
+ .fab{bottom:calc(var(--tb) + 14px + env(safe-area-inset-bottom,0px))}
+ .fab #up{display:none}
+ .citi{bottom:calc(var(--tb) + 12px + env(safe-area-inset-bottom,0px))}
+ .citi img{width:54px;height:54px}
+ .drawer{padding-bottom:calc(var(--tb) + 24px)}
+ footer{padding-bottom:28px}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.ms-panel,.ms-bg{transition:none}}

@@ -1,7 +1,7 @@
 /* ===== משחק: מי מוכר יותר? ===== */
 #pg-ab{background:radial-gradient(1000px 520px at 50% -10%,rgba(255,200,80,.24),transparent 70%),linear-gradient(180deg,#0F1B3D,#16204A 55%,#2A1A0E);color:#FFF3CF}
 #pg-ab .ph{background:transparent;color:#FFF6DE}#pg-ab .ph h1{color:#FFF6DE}#pg-ab .ph .sub{color:#E4D6AE}
-.ab{padding:0 0 var(--sec)}
+.ab{padding:0 0 var(--sec);overflow-x:clip}
 #ab{max-width:1000px;margin:0 auto}
 #ab .btn:not(.p):not(.wa){border-color:rgba(255,236,160,.5);color:#FFF3CF;background:rgba(255,255,255,.06)}
 
@@ -164,3 +164,30 @@
 @media (prefers-reduced-motion:reduce){.ab-host img.hop,.ab-host img.droop,.guy.happy,.ab-opt.shake .sh,.ab-opt.shake .ph3,.ab-opt.shake .np{animation:none}}
 
 .ab-intro h2::after,.ab-end h2::after{display:none}
+
+/* שלט "מעוצב" בניגוד חלש: לסבב הקריאות */
+.sh-board.fancy{background:linear-gradient(160deg,#EFE3C4,#E2D2AC);border-color:#D9C79A}
+.sh-board.fancy .big{font:italic 300 clamp(24px,3.6vw,36px)/1.15 Georgia,"Times New Roman",serif;color:#CDB98A;text-shadow:none;letter-spacing:.02em}
+.sh-board.fancy .sm{font:italic 300 clamp(13px,1.6vw,16px)/1.3 Georgia,serif;color:#BFAE84}
+.sh-board.fancy .sh-bulbs{opacity:.3}
+.ab-pr{display:inline-block;margin-inline-start:6px;padding:2px 10px;border-radius:999px;background:rgba(255,200,70,.18);color:#FFECA0;font-size:13px;font-weight:800}
+
+/* ===== טלפון: כרטיסים מחליקים ===== */
+.ab-seg{display:none}
+@media (max-width:760px){
+ .ab-seg{display:flex;align-items:center;gap:6px;margin:-6px 0 10px}
+ .ab-seg button{min-height:38px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,236,160,.35);background:rgba(255,255,255,.06);color:#FFF3CF;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+ .ab-seg button.on{background:#FFC846;color:#2A1A0E;border-color:#FFC846}
+ .ab-seg span{margin-inline-start:auto;color:#D8CBA4;font-size:13px}
+ .ab-stage{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:0;padding:26px 2px 30px;scrollbar-width:none;perspective:none}
+ .ab-stage::-webkit-scrollbar{display:none}
+ .ab-opt{flex:0 0 84%;scroll-snap-align:center;--by:0deg!important}
+ .ab-stage::after{display:none}
+ .ab-host{grid-template-columns:62px 1fr;gap:10px;margin-bottom:18px}
+ .ab-host img{width:62px}
+ .ab-say::before{top:20px}
+ .ab-top{padding:6px 10px}.ab-dots{gap:4px}
+ .ab-why{grid-template-columns:44px 1fr;padding:14px}.ab-why img{width:44px;height:44px}
+ .ab-intro{padding:22px 16px;border-radius:26px}
+ .sh-front{height:110px}.ph3-log{min-height:0}
+}
