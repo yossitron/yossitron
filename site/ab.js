@@ -244,21 +244,21 @@ var V3={sign:'shop3',chat:'door3',ad:'board3'};
 function vimg(tp,k){return V3[tp]+(k===0?'':'m')}
 function venue(o,k,tp){
  var prev='';
- if(tp==='sign')prev='<span class="vn-sign'+(o.fancy?' fancy':'')+(o.big?'':' busy')+'">'+(o.big?'<b>'+esc(o.big)+'</b>'+(o.sm?'<small>'+fmt(o.sm)+'</small>':''):'<b>'+esc(o.busy)+'</b><small>'+fmt(o.sm)+'</small>')+'</span>';
- if(tp==='chat'){var s=o.m.filter(function(x){return x[0]==='s'})[0][1];prev='<span class="vn-bub">״'+fmt(s.length>64?s.slice(0,62)+'…':s)+'״</span><img class="vn-guy" data-g="'+CAST[k]+'" src="img/sales-'+CAST[k]+'-happy.webp" alt="" width="240" height="400">'}
- if(tp==='ad')prev='<span class="vn-ad"><b>'+o.h+'</b><i>'+fmt(o.cta)+'</i></span>';
+ if(tp==='sign')prev='<span class="vn-sign'+(o.fancy?' fancy':'')+(o.big?'':' busy')+'"><span class="vn-st">'+(o.big?'<b>'+esc(o.big)+'</b>'+(o.sm?'<small>'+fmt(o.sm)+'</small>':''):'<b>'+esc(o.busy)+'</b><small>'+fmt(o.sm)+'</small>')+'</span></span>';
+ if(tp==='chat'){var s=o.m.filter(function(x){return x[0]==='s'})[0][1];prev='<span class="vn-bub"><span class="vn-bt">״'+fmt(s.length>64?s.slice(0,62)+'…':s)+'״</span></span><img class="vn-guy" data-g="'+CAST[k]+'" src="img/sales-'+CAST[k]+'-happy.webp" alt="" width="240" height="400">'}
+ if(tp==='ad')prev='<span class="vn-ad"><b>'+o.h+'</b><i>'+fmt(o.cta).replace(/(\d)-(\d)/g,'$1\u2011$2')+'</i></span>';
  return '<div class="vn vt-'+tp+'" data-k="'+k+'">'+
  '<span class="vn-box"><img class="vn-im dim" src="img/'+vimg(tp,k)+'-dim.webp" alt=""><img class="vn-im lit" src="img/'+vimg(tp,k)+'-lit.webp" alt="">'+
- (tp==='chat'?'<span class="vn-hole"></span><span class="vn-leaf" style="background-image:url(img/'+vimg(tp,k)+'-dim.webp)"></span>':'')+prev+
+ (tp!=='ad'?'<span class="vn-hole"></span><span class="vn-leaf" style="background-image:url(img/'+vimg(tp,k)+'-dim.webp)"></span>':'')+prev+
  '<img class="vn-bar" src="img/barrier.webp" alt="" width="292" height="300"><span class="vn-star">★</span></span>'+
  '<button type="button" class="vn-hit" aria-label="בוחרים ב'+ONE[tp]+' '+(k+1)+'"></button>'+
  '<span class="vn-num" aria-hidden="true">'+(k+1)+'</span><button type="button" class="vn-tap" aria-label="לקרוא את '+ONE[tp]+' '+(k+1)+' מקרוב">לקרוא</button></div>'}
 
-function scene(r,d){
+function scene(r,d,h){
  return '<div class="st2" data-t="'+r.t+'"><img class="st2-bg" src="img/road-bg.webp" alt="" width="1376" height="768"><span class="st2-street" aria-hidden="true"></span>'+
  d.o.map(function(o,k){return venue(o,k,r.t)}).join('')+
  '<div class="st2-car" aria-hidden="true"><img src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div>'+
- '<span class="rd-chip">'+VSK[r.t]+'</span>'+(MODE==='pro'?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+'</div>'}
+ '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+(MODE==='pro'?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+'</div>'}
 
 function fullCard(o,k,tp){return tp==='sign'?signHTML(o):tp==='chat'?chatHTML(o,k):adHTML(o)}
 
@@ -281,8 +281,7 @@ function closeD(){var vd=document.getElementById('ab-vd');if(!vd||vd.hidden)retu
 function round(first){
  var d=deck[i],r=d.r,h=HOST[r.t];busy=false;CAST=shuffle(['push','calm']);
  root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+hearts()+dots()+sndBtn()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
- '<div class="ab-host"><img src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="ab-say"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'</small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+
- scene(r,d)+
+ scene(r,d,h)+
  '<p class="st2-help">לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס. רוצים לקרוא קודם? "לקרוא".</p>'+
  '<div class="vd" id="ab-vd" hidden role="dialog" aria-modal="true" aria-label="קריאה מקרוב"><div class="vd-bg" data-x></div><div class="vd-card"><div class="vd-top"><b class="vd-t"></b><button type="button" class="vd-x" data-x aria-label="סגור">✕</button></div><div class="vd-body"></div><div class="vd-act"><button type="button" class="btn vd-other"></button><button type="button" class="btn p vd-go"></button></div></div></div>'+
  '<div id="ab-why" aria-live="polite"></div>';
@@ -293,9 +292,28 @@ function round(first){
  vd.querySelector('.vd-go').onclick=function(){var k=vdK;closeD();if(!busy)pick(k)};
  if(!first)root.querySelector('.ab-q').focus({preventScroll:true});
  var s2=root.querySelector('.st2');if(!rm){s2.classList.add('enter');setTimeout(function(){s2.classList.remove('enter')},1300)}
+ fitAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+ [].forEach.call(root.querySelectorAll('.vn-im.dim'),function(im){if(!im.complete)im.addEventListener('load',fitAll,{once:true})});
  if(MODE==='pro')startT(rm?0:1100);
  if(MOB.matches)scrollTo({top:0,behavior:rm?'auto':'smooth'});else root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
 
+/* טקסט על שלט, מודעה ובועה: מקטינים עד שנכנס במסגרת */
+function fitBox(el){
+ var tf=el.style.transform;el.style.transform='none';
+ var kids=[el].concat([].slice.call(el.querySelectorAll('b,small,i')));
+ kids.forEach(function(x){x.style.fontSize=''});
+ var base=kids.map(function(x){return parseFloat(getComputedStyle(x).fontSize)}),f=1;
+ function over(){if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)return true;
+  /* גם גלישה למעלה או לצדדים, שלא נמדדת בגלילה */
+  var r=el.getBoundingClientRect(),cs=getComputedStyle(el),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+  return [].some.call(el.children,function(c){var q=c.getBoundingClientRect();return q.top<r.top+pt-1||q.bottom>r.bottom-pb+1||q.left<r.left-1||q.right>r.right+1})}
+ function set(v){f=v;kids.forEach(function(x,j){x.style.fontSize=(base[j]*f).toFixed(2)+'px'})}
+ /* יש מקום? מגדילים (עד פי 1.6) */
+ if(!over()){while(f<1.6){set(f+.1);if(over()){set(f-.1);break}}}
+ else while(over()&&f>.45)set(f-.06);
+ el.style.transform=tf}
+function fitAll(){if(!root)return;[].forEach.call(root.querySelectorAll('.vn-st,.vn-ad,.vn-bt'),fitBox)}
+var fitT;addEventListener('resize',function(){clearTimeout(fitT);fitT=setTimeout(fitAll,150)});
 function hearts(){var s='';for(var h=0;h<LIVES;h++)s+='<i class="'+(h<lives?'on':'off')+'">❤</i>';return '<span class="ab-lives" aria-label="נשארו '+lives+' טעויות">'+s+'</span>'}
 /* טיימר למתקדמים */
 function stopT(){if(tmr){clearInterval(tmr);tmr=null}}
@@ -310,7 +328,15 @@ function drive2(k,ok,done){
  st.classList.add('go');
  var sb=st.getBoundingClientRect(),vb=v.querySelector('.vn-box').getBoundingClientRect();
  var x=((vb.left+vb.width/2)-sb.left)/sb.width*100,y=(vb.bottom-sb.top)/sb.height*100+4;
- function fin(){st.classList.remove('go');st.classList.add('arrived');v.classList.add(ok?'win':'block');c.classList.add(ok?'yay':'bonk');done()}
+ function fin(){st.classList.remove('go');st.classList.add('arrived');v.classList.add(ok?'win':'block');
+  var hole=ok&&v.querySelector('.vn-hole');
+  if(hole&&!rm&&c.animate){
+   /* הדלת כבר פתוחה: הרכב ממשיך פנימה, מתכווץ ונבלע באור */
+   var hb=hole.getBoundingClientRect(),cb=c.getBoundingClientRect(),hx=((hb.left+hb.width/2)-sb.left)/sb.width*100,hy=(hb.bottom-sb.top)/sb.height*100-1,sc=Math.max(.12,Math.min(.4,.5*hb.width*.8/Math.max(1,cb.width)));
+   st.classList.add('inside');
+   var b=c.animate([{left:x+'%',top:y+'%',transform:'translate(-50%,-100%) scale(.5)',opacity:1},{left:hx+'%',top:hy+'%',transform:'translate(-50%,-100%) scale('+sc+')',opacity:1,offset:.75},{left:hx+'%',top:(hy-3)+'%',transform:'translate(-50%,-100%) scale('+(sc*.8)+')',opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'});
+   b.onfinish=function(){v.classList.add('in');done()};return}
+  c.classList.add(ok?'yay':'bonk');done()}
  if(rm||!c.animate){c.style.left=x+'%';c.style.top=y+'%';c.style.transform='translate(-50%,-100%) scale(.5)';fin();return}
  var a=c.animate([{left:'50%',top:'100%',transform:'translate(-50%,-100%) scale(1)'},{left:(50+(x-50)*.35)+'%',top:(100-(100-y)*.55)+'%',transform:'translate(-50%,-100%) scale(.78)',offset:.45},{left:x+'%',top:y+'%',transform:'translate(-50%,-100%) scale(.5)'}],{duration:1200,easing:'cubic-bezier(.4,.05,.4,1)',fill:'forwards'});
  a.onfinish=fin}
@@ -348,7 +374,7 @@ function pick(k){
  if(!late)st.querySelectorAll('.vn')[k].classList.add('open');
  if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0)+(MODE==='pro'?Math.round(Math.max(0,tEnd-Date.now())/100):0);score+=add;bump('+'+add)}else{streak=0;lives--;var lv=root.querySelector('.ab-lives');if(lv){lv.outerHTML=hearts();var nl=root.querySelectorAll('.ab-lives i')[lives];if(nl)nl.classList.add('lost')}}
  learned.push(d.r.l);
- var host=root.querySelector('.ab-host img');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
+ var host=root.querySelector('.st2-host');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
  var last=i===deck.length-1||lives<=0;
  if(!rm&&!MOB.matches){var rb=st.getBoundingClientRect();if(rb.top<70||rb.bottom>innerHeight)st.scrollIntoView({block:'center',behavior:'smooth'})}
  if(late)Snd.buzz();else if(ok)Snd.win();else Snd.lose();

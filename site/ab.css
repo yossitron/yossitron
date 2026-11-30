@@ -650,3 +650,67 @@
 .vn[data-k="0"].vt-chat .vn-guy{left:58%!important}
 .vn[data-k="1"].vt-chat .vn-guy{left:8%!important}
 @media (max-width:760px){.vt-chat .vn-guy{width:36%}}
+
+/* ===== השאלה בתוך הסצנה: לוח זכוכית קריא למעלה ===== */
+.st2{aspect-ratio:16/11}
+.st2-q{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:min(94%,780px);z-index:7;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:10px 18px 12px 14px;border-radius:20px;background:linear-gradient(160deg,rgba(23,18,63,.88),rgba(12,16,42,.82));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,236,160,.35);box-shadow:0 18px 30px -18px rgba(0,0,0,.9);color:#FFF3CF;text-align:start}
+.st2-host{width:66px;height:66px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid #FFC846;background:#1B2150;transition:filter .4s}
+.st2-host.hop{animation:abhop .6s ease}.st2-host.droop{animation:abdroop .6s ease}
+.st2-qt{min-width:0}
+.st2-qt small{display:block;color:#FFC846;font-weight:800;font-size:13px}
+.st2-qt .ab-s{margin:2px 0 4px;color:#E8DDBD;font-style:italic;font-size:clamp(14px,1.6vw,16px);line-height:1.45}
+.st2-qt .ab-q{margin:0;color:#FFF6DE;font-size:clamp(19px,2.4vw,25px);line-height:1.25;text-align:start;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.st2-qt .ab-q::after{display:none}
+.st2-qt .ab-ctx2{margin:4px 0 0;color:#B6B1DA;font-size:13.5px;line-height:1.4}
+.st2.done .st2-q{opacity:.92}
+.st2[data-t] .vn{bottom:16%}
+.st2-timer{top:auto;bottom:12px}
+@media (prefers-reduced-motion:reduce){.st2-host.hop,.st2-host.droop{animation:none}}
+
+/* ===== טקסט שנשאר בתוך השלט, המודעה והבועה ===== */
+.vn-sign{height:30%;min-height:0;display:block;padding:0}
+.vn-st{position:absolute;inset:4px 7px;display:grid;place-content:center;gap:2px;overflow:hidden;text-align:center}
+.vn-st>*{overflow-wrap:anywhere}
+.vn-ad{overflow:hidden}
+.vn-ad>*{overflow-wrap:anywhere}
+.vn-bt{display:block;max-height:68px;overflow:hidden;overflow-wrap:anywhere}
+
+/* ===== דלת החנות נפתחת והרכב נכנס פנימה ===== */
+.vt-sign .vn-hole,.vt-sign .vn-leaf{top:41.8%;width:11.4%;height:39.7%;border-radius:50% 50% 0 0/16% 16% 0 0}
+.vn[data-k="0"].vt-sign .vn-hole,.vn[data-k="0"].vt-sign .vn-leaf{left:39.2%}
+.vn[data-k="1"].vt-sign .vn-hole,.vn[data-k="1"].vt-sign .vn-leaf{left:49.4%}
+.vt-sign .vn-leaf{background-size:877.2% 251.9%;background-repeat:no-repeat;box-shadow:none}
+.vn[data-k="0"].vt-sign .vn-leaf{background-position:44.24% 69.32%;transform-origin:0 50%}
+.vn[data-k="1"].vt-sign .vn-leaf{background-position:55.76% 69.32%;transform-origin:100% 50%}
+.vn[data-k="0"].vt-sign:hover .vn-leaf,.vn[data-k="0"].vt-sign.reading .vn-leaf,.vn[data-k="0"].vt-sign.good .vn-leaf{background-image:url(img/shop3-lit.webp)!important}
+.vn[data-k="1"].vt-sign:hover .vn-leaf,.vn[data-k="1"].vt-sign.reading .vn-leaf,.vn[data-k="1"].vt-sign.good .vn-leaf{background-image:url(img/shop3m-lit.webp)!important}
+.vn[data-k="0"].vt-sign.open .vn-leaf{transform:perspective(500px) rotateY(80deg)}
+.vn[data-k="1"].vt-sign.open .vn-leaf{transform:perspective(500px) rotateY(-80deg)}
+.vn.in .vn-hole{animation:abdoorin .7s ease-out both}
+@keyframes abdoorin{0%{filter:brightness(1)}40%{filter:brightness(1.9);box-shadow:0 0 40px 10px rgba(255,210,74,.8)}100%{filter:brightness(1.2)}}
+.st2.inside .st2-car img{animation:none}
+
+@media (max-width:760px){
+ .st2{aspect-ratio:auto}
+ .st2-q{top:8px;width:calc(100% - 16px);grid-template-columns:44px 1fr;gap:10px;padding:8px 12px 9px 10px;border-radius:16px}
+ .st2-host{width:44px;height:44px}
+ .st2-qt small{font-size:11.5px}
+ .st2-qt small span{display:none}
+ .st2-qt .ab-s{font-size:13px;line-height:1.4;margin:1px 0 3px}
+ .st2-qt .ab-q{font-size:17px}
+ .st2-qt .ab-ctx2{display:none}
+ .st2[data-t] .vn{bottom:24%}
+ .vt-chat .vn-bub{display:block;-webkit-line-clamp:unset}
+ .vn-bt{max-height:52px}
+}
+@media (max-width:760px) and (max-height:640px){.st2-qt .ab-s{display:none}}
+/* תוכן ממורכז שעדיין נשבר לשורות ברוחב המסגרת */
+.vn-st,.vn-ad{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.vn-st>*,.vn-ad>*{max-width:100%}
+.vn-ad i{align-self:center}
+/* גובה קבוע לתמונה עוד לפני שנטענה, כדי שהתאמת הטקסט תמדוד נכון */
+.vt-sign .vn-im.dim{aspect-ratio:420/365}.vt-chat .vn-im.dim{aspect-ratio:380/326}.vt-ad .vn-im.dim{aspect-ratio:242/380}
+.vn-ad i{overflow-wrap:normal}
+/* בלי קו מקווקו צהוב באמצע הכביש */
+.st2-street::after{display:none}
+@media (max-width:760px){.st2[data-t="ad"] .vn{width:38%}.st2[data-t="ad"] .vn[data-k="0"]{right:5%}.st2[data-t="ad"] .vn[data-k="1"]{left:5%}}
