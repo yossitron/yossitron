@@ -75,10 +75,14 @@ function recolor(hex){
    if(h[0]>180&&h[0]<300&&h[1]>.015&&h[2]<.9){var L=Math.min(.95,h[2]/ref*T[2]);var o=hsl2rgb(T[0],Math.min(1,T[1]*(.75+h[1]*.4)),L);a[i]=o[0];a[i+1]=o[1];a[i+2]=o[2]}}
   x.putImageData(d,0,0);return [p[0],c.toDataURL('image/webp',.9)]})}))}
 var tok=0;
+/* תמונות התלת מימד של המיתוג הנוכחי (נוצרות במנוע brand3d.js) */
+var T3={thumbs:null,hero:null};
+function when3d(){return window.Brand3D?Promise.resolve():new Promise(function(r){document.addEventListener('brand3d-ready',r,{once:true})})}
 window.BrandCat={set:function(kit){
- BRAND=kit||YOSSI;var my=++tok;
- if(!BRAND.primary){SPR={};render();return Promise.resolve()}
- return recolor(BRAND.primary).then(function(list){if(my!==tok)return;SPR={};list.forEach(function(x){SPR[x[0]]=x[1]});render()}).catch(function(){render()})},
+ BRAND=kit||YOSSI;var my=++tok;T3={thumbs:null,hero:null};render();
+ if(BRAND.yossi)return Promise.resolve();
+ return when3d().then(function(){return Brand3D.thumbs(BRAND)}).then(function(t){if(my!==tok)return;T3.thumbs=t;render();return Brand3D.hero(BRAND)}).then(function(h){if(my!==tok||!h)return;T3.hero=h;render()}).catch(function(e){console.warn(e)})},
+ title:function(id){var p=byId(id);return p?p[1]:id},
  yossi:YOSSI};
 
 /* רשימת הצעת מחיר נשמרת בדפדפן */
@@ -98,8 +102,9 @@ var grid=root.querySelector('.bc-grid');
 function card(p,n){
  var inQ=Q.some(function(x){return x.id===p[0]});
  var real=BRAND.yossi,rk='<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>';
- return '<article class="bp'+(inQ?' in':'')+'" data-id="'+p[0]+'">'+(real?'<div class="bp-pic real"><img class="bp-real" src="img/brand/p-'+p[0]+'.webp" alt="'+esc(p[1])+' עם המיתוג של יוסי ציטרון" loading="lazy">'+rk+'</div>':
-  '<div class="bp-pic" tabindex="0" role="img" aria-label="'+esc(p[1])+' בתלת מימד. גררו או השתמשו בחצים כדי לסובב">'+stage(p)+rk+'<span class="bp-360" aria-hidden="true">↻ 360°</span><span class="bp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></div>')+
+ return '<article class="bp'+(inQ?' in':'')+'" data-id="'+p[0]+'">'+'<button type="button" class="bp-pic real" data-3d="'+p[0]+'" aria-label="'+esc(p[1])+': צפייה וסיבוב בתלת מימד">'+
+  (real?'<img class="bp-real" src="img/brand/p-'+p[0]+'.webp" alt="" loading="lazy">':T3.thumbs?'<img class="bp-real r3" src="'+T3.thumbs[p[0]]+'" alt="">':'<span class="bp-wait">יוצר הדמיה…</span>')+
+  rk+'<span class="bp-360">🔄 תלת מימד</span></button>'+
   '<div class="bp-body"><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p>'+
   '<div class="bp-opts" role="radiogroup" aria-label="סוג">'+p[3].map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(k===0)+'" class="bp-o'+(k===0?' on':'')+'">'+esc(o)+'</button>'}).join('')+'</div>'+
   '<label class="bp-q bp-selw"><span>סוג</span><select class="bp-sel" aria-label="סוג">'+p[3].map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select></label>'+
@@ -114,9 +119,10 @@ var SCENE=['scene','','',[],0,1376,768,{}],SQ=[
 function scene(){
  if(BRAND.yossi)return '<div class="bc-gal"><figure class="g-main"><img src="img/brand/all.webp" alt="כל מוצרי המיתוג של יוסי ציטרון" width="1376" height="768"><figcaption>כל המוצרים, עם המיתוג של יוסי ציטרון וציטי</figcaption></figure>'+
   [['cafe','בבית הקפה: ספל וכוס תרמית'],['street','ברחובות ירושלים: שקיות שמסתובבות בעיר'],['shop','בחנות: חולצה וכובע לצוות']].map(function(x){return '<figure><img src="img/brand/'+x[0]+'.webp" alt="'+x[1]+'" width="1376" height="768" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>'}).join('')+'</div>';
+ return '<figure class="bc-hero3">'+(T3.hero?'<img src="'+T3.hero+'" alt="כל המוצרים עם המיתוג של '+esc(BRAND.name)+'" width="1376" height="768">':'<span class="bp-wait">יוצר הדמיה של כל המוצרים…</span>')+'<figcaption>כל המוצרים עם המיתוג של '+esc(BRAND.name)+'. לחצו על מוצר כדי לסובב אותו</figcaption></figure>';
  var f='';SQ.forEach(function(d){f+=label(SCENE,d)});
  return '<div class="bp-st bc-sst" style="aspect-ratio:1376/768"><img src="img/prod/scene.webp" alt="מוצרי מיתוג על דלפק של בית קפה" width="1376" height="768" loading="lazy">'+f+'</div><p class="bc-cap">כך זה נראה במציאות: המוצרים עם '+(BRAND.yossi?'המיתוג של יוסי':'המיתוג של '+esc(BRAND.name))+' על הדלפק</p>'}
-function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'כך נראים המוצרים עם המיתוג שלי. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. גררו כל מוצר כדי לסובב אותו.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp-pic:not(.real)'),spin);watch(grid)}
+function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');watch(grid)}
 
 /* סיבוב: גרירה, חצים, ריחוף בעכבר, וסיבוב אחד כשהמוצר נכנס למסך */
 function spin(pic){
@@ -133,7 +139,9 @@ function spin(pic){
  pic.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();stop();show(cur+1)}else if(e.key==='ArrowRight'){e.preventDefault();stop();show(cur-1)}});
  if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){if(!drag&&!auto)play(1)},300+Math.random()*500)}},{threshold:.6});io.observe(pic)}}
 
+document.addEventListener('brand3d-add',function(e){var p=byId(e.detail);if(!p)return;if(!Q.some(function(x){return x.id===p[0]}))Q.push({id:p[0],opt:p[3][0],qty:QTY.filter(function(q){return q>=p[4]})[0]});save();bar();render()});
 grid.addEventListener('click',function(e){
+ var v=e.target.closest('[data-3d]');if(v){var id=v.dataset['3d'];when3d().then(function(){Brand3D.open(id,BRAND)});return}
  var a=e.target.closest('.bp');if(!a)return;
  var o=e.target.closest('.bp-o');
  if(o){[].forEach.call(a.querySelectorAll('.bp-o'),function(x){var on=x===o;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});return}

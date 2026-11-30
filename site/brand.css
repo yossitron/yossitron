@@ -271,3 +271,39 @@
 /* הדפס בסגנון ג'מיני: הסמל מעל השם, גדול וממורכז */
 .bp-lb.stk{flex-direction:column;justify-content:center;gap:3%!important;padding:2% 0!important;text-align:center}
 .bp-lb.stk b{max-width:100%}
+
+/* ===== תלת מימד אמיתי ===== */
+button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:pointer}
+.bp-pic.real .bp-real.r3{object-fit:contain;background:radial-gradient(90% 85% at 50% 40%,#FFFDF6,#EFE6CC)}
+.bp-pic .bp-360{top:auto!important;bottom:10px;inset-inline-end:10px;background:#17123F!important;color:#FFD24A!important;border:0!important;font-weight:800!important;transition:transform .2s}
+.bp:hover .bp-360{transform:scale(1.06)}
+.bp-wait{display:grid;place-items:center;width:100%;height:100%;color:var(--muted);font-weight:700;background:radial-gradient(90% 85% at 50% 40%,#FFFDF6,#EFE6CC);animation:bwait 1.2s ease-in-out infinite alternate}
+@keyframes bwait{from{opacity:.55}}
+.bc-hero3{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:1376/768;background:radial-gradient(80% 90% at 50% 35%,#FFFBEF,#EFE2C2);box-shadow:0 18px 36px -24px rgba(23,18,63,.7)}
+.bc-hero3 img{width:100%;height:100%;display:block}
+.bc-hero3 figcaption{position:absolute;inset-inline:0;bottom:0;padding:24px 18px 12px;color:#FFF6DE;font-weight:700;background:linear-gradient(transparent,rgba(12,10,31,.7))}
+/* הצופה */
+.b3d{position:fixed;inset:0;z-index:95;display:grid;place-items:center}
+.b3d[hidden]{display:none}
+.b3d-bg{position:absolute;inset:0;background:rgba(8,6,24,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.b3d.on .b3d-bg{opacity:1}
+.b3d-card{position:relative;width:min(94vw,920px);height:min(90svh,760px);display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:radial-gradient(90% 80% at 50% 40%,#FFFDF6,#EADFC2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform:scale(.96);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.b3d.on .b3d-card{transform:none;opacity:1}
+.b3d-top{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#17123F;color:#FFF6DE}
+.b3d-t{flex:1;text-align:center;font:800 20px "Rubik","Heebo",sans-serif}
+.b3d-top button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,236,160,.35);background:rgba(255,255,255,.08);color:#FFF6DE;font-size:18px;cursor:pointer}
+.b3d-x{order:3}
+.b3d-stage{position:relative;flex:1;min-height:0;touch-action:none;cursor:grab}
+.b3d-stage:active{cursor:grabbing}
+.b3d-stage canvas{display:block;width:100%;height:100%}
+.b3d-load{position:absolute;inset:0;display:grid;place-items:center;color:#6C5640;font-weight:700}
+.b3d-load[hidden]{display:none}
+.b3d-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(23,18,63,.8);color:#FFECA0;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.b3d-hint.off{opacity:0}
+.b3d-ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:rgba(255,255,255,.55);border-top:1px solid rgba(23,18,63,.08)}
+.b3d-ctl button:not(.btn){min-height:42px;padding:6px 16px;border-radius:999px;border:1.5px solid #D8CCB0;background:#fff;color:#17123F;font:700 15px "Heebo",sans-serif;cursor:pointer}
+.b3d-ctl [aria-pressed="true"]{background:#17123F!important;color:#FFD24A!important;border-color:#17123F!important}
+.b3d-ctl .b3d-add{min-height:42px}
+.b3d button:focus-visible{outline:3px solid #FFC846;outline-offset:2px}
+@media (max-width:760px){.b3d-card{width:100vw;height:100svh;border-radius:0}.b3d-ctl button:not(.btn){padding:6px 12px;font-size:14px}.b3d-ctl .b3d-add{flex-basis:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.b3d-card,.b3d-bg{transition:none}.bp-wait{animation:none}}
