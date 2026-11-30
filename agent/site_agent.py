@@ -1,8 +1,8 @@
 """
-סוכן לניהול תוכן "מדריך העיר".
+סוכן לניהול התוכן של האתר של יוסי ציטרון (התיקייה site/).
 
 הרצה:  python site_agent.py
-כתוב בקשה (למשל "הוסף לשירותים את 'גינון' עם כפתור הזמנה"), הסוכן יציע עריכות,
+כתוב בקשה (למשל "הוסף לחנות חבילה של כתיבת שם לעסק ב-350 ש״ח"), הסוכן יציע עריכות,
 ואתה מאשר כל אחת לפני שהיא נשמרת. "יציאה" או Ctrl+C לסיום.
 """
 import json
@@ -37,8 +37,8 @@ def run_turn(client: anthropic.Anthropic, session_id: str, text: str) -> None:
                         print(block.text, end="", flush=True)
             elif event.type == "agent.custom_tool_use":
                 result, is_error = run_tool(event.name, event.input or {}, confirm_edit)
-                if event.name == "read_site":
-                    print("\n📖 (הסוכן קורא את האתר)", flush=True)
+                if event.name in ("read_file", "list_files"):
+                    print(f"\n📖 (הסוכן קורא: {(event.input or {}).get('path', 'רשימת קבצים')})", flush=True)
                 client.beta.sessions.events.send(
                     session_id=session_id,
                     events=[{
@@ -68,7 +68,7 @@ def main() -> None:
     session = client.beta.sessions.create(
         agent=ids["agent_id"],
         environment_id=ids["environment_id"],
-        title="Yossitron site editing",
+        title="Yossi Citron site editing",
     )
     print(f"סשן נפתח: {session.id}")
     print(f"מעקב: https://platform.claude.com/workspaces/default/sessions/{session.id}")
