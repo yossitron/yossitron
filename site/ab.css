@@ -537,3 +537,8 @@
 @media (prefers-reduced-motion:reduce){.vn-box,.vn-leaf{transition:none}.vn.open .vn-hole{animation:none}}
 
 .vn-box{transform-style:flat}
+
+/* הצד הימני נוטה ימינה, השמאלי שמאלה */
+.vn[data-k="0"] .vn-box{transform:rotateY(24deg);transform-origin:0 100%}
+.vn[data-k="1"] .vn-box{transform:rotateY(-24deg);transform-origin:100% 100%}
+.vn:hover .vn-box,.vn.reading .vn-box{transform:rotateY(0)}
