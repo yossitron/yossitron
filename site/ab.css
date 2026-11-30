@@ -358,3 +358,15 @@
 @media (max-width:760px) and (max-height:600px){.ab-say .ab-s{display:none}}
 
 .ab-dots .mini{width:22px;bottom:2px;filter:drop-shadow(0 0 3px #FFD24A) drop-shadow(0 0 1px #FFD24A)}
+
+/* אנשי המכירות */
+.ph3{overflow:visible}
+.ph3-av{width:58px;height:58px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3E4790,#1B2150)!important;box-shadow:0 0 0 2.5px #FFECA0;flex:none}
+.ph3-av img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.55);transform-origin:50% 14%}
+.ph3-guy{position:absolute;bottom:-14px;inset-inline-end:-46px;width:96px;height:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+.ph3-guy.hop{animation:abhop .6s ease}.ph3-guy.droop{animation:abdroop .6s ease}
+@media (max-width:1100px){.ph3-guy{display:none}}
+@media (max-width:760px){.ph3-av{width:40px;height:40px}}
+
+.ph3-guy{display:none!important}
+.ab-celebrate{display:block;width:100%;max-width:820px;height:auto;margin:0 auto 6px;border-radius:22px;border:3px solid #FFC846;box-shadow:0 0 0 6px rgba(255,200,70,.18),0 0 60px rgba(255,200,70,.45);animation:abcr .7s cubic-bezier(.2,1.4,.4,1) both}

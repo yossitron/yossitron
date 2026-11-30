@@ -116,10 +116,11 @@ function start(){deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];
 function signHTML(o){
  var txt=o.big?'<span class="big">'+esc(o.big)+'</span>'+(o.sm?'<span class="sm">'+fmt(o.sm)+'</span>':''):'<span class="busy"><b>'+esc(o.busy)+'</b>'+fmt(o.sm)+'</span>';
  return '<div class="sh"><div class="sh-board'+(o.fancy?' fancy':'')+'"><span class="sh-bulbs"></span><div>'+txt+'</div></div><div class="sh-awn"></div><div class="sh-front"><div class="sh-win"></div><div class="sh-door"></div></div><div class="sh-street"></div></div>'}
+var CAST=['push','calm'];
 var GUYS=[['#FFC846','tie'],['#9FD8FF','glasses'],['#F7A8C8','glasses'],['#B7E4A8','tie']];
 function chatHTML(o,k){
- var g=GUYS[(o.n.charCodeAt(0)+k)%GUYS.length];
- return '<div class="ph3"><div class="ph3-h"><span class="ph3-av" data-c="'+(o.c||g[0])+'" data-a="'+g[1]+'">'+guy(o.c||g[0],'neutral',g[1])+'</span><div><b>'+esc(o.n)+'</b><small>איש מכירות</small></div></div><div class="ph3-log" data-m=\''+esc(JSON.stringify(o.m))+'\'></div></div>'}
+ var g=CAST[k],src='img/sales-'+g+'-happy.webp';
+ return '<div class="ph3"><img class="ph3-guy" data-g="'+g+'" src="'+src+'" alt="" width="240" height="400"><div class="ph3-h"><span class="ph3-av" data-g="'+g+'"><img src="'+src+'" alt="" width="240" height="400"></span><div><b>'+esc(o.n)+'</b><small>איש מכירות</small></div></div><div class="ph3-log" data-m=\''+esc(JSON.stringify(o.m))+'\'></div></div>'}
 function adHTML(o){
  var body=o.small?'<ul class="np-small">'+o.small.map(function(s){return'<li>'+fmt(s)+'</li>'}).join('')+'</ul>':'<p class="np-b">'+fmt(o.b)+'</p>';
  return '<div class="np"><div class="np-mast"><span>העלון השכונתי</span><span>מודעות</span></div><div class="np-box"><h4 class="np-h">'+o.h+'</h4>'+body+'<span class="np-cta">'+fmt(o.cta)+'</span></div></div>'}
@@ -155,7 +156,7 @@ function destIcon(tp){
 function dest(k,tp,x,y,sc){y=y||80;sc=sc||1;
  var lab=tp==='intro'?'':(ONE[tp]+' '+(k+1));
  return '<g class="rd-dest" data-k="'+k+'" transform="translate('+x+' '+y+') scale('+sc+')"><g class="rd-dsc">'+destIcon(tp)+
- '<g class="rd-block"><rect x="-34" y="-30" width="68" height="16" rx="3" fill="#F0476B" stroke="#fff" stroke-width="2"/><path d="M-26 -30l10 16M-6 -30l10 16M14 -30l10 16" stroke="#fff" stroke-width="4"/><rect x="-30" y="-14" width="5" height="14" fill="#fff"/><rect x="25" y="-14" width="5" height="14" fill="#fff"/></g>'+
+ '<g class="rd-block"><image href="img/barrier.webp" x="-27" y="-50" width="54" height="55.5"/></g>'+
  '<g class="rd-star"><path d="M0 -98l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFD24A"/></g></g>'+
  (lab?'<g class="rd-badge"><circle cx="0" cy="-80" r="12" fill="#FFC846" stroke="#2A1A0E" stroke-width="2"/><text x="0" y="-75" text-anchor="middle" font-size="14" font-weight="900" fill="#2A1A0E" font-family="Rubik,Heebo,sans-serif">'+(k+1)+'</text></g>':'')+'</g>'}
 
@@ -181,7 +182,7 @@ function drive(k,ok,done){
 function dots(){return '<ol class="ab-dots" aria-hidden="true">'+deck.map(function(d,j){return '<li class="'+(j<i?(d.ok?'ok':'no'):j===i?'cur':'')+'" data-t="'+d.r.t+'">'+(j===i?'<span class="mini"><img src="img/citi-car-mini.webp" alt="" width="52" height="80"></span>':'')+'</li>'}).join('')+'<li class="flag">🏁</li></ol>'}
 
 function round(first){
- var d=deck[i],r=d.r,L=['1','2'],h=HOST[r.t];busy=false;
+ var d=deck[i],r=d.r,L=['1','2'],h=HOST[r.t];busy=false;CAST=shuffle(['push','calm']);
  var opts=d.o.map(function(o,k){
   var inner=r.t==='sign'?signHTML(o):r.t==='chat'?chatHTML(o,k):adHTML(o);
   return '<div class="ab-opt" data-k="'+k+'"><span class="ab-lbl" aria-hidden="true">'+L[k]+'</span><span class="ab-stamp" aria-hidden="true"></span>'+inner+'<button class="btn ab-pick" type="button">בוחרים '+NOUN[r.t]+' '+L[k]+'</button></div>'}).join('');
@@ -230,7 +231,7 @@ function pick(k){
   if(j===d.good){b.classList.add('win');s.textContent='מוכר!';s.classList.add('ok');pb.textContent='✓ זה עובד'}
   else{pb.textContent=j===k?'הבחירה שלך':'';}
   if(j===k&&!ok){b.classList.add('picked');s.textContent='פחות'}
-  var av=b.querySelector('.ph3-av');if(av)av.innerHTML=guy(av.dataset.c,j===d.good?'happy':'sad',av.dataset.a)});
+  [].forEach.call(b.querySelectorAll('.ph3-av img,.ph3-guy'),function(im){var g=im.dataset.g||im.parentNode.dataset.g;im.src='img/sales-'+g+'-'+(j===d.good?'happy':'sad')+'.webp';im.classList.add(j===d.good?'hop':'droop')})});
  if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0);score+=add;bump('+'+add)}else{streak=0}
  learned.push(d.r.l);
  var host=root.querySelector('.ab-host img');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
@@ -261,7 +262,7 @@ function end(){
  var msg='שלום יוסי, שיחקתי ב"מי מוכר יותר?" באתר וקיבלתי '+hits+' מתוך '+n+'. אשמח שתעזור לי להדליק גם את העסק שלי.';
  var uniq=learned.filter(function(x,j){return learned.indexOf(x)===j});
  var tale=litN===3?'ציטי חונה מול מגדל דוד. שלושתם מאירים, והעיר שוב שומעת אותם.':litN===0?'הלילה עוד ארוך. ציטי מתדלק דיו ויוצא לסיבוב נוסף, ואתם?':'חלק מהעיר כבר מאיר. עוד סיבוב אחד, ושלושתם יחזרו לדבר.';
- root.innerHTML='<div class="ab-end">'+trio(lit)+'<h2 class="serif" tabindex="-1">'+head+'</h2><p class="ab-tale">'+tale+'</p>'+
+ root.innerHTML='<div class="ab-end">'+(litN===3?'<img class="ab-celebrate" src="img/end-party.webp" alt="ציטי חוגג בכיכר בירושלים עם ר׳ משה, מיקי ומודי" width="1376" height="768">':trio(lit))+'<h2 class="serif" tabindex="-1">'+head+'</h2><p class="ab-tale">'+tale+'</p>'+
  '<div class="ab-score"><b>'+hits+'</b><span>מתוך '+n+' · '+score+' נקודות · רצף שיא '+best+'</span></div><span class="ab-rank">'+rank+'</span>'+
  '<h3 class="ab-lh">מה לקחת מהמשחק</h3><ul class="ab-learn">'+uniq.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
  '<div class="ab-btns"><button class="btn p" type="button" id="ab-again">עוד סיבוב</button><a class="btn wa" href="'+WA+encodeURIComponent(msg)+'" rel="noopener">שלחו ליוסי את התוצאה</a><a class="btn" href="#pg-quiz">לאבחון העסק</a></div></div>';
