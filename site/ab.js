@@ -399,16 +399,36 @@ document.addEventListener('keydown',function(e){
  if(busy)return;
  if(e.key==='1'||e.key==='2'){e.preventDefault();pick(+e.key-1)}});
 
+/* סיכום בסוף: באיזה תחום חזקים ובאיזה פחות */
+var AREA={
+ sign:{n:'שלטים וחזית',ic:'🪧',good:'אתם יודעים לכתוב מסר שנקלט בשנייה אחת. זה מה שמכניס אנשים מהרחוב.',bad:'השלט כנראה אומר יותר מדי. כלל אצבע: מסר אחד, עד שבע מילים, ופעולה ברורה.'},
+ chat:{n:'שיחת מכירה',ic:'💬',good:'אתם מקשיבים לפני שאתם מוכרים, ושואלים את השאלה הנכונה. ככה סוגרים עסקאות.',bad:'שאלה טובה שווה יותר מעשרה משפטי שכנוע. שאלו מה חשוב ללקוח לפני שמציעים.'},
+ ad:{n:'מודעות ופרסום',ic:'📰',good:'הכותרות שלכם עוצרות את העין ומביאות טלפונים.',bad:'מודעה טובה מדברת על הבעיה של הקורא, לא על העסק, ומביאה מספר אחד שמוכיח.'}};
+function report(){
+ var ts=['sign','chat','ad'].filter(function(t){return stat[t][1]>0});
+ if(!ts.length)return {html:'',best:null,worst:null};
+ var pc=function(t){return stat[t][0]/stat[t][1]};
+ var sorted=ts.slice().sort(function(a,b){return pc(b)-pc(a)||stat[b][1]-stat[a][1]});
+ var best=sorted[0],worst=sorted[sorted.length-1];if(pc(best)===pc(worst))worst=pc(best)>=.5?null:worst;if(pc(best)<.5)best=null;if(worst&&pc(worst)>=.8)worst=null;if(worst===best)worst=null;
+ var rows=['sign','chat','ad'].map(function(t){var a=AREA[t],h=HOST[t],s=stat[t];
+  if(!s[1])return '<li class="rp-row none"><span class="rp-ic">'+a.ic+'</span><div><b>'+a.n+'</b><small>לא הגעתם לתחום הזה הפעם</small></div></li>';
+  var p=Math.round(pc(t)*100),lv=p>=80?['hi','חזק מאוד']:p>=50?['mid','טוב, אפשר לחדד']:['lo','כאן כדאי לחזק'];
+  return '<li class="rp-row '+lv[0]+'"><img src="img/'+h.img+'-'+(p>=50?'glow':'sad')+'.webp" alt="'+h.n+'" width="720" height="1024"><div><div class="rp-h"><b>'+a.ic+' '+a.n+'</b><span class="rp-lv">'+lv[1]+'</span></div>'+
+  '<div class="rp-bar" role="img" aria-label="'+s[0]+' מתוך '+s[1]+' נכונות"><i style="width:'+p+'%"></i></div><small>'+s[0]+' מתוך '+s[1]+' נכונות · '+p+'%</small><p>'+(p>=50&&t!==worst?a.good:a.bad)+'</p></div></li>'}).join('');
+ var top=(best?'<span class="rp-tag hi">💪 החוזקה שלכם: '+AREA[best].n+'</span>':'')+(worst&&worst!==best?'<span class="rp-tag lo">🎯 כדאי לחזק: '+AREA[worst].n+'</span>':'');
+ return {html:'<section class="rp" aria-label="הסיכום שלכם"><h3 class="ab-lh">איפה אתם חזקים, ואיפה פחות</h3>'+(top?'<div class="rp-tags">'+top+'</div>':'')+'<ul class="rp-list">'+rows+'</ul></section>',best:best,worst:worst!==best?worst:null}}
+
 function end(){
  stopT();var n=i+1,all=deck.length,out=lives<=0,lit={},litN=0;['sign','chat','ad'].forEach(function(t){var s=stat[t];lit[t]=s[1]>0&&s[0]/s[1]>=.5;if(lit[t])litN++});
  var rank=hits===n?'קופירייטר של ציטי':hits>=n-2?'עין חדה של מוכר':hits>=n/2?'בדרך הנכונה':'כל מומחה התחיל מפה';
  var head=out?'עברת '+hits+' צמתים':litN===3?'הדלקת את כולם!':litN===0?'הם עדיין מחכים לך':'הדלקת '+litN+' מתוך 3';
- var msg='שלום יוסי, שיחקתי ב"מי מוכר יותר?" באתר'+(MODE==='pro'?' במצב מתקדמים':'')+' ועברתי '+hits+' צמתים מתוך '+all+'. אשמח שתעזור לי להדליק גם את העסק שלי.';
+ var rp=report();
+ var msg='שלום יוסי, שיחקתי ב"מי מוכר יותר?" באתר'+(MODE==='pro'?' במצב מתקדמים':'')+' ועברתי '+hits+' צמתים מתוך '+all+'.'+(rp.best?' הכי חזק אצלי: '+AREA[rp.best].n+'.':'')+(rp.worst?' צריך חיזוק ב: '+AREA[rp.worst].n+'.':'')+' אשמח שתעזור לי להדליק גם את העסק שלי.';
  var uniq=learned.filter(function(x,j){return learned.indexOf(x)===j});
  var tale=out?'שלוש פניות לא נכונות, וציטי עצר בצד הדרך. אבל כל טעות כאן חוסכת טעות אמיתית בעסק. עוד נסיעה?':litN===3&&n===all?'ציטי חונה מול מגדל דוד. שלושתם מאירים, והעיר שוב שומעת אותם.':litN===0?'הלילה עוד ארוך. ציטי מתדלק דיו ויוצא לסיבוב נוסף, ואתם?':'חלק מהעיר כבר מאיר. עוד סיבוב אחד, ושלושתם יחזרו לדבר.';
  root.innerHTML='<div class="ab-end">'+(!out&&litN===3?'<img class="ab-celebrate" src="img/end-party.webp" alt="ציטי חוגג בכיכר בירושלים עם ר׳ משה, מיקי ומודי" width="1376" height="768">':trio(lit))+'<h2 class="serif" tabindex="-1">'+head+'</h2><p class="ab-tale">'+tale+'</p>'+
  '<div class="ab-score"><b>'+hits+'</b><span>מתוך '+n+' צמתים'+(MODE==='pro'?' · ⏱ מתקדמים':'')+' · '+score+' נקודות · רצף שיא '+best+'</span></div><span class="ab-rank">'+rank+'</span>'+
- '<h3 class="ab-lh">מה לקחת מהמשחק</h3><ul class="ab-learn">'+uniq.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
+ rp.html+'<h3 class="ab-lh">מה לקחת מהמשחק</h3><ul class="ab-learn">'+uniq.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
  '<div class="ab-btns"><button class="btn p" type="button" id="ab-again">עוד סיבוב</button><a class="btn wa" href="'+WA+encodeURIComponent(msg)+'" rel="noopener">שלחו ליוסי את התוצאה</a><a class="btn" href="#pg-quiz">לאבחון העסק</a></div></div>';
  document.getElementById('ab-again').onclick=function(){start(MODE)};
  if(out)Snd.over();else Snd.victory();
