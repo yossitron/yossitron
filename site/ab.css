@@ -714,3 +714,12 @@
 /* בלי קו מקווקו צהוב באמצע הכביש */
 .st2-street::after{display:none}
 @media (max-width:760px){.st2[data-t="ad"] .vn{width:38%}.st2[data-t="ad"] .vn[data-k="0"]{right:5%}.st2[data-t="ad"] .vn[data-k="1"]{left:5%}}
+/* תשובה לא נכונה: הדלת נשארת סגורה וכבויה, גם במעבר עכבר או בקריאה */
+.st2.done .vn.bad .vn-im.lit{opacity:0!important}
+.st2.done .vn.bad:hover,.st2.done .vn.bad.reading,.st2.done .vn.bad:focus-within{filter:none}
+.st2.done .vn.bad .vn-hole{opacity:0}
+.st2.done .vn.bad .vn-leaf{transform:none!important;filter:grayscale(.6) brightness(.65)}
+.st2.done .vn[data-k="0"].vt-sign.bad .vn-leaf{background-image:url(img/shop3-dim.webp)!important}
+.st2.done .vn[data-k="1"].vt-sign.bad .vn-leaf{background-image:url(img/shop3m-dim.webp)!important}
+.st2.done .vn[data-k="0"].vt-chat.bad .vn-leaf{background-image:url(img/door3-dim.webp)!important}
+.st2.done .vn[data-k="1"].vt-chat.bad .vn-leaf{background-image:url(img/door3m-dim.webp)!important}

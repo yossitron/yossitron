@@ -371,7 +371,7 @@ function pick(k){
  [].forEach.call(st.querySelectorAll('.vn'),function(v,j){v.classList.add(j===d.good?'good':'bad');if(j===k)v.classList.add('picked');
   var g=v.querySelector('.vn-guy');if(g){g.src='img/sales-'+g.dataset.g+'-'+(j===d.good?'happy':'sad')+'.webp';g.classList.add(j===d.good?'hop':'droop')}
   v.querySelector('.vn-hit').setAttribute('aria-label',ONE[d.r.t]+' '+(j+1)+(j===d.good?', זה מה שמוכר':', פחות מוכר')+'. לחצו כדי לקרוא שוב')});
- if(!late)st.querySelectorAll('.vn')[k].classList.add('open');
+ if(ok)st.querySelectorAll('.vn')[k].classList.add('open');
  if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0)+(MODE==='pro'?Math.round(Math.max(0,tEnd-Date.now())/100):0);score+=add;bump('+'+add)}else{streak=0;lives--;var lv=root.querySelector('.ab-lives');if(lv){lv.outerHTML=hearts();var nl=root.querySelectorAll('.ab-lives i')[lives];if(nl)nl.classList.add('lost')}}
  learned.push(d.r.l);
  var host=root.querySelector('.st2-host');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
