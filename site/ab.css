@@ -282,3 +282,79 @@
 @keyframes abcr{from{opacity:0;transform:translateY(20px) scale(.7) rotate(-8deg)}to{opacity:1;transform:none}}
 @media (max-width:760px){.ab-why{grid-template-columns:84px 1fr}.ab-why img.ab-cr{width:84px;max-height:140px}}
 @media (prefers-reduced-motion:reduce){.ab-why img.ab-cr{animation:none}}
+
+/* תסריט: שורת סיפור של המארח */
+.ab-say .ab-s{margin:2px 0 6px;color:#5a4520;font-style:italic;font-size:clamp(15px,1.7vw,17px);line-height:1.5}
+.ab-say .ab-ctx2{margin:4px 0 0;color:#7a6a48;font-size:14.5px}
+.ab-tale{margin:4px auto 10px;max-width:520px;color:#F1E6C4;font-size:18px}
+
+/* ===== טלפון: כל הסבב במסך אחד ===== */
+@media (max-width:760px){
+ #pg-ab .ph{display:none}
+ #pg-ab .ab{padding:0 0 8px}
+ #ab{display:flex;flex-direction:column;gap:6px;min-height:calc(100svh - 58px - var(--tb) - env(safe-area-inset-bottom,0px));padding-top:6px}
+ .ab-top{margin:0;padding:3px 10px;font-size:13px}.ab-top b{font-size:16px}
+ .ab-dots li{height:6px}.ab-streak{font-size:12px;padding:2px 8px}
+ .ab-host{display:block;margin:0}
+ .ab-host img{display:none}
+ .ab-say{padding:7px 12px 8px;border-radius:16px}
+ .ab-say::before{display:none}
+ .ab-say small{font-size:11.5px}
+ .ab-say .ab-s{font-size:13px;margin:1px 0 2px;line-height:1.4}
+ .ab-say .ab-q{font-size:17px;line-height:1.25;margin:0}
+ .ab-say .ab-ctx2{display:none}
+ .rd{width:auto;height:clamp(130px,22svh,170px);aspect-ratio:1376/768;margin:0 auto;border-radius:16px}
+ .rd-chip{font-size:11.5px;padding:3px 9px;top:6px}
+ .ab-seg{margin:0}.ab-seg button{min-height:30px;padding:3px 12px;font-size:13px}.ab-seg span{font-size:12px}
+ .ab-stage{flex:1;padding:16px 2px 6px;align-items:stretch}
+ .ab-opt{display:flex;flex-direction:column}
+ .ab-opt>.sh,.ab-opt>.ph3,.ab-opt>.np{flex:1}
+ .ab-lbl{width:30px;height:30px;font-size:15px;top:-14px}
+ .ab-pick{margin-top:8px;min-height:40px;padding:6px 16px;font-size:15px}
+ .ab-stamp{font-size:17px;top:-14px;padding:3px 10px}
+ /* שלט: רק הלוח והסוכך */
+ .sh-front,.sh-street{display:none}
+ .sh-board{min-height:96px;padding:10px}
+ .sh-board .big{font-size:26px}.sh-board .sm{font-size:14px}.sh-board .busy{font-size:11.5px}
+ .sh-awn{height:20px}
+ /* שיחה: טלפון קומפקטי עם גלילה פנימית */
+ .ph3{padding:8px 8px 10px;border-radius:22px;display:flex;flex-direction:column}
+ .ph3-h{padding:2px 4px 6px;margin-bottom:6px;gap:8px}
+ .ph3-av,.guy{width:34px;height:38px}
+ .ph3-h b{font-size:14px}.ph3-h small{font-size:11px}
+ .ph3-log{gap:5px;max-height:var(--logmax,220px);overflow:auto}
+ .bub{font-size:13px;padding:6px 10px;line-height:1.4}.bub small{font-size:10.5px}
+ /* עיתון: קומפקטי */
+ .np{padding:10px 10px 12px}.np-mast{font-size:11px;margin-bottom:6px;padding-bottom:4px}
+ .np-box{min-height:0;padding:10px;gap:6px}
+ .np-h{font-size:19px}.np-b{font-size:13.5px;line-height:1.5}.np-small{font-size:12px}.np-cta{font-size:13px;padding:4px 10px}
+ /* ההסבר: גיליון שעולה מלמטה, מעל המשחק */
+ #ab-why .ab-why{position:fixed;inset-inline:8px;bottom:calc(var(--tb) + 8px + env(safe-area-inset-bottom,0px));z-index:75;max-height:58svh;overflow:auto;margin:0;background:linear-gradient(170deg,#1E2558,#12163A);box-shadow:0 -18px 40px -10px rgba(0,0,0,.75);border-radius:22px;animation:absheet .35s cubic-bezier(.2,.8,.2,1) both}
+ #ab-why .ab-why.good{border-color:rgba(88,214,141,.6)}#ab-why .ab-why.bad{border-color:rgba(255,138,128,.55)}
+ #ab-why .ab-why h3{font-size:17px}#ab-why .ab-why p{font-size:14.5px;line-height:1.55}
+ #ab-why .ab-why .btn{width:100%;justify-content:center}
+ .fab,.citi{transition:opacity .2s}
+ body:has(#ab-why .ab-why) .fab,body:has(#ab-why .ab-why) .citi{opacity:0;pointer-events:none}
+ body:has(#pg-ab:not([hidden])) .citi{display:none}
+}
+@keyframes absheet{from{transform:translateY(110%)}to{transform:none}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){#ab-why .ab-why{animation:none}}
+
+/* ===== טלפון: מצב משחק מלא, הכול נכנס בגובה המסך ===== */
+@media (max-width:760px){
+ body:has(#pg-ab:not([hidden])) .top,body:has(#pg-ab:not([hidden])) #bar,body:has(#pg-ab:not([hidden])) .fab,body:has(#pg-ab:not([hidden])) footer{display:none}
+ #pg-ab .ab .wrap{padding-inline:12px}
+ #ab:has(#ab-st){height:calc(100svh - var(--tb) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden;padding-top:8px;padding-bottom:6px}
+ .ab-seg{display:none}
+ .rd{height:clamp(96px,18svh,160px)}
+ .ab-say .ab-s{font-size:12.5px}.ab-say .ab-q{font-size:16px}
+ .ab-stage{flex:1 1 0;min-height:0;padding:14px 2px 2px}
+ .ab-opt{height:100%;min-height:0}
+ .ab-opt>.sh,.ab-opt>.ph3,.ab-opt>.np{flex:1 1 0;min-height:0;overflow:auto}
+ .ph3-log{flex:1 1 0;min-height:0;max-height:none;overflow:auto}
+ .ab-pick{flex:none}
+ .np-box{min-height:100%}
+}
+@media (max-width:760px) and (max-height:600px){.ab-say .ab-s{display:none}}
+
+.ab-dots .mini{width:22px;bottom:2px;filter:drop-shadow(0 0 3px #FFD24A) drop-shadow(0 0 1px #FFD24A)}
