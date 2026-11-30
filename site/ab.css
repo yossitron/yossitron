@@ -610,3 +610,43 @@
 .st2[data-t="sign"] .vn[data-k="0"] .vn-sign{left:8%;right:16%}
 .st2[data-t="sign"] .vn[data-k="1"] .vn-sign{left:16%;right:8%}
 @media (max-width:760px){.st2[data-t="sign"] .vn{width:48%}}
+
+/* דלת ושלט בזווית אמיתית */
+.st2[data-t="chat"] .vn{width:32%}
+.st2[data-t="chat"] .vn[data-k="0"]{right:6%}.st2[data-t="chat"] .vn[data-k="1"]{left:6%}
+.vt-chat .vn-hole,.vt-chat .vn-leaf{top:20.8%;width:24%;height:64.9%;border-radius:50% 50% 0 0/24% 24% 0 0}
+.vn[data-k="0"].vt-chat .vn-hole,.vn[data-k="0"].vt-chat .vn-leaf{left:40.2%}
+.vn[data-k="1"].vt-chat .vn-hole,.vn[data-k="1"].vt-chat .vn-leaf{left:35.8%}
+.vt-chat .vn-leaf{background-size:416.7% 154.1%;background-repeat:no-repeat}
+.vn[data-k="0"].vt-chat .vn-leaf{background-position:52.9% 59.3%;transform-origin:100% 50%}
+.vn[data-k="1"].vt-chat .vn-leaf{background-position:47.1% 59.3%;transform-origin:0 50%}
+.vn[data-k="0"].vt-chat:hover .vn-leaf,.vn[data-k="0"].vt-chat.reading .vn-leaf,.vn[data-k="0"].vt-chat.good .vn-leaf{background-image:url(img/door3-lit.webp)!important}
+.vn[data-k="1"].vt-chat:hover .vn-leaf,.vn[data-k="1"].vt-chat.reading .vn-leaf,.vn[data-k="1"].vt-chat.good .vn-leaf{background-image:url(img/door3m-lit.webp)!important}
+.vn[data-k="0"].vt-chat.open .vn-leaf{transform:perspective(500px) rotateY(-80deg)}
+.vn[data-k="1"].vt-chat.open .vn-leaf{transform:perspective(500px) rotateY(80deg)}
+.st2[data-t="ad"] .vn{width:22%}
+.st2[data-t="ad"] .vn[data-k="0"]{right:12%}.st2[data-t="ad"] .vn[data-k="1"]{left:12%}
+.vt-ad .vn-ad{top:11%;height:41%}
+.vn[data-k="0"].vt-ad .vn-ad{left:12%;right:12%;transform:perspective(400px) rotateY(-16deg)}
+.vn[data-k="1"].vt-ad .vn-ad{left:12%;right:12%;transform:perspective(400px) rotateY(16deg)}
+@media (max-width:760px){
+ .st2[data-t="chat"] .vn{width:40%}.st2[data-t="chat"] .vn[data-k="0"]{right:3%}.st2[data-t="chat"] .vn[data-k="1"]{left:3%}
+ .st2[data-t="ad"] .vn{width:31%}.st2[data-t="ad"] .vn[data-k="0"]{right:8%}.st2[data-t="ad"] .vn[data-k="1"]{left:8%}
+}
+
+/* אנשי המכירות בצד הפנימי, בועות צרות יותר */
+.vn[data-k="0"] .vn-guy{right:auto;left:-26%}.vn[data-k="1"] .vn-guy{left:auto;right:-26%}
+.vt-chat .vn-guy{width:40%;bottom:-8%}
+.vt-chat .vn-bub{left:2%;right:2%}
+@media (max-width:760px){
+ .vt-chat .vn-bub{left:0;right:0;font-size:9.5px;padding:4px 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .vt-chat .vn-bub::after{display:none}
+ .vt-chat .vn-guy{width:38%}
+ .vn[data-k="0"] .vn-guy{left:-18%}.vn[data-k="1"] .vn-guy{right:-18%}
+}
+
+/* איש המכירות עומד על מפתן הדלת שלו */
+.vt-chat .vn-guy{width:34%;bottom:2%;right:auto!important}
+.vn[data-k="0"].vt-chat .vn-guy{left:58%!important}
+.vn[data-k="1"].vt-chat .vn-guy{left:8%!important}
+@media (max-width:760px){.vt-chat .vn-guy{width:36%}}
