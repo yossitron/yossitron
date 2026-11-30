@@ -254,3 +254,20 @@
 .bc-sst>img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bc-sst .bp-lb{opacity:.9}
 .bc-cap{margin:8px 4px 0;color:var(--muted);font-size:14px;text-align:center}
+
+/* ===== גלריית התמונות האמיתיות ===== */
+.bc-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bc-gal figure{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 36px -24px rgba(23,18,63,.7);background:#EFE6CC}
+.bc-gal .g-main{grid-column:1/-1;border-radius:24px}
+.bc-gal img{display:block;width:100%;height:auto;aspect-ratio:1376/768;object-fit:cover;transition:transform .6s}
+.bc-gal figure:hover img{transform:scale(1.03)}
+.bc-gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:22px 14px 10px;color:#FFF6DE;font-weight:700;font-size:14px;background:linear-gradient(transparent,rgba(12,10,31,.75))}
+.bc-gal .g-main figcaption{font-size:17px;padding:30px 20px 14px}
+@media (max-width:760px){.bc-gal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.bc-gal figure{scroll-snap-align:center}.bc-gal .g-main{grid-column:auto}}
+/* כרטיס עם תמונה אמיתית */
+.bp-pic.real{cursor:default;background:#F6EBCB;overflow:hidden}
+.bp-real{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.bp:hover .bp-real{transform:scale(1.05)}
+/* הדפס בסגנון ג'מיני: הסמל מעל השם, גדול וממורכז */
+.bp-lb.stk{flex-direction:column;justify-content:center;gap:3%!important;padding:2% 0!important;text-align:center}
+.bp-lb.stk b{max-width:100%}

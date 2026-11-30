@@ -26,18 +26,19 @@ function byId(id){for(var k=0;k<P.length;k++)if(P[k][0]===id)return P[k];return 
 var YOSSI={inkL:'#FFD24A',inkD:'#17123F',name:'יוסי ציטרון',font:'"Rubik","Heebo",sans-serif',weight:800,fg:'#FFD24A',bg:'#17123F',ring:'#FFD24A',mark:'<img src="img/citi-badge.webp" alt="">',primary:null,yossi:true};
 var BRAND=YOSSI,SPR={};
 /* אזורי ההדפסה המדויקים על כל זווית: 4 פינות באחוזים מהפריים, האם המשטח גלילי, ובהירות האזור (להצללה) */
-var QD={"mug":{"0":{"q":[[12,40],[60,40],[60,68],[12,68]],"c":1,"l":0.3},"1":{"q":[[18,46],[64,45],[64,72],[18,73]],"c":1,"l":0.3}},"thermo":{"0":{"q":[[22,45],[78,45],[78,62],[22,62]],"c":1,"l":0.3},"1":{"q":[[22,46],[76,46],[76,62],[22,62]],"c":1,"l":0.3}},"tote":{"0":{"q":[[22,53],[78,53],[78,72],[22,72]],"c":0,"l":0.3},"1":{"q":[[26,53],[74,53],[74,72],[26,72]],"c":0,"l":0.3}},"bag":{"0":{"q":[[24,58],[76,58],[76,78],[24,78]],"c":0,"l":0.3},"1":{"q":[[33,58],[72,57],[72,75],[33,77]],"c":0,"l":0.3}},"cards":{"0":{"q":[[30.5,39.5],[72.5,40.5],[72,61.5],[29.8,60.5]],"c":0,"l":0.693},"1":{"q":[[29.5,36.5],[66,26.5],[70.5,46.5],[33.3,56.5]],"c":0,"l":0.698}},"tshirt":{"0":{"q":[[34,27],[66,27],[66,39],[34,39]],"c":0,"l":0.2},"1":{"q":[[37,27],[66,25],[66,37],[37,39]],"c":0,"l":0.31}},"cap":{"0":{"q":[[37,36],[63,36],[63,51],[37,51]],"c":1,"l":0.257},"1":{"q":[[31,40],[53,37],[53,52],[31,56]],"c":1,"l":0.225}},"pen":{"0":{"q":[[30,48.6],[56,48.6],[56,53.4],[30,53.4]],"c":1,"l":0.3},"1":{"q":[[40,38.7],[56.7,55],[54.9,58],[38.2,41.7]],"c":1,"l":0.3}},"power":{"0":{"q":[[25,41],[73,41],[73,58],[25,58]],"c":0,"l":0.3},"1":{"q":[[27.6,55.6],[53,29.9],[68.7,38.6],[43.3,67.6]],"c":0,"l":0.3}},"keys":{"0":{"q":[[18,66],[82,66],[82,80],[18,80]],"c":0,"l":0.3},"1":{"q":[[22,66],[78,66],[78,80],[22,80]],"c":0,"l":0.3}}};
+var QD={"mug":{"0":{"q":[[14,32],[60,32],[60,84],[14,84]],"c":1,"l":0.3},"1":{"q":[[20,38],[64,37],[64,87],[20,88]],"c":1,"l":0.3}},"thermo":{"0":{"q":[[16,36],[84,36],[84,80],[16,80]],"c":1,"l":0.3},"1":{"q":[[16,37],[82,37],[82,80],[16,80]],"c":1,"l":0.3}},"tote":{"0":{"q":[[16,46],[84,46],[84,88],[16,88]],"c":0,"l":0.3},"1":{"q":[[20,46],[80,46],[80,88],[20,88]],"c":0,"l":0.3}},"bag":{"0":{"q":[[16,50],[84,50],[84,90],[16,90]],"c":0,"l":0.3},"1":{"q":[[31,51],[73,49],[73,88],[31,90]],"c":0,"l":0.3}},"cards":{"0":{"q":[[30.5,39.5],[72.5,40.5],[72,61.5],[29.8,60.5]],"c":0,"l":0.693},"1":{"q":[[29.5,36.5],[66,26.5],[70.5,46.5],[33.3,56.5]],"c":0,"l":0.698}},"tshirt":{"0":{"q":[[30,22],[70,22],[70,56],[30,56]],"c":0,"l":0.3},"1":{"q":[[35,22],[66,20],[66,52],[35,54]],"c":0,"l":0.3}},"cap":{"0":{"q":[[33,24],[67,24],[67,56],[33,56]],"c":1,"l":0.3},"1":{"q":[[29,31],[55,27],[55,56],[29,60]],"c":1,"l":0.3}},"pen":{"0":{"q":[[30,48.6],[56,48.6],[56,53.4],[30,53.4]],"c":1,"l":0.3},"1":{"q":[[40,38.7],[56.7,55],[54.9,58],[38.2,41.7]],"c":1,"l":0.3}},"power":{"0":{"q":[[22,26],[78,26],[78,74],[22,74]],"c":0,"l":0.3},"1":{"q":[[27.6,55.6],[53,29.9],[68.7,38.6],[43.3,67.6]],"c":0,"l":0.3}},"keys":{"0":{"q":[[20,57],[80,57],[80,93],[20,93]],"c":0,"l":0.3},"1":{"q":[[24,58],[76,58],[76,92],[24,92]],"c":0,"l":0.3}}};
 var BW=400;
 /* תווית: הסמל והשם בצבעי המותג, נבנית ישרה ואז "נמתחת" אל ארבע הפינות של אזור ההדפסה */
 function ratio(p,d){var q=d.q,W=p[5],H=p[6];function dist(a,b){var dx=(a[0]-b[0])*W,dy=(a[1]-b[1])*H;return Math.sqrt(dx*dx+dy*dy)}
  return (dist(q[0],q[3])+dist(q[1],q[2]))/(dist(q[0],q[1])+dist(q[3],q[2]))}
 var LIGHT={tote:1};
 function label(p,d){
- var nm=BRAND.name||'',t=nm.length>16?nm.slice(0,15)+'…':nm,BH=Math.round(BW*ratio(p,d));
+ var nm=BRAND.name||'',t=nm.length>16?nm.slice(0,15)+'…':nm,R=ratio(p,d),BH=Math.round(BW*R),stk=R>.42;
  var ink=LIGHT[p[0]]?(BRAND.inkD||BRAND.bg):(BRAND.inkL||BRAND.fg),mk=BRAND.markInk?BRAND.markInk(ink):BRAND.mark;
- var fs=Math.min(BH*.58,(BW-BH*1.05)/Math.max(3,t.length)*1.5);
- return '<i class="bp-lb'+(d.c?' cyl':'')+(LIGHT[p[0]]?' dk':'')+'" data-q="'+d.q.join(';')+'" style="width:'+BW+'px;height:'+BH+'px;font-size:'+fs.toFixed(1)+'px;color:'+ink+';font-family:'+BRAND.font+';font-weight:'+BRAND.weight+'">'+
-  '<span class="bp-mk" style="width:'+Math.round(BH*.86)+'px;height:'+Math.round(BH*.86)+'px">'+mk+'</span><b>'+esc(t)+'</b></i>'}
+ var ms=stk?Math.round(Math.min(BH*.56,BW*.42)):Math.round(BH*.86);
+ var fs=stk?Math.min(BH*.3,BW*.96/Math.max(3,t.length)*1.55):Math.min(BH*.58,(BW-BH*1.05)/Math.max(3,t.length)*1.5);
+ return '<i class="bp-lb'+(stk?' stk':'')+(d.c?' cyl':'')+(LIGHT[p[0]]?' dk':'')+'" data-q="'+d.q.join(';')+'" style="width:'+BW+'px;height:'+BH+'px;font-size:'+fs.toFixed(1)+'px;color:'+ink+';font-family:'+BRAND.font+';font-weight:'+BRAND.weight+'">'+
+  '<span class="bp-mk" style="width:'+ms+'px;height:'+ms+'px">'+mk+'</span><b>'+esc(t)+'</b></i>'}
 /* הצללה: אותה תמונה בגווני אפור, רק בתוך אזור ההדפסה, במצב הכפלה. כך ההדפס מקבל את האור והקפלים של המוצר */
 function shade(p,d,k){var b=Math.min(4.2,.93/Math.max(.12,d.l)),o=d.l>.45?.9:.6;
  return '<i class="bp-sh" style="clip-path:polygon('+d.q.map(function(x){return x[0]+'% '+x[1]+'%'}).join(',')+');background-image:url(img/prod/'+p[0]+'.webp);background-position:'+(k*100/3)+'% 0;filter:grayscale(1) brightness('+b.toFixed(2)+') contrast(1.15);opacity:'+o+'"></i>'}
@@ -96,8 +97,9 @@ root.innerHTML='<div id="bkit"></div>'+
 var grid=root.querySelector('.bc-grid');
 function card(p,n){
  var inQ=Q.some(function(x){return x.id===p[0]});
- return '<article class="bp'+(inQ?' in':'')+'" data-id="'+p[0]+'"><div class="bp-pic" tabindex="0" role="img" aria-label="'+esc(p[1])+' בתלת מימד. גררו או השתמשו בחצים כדי לסובב">'+stage(p)+
-  '<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span><span class="bp-360" aria-hidden="true">↻ 360°</span><span class="bp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></div>'+
+ var real=BRAND.yossi,rk='<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>';
+ return '<article class="bp'+(inQ?' in':'')+'" data-id="'+p[0]+'">'+(real?'<div class="bp-pic real"><img class="bp-real" src="img/brand/p-'+p[0]+'.webp" alt="'+esc(p[1])+' עם המיתוג של יוסי ציטרון" loading="lazy">'+rk+'</div>':
+  '<div class="bp-pic" tabindex="0" role="img" aria-label="'+esc(p[1])+' בתלת מימד. גררו או השתמשו בחצים כדי לסובב">'+stage(p)+rk+'<span class="bp-360" aria-hidden="true">↻ 360°</span><span class="bp-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></div>')+
   '<div class="bp-body"><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p>'+
   '<div class="bp-opts" role="radiogroup" aria-label="סוג">'+p[3].map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(k===0)+'" class="bp-o'+(k===0?' on':'')+'">'+esc(o)+'</button>'}).join('')+'</div>'+
   '<label class="bp-q bp-selw"><span>סוג</span><select class="bp-sel" aria-label="סוג">'+p[3].map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select></label>'+
@@ -109,9 +111,12 @@ var SCENE=['scene','','',[],0,1376,768,{}],SQ=[
  {q:[[26.4,68.2],[37.6,68.2],[37.6,77.4],[26.4,77.4]],c:1},
  {q:[[43.8,54],[50.6,54],[50.6,64.4],[43.8,64.4]],c:1},
  {q:[[64.2,50.4],[71.4,47.8],[72.2,55.6],[64.9,58.8]],c:1}];
-function scene(){var f='';SQ.forEach(function(d){f+=label(SCENE,d)});
+function scene(){
+ if(BRAND.yossi)return '<div class="bc-gal"><figure class="g-main"><img src="img/brand/all.webp" alt="כל מוצרי המיתוג של יוסי ציטרון" width="1376" height="768"><figcaption>כל המוצרים, עם המיתוג של יוסי ציטרון וציטי</figcaption></figure>'+
+  [['cafe','בבית הקפה: ספל וכוס תרמית'],['street','ברחובות ירושלים: שקיות שמסתובבות בעיר'],['shop','בחנות: חולצה וכובע לצוות']].map(function(x){return '<figure><img src="img/brand/'+x[0]+'.webp" alt="'+x[1]+'" width="1376" height="768" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>'}).join('')+'</div>';
+ var f='';SQ.forEach(function(d){f+=label(SCENE,d)});
  return '<div class="bp-st bc-sst" style="aspect-ratio:1376/768"><img src="img/prod/scene.webp" alt="מוצרי מיתוג על דלפק של בית קפה" width="1376" height="768" loading="lazy">'+f+'</div><p class="bc-cap">כך זה נראה במציאות: המוצרים עם '+(BRAND.yossi?'המיתוג של יוסי':'המיתוג של '+esc(BRAND.name))+' על הדלפק</p>'}
-function render(){root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp-pic'),spin);watch(grid)}
+function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'כך נראים המוצרים עם המיתוג שלי. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. גררו כל מוצר כדי לסובב אותו.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp-pic:not(.real)'),spin);watch(grid)}
 
 /* סיבוב: גרירה, חצים, ריחוף בעכבר, וסיבוב אחד כשהמוצר נכנס למסך */
 function spin(pic){
