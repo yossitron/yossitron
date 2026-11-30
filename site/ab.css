@@ -776,3 +776,40 @@
  .ab-sum{font-size:13.5px;margin:4px 0 8px}
  .ab-modes.one{display:flex}.ab-modes.one .btn{width:100%}
 }
+
+/* ===== הסצנה נפתחת כולה בבת אחת ===== */
+.st2>*{transition:opacity .25s ease}
+.st2.wait>*{opacity:0!important;transition:none}
+.st2.wait .vn,.st2.wait .st2-car{animation:none!important}
+.st2.enter .vn-bub,.st2.enter .vn-tap,.st2.enter .vn-num{animation:none}
+.st2.enter .vn{animation:abvnin2 .7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes abvnin2{from{opacity:0;transform:translateY(-6%) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.st2.enter .vn{animation:none}}
+
+/* ===== שלט חנות מקצועי: לוח אמייל, מסגרת פנימית, היררכיה ברורה ===== */
+.vn-sign{border-radius:10px;border:2px solid #B88A2E;
+ background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.10),transparent 55%),linear-gradient(170deg,#232B66 0%,#161C4A 60%,#10153A 100%);
+ box-shadow:inset 0 0 0 4px #141A44,inset 0 0 0 5px rgba(232,196,110,.65),inset 0 -10px 18px rgba(0,0,0,.35),0 12px 18px -10px rgba(0,0,0,.85),0 0 22px rgba(255,200,80,.18)}
+.vn-sign::before,.vn-sign::after{width:2px;background:linear-gradient(#6b5320,#C79A3A);top:-14px;height:14px}
+.vn-st{inset:9px 12px;gap:0}
+.vn-st b{display:block;font-family:"Rubik","Heebo",sans-serif;font-weight:800;letter-spacing:.005em;line-height:1.05;color:#FFD86B;text-shadow:0 1px 0 rgba(0,0,0,.45),0 0 12px rgba(255,200,80,.35);text-wrap:balance}
+.vn-st small{display:block;margin-top:5px;padding-top:5px;border-top:1px solid rgba(232,196,110,.45);font-family:"Heebo",sans-serif;font-weight:500;letter-spacing:.015em;line-height:1.3;color:#F4EBD3;text-wrap:balance}
+.vn-sign.busy .vn-st b{color:#F4EBD3;font-weight:700;text-shadow:none}
+.vn-sign.busy .vn-st small{color:#CFC7AE;font-weight:400;letter-spacing:0;text-wrap:pretty;border-top-color:rgba(232,196,110,.25)}
+/* השלט ה"מעוצב" שקשה לקרוא מרחוק: נשאר עדין ובהיר, כמו במציאות */
+.vn-sign.fancy{background:linear-gradient(170deg,#F3E9CF,#E4D5B0);border-color:#CDBA8A;box-shadow:inset 0 0 0 4px #EFE4C6,inset 0 0 0 5px rgba(170,140,80,.35),0 12px 18px -10px rgba(0,0,0,.85)}
+.vn-sign.fancy .vn-st b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:300;color:#C9B48A;text-shadow:none}
+.vn-sign.fancy .vn-st small{font-family:Georgia,serif;font-style:italic;font-weight:300;color:#BFAE84;border-top-color:rgba(170,140,80,.3)}
+
+/* מודעה על שלט החוצות: כותרת חזקה ושורת פעולה */
+.vn-ad{padding:6px 8px;gap:5px}
+.vn-ad b{font-family:"Rubik","Heebo",sans-serif;font-weight:800;line-height:1.08;color:#1E160C;letter-spacing:.005em;text-wrap:balance}
+.vn-ad b .np-mark{background:linear-gradient(transparent 55%,#FFC846 55%);padding:0 2px}
+.vn-ad i{padding:2px 8px;border-radius:5px;background:#1E160C;color:#FFD24A;font-weight:700;letter-spacing:.02em;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+@media (max-width:760px){
+ .vn-sign{top:-30%;height:44%;border-radius:8px;box-shadow:inset 0 0 0 3px #141A44,inset 0 0 0 4px rgba(232,196,110,.6),0 10px 16px -10px rgba(0,0,0,.85)}
+ .vn-sign.fancy{box-shadow:inset 0 0 0 3px #EFE4C6,inset 0 0 0 4px rgba(170,140,80,.35),0 10px 16px -10px rgba(0,0,0,.85)}
+ .vn-st{inset:6px 7px}
+ .vn-st small{margin-top:3px;padding-top:3px}
+ .vn-sign::before,.vn-sign::after{top:-10px;height:10px}
+}
