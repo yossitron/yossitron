@@ -835,3 +835,16 @@
 @media (max-width:760px){.ab-grp:first-child .ab-chips{grid-template-columns:repeat(2,1fr)}}
 .st2 img{-webkit-user-drag:none;user-drag:none}
 .st2.drivemode .st2-car{z-index:9}
+
+/* ===== מעבר דרך הדלת לצומת הבא ===== */
+.st2-in{position:absolute;inset:0}
+.st2::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0;background:radial-gradient(60% 60% at 50% 55%,#FFF6DE,#FFD86B 45%,#F0A532 100%)}
+.st2.through::after{animation:abflash .75s ease-in forwards}
+.st2.through .st2-q,.st2.through .st2-timer,.st2.through .st2-hint{opacity:0;transition:opacity .25s}
+@keyframes abflash{0%,35%{opacity:0}100%{opacity:1}}
+.st2.fromlight::after{animation:abflashout .7s ease-out both}
+@keyframes abflashout{from{opacity:1}to{opacity:0}}
+.st2.fromlight .st2-in{animation:abzoomout .9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes abzoomout{from{transform:scale(1.35)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.st2.through::after,.st2.fromlight::after,.st2.fromlight .st2-in{animation:none}}
+.st2.lit0::after{opacity:1}

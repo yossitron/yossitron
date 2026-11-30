@@ -272,10 +272,10 @@ function venue(o,k,tp){
  '<span class="vn-num" aria-hidden="true">'+(k+1)+'</span></div>'}
 
 function scene(r,d,h){
- return '<div class="st2" data-t="'+r.t+'"><img class="st2-bg" src="img/road-bg.webp" alt="" width="1376" height="768"><span class="st2-street" aria-hidden="true"></span>'+
+ return '<div class="st2" data-t="'+r.t+'"><div class="st2-in"><img class="st2-bg" src="img/road-bg.webp" alt="" width="1376" height="768"><span class="st2-street" aria-hidden="true"></span>'+
  d.o.map(function(o,k){return venue(o,k,r.t)}).join('')+
- '<div class="st2-car" aria-hidden="true"><img src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div>'+
- '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+((MODE==='pro'||MODE==='drive')?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+(MODE==='drive'?'<span class="st2-hint" aria-hidden="true">👆 גררו את האוטו לצד הנכון</span>':'')+'</div>'}
+ '<div class="st2-car" aria-hidden="true"><img src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div></div>'+
+ '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+((MODE==='pro'||MODE==='drive')?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+(MODE==='drive'?'<span class="st2-hint" aria-hidden="true">👆 גררו את האוטו ושחררו מול הבחירה</span>':'')+'</div>'}
 
 function fullCard(o,k,tp){return tp==='sign'?signHTML(o):tp==='chat'?chatHTML(o,k):adHTML(o)}
 
@@ -295,23 +295,35 @@ function openD(k){
  requestAnimationFrame(function(){vd.classList.add('on');(d.done?o:g).focus({preventScroll:true})})}
 function closeD(){var vd=document.getElementById('ab-vd');if(!vd||vd.hidden)return;vd.classList.remove('on');vd.hidden=true;vdK=-1;[].forEach.call(root.querySelectorAll('.vn'),function(v){v.classList.remove('reading')});if(vdLast&&vdLast.focus)vdLast.focus({preventScroll:true})}
 
-function round(first){
+/* מעבר: המצלמה עפה לתוך הדלת המוארת, והצומת הבא יוצא מתוך האור */
+function through(cb){
+ var st=root.querySelector('.st2'),inn=st&&st.querySelector('.st2-in');
+ if(rm||!st||!inn||!inn.animate){cb();return}
+ var w=document.getElementById('ab-why');if(w)w.innerHTML='';
+ var v=st.querySelector('.vn.win')||st.querySelector('.vn.good'),t=v&&(v.querySelector('.vn-hole')||v.querySelector('.vn-ad')||v.querySelector('.vn-box'));
+ var sb=st.getBoundingClientRect(),tb=t?t.getBoundingClientRect():sb,ox=((tb.left+tb.width/2)-sb.left)/sb.width*100,oy=((tb.top+tb.height*.6)-sb.top)/sb.height*100;
+ inn.style.transformOrigin=ox+'% '+oy+'%';st.classList.add('through');
+ if(!MOB.matches){var rb=st.getBoundingClientRect();if(rb.top<0||rb.bottom>innerHeight)st.scrollIntoView({block:'center',behavior:'auto'})}
+ var a=inn.animate([{transform:'scale(1)',filter:'brightness(1)'},{transform:'scale(4.5)',filter:'brightness(2.2)'}],{duration:750,easing:'cubic-bezier(.55,0,.8,.4)',fill:'forwards'});
+ a.onfinish=cb}
+
+function round(first,fromDoor){
  var d=deck[i],r=d.r,h=HOST[r.t];busy=false;CAST=shuffle(['push','calm']);
  root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+hearts()+dots()+sndBtn()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
  scene(r,d,h)+
- '<p class="st2-help">'+(MODE==='drive'?'גררו את האוטו עם העכבר או האצבע (או חצים במקלדת) לצד שמוכר יותר. כשהזמן נגמר, ציטי פונה.':'לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס.')+'</p>'+
+ '<p class="st2-help">'+(MODE==='drive'?'גררו את האוטו לצד שמוכר יותר ושחררו, וציטי פונה. במקלדת: חצים ו־Enter.':'לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס.')+'</p>'+
  '<div class="vd" id="ab-vd" hidden role="dialog" aria-modal="true" aria-label="קריאה מקרוב"><div class="vd-bg" data-x></div><div class="vd-card"><div class="vd-top"><b class="vd-t"></b><button type="button" class="vd-x" data-x aria-label="סגור">✕</button></div><div class="vd-body"></div><div class="vd-act"><button type="button" class="btn vd-other"></button><button type="button" class="btn p vd-go"></button></div></div></div>'+
  '<div id="ab-why" aria-live="polite"></div>';
- [].forEach.call(root.querySelectorAll('.vn'),function(v){var k=+v.dataset.k;v.querySelector('.vn-hit').onclick=function(){if(busy)openD(k);else if(MODE==='drive'){if(drv)drv.steer(k)}else pick(k)}});
+ [].forEach.call(root.querySelectorAll('.vn'),function(v){var k=+v.dataset.k;v.querySelector('.vn-hit').onclick=function(){if(busy){if(Date.now()-pickT>700)return void openD(k);return}else if(MODE==='drive'){if(drv)drv.steer(k)}else pick(k)}});
  var vd=document.getElementById('ab-vd');
  vd.addEventListener('click',function(e){if(e.target.closest('[data-x]'))closeD()});
  vd.querySelector('.vd-other').onclick=function(){openD(1-vdK)};
  vd.querySelector('.vd-go').onclick=function(){var k=vdK;closeD();if(!busy)pick(k)};
  if(!first)root.querySelector('.ab-q').focus({preventScroll:true});
  /* הסצנה מוסתרת עד שכל התמונות מוכנות, ואז נפתחת כולה בבת אחת */
- var s2=root.querySelector('.st2');s2.classList.add('wait');
+ var s2=root.querySelector('.st2');s2.classList.add('wait');if(fromDoor&&!rm)s2.classList.add('lit0');
  ready(s2).then(function(){if(!s2.isConnected)return;fitAll();s2.classList.remove('wait');
-  if(!rm){s2.classList.add('enter');setTimeout(function(){s2.classList.remove('enter')},1300)}
+  if(!rm){s2.classList.add('enter');if(fromDoor)s2.classList.add('fromlight');s2.classList.remove('lit0');setTimeout(function(){s2.classList.remove('enter','fromlight')},1300)}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
   if(MODE==='pro')startT(rm?0:1100);if(MODE==='drive')startDrive(rm?300:1100)});
  if(MOB.matches)scrollTo({top:0,behavior:rm?'auto':'smooth'});else root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
@@ -361,10 +373,13 @@ function startDrive(delay){
  function fromEv(e){var r=st.getBoundingClientRect();aim((e.clientX-r.left)/r.width*100)}
  D.h={down:function(e){if(busy||e.target.closest('.st2-q'))return;if(e.pointerType==='mouse'&&!e.target.closest('button'))e.preventDefault();D.down=true;try{st.setPointerCapture(e.pointerId)}catch(_){}fromEv(e);st.classList.add('touched')},
   move:function(e){if(busy)return;if(D.down||e.pointerType==='mouse'){fromEv(e);st.classList.add('touched')}},
-  up:function(){D.down=false},drag:function(e){e.preventDefault()}};
+  up:function(e){var was=D.down;D.down=false;if(!was||busy||drv!==D)return;
+   /* שחרור האצבע או העכבר: בוחרים את הצד שאליו האוטו מכוון */
+   var side=D.tx>55?0:D.tx<45?1:-1;if(side>=0){stopDrive();pick(side)}},drag:function(e){e.preventDefault()}};
  st.addEventListener('dragstart',D.h.drag);
  st.addEventListener('pointerdown',D.h.down);st.addEventListener('pointermove',D.h.move);st.addEventListener('pointerup',D.h.up);st.addEventListener('pointercancel',D.h.up);
  D.steer=function(k){aim(k===0?74:26);st.classList.add('touched')};
+ D.go=function(){var side=D.tx>55?0:D.tx<45?1:-1;if(side>=0){stopDrive();pick(side)}};
  D.nudge=function(d){aim(D.tx+d);st.classList.add('touched')};
  D.wait=setTimeout(function(){if(drv!==D||busy)return;
   st.style.setProperty('--dur',TSEC+'s');st.classList.add('driving');D.t0=performance.now();D.last=D.t0;tEnd=Date.now()+TSEC*1000;D.raf=requestAnimationFrame(loop)},delay);
@@ -432,8 +447,9 @@ function confetti(el){
  for(var k=0;k<28;k++){var s=document.createElement('i');s.style.setProperty('--x',(Math.random()*2-1)*180+'px');s.style.setProperty('--y',-(60+Math.random()*160)+'px');s.style.setProperty('--r',(Math.random()*720-360)+'deg');s.style.background=cs[k%cs.length];s.style.animationDelay=(Math.random()*.08)+'s';box.appendChild(s)}
  el.appendChild(box);setTimeout(function(){box.remove()},1400)}
 
+var pickT=0;
 function pick(k){
- if(busy)return;busy=true;stopT();closeD();
+ if(busy)return;busy=true;pickT=Date.now();stopT();closeD();
  var d=deck[i],ok=k===d.good,late=k<0;d.done=1;
  d.ok=ok;stat[d.r.t][1]++;if(ok)stat[d.r.t][0]++;
  var st=root.querySelector('.st2');st.classList.add('done');
@@ -456,7 +472,7 @@ function pick(k){
  document.getElementById('ab-sc').textContent=score;
  var sk=root.querySelector('.ab-streak');sk.textContent='🔥 '+streak;sk.classList.toggle('on',streak>1);
  var dl=root.querySelectorAll('.ab-dots li')[i];if(dl)dl.className=ok?'ok':'no';
- var nx=document.getElementById('ab-next');nx.onclick=function(){if(last)end();else{i++;round(false)}};
+ var nx=document.getElementById('ab-next');nx.onclick=function(){if(last)end();else through(function(){i++;round(false,true)})};
  setTimeout(function(){nx.focus({preventScroll:true});if(!MOB.matches)w.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'})},rm?0:700)}}
 
 function bump(t){var p=root.querySelector('.ab-score-pill');if(!p||rm)return;var s=document.createElement('span');s.className='ab-bump';s.textContent=t;p.appendChild(s);setTimeout(function(){s.remove()},900)}
@@ -468,7 +484,8 @@ document.addEventListener('keydown',function(e){
  if(busy)return;
  if(MODE==='drive'){if(!drv)return;
   if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();drv.nudge(-14)}else if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();drv.nudge(14)}
-  else if(e.key==='1'||e.key==='2'){e.preventDefault();drv.steer(+e.key-1)}return}
+  else if(e.key==='1'||e.key==='2'){e.preventDefault();drv.steer(+e.key-1);drv.go()}
+  else if(e.key==='Enter'||e.key===' '||e.key==='ArrowUp'){e.preventDefault();drv.go()}return}
  if(e.key==='1'||e.key==='2'){e.preventDefault();pick(+e.key-1)}});
 
 /* סיכום בסוף: באיזה תחום חזקים ובאיזה פחות */
