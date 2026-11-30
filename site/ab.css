@@ -813,3 +813,25 @@
  .vn-st small{margin-top:3px;padding-top:3px}
  .vn-sign::before,.vn-sign::after{top:-10px;height:10px}
 }
+
+/* ===== בלי כפתור "לקרוא" ===== */
+.vn-tap{display:none!important}
+
+/* ===== מצב נהיגה ===== */
+.st2.drivemode{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.st2.drivemode:active{cursor:grabbing}
+.st2.driving .st2-street{animation:abroll .45s linear infinite}
+@keyframes abroll{from{background-position:0 0,0 0}to{background-position:0 0,0 30px}}
+.st2.driving .st2-bg{transform:scale(1.1);transition:transform var(--dur,12s) linear}
+.st2.drivemode .st2-car{transition:none;will-change:left,top,transform}
+.st2.drivemode .vn.aim{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 0 20px rgba(255,210,74,.7))}
+.st2.drivemode .vn.aim .vn-im.lit{opacity:.55}
+.st2.drivemode .vn.aim .vn-num{background:#FFF3CF;box-shadow:0 0 0 3px #FFC846,0 0 16px #FFC846}
+.st2-hint{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);z-index:8;padding:7px 16px;border-radius:999px;background:rgba(15,27,61,.85);border:1px solid rgba(255,236,160,.5);color:#FFECA0;font-weight:800;font-size:15px;white-space:nowrap;pointer-events:none;animation:abhint 1.2s ease-in-out infinite alternate;transition:opacity .3s}
+.st2.touched .st2-hint,.st2.done .st2-hint{opacity:0}
+@keyframes abhint{from{transform:translateX(-58%)}to{transform:translateX(-42%)}}
+@media (max-width:760px){.st2-hint{font-size:13px;bottom:30%}}
+@media (prefers-reduced-motion:reduce){.st2.driving .st2-street,.st2-hint{animation:none}.st2.driving .st2-bg{transform:none}}
+@media (max-width:760px){.ab-grp:first-child .ab-chips{grid-template-columns:repeat(2,1fr)}}
+.st2 img{-webkit-user-drag:none;user-drag:none}
+.st2.drivemode .st2-car{z-index:9}

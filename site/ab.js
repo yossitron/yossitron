@@ -87,7 +87,7 @@ var R=[
 var HOST={sign:{n:'ר׳ משה',img:'shlomi',say:'השלט שלי צריך עזרה. איזה מהשניים?'},chat:{n:'מיקי',img:'miki',say:'הקשיבו לשתי השיחות. מי מוכר?'},ad:{n:'מודי',img:'modi',say:'שתי מודעות בעמוד שלי. איזו תעבוד?'}};
 var MODE='classic',LIVES=3,lives=3,TSEC=15,tmr=null,tEnd=0;
 /* הגדרות משחק: רמה, אורך ונושא */
-var LEVELS={beg:{n:'מתחיל',ic:'🌱',lives:5,t:0,d:'5 טעויות, בלי שעון'},classic:{n:'קלאסי',ic:'🚗',lives:3,t:0,d:'3 טעויות, בלי שעון'},pro:{n:'מקצוען',ic:'⏱',lives:3,t:12,d:'3 טעויות, 12 שניות לצומת'}};
+var LEVELS={beg:{n:'מתחיל',ic:'🌱',lives:5,t:0,d:'5 טעויות, בלי שעון'},classic:{n:'קלאסי',ic:'🚗',lives:3,t:0,d:'3 טעויות, בלי שעון'},pro:{n:'מקצוען',ic:'⏱',lives:3,t:12,d:'3 טעויות, 12 שניות לצומת'},drive:{n:'נהיגה',ic:'🏎',lives:3,t:12,d:'נוסעים ומזיזים את האוטו לצד הנכון'}};
 var LENS={short:{n:'מקוצר',c:6},mid:{n:'ממוצע',c:10},long:{n:'מורחב',c:99}};
 var TOPICS={all:{n:'הכול',ic:'🎲'},sign:{n:'שלטים',ic:'🪧'},chat:{n:'שיחות מכירה',ic:'💬'},ad:{n:'מודעות',ic:'📰'}};
 var CFG={lv:'classic',len:'mid',tp:'all'};
@@ -183,7 +183,7 @@ function intro(){preload();
  root.querySelector('.ab-cfg').addEventListener('change',function(e){var t=e.target;if(t.name){CFG[t.name.slice(3)]=t.value;saveCfg();sum()}});
  sum();
  document.getElementById('ab-go').onclick=function(){start()}}
-function start(){var L=LEVELS[CFG.lv];MODE=L.t?'pro':CFG.lv;LIVES=L.lives;TSEC=L.t||15;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
+function start(){var L=LEVELS[CFG.lv];MODE=CFG.lv==='drive'?'drive':L.t?'pro':CFG.lv;LIVES=L.lives;TSEC=L.t||15;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
 
 function signHTML(o){
  var txt=o.big?'<span class="big">'+esc(o.big)+'</span>'+(o.sm?'<span class="sm">'+fmt(o.sm)+'</span>':''):'<span class="busy"><b>'+esc(o.busy)+'</b>'+fmt(o.sm)+'</span>';
@@ -269,13 +269,13 @@ function venue(o,k,tp){
  (tp!=='ad'?'<span class="vn-hole"></span><span class="vn-leaf" style="background-image:url(img/'+vimg(tp,k)+'-dim.webp)"></span>':'')+prev+
  '<img class="vn-bar" src="img/barrier.webp" alt="" width="292" height="300"><span class="vn-star">★</span></span>'+
  '<button type="button" class="vn-hit" aria-label="בוחרים ב'+ONE[tp]+' '+(k+1)+'"></button>'+
- '<span class="vn-num" aria-hidden="true">'+(k+1)+'</span><button type="button" class="vn-tap" aria-label="לקרוא את '+ONE[tp]+' '+(k+1)+' מקרוב">לקרוא</button></div>'}
+ '<span class="vn-num" aria-hidden="true">'+(k+1)+'</span></div>'}
 
 function scene(r,d,h){
  return '<div class="st2" data-t="'+r.t+'"><img class="st2-bg" src="img/road-bg.webp" alt="" width="1376" height="768"><span class="st2-street" aria-hidden="true"></span>'+
  d.o.map(function(o,k){return venue(o,k,r.t)}).join('')+
  '<div class="st2-car" aria-hidden="true"><img src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div>'+
- '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+(MODE==='pro'?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+'</div>'}
+ '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+((MODE==='pro'||MODE==='drive')?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+(MODE==='drive'?'<span class="st2-hint" aria-hidden="true">👆 גררו את האוטו לצד הנכון</span>':'')+'</div>'}
 
 function fullCard(o,k,tp){return tp==='sign'?signHTML(o):tp==='chat'?chatHTML(o,k):adHTML(o)}
 
@@ -299,10 +299,10 @@ function round(first){
  var d=deck[i],r=d.r,h=HOST[r.t];busy=false;CAST=shuffle(['push','calm']);
  root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+hearts()+dots()+sndBtn()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
  scene(r,d,h)+
- '<p class="st2-help">לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס. רוצים לקרוא קודם? "לקרוא".</p>'+
+ '<p class="st2-help">'+(MODE==='drive'?'גררו את האוטו עם העכבר או האצבע (או חצים במקלדת) לצד שמוכר יותר. כשהזמן נגמר, ציטי פונה.':'לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס.')+'</p>'+
  '<div class="vd" id="ab-vd" hidden role="dialog" aria-modal="true" aria-label="קריאה מקרוב"><div class="vd-bg" data-x></div><div class="vd-card"><div class="vd-top"><b class="vd-t"></b><button type="button" class="vd-x" data-x aria-label="סגור">✕</button></div><div class="vd-body"></div><div class="vd-act"><button type="button" class="btn vd-other"></button><button type="button" class="btn p vd-go"></button></div></div></div>'+
  '<div id="ab-why" aria-live="polite"></div>';
- [].forEach.call(root.querySelectorAll('.vn'),function(v){var k=+v.dataset.k;v.querySelector('.vn-hit').onclick=function(){if(busy)openD(k);else pick(k)};v.querySelector('.vn-tap').onclick=function(e){e.stopPropagation();openD(k)}});
+ [].forEach.call(root.querySelectorAll('.vn'),function(v){var k=+v.dataset.k;v.querySelector('.vn-hit').onclick=function(){if(busy)openD(k);else if(MODE==='drive'){if(drv)drv.steer(k)}else pick(k)}});
  var vd=document.getElementById('ab-vd');
  vd.addEventListener('click',function(e){if(e.target.closest('[data-x]'))closeD()});
  vd.querySelector('.vd-other').onclick=function(){openD(1-vdK)};
@@ -313,7 +313,7 @@ function round(first){
  ready(s2).then(function(){if(!s2.isConnected)return;fitAll();s2.classList.remove('wait');
   if(!rm){s2.classList.add('enter');setTimeout(function(){s2.classList.remove('enter')},1300)}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
-  if(MODE==='pro')startT(rm?0:1100)});
+  if(MODE==='pro')startT(rm?0:1100);if(MODE==='drive')startDrive(rm?300:1100)});
  if(MOB.matches)scrollTo({top:0,behavior:rm?'auto':'smooth'});else root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
 
 /* טקסט על שלט, מודעה ובועה: מקטינים עד שנכנס במסגרת */
@@ -350,7 +350,41 @@ function preload(){if(PRE.length)return;
  u.forEach(function(x){var im=new Image();im.decoding='async';im.src=x;PRE.push(im)})}
 function hearts(){var s='';for(var h=0;h<LIVES;h++)s+='<i class="'+(h<lives?'on':'off')+'">❤</i>';return '<span class="ab-lives" aria-label="נשארו '+lives+' טעויות">'+s+'</span>'}
 /* טיימר למתקדמים */
-function stopT(){if(tmr){clearInterval(tmr);tmr=null}}
+function stopT(){if(tmr){clearInterval(tmr);tmr=null}stopDrive()}
+/* ===== מצב נהיגה: האוטו נוסע, ומזיזים אותו לצד הנכון ===== */
+var drv=null;
+function startDrive(delay){
+ stopDrive();var st=root.querySelector('.st2');if(!st)return;
+ var c=st.querySelector('.st2-car'),el=st.querySelector('.st2-timer'),vns=st.querySelectorAll('.vn');
+ var D={x:50,tx:50,st:st,down:false};drv=D;st.classList.add('drivemode');
+ function aim(px){D.tx=Math.max(20,Math.min(80,px))}
+ function fromEv(e){var r=st.getBoundingClientRect();aim((e.clientX-r.left)/r.width*100)}
+ D.h={down:function(e){if(busy||e.target.closest('.st2-q'))return;if(e.pointerType==='mouse'&&!e.target.closest('button'))e.preventDefault();D.down=true;try{st.setPointerCapture(e.pointerId)}catch(_){}fromEv(e);st.classList.add('touched')},
+  move:function(e){if(busy)return;if(D.down||e.pointerType==='mouse'){fromEv(e);st.classList.add('touched')}},
+  up:function(){D.down=false},drag:function(e){e.preventDefault()}};
+ st.addEventListener('dragstart',D.h.drag);
+ st.addEventListener('pointerdown',D.h.down);st.addEventListener('pointermove',D.h.move);st.addEventListener('pointerup',D.h.up);st.addEventListener('pointercancel',D.h.up);
+ D.steer=function(k){aim(k===0?74:26);st.classList.add('touched')};
+ D.nudge=function(d){aim(D.tx+d);st.classList.add('touched')};
+ D.wait=setTimeout(function(){if(drv!==D||busy)return;
+  st.style.setProperty('--dur',TSEC+'s');st.classList.add('driving');D.t0=performance.now();D.last=D.t0;tEnd=Date.now()+TSEC*1000;D.raf=requestAnimationFrame(loop)},delay);
+ function loop(now){
+  if(drv!==D||busy||!st.isConnected)return;
+  if(root.closest('.pg').hidden){stopDrive();return}
+  var dt=Math.min(.05,(now-D.last)/1000);D.last=now;
+  var p=Math.min(1,(now-D.t0)/(TSEC*1000));
+  D.x+=(D.tx-D.x)*Math.min(1,dt*7);
+  var y=100-p*12,sc=1-p*.25,rot=Math.max(-14,Math.min(14,(D.tx-D.x)*.6));
+  c.style.left=D.x+'%';c.style.top=y+'%';c.style.transform='translate(-50%,-100%) scale('+sc.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';c.dataset.s=sc;
+  var side=D.x>55?0:D.x<45?1:-1;[].forEach.call(vns,function(v,j){v.classList.toggle('aim',j===side)});
+  var left=Math.max(0,TSEC*1000-(now-D.t0)),sec=Math.ceil(left/1000);
+  if(el){el.querySelector('b').textContent=sec;el.querySelector('i').style.width=(left/(TSEC*10))+'%';el.classList.toggle('hot',sec<=3)}
+  if(sec<=3&&sec!==D.ls&&left>0)Snd.tick();D.ls=sec;
+  if(p>=1){stopDrive();closeD();pick(side);return}
+  D.raf=requestAnimationFrame(loop)}}
+function stopDrive(){var D=drv;if(!D)return;drv=null;clearTimeout(D.wait);cancelAnimationFrame(D.raf);var st=D.st;
+ st.removeEventListener('pointerdown',D.h.down);st.removeEventListener('pointermove',D.h.move);st.removeEventListener('pointerup',D.h.up);st.removeEventListener('pointercancel',D.h.up);st.removeEventListener('dragstart',D.h.drag);
+ st.classList.remove('driving','drivemode');[].forEach.call(st.querySelectorAll('.vn.aim'),function(v){v.classList.remove('aim')})}
 function startT(delay){stopT();setTimeout(function(){if(busy||!root.querySelector('.st2-timer'))return;tEnd=Date.now()+TSEC*1000;tmr=setInterval(tick,100);tick()},delay)}
 function tick(){var el=root.querySelector('.st2-timer');if(!el||busy){stopT();return}
  if(root.closest('.pg').hidden){stopT();return}
@@ -372,7 +406,8 @@ function drive2(k,ok,done){
    b.onfinish=function(){v.classList.add('in');done()};return}
   c.classList.add(ok?'yay':'bonk');done()}
  if(rm||!c.animate){c.style.left=x+'%';c.style.top=y+'%';c.style.transform='translate(-50%,-100%) scale(.5)';fin();return}
- var a=c.animate([{left:'50%',top:'100%',transform:'translate(-50%,-100%) scale(1)'},{left:(50+(x-50)*.35)+'%',top:(100-(100-y)*.55)+'%',transform:'translate(-50%,-100%) scale(.78)',offset:.45},{left:x+'%',top:y+'%',transform:'translate(-50%,-100%) scale(.5)'}],{duration:1200,easing:'cubic-bezier(.4,.05,.4,1)',fill:'forwards'});
+ var x0=parseFloat(c.style.left)||50,y0=parseFloat(c.style.top)||100,s0=+c.dataset.s||1;
+ var a=c.animate([{left:x0+'%',top:y0+'%',transform:'translate(-50%,-100%) scale('+s0+')'},{left:(x0+(x-x0)*.35)+'%',top:(y0-(y0-y)*.55)+'%',transform:'translate(-50%,-100%) scale('+((s0+.5)/2+.05)+')',offset:.45},{left:x+'%',top:y+'%',transform:'translate(-50%,-100%) scale(.5)'}],{duration:1200,easing:'cubic-bezier(.4,.05,.4,1)',fill:'forwards'});
  a.onfinish=fin}
 
 /* בטלפון: שני כרטיסים שמחליקים ביניהם, ומתג 1/2 */
@@ -406,7 +441,7 @@ function pick(k){
   var g=v.querySelector('.vn-guy');if(g){g.src='img/sales-'+g.dataset.g+'-'+(j===d.good?'happy':'sad')+'.webp';g.classList.add(j===d.good?'hop':'droop')}
   v.querySelector('.vn-hit').setAttribute('aria-label',ONE[d.r.t]+' '+(j+1)+(j===d.good?', זה מה שמוכר':', פחות מוכר')+'. לחצו כדי לקרוא שוב')});
  if(ok)st.querySelectorAll('.vn')[k].classList.add('open');
- if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0)+(MODE==='pro'?Math.round(Math.max(0,tEnd-Date.now())/100):0);score+=add;bump('+'+add)}else{streak=0;lives--;var lv=root.querySelector('.ab-lives');if(lv){lv.outerHTML=hearts();var nl=root.querySelectorAll('.ab-lives i')[lives];if(nl)nl.classList.add('lost')}}
+ if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0)+(MODE==='pro'?Math.round(Math.max(0,tEnd-Date.now())/100):MODE==='drive'?50:0);score+=add;bump('+'+add)}else{streak=0;lives--;var lv=root.querySelector('.ab-lives');if(lv){lv.outerHTML=hearts();var nl=root.querySelectorAll('.ab-lives i')[lives];if(nl)nl.classList.add('lost')}}
  learned.push(d.r.l);
  var host=root.querySelector('.st2-host');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
  var last=i===deck.length-1||lives<=0;
@@ -416,7 +451,7 @@ function pick(k){
  else drive2(k,ok,function(){if(ok)confetti(st);reveal()});
  function reveal(){
  var w=document.getElementById('ab-why');
- w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img class="ab-cr" src="img/'+(ok?'citi-yay':'citi-oops')+'.webp" alt="'+(ok?'ציטי קופץ משמחה':'ציטי טופח על המצח')+'" width="'+(ok?269:182)+'" height="420"><div><p class="ab-verdict">'+(late?'⏰ נגמר הזמן!':pickOne(ok?YES:NO))+(!ok&&lives>0?' <span class="ab-lv">נשארו '+lives+' ❤</span>':'')+(lives<=0?' <span class="ab-lv">'+(LIVES===3?'שלוש':'חמש')+' טעויות, הדרך נגמרה</span>':'')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
+ w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img class="ab-cr" src="img/'+(ok?'citi-yay':'citi-oops')+'.webp" alt="'+(ok?'ציטי קופץ משמחה':'ציטי טופח על המצח')+'" width="'+(ok?269:182)+'" height="420"><div><p class="ab-verdict">'+(late?(MODE==='drive'?'🚧 נשארתם באמצע הכביש!':'⏰ נגמר הזמן!'):pickOne(ok?YES:NO))+(!ok&&lives>0?' <span class="ab-lv">נשארו '+lives+' ❤</span>':'')+(lives<=0?' <span class="ab-lv">'+(LIVES===3?'שלוש':'חמש')+' טעויות, הדרך נגמרה</span>':'')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
  '<button class="btn p" type="button" id="ab-next">'+(lives<=0?'סוף הדרך ←':last?'לתוצאה ←':'לצומת הבא ←')+'</button></div></div>';
  document.getElementById('ab-sc').textContent=score;
  var sk=root.querySelector('.ab-streak');sk.textContent='🔥 '+streak;sk.classList.toggle('on',streak>1);
@@ -431,6 +466,9 @@ document.addEventListener('keydown',function(e){
  var tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
  if(e.key==='Escape'){closeD();return}
  if(busy)return;
+ if(MODE==='drive'){if(!drv)return;
+  if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();drv.nudge(-14)}else if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();drv.nudge(14)}
+  else if(e.key==='1'||e.key==='2'){e.preventDefault();drv.steer(+e.key-1)}return}
  if(e.key==='1'||e.key==='2'){e.preventDefault();pick(+e.key-1)}});
 
 /* סיכום בסוף: באיזה תחום חזקים ובאיזה פחות */
