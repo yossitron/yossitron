@@ -848,3 +848,24 @@
 @keyframes abzoomout{from{transform:scale(1.35)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.st2.through::after,.st2.fromlight::after,.st2.fromlight .st2-in{animation:none}}
 .st2.lit0::after{opacity:1}
+
+/* ===== טקסט פתיחת השאלה גדול יותר ===== */
+.st2-qt small{font-size:14.5px}
+.st2-qt .ab-s{font-size:clamp(17px,2vw,20px);line-height:1.4;color:#F1E6C4;margin:3px 0 5px}
+.st2-qt .ab-q{font-size:clamp(21px,2.6vw,27px)}
+@media (max-width:760px){
+ .st2-qt small{font-size:12.5px}
+ .st2-qt .ab-s{font-size:15.5px;line-height:1.35;margin:2px 0 3px}
+ .st2-qt .ab-q{font-size:18px}
+}
+
+/* ===== שליטה בהטיית הטלפון ===== */
+.ab-grp[hidden]{display:none}
+.st2.tiltmode .vn .vn-num{background:conic-gradient(#58D68D calc(var(--hold,0) * 1turn),#FFC846 0);transition:background .1s}
+.st2.tiltmode .vn.aim .vn-num{transform:scale(1.25);box-shadow:0 0 0 3px #FFF3CF,0 0 18px #58D68D}
+.st2-nt{display:none;position:absolute;left:50%;bottom:22%;transform:translateX(-50%);z-index:8;padding:6px 14px;border-radius:12px;background:rgba(240,71,107,.9);color:#fff;font-weight:700;font-size:13px;white-space:nowrap;pointer-events:none}
+.st2.notilt:not(.touched) .st2-nt{display:block}
+.st2.notilt .st2-hint{opacity:0}
+@media (max-width:760px){.st2-nt{bottom:30%}}
+.st2.tiltmode .vn.aim .vn-num{background:conic-gradient(#58D68D calc(var(--hold,0) * 1turn),#FFC846 0)}
+@media (max-width:760px){.ab-grp:nth-child(3) .ab-chips{grid-template-columns:repeat(4,1fr)}.ab-grp:nth-child(4) .ab-chips{grid-template-columns:repeat(2,1fr)}}

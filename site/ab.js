@@ -90,8 +90,10 @@ var MODE='classic',LIVES=3,lives=3,TSEC=15,tmr=null,tEnd=0;
 var LEVELS={beg:{n:'מתחיל',ic:'🌱',lives:5,t:0,d:'5 טעויות, בלי שעון'},classic:{n:'קלאסי',ic:'🚗',lives:3,t:0,d:'3 טעויות, בלי שעון'},pro:{n:'מקצוען',ic:'⏱',lives:3,t:12,d:'3 טעויות, 12 שניות לצומת'},drive:{n:'נהיגה',ic:'🏎',lives:3,t:12,d:'נוסעים ומזיזים את האוטו לצד הנכון'}};
 var LENS={short:{n:'מקוצר',c:6},mid:{n:'ממוצע',c:10},long:{n:'מורחב',c:99}};
 var TOPICS={all:{n:'הכול',ic:'🎲'},sign:{n:'שלטים',ic:'🪧'},chat:{n:'שיחות מכירה',ic:'💬'},ad:{n:'מודעות',ic:'📰'}};
-var CFG={lv:'classic',len:'mid',tp:'all'};
-try{var sv=JSON.parse(localStorage.getItem('ab-cfg')||'{}');if(LEVELS[sv.lv])CFG.lv=sv.lv;if(LENS[sv.len])CFG.len=sv.len;if(TOPICS[sv.tp])CFG.tp=sv.tp}catch(e){}
+var CTLS={drag:{n:'גרירה',ic:'👆',d:'אצבע או עכבר'},tilt:{n:'הטיה',ic:'📱',d:'מטים את הטלפון, בלי מגע'}};
+var CAN_TILT='DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches;
+var CFG={lv:'classic',len:'mid',tp:'all',ctl:'drag'};
+try{var sv=JSON.parse(localStorage.getItem('ab-cfg')||'{}');if(LEVELS[sv.lv])CFG.lv=sv.lv;if(LENS[sv.len])CFG.len=sv.len;if(TOPICS[sv.tp])CFG.tp=sv.tp;if(CTLS[sv.ctl])CFG.ctl=sv.ctl}catch(e){}
 function saveCfg(){try{localStorage.setItem('ab-cfg',JSON.stringify(CFG))}catch(e){}}
 function poolSize(){return CFG.tp==='all'?R.length:R.filter(function(r){return r.t===CFG.tp}).length}
 function deckLen(){return Math.min(LENS[CFG.len].c,poolSize())}
@@ -175,15 +177,24 @@ function intro(){preload();
  '<p>ר׳ משה תלה שלט שאף אחד לא קורא. מיקי מדבר, ואף אחד לא קונה. מודי מדפיס מודעות שאף אחד לא רואה. ציטי מניע את המכונית ויוצא לדרך. בכל צומת תבחרו לאן לנסוע, ותגלו מה באמת מוכר.</p>'+trio(null)+
  '<div class="ab-cfg">'+grp('lv','רמה',LEVELS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'})+
  grp('len','אורך',LENS,function(k,o){return o.n+'<small>'+(o.c>50?'כל הצמתים':o.c+' צמתים')+'</small>'})+
- grp('tp','נושא',TOPICS,function(k,o){return o.ic+' '+o.n})+'</div>'+
+ grp('tp','נושא',TOPICS,function(k,o){return o.ic+' '+o.n})+
+ (CAN_TILT?grp('ctl','שליטה בנהיגה',CTLS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'}):'')+'</div>'+
  '<p class="ab-sum" aria-live="polite"></p>'+
  '<div class="ab-modes one"><button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button></div></div></div>';
  function grp(key,label,set,lab){return '<fieldset class="ab-grp"><legend>'+label+'</legend><div class="ab-chips">'+Object.keys(set).map(function(k){return '<label class="ab-chip"><input type="radio" name="ab-'+key+'" value="'+k+'"'+(CFG[key]===k?' checked':'')+'><span>'+lab(k,set[k])+'</span></label>'}).join('')+'</div></fieldset>'}
- function sum(){var L=LEVELS[CFG.lv],n=deckLen();root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+n+' צמתים'+(CFG.tp==='all'?'':' של '+TOPICS[CFG.tp].n)+' · '+'❤'.repeat(L.lives)+(L.t?' · ⏱ '+L.t+' ש׳':'')+(LENS[CFG.len].c>poolSize()&&CFG.len!=='long'?' <small>(בנושא הזה יש רק '+poolSize()+')</small>':'')}
+ function sum(){var L=LEVELS[CFG.lv],n=deckLen();var cg=root.querySelectorAll('.ab-grp')[3];if(cg)cg.hidden=CFG.lv!=='drive';root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+n+' צמתים'+(CFG.tp==='all'?'':' של '+TOPICS[CFG.tp].n)+' · '+'❤'.repeat(L.lives)+(L.t?' · ⏱ '+L.t+' ש׳':'')+(CFG.lv==='drive'&&CAN_TILT&&CFG.ctl==='tilt'?' · 📱 הטיה':'')+(LENS[CFG.len].c>poolSize()&&CFG.len!=='long'?' <small>(בנושא הזה יש רק '+poolSize()+')</small>':'')}
  root.querySelector('.ab-cfg').addEventListener('change',function(e){var t=e.target;if(t.name){CFG[t.name.slice(3)]=t.value;saveCfg();sum()}});
  sum();
  document.getElementById('ab-go').onclick=function(){start()}}
-function start(){var L=LEVELS[CFG.lv];MODE=CFG.lv==='drive'?'drive':L.t?'pro':CFG.lv;LIVES=L.lives;TSEC=L.t||15;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
+/* הטיית הטלפון: הרשאה (באייפון חייבת לבוא מלחיצה), והאזנה לחיישן */
+var TILT=false,tiltV=0,tiltSeen=false,tiltOn=false;
+function onOri(e){if(e.gamma==null)return;var a=(screen.orientation&&screen.orientation.angle!=null)?screen.orientation.angle:(window.orientation||0);
+ tiltV=a===90?e.beta:(a===-90||a===270)?-e.beta:a===180?-e.gamma:e.gamma;tiltSeen=true}
+function useTilt(){
+ if(!tiltOn){tiltOn=true;addEventListener('deviceorientation',onOri)}
+ var D=window.DeviceOrientationEvent;
+ if(D&&typeof D.requestPermission==='function')D.requestPermission().then(function(r){if(r!=='granted')TILT=false}).catch(function(){TILT=false})}
+function start(){var L=LEVELS[CFG.lv];TILT=CAN_TILT&&CFG.lv==='drive'&&CFG.ctl==='tilt';if(TILT)useTilt();MODE=CFG.lv==='drive'?'drive':L.t?'pro':CFG.lv;LIVES=L.lives;TSEC=L.t||15;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
 
 function signHTML(o){
  var txt=o.big?'<span class="big">'+esc(o.big)+'</span>'+(o.sm?'<span class="sm">'+fmt(o.sm)+'</span>':''):'<span class="busy"><b>'+esc(o.busy)+'</b>'+fmt(o.sm)+'</span>';
@@ -275,7 +286,7 @@ function scene(r,d,h){
  return '<div class="st2" data-t="'+r.t+'"><div class="st2-in"><img class="st2-bg" src="img/road-bg.webp" alt="" width="1376" height="768"><span class="st2-street" aria-hidden="true"></span>'+
  d.o.map(function(o,k){return venue(o,k,r.t)}).join('')+
  '<div class="st2-car" aria-hidden="true"><img src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div></div>'+
- '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+((MODE==='pro'||MODE==='drive')?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+(MODE==='drive'?'<span class="st2-hint" aria-hidden="true">👆 גררו את האוטו ושחררו מול הבחירה</span>':'')+'</div>'}
+ '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+((MODE==='pro'||MODE==='drive')?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+(MODE==='drive'?'<span class="st2-hint" aria-hidden="true">'+(TILT?'📱 הטו את הטלפון לצד הנכון והחזיקו':'👆 גררו את האוטו ושחררו מול הבחירה')+'</span><span class="st2-nt">לא זוהה חיישן הטיה. גררו את האוטו באצבע</span>':'')+'</div>'}
 
 function fullCard(o,k,tp){return tp==='sign'?signHTML(o):tp==='chat'?chatHTML(o,k):adHTML(o)}
 
@@ -368,7 +379,7 @@ var drv=null;
 function startDrive(delay){
  stopDrive();var st=root.querySelector('.st2');if(!st)return;
  var c=st.querySelector('.st2-car'),el=st.querySelector('.st2-timer'),vns=st.querySelectorAll('.vn');
- var D={x:50,tx:50,st:st,down:false};drv=D;st.classList.add('drivemode');
+ var D={x:50,tx:50,st:st,down:false};drv=D;st.classList.add('drivemode');if(TILT)st.classList.add('tiltmode');else if(CAN_TILT&&CFG.lv==='drive'&&CFG.ctl==='tilt')st.classList.add('notilt');D.base=null;D.hold=0;D.hs=-1;
  function aim(px){D.tx=Math.max(20,Math.min(80,px))}
  function fromEv(e){var r=st.getBoundingClientRect();aim((e.clientX-r.left)/r.width*100)}
  D.h={down:function(e){if(busy||e.target.closest('.st2-q'))return;if(e.pointerType==='mouse'&&!e.target.closest('button'))e.preventDefault();D.down=true;try{st.setPointerCapture(e.pointerId)}catch(_){}fromEv(e);st.classList.add('touched')},
@@ -391,7 +402,13 @@ function startDrive(delay){
   D.x+=(D.tx-D.x)*Math.min(1,dt*7);
   var y=100-p*12,sc=1-p*.25,rot=Math.max(-14,Math.min(14,(D.tx-D.x)*.6));
   c.style.left=D.x+'%';c.style.top=y+'%';c.style.transform='translate(-50%,-100%) scale('+sc.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';c.dataset.s=sc;
+  if(TILT&&tiltSeen){if(D.base===null)D.base=tiltV;var dv=tiltV-D.base;if(!D.down)aim(50+dv*2.6);if(Math.abs(dv)>4)st.classList.add('touched')}
   var side=D.x>55?0:D.x<45?1:-1;[].forEach.call(vns,function(v,j){v.classList.toggle('aim',j===side)});
+  /* בהטיה: מחזיקים בצד אחד שנייה, והבחירה ננעלת */
+  if(TILT){if(side>=0&&side===D.hs)D.hold+=dt;else{D.hs=side;D.hold=0}
+   [].forEach.call(vns,function(v,j){v.style.setProperty('--hold',j===side?Math.min(1,D.hold/1.2).toFixed(3):0)});
+   if(D.hold>=1.2){stopDrive();pick(side);return}
+   if(!tiltSeen&&now-D.t0>1500)st.classList.add('notilt')}
   var left=Math.max(0,TSEC*1000-(now-D.t0)),sec=Math.ceil(left/1000);
   if(el){el.querySelector('b').textContent=sec;el.querySelector('i').style.width=(left/(TSEC*10))+'%';el.classList.toggle('hot',sec<=3)}
   if(sec<=3&&sec!==D.ls&&left>0)Snd.tick();D.ls=sec;
