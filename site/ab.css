@@ -191,3 +191,56 @@
  .ab-intro{padding:22px 16px;border-radius:26px}
  .sh-front{height:110px}.ph3-log{min-height:0}
 }
+
+/* ===== הכביש של ציטי ===== */
+.rd{position:relative;aspect-ratio:600/316;max-width:760px;margin:0 auto 16px;border-radius:26px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2A3A86 0%,#151C48 45%,#0B0F2A 100%);border:1px solid rgba(255,236,160,.25);box-shadow:0 30px 50px -30px rgba(0,0,0,.9),inset 0 0 60px rgba(0,0,0,.35)}
+.rd::before{content:"";position:absolute;inset:0 0 60% 0;background:radial-gradient(circle,#FFF3CF 0 1px,transparent 1.5px) 0 0/38px 26px,radial-gradient(circle,#FFF3CF 0 .8px,transparent 1.2px) 17px 11px/53px 31px;opacity:.5;pointer-events:none}
+.rd-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rd-dash{fill:none;stroke:#FFD24A;stroke-width:4;stroke-dasharray:14 16;animation:rdd 1.1s linear infinite}
+.rd-dash.sm{stroke-width:2.5;stroke-dasharray:8 10;opacity:.75}
+@keyframes rdd{to{stroke-dashoffset:-30}}
+.rd.go .rd-dash{animation-duration:.25s}
+.rd-road{transition:fill .25s}
+.rd[data-hl="0"] .rd-road[data-k="0"],.rd[data-hl="1"] .rd-road[data-k="1"]{fill:#4E5288}
+.rd[data-hl="0"] .rd-dest[data-k="1"],.rd[data-hl="1"] .rd-dest[data-k="0"]{opacity:.55}
+.rd-dest{transition:opacity .3s}
+.rd-dsc{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.rd[data-hl="0"] .rd-dest[data-k="0"] .rd-dsc,.rd[data-hl="1"] .rd-dest[data-k="1"] .rd-dsc{transform:scale(1.12)}
+.rd-glowtxt{filter:drop-shadow(0 0 4px #FFD24A)}
+.rd-block,.rd-star{opacity:0;transition:opacity .3s}
+.rd-dest.block .rd-block{opacity:1}
+.rd-dest.block .rd-dsc{filter:grayscale(.8) brightness(.6)}
+.rd-dest.win .rd-star{opacity:1;animation:rdstar 1.2s ease-in-out infinite}
+.rd-dest.win .rd-dsc{filter:drop-shadow(0 0 10px #FFD24A) drop-shadow(0 0 22px rgba(255,200,70,.7))}
+@keyframes rdstar{50%{transform:translateY(-4px)}}
+.rd-car{position:absolute;left:50%;top:97%;width:22%;max-width:170px;transform:translate(-50%,-100%);z-index:2;will-change:left,top,transform}
+.rd-car .car{width:100%;height:auto;display:block;animation:rdbob .5s ease-in-out infinite alternate}
+@keyframes rdbob{to{translate:0 -2px}}
+.rd.arrived .rd-car .car{animation:none}
+.rd-car.yay .car{animation:rdyay .5s ease 2}
+@keyframes rdyay{50%{translate:0 -14px}}
+.rd-car.bonk .car{animation:rdbonk .45s ease}
+@keyframes rdbonk{25%{rotate:-8deg}50%{rotate:7deg}75%{rotate:-4deg}}
+.pf{position:absolute;bottom:6%;left:42%;width:12px;height:12px;border-radius:50%;background:rgba(220,220,255,.5);filter:blur(2px);animation:rdpf 1.1s ease-out infinite}
+.pf.p2{left:52%;animation-delay:.55s}
+@keyframes rdpf{from{transform:translate(0,0) scale(.6);opacity:.8}to{transform:translate(-14px,14px) scale(2.2);opacity:0}}
+.rd.arrived .pf{display:none}
+.rd-chip{position:absolute;top:12px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:3;padding:6px 14px;border-radius:999px;background:rgba(255,200,70,.95);color:#2A1A0E;font-weight:900;font-size:clamp(13px,1.6vw,16px);box-shadow:0 8px 18px -8px rgba(0,0,0,.7)}
+.rd .ab-conf{inset:30% 50% auto auto}
+.ab-intro .rd{margin-bottom:4px}
+.ab-intro .ab-trio{margin:4px 0 18px}
+.ab-intro .ab-ch img{width:clamp(70px,12vw,104px)}
+
+/* מכונית קטנה בפס ההתקדמות */
+.ab-dots li{position:relative}
+.ab-dots .mini{position:absolute;left:50%;bottom:6px;width:26px;transform:translateX(-50%)}
+.ab-dots .mini .car{width:100%;height:auto;display:block}
+.ab-dots li.flag{background:none;width:auto;height:auto;font-size:14px;line-height:8px}
+.ab-top{padding-top:16px}
+
+@media (max-width:760px){
+ .rd{border-radius:20px;margin-inline:-4px}
+ .rd-car{width:26%}
+ .rd-chip{top:8px;padding:4px 10px}
+}
+@media (prefers-reduced-motion:reduce){.rd-dash,.rd-car .car,.pf,.rd-dest.win .rd-star{animation:none}}

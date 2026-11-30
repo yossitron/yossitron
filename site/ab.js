@@ -102,11 +102,11 @@ function trio(lit){
   return '<figure class="ab-ch'+(on?' on':'')+'"><img src="img/'+h.img+'-'+(on?'glow':'sad')+'.webp" alt="'+h.n+(on?' זוהר':' עצוב')+'" width="720" height="1024"><figcaption>'+h.n+'</figcaption></figure>'}).join('')+'</div>'}
 
 function intro(){
- root.innerHTML='<div class="ab-intro">'+trio(null)+'<div class="ab-intro-t">'+
+ root.innerHTML='<div class="ab-intro">'+road('intro')+'<div class="ab-intro-t">'+
  '<p class="ab-kick">המשימה שלך</p><h2 class="serif" tabindex="-1">להחזיר להם את הקול</h2>'+
- '<p>ר׳ משה, מיקי ומודי איבדו את הקול. בכל סבב רואים שתי אפשרויות: שלט, שיחת מכירה או מודעה. בוחרים מה מוכר יותר, וכל תשובה נכונה מדליקה עוד קצת אור.</p>'+
+ '<p>ציטי יוצא לנסיעה לילית בירושלים, אל ר׳ משה, מיקי ומודי, שאיבדו את הקול. בכל צומת הכביש מתפצל: באיזו חנות לעצור, באיזו דלת להיכנס, באיזה כביש לפנות. בוחרים את מה שמוכר יותר, וכל תשובה נכונה מדליקה עוד קצת אור.</p>'+trio(null)+
  '<ul class="ab-how"><li><b>'+N+'</b> סבבים</li><li><b>1</b> או <b>2</b> במקלדת לבחירה</li><li><b>רצף</b> = בונוס נקודות</li></ul>'+
- '<button class="btn p big" type="button" id="ab-go">יאללה, מדליקים</button></div></div>';
+ '<button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button></div></div>';
  document.getElementById('ab-go').onclick=start}
 function start(){deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
 
@@ -121,7 +121,67 @@ function adHTML(o){
  var body=o.small?'<ul class="np-small">'+o.small.map(function(s){return'<li>'+fmt(s)+'</li>'}).join('')+'</ul>':'<p class="np-b">'+fmt(o.b)+'</p>';
  return '<div class="np"><div class="np-mast"><span>העלון השכונתי</span><span>מודעות</span></div><div class="np-box"><h4 class="np-h">'+o.h+'</h4>'+body+'<span class="np-cta">'+fmt(o.cta)+'</span></div></div>'}
 
-function dots(){return '<ol class="ab-dots" aria-hidden="true">'+deck.map(function(d,j){return '<li class="'+(j<i?(d.ok?'ok':'no'):j===i?'cur':'')+'" data-t="'+d.r.t+'"></li>'}).join('')+'</ol>'}
+
+/* ===== הכביש: ציטי נוהג, והכביש מתפצל לשתי אפשרויות ===== */
+var ASK={sign:'באיזו חנות לעצור?',chat:'באיזו דלת להיכנס?',ad:'באיזה כביש לפנות?',intro:'המסלול מתחיל כאן'};
+function car(mini){
+ return '<svg class="car" viewBox="0 0 120 96" aria-hidden="true"><defs><clipPath id="cw'+(mini?'m':'')+'"><path d="M38 13h44l10 19H28z"/></clipPath>'+
+ '<filter id="tl'+(mini?'m':'')+'"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+
+ '<ellipse cx="60" cy="88" rx="52" ry="6" fill="#000" opacity=".35"/>'+
+ '<rect x="9" y="62" width="19" height="24" rx="6" fill="#0B0E22"/><rect x="92" y="62" width="19" height="24" rx="6" fill="#0B0E22"/>'+
+ '<path d="M10 52q0-17 15-21l9-19q2-6 9-6h34q7 0 9 6l9 19q15 4 15 21v18q0 7-7 7H17q-7 0-7-7z" fill="#2B2F6E" stroke="#FFC846" stroke-width="2.5"/>'+
+ '<path d="M38 13h44l10 19H28z" fill="#0F1B3D"/>'+
+ (mini?'':'<image href="img/citi.webp" x="30" y="-6" width="60" height="85" preserveAspectRatio="xMidYMin slice" clip-path="url(#cw)"/>')+
+ '<path d="M38 13h44l10 19H28z" fill="none" stroke="#FFC846" stroke-width="2"/>'+
+ '<path d="M12 49h96" stroke="#FFC846" stroke-width="2" opacity=".7"/>'+
+ '<rect x="15" y="38" width="17" height="8" rx="3" fill="#F0476B" filter="url(#tl'+(mini?'m':'')+')"/><rect x="15" y="38" width="17" height="8" rx="3" fill="#FF7A92"/>'+
+ '<rect x="88" y="38" width="17" height="8" rx="3" fill="#F0476B" filter="url(#tl'+(mini?'m':'')+')"/><rect x="88" y="38" width="17" height="8" rx="3" fill="#FF7A92"/>'+
+ '<rect x="43" y="55" width="34" height="13" rx="2.5" fill="#FFF3CF" stroke="#C79A3A"/><text x="60" y="65" text-anchor="middle" font-size="9" font-weight="900" fill="#17123F" font-family="Rubik,Heebo,sans-serif">ציטי</text></svg>'}
+
+function destIcon(tp){
+ if(tp==='sign')return '<rect x="-30" y="-44" width="60" height="44" rx="3" fill="#3B2A1A"/><rect x="-24" y="-20" width="20" height="20" fill="#FFD98A" opacity=".75"/><rect x="2" y="-24" width="20" height="24" rx="8" fill="#5a4024"/>'+
+  '<path d="M-33 -34h66l-4 8h-58z" fill="#F0476B"/><path d="M-27 -34h8l-1 8h-8zM-11 -34h8v8h-8zM5 -34h8l1 8h-8zM21 -34h8l3 8h-8z" fill="#FFF3CF"/><rect x="-28" y="-58" width="56" height="18" rx="3" fill="#1B2150" stroke="#C79A3A" stroke-width="2.5"/><rect x="-18" y="-52" width="36" height="5" rx="2" fill="#FFD24A" class="rd-glowtxt"/>';
+ if(tp==='chat')return '<rect x="-26" y="-56" width="52" height="56" rx="4" fill="#24306B"/><path d="M-14 0v-34a14 14 0 0 1 28 0V0z" fill="#8A5A2B" stroke="#C79A3A" stroke-width="2"/><circle cx="8" cy="-16" r="2.4" fill="#FFC846"/>'+
+  '<circle cx="0" cy="-50" r="4" fill="#FFE9A6" class="rd-glowtxt"/><path d="M-30 0h60" stroke="#6b6e90" stroke-width="3"/>';
+ if(tp==='ad')return '<rect x="-3" y="-30" width="6" height="30" fill="#6b6e90"/><rect x="-36" y="-66" width="72" height="40" rx="3" fill="#FBF6E6" stroke="#C79A3A" stroke-width="2.5"/><rect x="-28" y="-58" width="40" height="6" rx="2" fill="#231B10"/><rect x="-28" y="-47" width="56" height="3" rx="1.5" fill="#9b927a"/><rect x="-28" y="-41" width="48" height="3" rx="1.5" fill="#9b927a"/><rect x="-28" y="-35" width="24" height="5" rx="2" fill="#FFD24A" class="rd-glowtxt"/>';
+ return '<circle cx="0" cy="-30" r="22" fill="#1B2150" stroke="#C79A3A" stroke-width="2.5"/><text x="0" y="-21" text-anchor="middle" font-size="26" font-weight="900" fill="#FFD24A" font-family="Rubik,Heebo,sans-serif">?</text>'}
+
+function dest(k,tp,x){
+ var lab=tp==='intro'?'':(ONE[tp]+' '+(k+1));
+ return '<g class="rd-dest" data-k="'+k+'" transform="translate('+x+' 80)"><g class="rd-dsc">'+destIcon(tp)+
+ '<g class="rd-block"><rect x="-34" y="-30" width="68" height="16" rx="3" fill="#F0476B" stroke="#fff" stroke-width="2"/><path d="M-26 -30l10 16M-6 -30l10 16M14 -30l10 16" stroke="#fff" stroke-width="4"/><rect x="-30" y="-14" width="5" height="14" fill="#fff"/><rect x="25" y="-14" width="5" height="14" fill="#fff"/></g>'+
+ '<g class="rd-star"><path d="M0 -98l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFD24A"/></g></g>'+
+ (lab?'<g class="rd-badge"><circle cx="0" cy="-80" r="12" fill="#FFC846" stroke="#2A1A0E" stroke-width="2"/><text x="0" y="-75" text-anchor="middle" font-size="14" font-weight="900" fill="#2A1A0E" font-family="Rubik,Heebo,sans-serif">'+(k+1)+'</text></g>':'')+'</g>'}
+
+function road(tp){
+ /* אפשרות 1 בימין, כמו הכרטיסים בעברית */
+ return '<div class="rd" data-t="'+tp+'" aria-hidden="true"><svg class="rd-svg" viewBox="0 -56 600 316" preserveAspectRatio="none">'+
+ '<defs><linearGradient id="rdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2352"/><stop offset="1" stop-color="#0A0D22"/></linearGradient></defs>'+
+ '<circle cx="520" cy="26" r="13" fill="#FFF3CF" opacity=".9"/><circle cx="526" cy="22" r="12" fill="#16204A"/>'+
+ '<path class="rd-sky" d="M0 80V64h26v-6h14v6h30v-12l8-6 8 6v12h40v-8h10l4-10 4 10h10v8h52a24 24 0 0 1 48 0h34v-14h6v-6h6v6h6v14h40v-6h22v6h30a16 16 0 0 1 32 0h44v-10h12v10h40v16z" fill="#0B1230"/>'+
+ '<rect y="80" width="600" height="180" fill="url(#rdg)"/>'+
+ '<path class="rd-road" d="M150 260h300L334 150h-68z" fill="#3A3D5C"/>'+
+ '<path class="rd-road" data-k="0" d="M300 152h36c48-30 100-56 160-74h-26c-58 16-112 42-170 74z" fill="#3A3D5C"/>'+
+ '<path class="rd-road" data-k="1" d="M300 152h-36c-48-30-100-56-160-74h26c58 16 112 42 170 74z" fill="#3A3D5C"/>'+
+ '<path class="rd-dash" d="M300 258V156"/><path class="rd-dash sm" data-k="0" d="M318 151c50-28 100-52 166-71"/><path class="rd-dash sm" data-k="1" d="M282 151c-50-28-100-52-166-71"/>'+
+ '<path d="M150 260L266 150M450 260L334 150" stroke="#FFF3CF" stroke-width="2.5" opacity=".35"/>'+
+ dest(0,tp,484)+dest(1,tp,116)+'</svg>'+
+ '<div class="rd-car">'+car()+'<i class="pf"></i><i class="pf p2"></i></div>'+
+ '<span class="rd-chip">'+ASK[tp]+'</span></div>'}
+
+function drive(k,ok,done){
+ var rd=root.querySelector('.rd');if(!rd){done();return}
+ var c=rd.querySelector('.rd-car'),ds=rd.querySelectorAll('.rd-dest'),x=k===0?'80.7%':'19.3%';
+ rd.classList.add('go');rd.dataset.hl=k;
+ function fin(){rd.classList.remove('go');rd.classList.add('arrived');ds[k].classList.add(ok?'win':'block');if(!ok)c.classList.add('bonk');else c.classList.add('yay');done()}
+ if(rm||!c.animate){c.style.left=x;c.style.top='44%';c.style.transform='translate(-50%,-100%) scale(.32)';fin();return}
+ var a=c.animate([
+  {left:'50%',top:'97%',transform:'translate(-50%,-100%) scale(1)'},
+  {left:'50%',top:'66%',transform:'translate(-50%,-100%) scale(.56)',offset:.45},
+  {left:x,top:'44%',transform:'translate(-50%,-100%) scale(.32) rotate('+(k===0?6:-6)+'deg)'}],{duration:1150,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+ a.onfinish=fin}
+
+function dots(){return '<ol class="ab-dots" aria-hidden="true">'+deck.map(function(d,j){return '<li class="'+(j<i?(d.ok?'ok':'no'):j===i?'cur':'')+'" data-t="'+d.r.t+'">'+(j===i?'<span class="mini">'+car(1)+'</span>':'')+'</li>'}).join('')+'<li class="flag">🏁</li></ol>'}
 
 function round(first){
  var d=deck[i],r=d.r,L=['1','2'],h=HOST[r.t];busy=false;
@@ -130,10 +190,13 @@ function round(first){
   return '<div class="ab-opt" data-k="'+k+'"><span class="ab-lbl" aria-hidden="true">'+L[k]+'</span><span class="ab-stamp" aria-hidden="true"></span>'+inner+'<button class="btn ab-pick" type="button">בוחרים '+NOUN[r.t]+' '+L[k]+'</button></div>'}).join('');
  root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+dots()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
  '<div class="ab-host"><img src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="ab-say"><small>'+h.n+' · '+TYPES[r.t]+' · סבב '+(i+1)+'/'+deck.length+'</small><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p>'+esc(r.ctx)+'</p></div></div>'+
+ road(r.t)+
  '<div class="ab-seg" aria-hidden="true"><button type="button" tabindex="-1" data-go="0" class="on">'+ONE[r.t]+' 1</button><button type="button" tabindex="-1" data-go="1">'+ONE[r.t]+' 2</button><span>החליקו להשוואה</span></div>'+
  '<div class="ab-stage" id="ab-st">'+opts+'</div><div id="ab-why" aria-live="polite"></div>';
  var st=document.getElementById('ab-st');
- [].forEach.call(st.querySelectorAll('.ab-opt'),function(b){b.onclick=function(){if(!busy)pick(+b.dataset.k)};if(fine&&!rm)tilt(b)});
+ [].forEach.call(st.querySelectorAll('.ab-opt'),function(b){b.onclick=function(){if(!busy)pick(+b.dataset.k)};
+  var hl=function(on){var rd=root.querySelector('.rd');if(rd&&!busy){if(on)rd.dataset.hl=b.dataset.k;else delete rd.dataset.hl}};
+  b.addEventListener('pointerenter',function(){hl(1)});b.addEventListener('pointerleave',function(){hl(0)});b.addEventListener('focusin',function(){hl(1)});if(fine&&!rm)tilt(b)});
  if(r.t==='chat')[].forEach.call(st.querySelectorAll('.ph3-log'),function(lg){playChat(lg)});
  seg(st);
  if(!first)root.querySelector('.ab-q').focus({preventScroll:true});
@@ -171,10 +234,13 @@ function pick(k){
   else{pb.textContent=j===k?'הבחירה שלך':'';}
   if(j===k&&!ok){b.classList.add('picked');s.textContent='פחות'}
   var av=b.querySelector('.ph3-av');if(av)av.innerHTML=guy(av.dataset.c,j===d.good?'happy':'sad',av.dataset.a)});
- if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0);score+=add;confetti(bs[k]);bump('+'+add)}else{streak=0;bs[k].classList.add('shake')}
+ if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0);score+=add;bump('+'+add)}else{streak=0}
  learned.push(d.r.l);
  var host=root.querySelector('.ab-host img');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
  var last=i===deck.length-1;
+ var rdv=root.querySelector('.rd');if(rdv&&!rm){var rb=rdv.getBoundingClientRect();if(rb.top<70||rb.bottom>innerHeight)rdv.scrollIntoView({block:'center',behavior:'smooth'})}
+ drive(k,ok,function(){if(ok)confetti(root.querySelector('.rd'));else bs[k].classList.add('shake');reveal()});
+ function reveal(){
  var w=document.getElementById('ab-why');
  w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img src="img/citi.webp" alt="ציטי"><div><p class="ab-verdict">'+(ok?'נכון!':'כמעט.')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
  '<button class="btn p" type="button" id="ab-next">'+(last?'לתוצאה ←':'לסבב הבא ←')+'</button></div></div>';
@@ -182,7 +248,7 @@ function pick(k){
  var sk=root.querySelector('.ab-streak');sk.textContent='🔥 '+streak;sk.classList.toggle('on',streak>1);
  var dl=root.querySelectorAll('.ab-dots li')[i];if(dl)dl.className=ok?'ok':'no';
  var nx=document.getElementById('ab-next');nx.onclick=function(){if(last)end();else{i++;round(false)}};
- setTimeout(function(){nx.focus({preventScroll:true});w.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'})},rm?0:350)}
+ setTimeout(function(){nx.focus({preventScroll:true});w.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'})},rm?0:700)}}
 
 function bump(t){var p=root.querySelector('.ab-score-pill');if(!p||rm)return;var s=document.createElement('span');s.className='ab-bump';s.textContent=t;p.appendChild(s);setTimeout(function(){s.remove()},900)}
 
