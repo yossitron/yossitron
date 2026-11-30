@@ -13,6 +13,7 @@ var ICON={
  users:'<path d="M16 19v-1a4 4 0 00-4-4H8a4 4 0 00-4 4v1 M10 11a3 3 0 100-6 3 3 0 000 6z M20 19v-1a4 4 0 00-3-3.9 M16 5.1a3 3 0 010 5.8"/>',
  laptop:'<path d="M5 6h14v9H5z M3 19h18"/>',
  chat:'<path d="M4 5h16v11H9l-5 4V5z"/>',
+ tag:'<path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z M8 8h.01"/>',
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/>'
 };
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[n]+'</svg>'}
@@ -21,7 +22,7 @@ var TABS=[['pg-home','בית','home'],['pg-work','עבודות','work'],['pg-ab'
 var SHEET=[
  ['pg-ab','מי מוכר יותר?','game','משחק השוואות'],['pg-quiz','אבחון העסק','quiz','ציון וסלוגנים'],['pg-game','בעיה ופתרון','puzzle','משחק התאמה'],
  ['pg-business','על העסק','users','שירותים ותהליך'],['pg-about','עליי','pen','ניסיון וכישורים'],['pg-tools','כלים דיגיטליים','laptop','מחולל וציטי'],
- ['pg-work','עבודות','work','סרטונים ולוחות'],['pg-store','חנות','shop','חבילות'],['pg-contact','צור קשר','chat','השאירו פרטים']
+ ['pg-work','עבודות','work','סרטונים ולוחות'],['pg-store','חנות','shop','חבילות'],['pg-brand','קטלוג מיתוג','tag','מוצרים עם לוגו'],['pg-contact','צור קשר','chat','השאירו פרטים']
 ];
 var WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מהאתר שלך');
 

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="game.css">
 <link rel="stylesheet" href="ab.css">
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="brand.css">
 <link rel="stylesheet" href="landscape.css">
 </head>
 <body>
@@ -52,7 +53,7 @@
 <header class="top"><div class="wrap nav">
   <a class="logo serif" href="#pg-home">יוסי ציטרון</a>
   <nav class="links" id="links" aria-label="ניווט ראשי">
-    <a href="#pg-home">בית</a><a href="#pg-about">עליי</a><a href="#pg-business">על העסק</a><a href="#pg-quiz">אבחון העסק</a><a href="#pg-game">משחק</a><a href="#pg-ab">מי מוכר?</a><a href="#pg-work">עבודות</a><a href="#pg-tools">כלים דיגיטליים</a><a href="#pg-store">חנות</a><a href="#pg-contact">צור קשר</a>
+    <a href="#pg-home">בית</a><a href="#pg-about">עליי</a><a href="#pg-business">על העסק</a><a href="#pg-quiz">אבחון העסק</a><a href="#pg-game">משחק</a><a href="#pg-ab">מי מוכר?</a><a href="#pg-work">עבודות</a><a href="#pg-tools">כלים דיגיטליים</a><a href="#pg-store">חנות</a><a href="#pg-brand">מיתוג</a><a href="#pg-contact">צור קשר</a>
   </nav>
   <div class="acts">
     <button class="ib" id="cartb" aria-label="עגלת קניות"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg><span id="cn">0</span></button>
@@ -106,6 +107,7 @@
   <a class="card gate" href="#pg-game"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></div><h3>משחק אפיון</h3><p>בוחרים פתרון לבעיה של בעל עסק, וציטי כותב אותו.</p><span class="go">לדף ←</span></a>
   <a class="card gate" href="#pg-ab"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-mega"/></svg></div><h3>מי מוכר יותר?</h3><p>שלטים, שיחות מכירה ומודעות. בוחרים מה עובד.</p><span class="go">לדף ←</span></a>
   <a class="card gate" href="#pg-store"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></div><h3>חנות</h3><p>חבילות שיווק ותוכן להזמנה.</p><span class="go">לדף ←</span></a>
+  <a class="card gate" href="#pg-brand"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></div><h3>קטלוג מיתוג</h3><p>כוסות, שקיות, חולצות ועוד, עם הלוגו שלכם.</p><span class="go">לדף ←</span></a>
   <a class="card gate" href="#pg-contact"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></div><h3>צור קשר</h3><p>וואטסאפ, מייל וטלפון.</p><span class="go">לדף ←</span></a>
  </div></div></section>
 <section id="reviews" class="band">
@@ -252,6 +254,11 @@
 </section>
 </div>
 
+<div class="pg" id="pg-brand" data-t="קטלוג מיתוג | יוסי ציטרון" hidden>
+<section class="ph"><div class="wrap"><h1 class="serif">קטלוג מוצרי מיתוג</h1><p class="sub">כוסות, שקיות, חולצות, כרטיסי ביקור ועוד, עם הלוגו שלכם. בוחרים מוצרים וכמויות, ושולחים בקשה להצעת מחיר בוואטסאפ.</p></div></section>
+<section class="bcat"><div class="wrap"><div id="brandcat"></div></div></section>
+</div>
+
 <div class="pg" id="pg-contact" data-t="צור קשר | יוסי ציטרון" hidden>
 <section id="contact" class="deep">
  <div class="wrap">
@@ -315,6 +322,7 @@
 <script src="script.js"></script>
 <script src="quiz.js"></script>
 <script src="game.js"></script>
+<script src="brand.js"></script>
 <script src="ab.js"></script>
 <script src="mobile.js"></script>
 </body>
