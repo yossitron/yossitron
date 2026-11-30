@@ -146,39 +146,30 @@ function destIcon(tp){
  if(tp==='ad')return '<rect x="-3" y="-30" width="6" height="30" fill="#6b6e90"/><rect x="-36" y="-66" width="72" height="40" rx="3" fill="#FBF6E6" stroke="#C79A3A" stroke-width="2.5"/><rect x="-28" y="-58" width="40" height="6" rx="2" fill="#231B10"/><rect x="-28" y="-47" width="56" height="3" rx="1.5" fill="#9b927a"/><rect x="-28" y="-41" width="48" height="3" rx="1.5" fill="#9b927a"/><rect x="-28" y="-35" width="24" height="5" rx="2" fill="#FFD24A" class="rd-glowtxt"/>';
  return '<circle cx="0" cy="-30" r="22" fill="#1B2150" stroke="#C79A3A" stroke-width="2.5"/><text x="0" y="-21" text-anchor="middle" font-size="26" font-weight="900" fill="#FFD24A" font-family="Rubik,Heebo,sans-serif">?</text>'}
 
-function dest(k,tp,x){
+function dest(k,tp,x,y,sc){y=y||80;sc=sc||1;
  var lab=tp==='intro'?'':(ONE[tp]+' '+(k+1));
- return '<g class="rd-dest" data-k="'+k+'" transform="translate('+x+' 80)"><g class="rd-dsc">'+destIcon(tp)+
+ return '<g class="rd-dest" data-k="'+k+'" transform="translate('+x+' '+y+') scale('+sc+')"><g class="rd-dsc">'+destIcon(tp)+
  '<g class="rd-block"><rect x="-34" y="-30" width="68" height="16" rx="3" fill="#F0476B" stroke="#fff" stroke-width="2"/><path d="M-26 -30l10 16M-6 -30l10 16M14 -30l10 16" stroke="#fff" stroke-width="4"/><rect x="-30" y="-14" width="5" height="14" fill="#fff"/><rect x="25" y="-14" width="5" height="14" fill="#fff"/></g>'+
  '<g class="rd-star"><path d="M0 -98l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFD24A"/></g></g>'+
  (lab?'<g class="rd-badge"><circle cx="0" cy="-80" r="12" fill="#FFC846" stroke="#2A1A0E" stroke-width="2"/><text x="0" y="-75" text-anchor="middle" font-size="14" font-weight="900" fill="#2A1A0E" font-family="Rubik,Heebo,sans-serif">'+(k+1)+'</text></g>':'')+'</g>'}
 
 function road(tp){
- /* אפשרות 1 בימין, כמו הכרטיסים בעברית */
- return '<div class="rd" data-t="'+tp+'" aria-hidden="true"><svg class="rd-svg" viewBox="0 -56 600 316" preserveAspectRatio="none">'+
- '<defs><linearGradient id="rdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2352"/><stop offset="1" stop-color="#0A0D22"/></linearGradient></defs>'+
- '<circle cx="520" cy="26" r="13" fill="#FFF3CF" opacity=".9"/><circle cx="526" cy="22" r="12" fill="#16204A"/>'+
- '<path class="rd-sky" d="M0 80V64h26v-6h14v6h30v-12l8-6 8 6v12h40v-8h10l4-10 4 10h10v8h52a24 24 0 0 1 48 0h34v-14h6v-6h6v6h6v14h40v-6h22v6h30a16 16 0 0 1 32 0h44v-10h12v10h40v16z" fill="#0B1230"/>'+
- '<rect y="80" width="600" height="180" fill="url(#rdg)"/>'+
- '<path class="rd-road" d="M150 260h300L334 150h-68z" fill="#3A3D5C"/>'+
- '<path class="rd-road" data-k="0" d="M300 152h36c48-30 100-56 160-74h-26c-58 16-112 42-170 74z" fill="#3A3D5C"/>'+
- '<path class="rd-road" data-k="1" d="M300 152h-36c-48-30-100-56-160-74h26c58 16 112 42 170 74z" fill="#3A3D5C"/>'+
- '<path class="rd-dash" d="M300 258V156"/><path class="rd-dash sm" data-k="0" d="M318 151c50-28 100-52 166-71"/><path class="rd-dash sm" data-k="1" d="M282 151c-50-28-100-52-166-71"/>'+
- '<path d="M150 260L266 150M450 260L334 150" stroke="#FFF3CF" stroke-width="2.5" opacity=".35"/>'+
- dest(0,tp,484)+dest(1,tp,116)+'</svg>'+
+ /* רקע: ירושלים בלילה. אפשרות 1 בכביש הימני, כמו הכרטיסים בעברית */
+ return '<div class="rd" data-t="'+tp+'" aria-hidden="true"><img class="rd-bg" src="img/road-bg.webp" alt="" width="1376" height="768">'+
+ '<svg class="rd-svg" viewBox="0 0 1376 768" preserveAspectRatio="none">'+
+ '<path class="rd-trail" data-k="0" d="M688 768L736 552Q820 520 908 460L1025 383"/><path class="rd-trail" data-k="1" d="M688 768L640 552Q560 520 467 460L345 336"/>'+
+ dest(0,tp,1040,368,2)+dest(1,tp,336,322,2)+'</svg>'+
  '<div class="rd-car"><img class="car" src="img/citi-car.webp" alt="" width="467" height="720"><i class="pf"></i><i class="pf p2"></i></div>'+
  '<span class="rd-chip">'+ASK[tp]+'</span></div>'}
 
 function drive(k,ok,done){
  var rd=root.querySelector('.rd');if(!rd){done();return}
- var c=rd.querySelector('.rd-car'),ds=rd.querySelectorAll('.rd-dest'),x=k===0?'80.7%':'19.3%';
+ var c=rd.querySelector('.rd-car'),ds=rd.querySelectorAll('.rd-dest');
  rd.classList.add('go');rd.dataset.hl=k;
  function fin(){rd.classList.remove('go');rd.classList.add('arrived');ds[k].classList.add(ok?'win':'block');if(!ok)c.classList.add('bonk');else c.classList.add('yay');done()}
- if(rm||!c.animate){c.style.left=x;c.style.top='44%';c.style.transform='translate(-50%,-100%) scale(.32)';fin();return}
- var a=c.animate([
-  {left:'50%',top:'97%',transform:'translate(-50%,-100%) scale(1)'},
-  {left:'50%',top:'66%',transform:'translate(-50%,-100%) scale(.56)',offset:.45},
-  {left:x,top:'44%',transform:'translate(-50%,-100%) scale(.32) rotate('+(k===0?6:-6)+'deg)'}],{duration:1150,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+ var P=k===0?[[53.5,73,.62],[66,62,.42],[74.5,53,.3]]:[[46.5,73,.62],[34,62,.42],[25,47,.28]];
+ if(rm||!c.animate){var e=P[2];c.style.left=e[0]+'%';c.style.top=e[1]+'%';c.style.transform='translate(-50%,-100%) scale('+e[2]+')';fin();return}
+ var a=c.animate([{left:'50%',top:'100%',transform:'translate(-50%,-100%) scale(1)'}].concat(P.map(function(p,n){return{left:p[0]+'%',top:p[1]+'%',transform:'translate(-50%,-100%) scale('+p[2]+')',offset:[.38,.7,1][n]}})),{duration:1400,easing:'cubic-bezier(.4,.05,.4,1)',fill:'forwards'});
  a.onfinish=fin}
 
 function dots(){return '<ol class="ab-dots" aria-hidden="true">'+deck.map(function(d,j){return '<li class="'+(j<i?(d.ok?'ok':'no'):j===i?'cur':'')+'" data-t="'+d.r.t+'">'+(j===i?'<span class="mini"><img src="img/citi-car-mini.webp" alt="" width="52" height="80"></span>':'')+'</li>'}).join('')+'<li class="flag">🏁</li></ol>'}

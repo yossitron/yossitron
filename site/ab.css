@@ -252,3 +252,16 @@
 .ab-dots .mini{width:18px;bottom:4px}
 .ab-dots .mini img{width:100%;height:auto;display:block}
 @media (max-width:760px){.rd-car{width:19%}}
+
+/* רקע אמיתי של הכביש */
+.rd{aspect-ratio:1376/768;max-width:820px}
+.rd::before{display:none}
+.rd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.4,.05,.4,1)}
+.rd.go .rd-bg{transform:scale(1.06) translateY(1.5%)}
+.rd.arrived .rd-bg{transform:scale(1.06) translateY(1.5%)}
+.rd-trail{fill:none;stroke:#FFD24A;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 22;opacity:0;transition:opacity .25s;filter:drop-shadow(0 0 6px #FFD24A);animation:rdd 1s linear infinite}
+.rd[data-hl="0"] .rd-trail[data-k="0"],.rd[data-hl="1"] .rd-trail[data-k="1"]{opacity:.85}
+.rd.arrived .rd-trail{opacity:0!important}
+.rd-car{top:100%;width:17%;max-width:150px}
+@media (max-width:760px){.rd-car{width:20%}}
+.rd .rd-dest .rd-badge circle{filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
