@@ -547,3 +547,6 @@
 .vn[data-k="0"] .vn-box{transform:rotateY(-26deg);transform-origin:100% 100%}
 .vn[data-k="1"] .vn-box{transform:rotateY(26deg);transform-origin:0 100%}
 .vn:hover .vn-box,.vn.reading .vn-box{transform:rotateY(0)}
+
+/* בלי הטיה מלאכותית, עד שיגיעו תמונות בזווית אמיתית */
+.vn[data-k="0"] .vn-box,.vn[data-k="1"] .vn-box{transform:none}
