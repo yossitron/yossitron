@@ -25,14 +25,33 @@ function byId(id){for(var k=0;k<P.length;k++)if(P[k][0]===id)return P[k];return 
    מחולל המיתוג (brandkit.js) מחליף אותו דרך window.BrandCat.set() */
 var YOSSI={name:'יוסי ציטרון',font:'"Rubik","Heebo",sans-serif',weight:800,fg:'#FFD24A',bg:'#17123F',ring:'#FFD24A',mark:'<img src="img/citi-badge.webp" alt="">',primary:null,yossi:true};
 var BRAND=YOSSI,SPR={};
-/* תווית: הסמל והשם בצבעי המותג. גודל הגופן ביחידות של רוחב הסצנה */
-function label(p,L){
- var nm=BRAND.name||'',t=nm.length>14?nm.slice(0,13)+'…':nm,W=p[5],H=p[6],hcq=L[3]/100*H/W*100;
- var fs=Math.min(hcq*.5,(L[2]-hcq*.9)/Math.max(3,t.length)*1.45);
- return '<i class="bp-lb" style="left:'+L[0]+'%;top:'+L[1]+'%;width:'+L[2]+'%;height:'+L[3]+'%;transform:rotate('+L[4]+'deg);font-size:'+fs.toFixed(2)+'cqw;--lbg:'+BRAND.bg+';--lfg:'+BRAND.fg+';--lring:'+BRAND.ring+';font-family:'+BRAND.font+';font-weight:'+BRAND.weight+'">'+
-  '<span class="bp-mk" style="width:'+(hcq*.78).toFixed(2)+'cqw;height:'+(hcq*.78).toFixed(2)+'cqw">'+BRAND.mark+'</span><b>'+esc(t)+'</b></i>'}
+/* אזורי ההדפסה המדויקים על כל זווית: 4 פינות באחוזים מהפריים, האם המשטח גלילי, ובהירות האזור (להצללה) */
+var QD={"mug":{"0":{"q":[[14.2,43.2],[63.8,43.2],[63.8,71],[14.2,71]],"c":1,"l":0.542},"1":{"q":[[24.5,49.5],[71.5,47],[71.5,71.5],[24.5,74.5]],"c":1,"l":0.529}},"thermo":{"0":{"q":[[26,47],[74,47],[74,63],[26,63]],"c":1,"l":0.181},"1":{"q":[[24,47],[70,47],[70,63],[24,63]],"c":1,"l":0.141}},"tote":{"0":{"q":[[24,56],[76,56],[76,74],[24,74]],"c":0,"l":0.757},"1":{"q":[[26,55],[72,54],[72,72],[26,74]],"c":0,"l":0.838}},"bag":{"0":{"q":[[34,60],[84,60],[84,78],[34,78]],"c":0,"l":0.361},"1":{"q":[[32,58],[84,58],[84,76],[32,76]],"c":0,"l":0.38}},"cards":{"0":{"q":[[30.5,39.5],[72.5,40.5],[72,61.5],[29.8,60.5]],"c":0,"l":0.693},"1":{"q":[[29.5,36.5],[66,26.5],[70.5,46.5],[33.3,56.5]],"c":0,"l":0.698}},"tshirt":{"0":{"q":[[34,27],[66,27],[66,39],[34,39]],"c":0,"l":0.2},"1":{"q":[[37,27],[66,25],[66,37],[37,39]],"c":0,"l":0.31}},"cap":{"0":{"q":[[37,36],[63,36],[63,51],[37,51]],"c":1,"l":0.257},"1":{"q":[[31,40],[53,37],[53,52],[31,56]],"c":1,"l":0.225}},"pen":{"0":{"q":[[39.4,57.4],[62,37.2],[63.8,41.8],[41.2,62]],"c":1,"l":0.426}},"power":{"0":{"q":[[26,30],[74,30],[74,44],[26,44]],"c":0,"l":0.194}},"keys":{"0":{"q":[[27,70],[73,70],[73,80],[27,80]],"c":0,"l":0.151},"1":{"q":[[33,70],[67,70],[67,80],[33,80]],"c":0,"l":0.259}}};
+var BW=400;
+/* תווית: הסמל והשם בצבעי המותג, נבנית ישרה ואז "נמתחת" אל ארבע הפינות של אזור ההדפסה */
+function ratio(p,d){var q=d.q,W=p[5],H=p[6];function dist(a,b){var dx=(a[0]-b[0])*W,dy=(a[1]-b[1])*H;return Math.sqrt(dx*dx+dy*dy)}
+ return (dist(q[0],q[3])+dist(q[1],q[2]))/(dist(q[0],q[1])+dist(q[3],q[2]))}
+function label(p,d){
+ var nm=BRAND.name||'',t=nm.length>16?nm.slice(0,15)+'…':nm,BH=Math.round(BW*ratio(p,d));
+ var fs=Math.min(BH*.56,(BW-BH*1.0)/Math.max(3,t.length)*1.85);
+ return '<i class="bp-lb'+(d.c?' cyl':'')+'" data-q="'+d.q.join(';')+'" style="width:'+BW+'px;height:'+BH+'px;border-radius:'+Math.round(BH*.2)+'px;font-size:'+fs.toFixed(1)+'px;--lbg:'+BRAND.bg+';--lfg:'+BRAND.fg+';--lring:'+BRAND.ring+';font-family:'+BRAND.font+';font-weight:'+BRAND.weight+'">'+
+  '<span class="bp-mk" style="width:'+Math.round(BH*.74)+'px;height:'+Math.round(BH*.74)+'px">'+BRAND.mark+'</span><b>'+esc(t)+'</b></i>'}
+/* הצללה: אותה תמונה בגווני אפור, רק בתוך אזור ההדפסה, במצב הכפלה. כך ההדפס מקבל את האור והקפלים של המוצר */
+function shade(p,d,k){var b=Math.min(4.2,.93/Math.max(.12,d.l)),o=d.l>.45?.9:.6;
+ return '<i class="bp-sh" style="clip-path:polygon('+d.q.map(function(x){return x[0]+'% '+x[1]+'%'}).join(',')+');background-image:url(img/prod/'+p[0]+'.webp);background-position:'+(k*100/3)+'% 0;filter:grayscale(1) brightness('+b.toFixed(2)+') contrast(1.15);opacity:'+o+'"></i>'}
+/* מתיחה פרספקטיבית: מלבן התווית אל ארבע הפינות (מטריצה תלת־ממדית) */
+function proj(w,h,q){var x0=q[0][0],y0=q[0][1],x1=q[1][0],y1=q[1][1],x2=q[2][0],y2=q[2][1],x3=q[3][0],y3=q[3][1];
+ var dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,det=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/det,hh=(dx1*dy3-dx3*dy1)/det;
+ var a=(x1-x0+g*x1)/w,d=(y1-y0+g*y1)/w,b=(x3-x0+hh*x3)/h,e=(y3-y0+hh*y3)/h;g/=w;hh/=h;
+ return 'matrix3d('+[a,d,0,g,b,e,0,hh,0,0,1,0,x0,y0,0,1].map(function(v){return +v.toFixed(6)}).join(',')+')'}
+function place(st){var w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
+ [].forEach.call(st.querySelectorAll('.bp-lb'),function(el){var q=el.dataset.q.split(';').map(function(s){var v=s.split(',');return [v[0]/100*w,v[1]/100*h]});
+  el.style.transform=proj(el.offsetWidth,el.offsetHeight,q)})}
+var RO=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function(e){place(e.target)})}):null;
+function watch(scope){[].forEach.call(scope.querySelectorAll('.bp-st'),function(st){if(RO)RO.observe(st);place(st)})}
+addEventListener('resize',function(){watch(document)});
 function stage(p,cls){
- var f='';for(var k=0;k<4;k++){var L=p[7][k];f+='<span class="bp-f'+(k===0?' on':'')+'"><i class="bp-im" style="background-position:'+(k*100/3)+'% 0"></i>'+(L?label(p,L):'')+'</span>'}
+ var f='',Q=QD[p[0]]||{};for(var k=0;k<4;k++){var d=Q[k];f+='<span class="bp-f'+(k===0?' on':'')+'"><i class="bp-im" style="background-position:'+(k*100/3)+'% 0"></i>'+(d?label(p,d)+shade(p,d,k):'')+'</span>'}
  var r=p[5]/p[6],src=SPR[p[0]]||'img/prod/'+p[0]+'.webp';
  return '<div class="bp-st'+(cls?' '+cls:'')+'" style="aspect-ratio:'+p[5]+'/'+p[6]+';--w:min(86%,'+(58.5*r).toFixed(2)+'%);--mw:'+Math.min(100,100*r).toFixed(1)+'%;--img:url('+src+')">'+f+'</div>'}
 
@@ -50,7 +69,7 @@ function recolor(hex){
   var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.drawImage(im,0,0);
   var d=x.getImageData(0,0,c.width,c.height),a=d.data;
   for(var i=0;i<a.length;i+=4){if(a[i+3]<8)continue;var h=rgb2hsl(a[i],a[i+1],a[i+2]);
-   if(h[0]>185&&h[0]<290&&h[1]>.07&&h[2]<.8){var L=Math.min(.95,h[2]/ref*T[2]);var o=hsl2rgb(T[0],Math.min(1,T[1]*(.75+h[1]*.4)),L);a[i]=o[0];a[i+1]=o[1];a[i+2]=o[2]}}
+   if(h[0]>180&&h[0]<300&&h[1]>.015&&h[2]<.9){var L=Math.min(.95,h[2]/ref*T[2]);var o=hsl2rgb(T[0],Math.min(1,T[1]*(.75+h[1]*.4)),L);a[i]=o[0];a[i+1]=o[1];a[i+2]=o[2]}}
   x.putImageData(d,0,0);return [p[0],c.toDataURL('image/webp',.9)]})}))}
 var tok=0;
 window.BrandCat={set:function(kit){
@@ -82,7 +101,7 @@ function card(p,n){
   '<label class="bp-q bp-selw"><span>סוג</span><select class="bp-sel" aria-label="סוג">'+p[3].map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select></label>'+
   '<div class="bp-row"><label class="bp-q"><span>כמות</span><select aria-label="כמות">'+QTY.filter(function(q){return q>=p[4]}).slice(0,6).map(function(q){return '<option value="'+q+'">'+q.toLocaleString('he-IL')+'</option>'}).join('')+'</select></label><button type="button" class="btn p bp-add">'+(inQ?'✓ ברשימה':'+ להצעת מחיר')+'</button></div>'+
   '<small class="bp-min">מינימום להזמנה: '+p[4].toLocaleString('he-IL')+' יח׳</small></div></article>'}
-function render(){grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp-pic'),spin)}
+function render(){grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp-pic'),spin);watch(grid)}
 
 /* סיבוב: גרירה, חצים, ריחוף בעכבר, וסיבוב אחד כשהמוצר נכנס למסך */
 function spin(pic){
@@ -119,7 +138,7 @@ function fill(){
  var ul=sh.querySelector('.bc-list');
  ul.innerHTML=Q.length?Q.map(function(x,k){var p=byId(x.id);return '<li><span class="bc-th">'+stage(p,'mini')+'</span><div><b>'+esc(p[1])+'</b><small>'+esc(x.opt)+'</small></div><label class="bp-q"><span class="vh">כמות</span><input type="number" min="1" step="1" value="'+x.qty+'" data-k="'+k+'" aria-label="כמות של '+esc(p[1])+'"></label><button type="button" class="bc-rm" data-k="'+k+'" aria-label="הסרת '+esc(p[1])+'">✕</button></li>'}).join(''):'<li class="bc-empty">הרשימה ריקה. בחרו מוצרים מהקטלוג.</li>';
  sh.querySelector('.bc-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
- sh.querySelector('.bc-send').classList.toggle('off',!Q.length)}
+ sh.querySelector('.bc-send').classList.toggle('off',!Q.length);requestAnimationFrame(function(){watch(ul)})}
 function open(){last=document.activeElement;fill();sh.hidden=false;fab.hidden=true;document.documentElement.classList.add('ms-open');requestAnimationFrame(function(){sh.classList.add('on');sh.querySelector('.bc-x').focus({preventScroll:true})})}
 function close(){sh.classList.remove('on');document.documentElement.classList.remove('ms-open');sh.hidden=true;bar();render();if(last&&last.focus)last.focus({preventScroll:true})}
 fab.addEventListener('click',open);

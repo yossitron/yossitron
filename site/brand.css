@@ -231,3 +231,10 @@
 @media (max-width:760px){.bk-cats{grid-template-columns:repeat(3,1fr)}.bk-em{width:60px;height:60px}.bk-logo{padding:14px}}
 @media (orientation:landscape) and (max-height:520px){.bk{grid-template-columns:1fr 1fr}.bk-cats{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){.bk-card{animation:none}}
+
+/* ===== הדפס מדויק: התווית נמתחת אל אזור ההדפסה ומקבלת את הצללת המוצר ===== */
+.bp-lb{left:0!important;top:0!important;width:auto;transform-origin:0 0;padding:0 5%!important;gap:5%!important;overflow:hidden;
+ box-shadow:inset 0 0 0 4px var(--lring)!important;backface-visibility:hidden}
+.bp-lb b{font-size:1em}
+.bp-lb.cyl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,.04) 24%,rgba(255,255,255,.06) 50%,rgba(0,0,0,.04) 76%,rgba(0,0,0,.32))}
+.bp-sh{position:absolute;inset:0;background-size:400% 100%;background-repeat:no-repeat;mix-blend-mode:multiply;pointer-events:none}
