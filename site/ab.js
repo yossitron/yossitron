@@ -166,7 +166,7 @@ function road(tp){
  '<path class="rd-dash" d="M300 258V156"/><path class="rd-dash sm" data-k="0" d="M318 151c50-28 100-52 166-71"/><path class="rd-dash sm" data-k="1" d="M282 151c-50-28-100-52-166-71"/>'+
  '<path d="M150 260L266 150M450 260L334 150" stroke="#FFF3CF" stroke-width="2.5" opacity=".35"/>'+
  dest(0,tp,484)+dest(1,tp,116)+'</svg>'+
- '<div class="rd-car">'+car()+'<i class="pf"></i><i class="pf p2"></i></div>'+
+ '<div class="rd-car"><img class="car" src="img/citi-car.webp" alt="" width="467" height="720"><i class="pf"></i><i class="pf p2"></i></div>'+
  '<span class="rd-chip">'+ASK[tp]+'</span></div>'}
 
 function drive(k,ok,done){
@@ -181,7 +181,7 @@ function drive(k,ok,done){
   {left:x,top:'44%',transform:'translate(-50%,-100%) scale(.32) rotate('+(k===0?6:-6)+'deg)'}],{duration:1150,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
  a.onfinish=fin}
 
-function dots(){return '<ol class="ab-dots" aria-hidden="true">'+deck.map(function(d,j){return '<li class="'+(j<i?(d.ok?'ok':'no'):j===i?'cur':'')+'" data-t="'+d.r.t+'">'+(j===i?'<span class="mini">'+car(1)+'</span>':'')+'</li>'}).join('')+'<li class="flag">🏁</li></ol>'}
+function dots(){return '<ol class="ab-dots" aria-hidden="true">'+deck.map(function(d,j){return '<li class="'+(j<i?(d.ok?'ok':'no'):j===i?'cur':'')+'" data-t="'+d.r.t+'">'+(j===i?'<span class="mini"><img src="img/citi-car-mini.webp" alt="" width="52" height="80"></span>':'')+'</li>'}).join('')+'<li class="flag">🏁</li></ol>'}
 
 function round(first){
  var d=deck[i],r=d.r,L=['1','2'],h=HOST[r.t];busy=false;

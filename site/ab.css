@@ -244,3 +244,11 @@
  .rd-chip{top:8px;padding:4px 10px}
 }
 @media (prefers-reduced-motion:reduce){.rd-dash,.rd-car .car,.pf,.rd-dest.win .rd-star{animation:none}}
+
+/* המכונית האמיתית של ציטי */
+.rd-car{width:15%;max-width:130px}
+.rd-car::after{content:"";position:absolute;left:8%;right:8%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+.rd-car .car{filter:drop-shadow(0 0 14px rgba(255,200,70,.25))}
+.ab-dots .mini{width:18px;bottom:4px}
+.ab-dots .mini img{width:100%;height:auto;display:block}
+@media (max-width:760px){.rd-car{width:19%}}
