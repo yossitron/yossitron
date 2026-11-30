@@ -236,7 +236,7 @@ function pick(k){
  drive(k,ok,function(){if(ok)confetti(root.querySelector('.rd'));else bs[k].classList.add('shake');reveal()});
  function reveal(){
  var w=document.getElementById('ab-why');
- w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img src="img/citi.webp" alt="ציטי"><div><p class="ab-verdict">'+(ok?'נכון!':'כמעט.')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
+ w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img class="ab-cr" src="img/'+(ok?'citi-yay':'citi-oops')+'.webp" alt="'+(ok?'ציטי קופץ משמחה':'ציטי טופח על המצח')+'" width="'+(ok?269:182)+'" height="420"><div><p class="ab-verdict">'+(ok?'נכון!':'כמעט.')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
  '<button class="btn p" type="button" id="ab-next">'+(last?'לתוצאה ←':'לסבב הבא ←')+'</button></div></div>';
  document.getElementById('ab-sc').textContent=score;
  var sk=root.querySelector('.ab-streak');sk.textContent='🔥 '+streak;sk.classList.toggle('on',streak>1);

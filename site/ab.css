@@ -274,3 +274,11 @@
 .rd[data-hl="0"] .rd-dest[data-k="0"] .rd-im.lit,.rd[data-hl="1"] .rd-dest[data-k="1"] .rd-im.lit{opacity:.55}
 
 .rd-car{transform-origin:50% 100%}
+
+/* ציטי מגיב */
+.ab-why{grid-template-columns:130px 1fr;align-items:center}
+.ab-why img.ab-cr{width:130px;height:auto;max-height:200px;object-fit:contain;border:0;border-radius:0;background:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:abcr .55s cubic-bezier(.2,1.5,.4,1) both}
+.ab-why.good img.ab-cr{filter:drop-shadow(0 0 16px rgba(255,200,70,.55)) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+@keyframes abcr{from{opacity:0;transform:translateY(20px) scale(.7) rotate(-8deg)}to{opacity:1;transform:none}}
+@media (max-width:760px){.ab-why{grid-template-columns:84px 1fr}.ab-why img.ab-cr{width:84px;max-height:140px}}
+@media (prefers-reduced-motion:reduce){.ab-why img.ab-cr{animation:none}}
