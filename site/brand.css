@@ -307,3 +307,15 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 .b3d button:focus-visible{outline:3px solid #FFC846;outline-offset:2px}
 @media (max-width:760px){.b3d-card{width:100vw;height:100svh;border-radius:0}.b3d-ctl button:not(.btn){padding:6px 12px;font-size:14px}.b3d-ctl .b3d-add{flex-basis:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.b3d-card,.b3d-bg{transition:none}.bp-wait{animation:none}}
+
+/* ===== צילומי המוצרים עם המיתוג של יוסי ===== */
+.bp-ys{display:block;width:min(84%,calc(78% * var(--ar,1)));max-height:86%;margin:auto;background-size:400% 100%;background-repeat:no-repeat;background-position:0 0;filter:drop-shadow(0 14px 14px rgba(23,18,63,.28));transition:transform .3s}
+.bp-pic.real:has(.bp-ys){place-items:center;background:radial-gradient(70% 22% at 50% 90%,rgba(23,18,63,.16),transparent 70%),radial-gradient(90% 85% at 50% 35%,#FFFDF6,#EFE6CC)}
+.bp:hover .bp-ys{transform:translateY(-4px) scale(1.04)}
+.bp-pic.real .bp-ys{height:80%;width:auto;max-width:86%}
+.b3d-photo{position:absolute;inset:0;display:grid;place-items:center;touch-action:none;cursor:grab;background:radial-gradient(60% 14% at 50% 88%,rgba(23,18,63,.18),transparent 70%)}
+.b3d-photo[hidden]{display:none}
+.b3d-ph{position:relative;height:78%;max-width:88%;filter:drop-shadow(0 22px 22px rgba(23,18,63,.3))}
+.b3d-pf{position:absolute;inset:0;background-size:400% 100%;background-repeat:no-repeat;opacity:0;transition:opacity .28s}
+.b3d-pf.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.b3d-pf{transition:none}}
