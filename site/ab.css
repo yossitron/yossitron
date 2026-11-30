@@ -542,3 +542,8 @@
 .vn[data-k="0"] .vn-box{transform:rotateY(24deg);transform-origin:0 100%}
 .vn[data-k="1"] .vn-box{transform:rotateY(-24deg);transform-origin:100% 100%}
 .vn:hover .vn-box,.vn.reading .vn-box{transform:rotateY(0)}
+
+/* שני הצדדים פונים אל השביל שבמרכז */
+.vn[data-k="0"] .vn-box{transform:rotateY(-26deg);transform-origin:100% 100%}
+.vn[data-k="1"] .vn-box{transform:rotateY(26deg);transform-origin:0 100%}
+.vn:hover .vn-box,.vn.reading .vn-box{transform:rotateY(0)}
