@@ -106,6 +106,58 @@ function trio(lit){
  return '<div class="ab-trio">'+['sign','chat','ad'].map(function(t){var h=HOST[t],on=lit&&lit[t];
   return '<figure class="ab-ch'+(on?' on':'')+'"><img src="img/'+h.img+'-'+(on?'glow':'sad')+'.webp" alt="'+h.n+(on?' זוהר':' עצוב')+'" width="720" height="1024"><figcaption>'+h.n+'</figcaption></figure>'}).join('')+'</div>'}
 
+/* ===== צלילים: מוזיקת רקע, ניצחון, כישלון. נוצרים בדפדפן עם Web Audio ===== */
+var Snd=(function(){
+ var AC=window.AudioContext||window.webkitAudioContext,ac=null,master=null,musicBus=null,timer=null,step=0,nextT=0,on=true;
+ try{on=localStorage.getItem('ab-sound')!=='off'}catch(e){}
+ var BPM=92,S16=60/BPM/4;
+ function hz(n){return 440*Math.pow(2,(n-69)/12)}
+ function init(){if(!AC)return false;if(!ac){ac=new AC();master=ac.createGain();master.gain.value=on?.9:0;master.connect(ac.destination);
+  var comp=ac.createDynamicsCompressor();comp.connect(master);master._in=comp;
+  musicBus=ac.createGain();musicBus.gain.value=.32;musicBus.connect(comp)}
+  if(ac.state==='suspended')ac.resume();return true}
+ function out(){return master._in}
+ function note(n,t,d,o){o=o||{};var g=ac.createGain(),os=ac.createOscillator();os.type=o.type||'triangle';os.frequency.setValueAtTime(hz(n),t);
+  if(o.slide)os.frequency.exponentialRampToValueAtTime(hz(n+o.slide),t+d);
+  var v=o.vol||.3,a=o.att||.01;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+  var dst=o.bus||out();
+  if(o.lp){var f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(o.lp,t);if(o.lpTo)f.frequency.exponentialRampToValueAtTime(o.lpTo,t+d);os.connect(f);f.connect(g)}else os.connect(g);
+  g.connect(dst);os.start(t);os.stop(t+d+.05)}
+ function noise(t,d,v,hp){var b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),c=b.getChannelData(0);for(var k=0;k<c.length;k++)c[k]=Math.random()*2-1;
+  var s=ac.createBufferSource();s.buffer=b;var f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=hp||6000;var g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  s.connect(f);f.connect(g);g.connect(musicBus);s.start(t)}
+ /* מוזיקה: Am - F - C - G, לילה בירושלים, עם קצב רך */
+ var CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],BASS=[45,41,48,43];
+ var MEL=[76,null,72,null,74,76,null,79, 77,null,76,74,72,null,74,null, 72,null,76,null,79,null,76,74, 74,null,71,null,74,72,71,null];
+ function sched(){
+  if(!ac)return;
+  if(root.closest('.pg').hidden||document.hidden){return}
+  while(nextT<ac.currentTime+.15){
+   var bar=Math.floor(step/16)%4,s=step%16,t=nextT;
+   if(s===0||s===8)note(BASS[bar],t,S16*7,{type:'sine',vol:.5,bus:musicBus});
+   if(s%4===2){CH[bar].forEach(function(n){note(n+12,t,S16*2.5,{type:'triangle',vol:.07,lp:2400,bus:musicBus})})}
+   var mi=(Math.floor(step/2))%MEL.length;if(step%2===0&&MEL[mi]&&Math.floor(step/64)%2===1)note(MEL[mi],t,S16*3,{type:'sine',vol:.12,bus:musicBus});
+   if(s%2===0)noise(t,.04,s%4===0?.05:.025);
+   if(s===4||s===12)noise(t,.12,.06,1800);
+   step++;nextT+=S16}}
+ function music(play){if(!init())return;if(play){if(timer)return;nextT=ac.currentTime+.05;musicBus.gain.cancelScheduledValues(ac.currentTime);musicBus.gain.setTargetAtTime(.32,ac.currentTime,.3);timer=setInterval(sched,40)}
+  else{if(!timer)return;clearInterval(timer);timer=null;musicBus.gain.setTargetAtTime(0,ac.currentTime,.25)}}
+ function duck(){if(!ac)return;var t=ac.currentTime;musicBus.gain.cancelScheduledValues(t);musicBus.gain.setValueAtTime(musicBus.gain.value,t);musicBus.gain.linearRampToValueAtTime(.08,t+.05);musicBus.gain.setTargetAtTime(.32,t+1.2,.4)}
+ function seq(ns,gap,o){if(!init())return;duck();var t=ac.currentTime+.02;ns.forEach(function(n,k){if(n!=null)note(n,t+k*gap,o.d||gap*1.6,o)})}
+ return{
+  start:function(){music(true)},stop:function(){music(false)},
+  win:function(){seq([72,76,79,84],.09,{type:'triangle',vol:.28});if(ac){var t=ac.currentTime+.4;[88,91].forEach(function(n,k){note(n,t+k*.06,.6,{type:'sine',vol:.1})})}},
+  lose:function(){seq([67,63],.22,{type:'sawtooth',vol:.14,lp:1400,lpTo:400,d:.5,slide:-1})},
+  tick:function(){if(!init())return;note(93,ac.currentTime,.05,{type:'square',vol:.05})},
+  buzz:function(){seq([43,43],.18,{type:'square',vol:.12,lp:900,d:.3})},
+  victory:function(){music(false);seq([60,64,67,72,null,67,72,76,79],.12,{type:'triangle',vol:.26,d:.4});if(ac){var t=ac.currentTime+1.1;[60,64,67,72].forEach(function(n){note(n,t,1.6,{type:'sine',vol:.08})})}},
+  over:function(){music(false);seq([67,66,65,64,null,52],.28,{type:'sawtooth',vol:.12,lp:1200,lpTo:300,d:.6})},
+  isOn:function(){return on},
+  toggle:function(){on=!on;try{localStorage.setItem('ab-sound',on?'on':'off')}catch(e){}if(init())master.gain.setTargetAtTime(on?.9:0,ac.currentTime,.05);return on}
+ }})();
+function sndBtn(){return '<button type="button" class="ab-snd" aria-pressed="'+Snd.isOn()+'" aria-label="'+(Snd.isOn()?'השתקת צלילים':'הפעלת צלילים')+'">'+(Snd.isOn()?'🔊':'🔇')+'</button>'}
+root.addEventListener('click',function(e){var b=e.target.closest('.ab-snd');if(!b)return;var o=Snd.toggle();b.textContent=o?'🔊':'🔇';b.setAttribute('aria-pressed',o);b.setAttribute('aria-label',o?'השתקת צלילים':'הפעלת צלילים')});
+
 function intro(){
  root.innerHTML='<div class="ab-intro">'+road('intro')+
  '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="'+CAR+'" alt="" width="220" height="335"></div>'+'<div class="ab-intro-t">'+
@@ -114,7 +166,7 @@ function intro(){
  '<ul class="ab-how"><li><b>❤❤❤</b> שלוש טעויות, והדרך נגמרת</li><li><b>רצף</b> = בונוס נקודות</li><li><b>1</b> / <b>2</b> במקלדת</li></ul>'+
  '<div class="ab-modes"><button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button><button class="btn big ab-pro" type="button" id="ab-pro">⏱ מתקדמים<br><small>'+TSEC+' שניות לצומת</small></button></div></div></div>';
  document.getElementById('ab-go').onclick=function(){start('easy')};document.getElementById('ab-pro').onclick=function(){start('pro')}}
-function start(m){if(typeof m==='string')MODE=m;lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
+function start(m){if(typeof m==='string')MODE=m;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
 
 function signHTML(o){
  var txt=o.big?'<span class="big">'+esc(o.big)+'</span>'+(o.sm?'<span class="sm">'+fmt(o.sm)+'</span>':''):'<span class="busy"><b>'+esc(o.busy)+'</b>'+fmt(o.sm)+'</span>';
@@ -225,7 +277,7 @@ function closeD(){var vd=document.getElementById('ab-vd');if(!vd||vd.hidden)retu
 
 function round(first){
  var d=deck[i],r=d.r,h=HOST[r.t];busy=false;CAST=shuffle(['push','calm']);
- root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+hearts()+dots()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
+ root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+hearts()+dots()+sndBtn()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
  '<div class="ab-host"><img src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="ab-say"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'</small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+
  scene(r,d)+
  '<p class="st2-help">לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס. רוצים לקרוא קודם? "לקרוא".</p>'+
@@ -247,7 +299,7 @@ function stopT(){if(tmr){clearInterval(tmr);tmr=null}}
 function startT(delay){stopT();setTimeout(function(){if(busy||!root.querySelector('.st2-timer'))return;tEnd=Date.now()+TSEC*1000;tmr=setInterval(tick,100);tick()},delay)}
 function tick(){var el=root.querySelector('.st2-timer');if(!el||busy){stopT();return}
  if(root.closest('.pg').hidden){stopT();return}
- var left=Math.max(0,tEnd-Date.now()),s=Math.ceil(left/1000);el.querySelector('b').textContent=s;el.querySelector('i').style.width=(left/(TSEC*10))+'%';el.classList.toggle('hot',s<=5);
+ var left=Math.max(0,tEnd-Date.now()),s=Math.ceil(left/1000);el.querySelector('b').textContent=s;el.querySelector('i').style.width=(left/(TSEC*10))+'%';el.classList.toggle('hot',s<=5);if(s<=5&&s!==tick.last&&left>0)Snd.tick();tick.last=s;
  if(left<=0){stopT();closeD();pick(-1)}}
 
 function drive2(k,ok,done){
@@ -296,6 +348,7 @@ function pick(k){
  var host=root.querySelector('.ab-host img');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
  var last=i===deck.length-1||lives<=0;
  if(!rm&&!MOB.matches){var rb=st.getBoundingClientRect();if(rb.top<70||rb.bottom>innerHeight)st.scrollIntoView({block:'center',behavior:'smooth'})}
+ if(late)Snd.buzz();else if(ok)Snd.win();else Snd.lose();
  if(late){st.classList.add('late');st.querySelectorAll('.vn')[d.good].classList.add('win');setTimeout(reveal,rm?0:900)}
  else drive2(k,ok,function(){if(ok)confetti(st);reveal()});
  function reveal(){
@@ -329,6 +382,7 @@ function end(){
  '<h3 class="ab-lh">מה לקחת מהמשחק</h3><ul class="ab-learn">'+uniq.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
  '<div class="ab-btns"><button class="btn p" type="button" id="ab-again">עוד סיבוב</button><a class="btn wa" href="'+WA+encodeURIComponent(msg)+'" rel="noopener">שלחו ליוסי את התוצאה</a><a class="btn" href="#pg-quiz">לאבחון העסק</a></div></div>';
  document.getElementById('ab-again').onclick=function(){start(MODE)};
+ if(out)Snd.over();else Snd.victory();
  if(!out&&litN===3)confetti(root.querySelector('.ab-end'));
  root.querySelector('h2').focus({preventScroll:true});
  root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
