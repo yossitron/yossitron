@@ -265,3 +265,12 @@
 .rd-car{top:100%;width:17%;max-width:150px}
 @media (max-width:760px){.rd-car{width:20%}}
 .rd .rd-dest .rd-badge circle{filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+
+/* יעדים מצולמים: כבוי עד שמדליקים */
+.rd-im{transition:opacity .5s}
+.rd-im.lit{opacity:0}
+.rd-dest.win .rd-im.lit{opacity:1}
+.rd-dest.win .rd-im.dim{opacity:0}
+.rd[data-hl="0"] .rd-dest[data-k="0"] .rd-im.lit,.rd[data-hl="1"] .rd-dest[data-k="1"] .rd-im.lit{opacity:.55}
+
+.rd-car{transform-origin:50% 100%}

@@ -139,7 +139,8 @@ function car(mini){
  '<rect x="43" y="55" width="34" height="13" rx="2.5" fill="#FFF3CF" stroke="#C79A3A"/><text x="60" y="65" text-anchor="middle" font-size="9" font-weight="900" fill="#17123F" font-family="Rubik,Heebo,sans-serif">ציטי</text></svg>'}
 
 function destIcon(tp){
- if(tp==='sign')return '<rect x="-30" y="-44" width="60" height="44" rx="3" fill="#3B2A1A"/><rect x="-24" y="-20" width="20" height="20" fill="#FFD98A" opacity=".75"/><rect x="2" y="-24" width="20" height="24" rx="8" fill="#5a4024"/>'+
+ if(tp==='sign')return '<image class="rd-im dim" href="img/shop-dim.webp" x="-36" y="-64" width="72" height="66.5"/><image class="rd-im lit" href="img/shop-lit.webp" x="-36" y="-64" width="72" height="66.5"/>';
+ if(tp==='sign-old')return '<rect x="-30" y="-44" width="60" height="44" rx="3" fill="#3B2A1A"/><rect x="-24" y="-20" width="20" height="20" fill="#FFD98A" opacity=".75"/><rect x="2" y="-24" width="20" height="24" rx="8" fill="#5a4024"/>'+
   '<path d="M-33 -34h66l-4 8h-58z" fill="#F0476B"/><path d="M-27 -34h8l-1 8h-8zM-11 -34h8v8h-8zM5 -34h8l1 8h-8zM21 -34h8l3 8h-8z" fill="#FFF3CF"/><rect x="-28" y="-58" width="56" height="18" rx="3" fill="#1B2150" stroke="#C79A3A" stroke-width="2.5"/><rect x="-18" y="-52" width="36" height="5" rx="2" fill="#FFD24A" class="rd-glowtxt"/>';
  if(tp==='chat')return '<rect x="-26" y="-56" width="52" height="56" rx="4" fill="#24306B"/><path d="M-14 0v-34a14 14 0 0 1 28 0V0z" fill="#8A5A2B" stroke="#C79A3A" stroke-width="2"/><circle cx="8" cy="-16" r="2.4" fill="#FFC846"/>'+
   '<circle cx="0" cy="-50" r="4" fill="#FFE9A6" class="rd-glowtxt"/><path d="M-30 0h60" stroke="#6b6e90" stroke-width="3"/>';
