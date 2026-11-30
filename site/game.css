@@ -60,3 +60,72 @@
 .gdom b{font-size:18px}.gdom span{font-size:13px;color:#D8CBA4}
 .gdom:hover{border-color:#FFC846}.gdom.on{background:rgba(255,200,70,.22);border-color:#FFC846}.gdom:focus-visible{outline:3px solid #FFE08A;outline-offset:2px}
 .gh2{margin:6px 0 0;color:#FFC846;font-size:18px}
+
+/* ===== שאלה אחת בכל פעם, וציטי כותב ===== */
+.gq-prog{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;max-width:760px;margin:0 auto 16px}
+.gq-prog i{display:block;height:100%;background:linear-gradient(90deg,#FFC846,#F0A532);border-radius:inherit;transition:width .5s}
+.gq-card{max-width:760px;margin:0 auto 14px;padding:22px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(39,48,107,.9),rgba(20,26,68,.92));border:1px solid rgba(255,236,160,.3);box-shadow:0 20px 40px -24px rgba(0,0,0,.9);text-align:start}
+.gq-lbl{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(255,200,70,.16);color:#FFC846;font-weight:800;font-size:13px;margin-bottom:8px}
+.gq-p{margin:0 0 6px;color:#FFF6DE;font-size:clamp(22px,3vw,30px);line-height:1.3;outline:none}
+.gq-p::after{display:none}
+.gq-ask{color:#B6B1DA;font-size:15px}
+.gq-opts{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gq-o{display:flex;align-items:center;gap:12px;text-align:start;padding:14px 16px;border-radius:18px;border:1.5px solid rgba(255,236,160,.22);background:rgba(255,255,255,.06);color:#FFF3CF;font:600 16px/1.45 "Heebo",sans-serif;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,opacity .4s,filter .4s}
+.gq-o:hover:not(:disabled){background:rgba(255,200,70,.12);border-color:#FFC846;transform:translateY(-2px)}
+.gq-o:focus-visible{outline:3px solid #FFE08A;outline-offset:2px}
+.gq-o:disabled{cursor:default}
+.gq-l{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#FFC846;color:#2A1A0E;font:900 16px/1 "Rubik",sans-serif}
+.gq-o.fade{opacity:.35;filter:grayscale(.6)}
+.gq-o.chosen{border-color:#FFC846;background:rgba(255,200,70,.14)}
+.gq-o.ok{border-color:#58D68D;background:rgba(88,214,141,.16)}.gq-o.ok .gq-l{background:#58D68D}
+.gq-o.no{border-color:#FF8A80;background:rgba(255,138,128,.12)}.gq-o.no .gq-l{background:#FF8A80}
+.gq-o.right{opacity:1;filter:none;border-color:#58D68D;box-shadow:0 0 0 2px rgba(88,214,141,.35)}.gq-o.right .gq-l{background:#58D68D}
+
+/* הדף שעליו ציטי כותב */
+.gq-stage{max-width:760px;margin:16px auto 0}
+.gpaper{position:relative;min-height:150px;padding:20px 26px 26px 120px;border-radius:18px;color:#2A2350;
+ background:repeating-linear-gradient(transparent 0 37px,rgba(70,110,200,.22) 37px 38px),linear-gradient(#FFFBEF,#F7EED6);background-position:0 18px,0 0;
+ box-shadow:0 22px 40px -22px rgba(0,0,0,.85),inset 0 0 0 1px rgba(150,120,60,.25);animation:gpin .4s cubic-bezier(.2,.8,.3,1)}
+.gpaper::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:18px;width:2px;background:rgba(220,80,80,.35)}
+@keyframes gpin{from{opacity:0;transform:translateY(14px) rotate(-1deg)}}
+.gp-h{display:block;font:700 13px/1 "Heebo",sans-serif;color:#8a7a50;margin-bottom:8px}
+.gp-t{margin:0;font:700 clamp(22px,3vw,28px)/38px "Playpen Sans Hebrew","Heebo",sans-serif;color:#1F2A6B;transition:color .6s,text-shadow .6s,filter .6s}
+.gp-c{display:inline-block;width:0;height:1em;vertical-align:baseline}
+.gp-pen{position:absolute;width:74px;height:auto;left:0;top:0;pointer-events:none;z-index:2;transform-origin:55% 100%;transform:rotate(var(--wob,0deg));transition:transform .06s,opacity .4s,filter .6s;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.gpaper.end .gp-pen{opacity:0}
+.gp-react{position:absolute;inset-inline-end:14px;bottom:8px;width:92px;height:auto;opacity:0;transform:scale(.6) translateY(20px);transition:opacity .4s,transform .5s cubic-bezier(.2,1.6,.4,1),filter .6s;pointer-events:none}
+.gpaper.end .gp-react{opacity:1;transform:none}
+/* נכון: הכתב והעט מוארים ושמחים */
+.gpaper.lit{background:repeating-linear-gradient(transparent 0 37px,rgba(200,150,40,.25) 37px 38px),radial-gradient(120% 120% at 70% 50%,#FFF6D2,#FFE7A0);background-position:0 18px,0 0;box-shadow:0 0 0 2px #FFC846,0 0 40px rgba(255,200,70,.55),0 22px 40px -22px rgba(0,0,0,.85);transition:box-shadow .6s}
+.gpaper.lit .gp-t{color:#8A5A00;text-shadow:0 0 14px rgba(255,190,40,.9),0 0 2px rgba(255,220,120,1)}
+.gpaper.lit .gp-react{filter:drop-shadow(0 0 16px rgba(255,210,74,.95));animation:gphop .7s ease .2s}
+@keyframes gphop{30%{transform:translateY(-16px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+/* לא נכון: הכתב והעט חשוכים ועצובים */
+.gpaper.dim{background:repeating-linear-gradient(transparent 0 37px,rgba(90,90,110,.25) 37px 38px),linear-gradient(#CFCBC0,#B7B2A5);background-position:0 18px,0 0;filter:saturate(.5)}
+.gpaper.dim .gp-t{color:#5d5a66;filter:blur(.2px);text-decoration:line-through;text-decoration-color:rgba(120,40,40,.55);text-decoration-thickness:2px}
+.gpaper.dim .gp-react{filter:grayscale(.8) brightness(.55);animation:gpdroop .8s ease .2s both}
+@keyframes gpdroop{to{transform:translateY(6px) rotate(-8deg)}}
+.gp-sp{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:gpsp 1.1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes gpsp{to{transform:translate(var(--x),var(--y)) rotate(240deg);opacity:0}}
+.gq-why{margin-top:14px;text-align:start}
+.gq-v{font:900 20px/1.3 "Rubik",sans-serif;margin:0 0 6px}.gq-v.good{color:#9BEFB9}.gq-v.bad{color:#FFB3AB}
+.gq-r{margin:0 0 6px;color:#FFF3CF;font-size:16px}.gq-r b{color:#9BEFB9}
+.gq-x{margin:0 0 14px;color:#E8DDBD;font-size:16px;line-height:1.6}
+@media (max-width:760px){
+ .gq-card{padding:16px;border-radius:18px}
+ .gq-opts{grid-template-columns:1fr;gap:8px}
+ .gq-o{padding:11px 12px;font-size:15px;border-radius:14px}
+ .gq-l{width:28px;height:28px;font-size:14px}
+ .gpaper{padding:16px 14px 22px 84px;min-height:130px}
+ .gp-t{font-size:20px;line-height:34px}
+ .gpaper,.gpaper.lit,.gpaper.dim{background-size:auto;}
+ .gp-pen{width:56px}.gp-react{width:70px}
+ .gq-why .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.gpaper,.gpaper.lit .gp-react,.gpaper.dim .gp-react,.gp-sp{animation:none}}
+.gp-pen{width:92px}
+@media (max-width:760px){
+ .gp-t{line-height:38px}
+ .gp-pen{width:60px}
+ body:has(#pg-game:not([hidden])) .citi,body:has(#pg-game:not([hidden])) .fab{display:none}
+}

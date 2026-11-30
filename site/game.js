@@ -133,38 +133,72 @@ function menu(){
  var g=el('div','glvs');
  info.forEach(function(x,i){var b=el('button','glv-b l'+i,'<span class="glk">'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span>');b.type='button';b.addEventListener('click',function(){LEVEL=i;seenP={};lastC=-1;start()});g.appendChild(b)});
  d.appendChild(g);root.appendChild(d);var h=d.querySelector('h2');try{h.focus({preventScroll:true})}catch(e){}}
+/* ===== שאלה אחת בכל פעם, ציטי כותב את התשובה שנבחרה ===== */
+var qi=0,ORDER=[],busyQ=false;
 function start(){
  draw();
- st={tries:0,done:0,miss:0,hard:{}};first=null;lock=false;root.innerHTML='';
- var top=el('div','gtop','<p class="gstat" role="status" aria-live="polite">התאמות: <b id="gd">0</b> מתוך '+PAIRS.length+'</p><span class="glvl">'+LV[LEVEL].n+' · '+PAIRS.topic+'</span><button type="button" class="btn gre">ערבב מחדש</button><button type="button" class="btn gch">החלף רמה או תחום</button>');
+ st={ok:0,miss:0,hard:{}};qi=0;busyQ=false;ORDER=shuf(PAIRS.map(function(p,i){return i}));
+ question()}
+function opts(idx){
+ var right=PAIRS[idx][1],pool=[];
+ PAIRS.forEach(function(p,i){if(i!==idx)pool.push(p[1])});
+ var more=[];LV[LEVEL].cl.forEach(function(c){c.p.forEach(function(p){if(p[1]!==right&&pool.indexOf(p[1])<0)more.push(p[1])})});
+ var wrong=shuf(pool).slice(0,3);if(wrong.length<3)wrong=wrong.concat(shuf(more).slice(0,3-wrong.length));
+ return shuf([{t:right,ok:true}].concat(wrong.map(function(t){return {t:t,ok:false}})))}
+function question(){
+ var idx=ORDER[qi],P=PAIRS[idx],O=opts(idx),L='אבגד';busyQ=false;
+ root.innerHTML='';
+ var top=el('div','gtop','<p class="gstat" role="status" aria-live="polite">שאלה <b>'+(qi+1)+'</b> מתוך '+PAIRS.length+' · נכונות: <b id="gd">'+st.ok+'</b></p><span class="glvl">'+LV[LEVEL].n+' · '+PAIRS.topic+'</span><button type="button" class="btn gre">ערבב מחדש</button><button type="button" class="btn gch">החלף רמה</button>');
  top.querySelector('.gre').addEventListener('click',start);top.querySelector('.gch').addEventListener('click',menu);root.appendChild(top);
- root.appendChild(el('p','ghelp','בחר מצב מהצד הימני, ואז את הפעולה שהכי מתאימה לו.'));
- var board=el('div','gboard');
- var P=el('div','gcol'),S=el('div','gcol');
- P.appendChild(el('h3','gh','המצב'));S.appendChild(el('h3','gh','מה עושים'));
- shuf(PAIRS.map(function(p,i){return {i:i,t:p[0]}})).forEach(function(x){P.appendChild(card(x,'p'))});
- shuf(PAIRS.map(function(p,i){return {i:i,t:p[1]}})).forEach(function(x){S.appendChild(card(x,'s'))});
- board.appendChild(P);board.appendChild(S);root.appendChild(board);
- root.appendChild(el('div','gmsg',''));root.querySelector('.gmsg').setAttribute('aria-live','polite')}
-function card(x,k){
- var b=el('button','gc '+k,'<span class="gk" aria-hidden="true">'+(k==='p'?'?':'✓')+'</span><span>'+esc(x.t)+'</span>');b.type='button';b.dataset.i=x.i;b.dataset.k=k;
- b.addEventListener('click',function(){tap(b)});return b}
-function msg(t,c){var m=root.querySelector('.gmsg');m.className='gmsg '+(c||'');m.textContent=t}
-function tap(b){
- if(lock||b.classList.contains('ok'))return;
- if(!first){first=b;b.classList.add('sel');return}
- if(first===b){b.classList.remove('sel');first=null;return}
- if(first.dataset.k===b.dataset.k){first.classList.remove('sel');first=b;b.classList.add('sel');return}
- st.tries++;var a=first;first=null;
- if(a.dataset.i===b.dataset.i){
-  a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');a.disabled=b.disabled=true;st.done++;
-  root.querySelector('#gd').textContent=st.done;msg('הידעת? '+PAIRS[+a.dataset.i][2],'good');
-  if(st.done===PAIRS.length)setTimeout(win,rm?200:900)}
- else{
-  st.miss++;st.hard[(a.dataset.k==='p'?a:b).dataset.i]=1;lock=true;a.classList.add('bad');b.classList.add('bad');msg('כמעט. נסה שילוב אחר.','bad');
-  setTimeout(function(){a.classList.remove('bad','sel');b.classList.remove('bad');lock=false},rm?300:650)}}
+ var bar=el('div','gq-prog','<i style="width:'+(qi/PAIRS.length*100)+'%"></i>');bar.setAttribute('aria-hidden','true');root.appendChild(bar);
+ var card=el('div','gq-card','<span class="gq-lbl">הבעיה של בעל העסק</span><h2 class="gq-p serif" tabindex="-1">'+esc(P[0])+'</h2><span class="gq-ask">מה הכי נכון לעשות?</span>');
+ root.appendChild(card);
+ var list=el('div','gq-opts');list.setAttribute('role','group');list.setAttribute('aria-label','תשובות');
+ O.forEach(function(o,k){var b=el('button','gq-o','<span class="gq-l" aria-hidden="true">'+L[k]+'</span><span class="gq-t">'+esc(o.t)+'</span>');b.type='button';if(o.ok)b.dataset.ok='1';
+  b.addEventListener('click',function(){choose(b,o,idx)});list.appendChild(b)});
+ root.appendChild(list);
+ root.appendChild(el('div','gq-stage'));
+ var h=card.querySelector('h2');try{h.focus({preventScroll:true})}catch(e){}}
+function choose(b,o,idx){
+ if(busyQ)return;busyQ=true;
+ var list=root.querySelector('.gq-opts'),btns=list.querySelectorAll('.gq-o');
+ [].forEach.call(btns,function(x){x.disabled=true;if(x!==b)x.classList.add('fade')});b.classList.add('chosen');
+ if(o.ok)st.ok++;else{st.miss++;st.hard[idx]=1}
+ var stage=root.querySelector('.gq-stage');
+ stage.innerHTML='<div class="gpaper"><span class="gp-h">ציטי כותב:</span><p class="gp-t"><span class="gp-w"></span><span class="gp-c"></span></p><img class="gp-pen" src="img/citi-write.webp" alt="" width="261" height="413"><img class="gp-react" alt="" width="269" height="420"></div><div class="gq-why" aria-live="polite"></div>';
+ var paper=stage.querySelector('.gpaper'),w=stage.querySelector('.gp-w'),c=stage.querySelector('.gp-c'),pen=stage.querySelector('.gp-pen');
+ if(MOBQ.matches)setTimeout(function(){paper.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'})},50);
+ else paper.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'});
+ var txt=o.t,n=0,step=Math.max(18,Math.min(45,2200/txt.length));
+ function place(){var pr=paper.getBoundingClientRect(),cr=c.getBoundingClientRect(),pw=pen.offsetWidth,ph=pen.offsetHeight;
+  pen.style.left=(cr.left-pr.left-pw*.552)+'px';pen.style.top=(cr.bottom-pr.top-ph*.96)+'px'}
+ function done(){
+  paper.classList.add('end',o.ok?'lit':'dim');
+  var rc=paper.querySelector('.gp-react');rc.src='img/'+(o.ok?'citi-yay':'citi-oops')+'.webp';rc.alt=o.ok?'ציטי שמח':'ציטי עצוב';
+  b.classList.add(o.ok?'ok':'no');
+  if(!o.ok){var r=list.querySelector('[data-ok]');r.classList.remove('fade');r.classList.add('right')}
+  if(o.ok)spark(paper);
+  setTimeout(function(){why(o,idx)},rm?0:700)}
+ if(rm){w.textContent=txt;place();done();return}
+ paper.classList.add('writing');
+ setTimeout(function tick(){
+  if(!paper.isConnected)return;
+  n=Math.min(txt.length,n+1);w.textContent=txt.slice(0,n);place();
+  pen.style.setProperty('--wob',(n%2?-3:3)+'deg');
+  if(n<txt.length)setTimeout(tick,step);else{paper.classList.remove('writing');setTimeout(done,250)}},350)}
+function why(o,idx){
+ var P=PAIRS[idx],last=qi===PAIRS.length-1,w=root.querySelector('.gq-why');
+ w.innerHTML='<p class="gq-v '+(o.ok?'good':'bad')+'">'+(o.ok?shuf(['בול! ציטי זוהר.','תשובה של מקצוען.','בדיוק ככה.'])[0]:'לא הפעם. ציטי מחק והתבייש.')+'</p>'+
+  (o.ok?'':'<p class="gq-r"><b>הנכון:</b> '+esc(P[1])+'</p>')+'<p class="gq-x">'+esc(P[2])+'</p>'+
+  '<button type="button" class="btn p gq-next">'+(last?'לציון שלי ←':'לשאלה הבאה ←')+'</button>';
+ var nx=w.querySelector('.gq-next');nx.addEventListener('click',function(){if(last)win();else{qi++;question()}});
+ try{nx.focus({preventScroll:true})}catch(e){}
+ w.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'})}
+function spark(box){if(rm)return;var cs=['#FFD24A','#FFF3CF','#F0A532','#B7E4A8'];
+ for(var k=0;k<18;k++){var s=document.createElement('i');s.className='gp-sp';s.style.setProperty('--x',(Math.random()*2-1)*160+'px');s.style.setProperty('--y',-(30+Math.random()*120)+'px');s.style.background=cs[k%4];s.style.animationDelay=(Math.random()*.15)+'s';box.appendChild(s);(function(s){setTimeout(function(){s.remove()},1300)})(s)}}
+var MOBQ=matchMedia('(max-width:760px)');
 function win(){
- var score=Math.max(0,100-st.miss*LV[LEVEL].pen);
+ var score=Math.round(st.ok/PAIRS.length*100);
  var T=score>=90?['מצוין','אתה מבין היטב איך עסק צומח. כשמחברים את זה לביצוע, התוצאות מגיעות.']:score>=70?['טוב מאוד','יש לך אינסטינקט טוב לשיווק. כמה פתרונות כדאי לדייק.']:score>=50?['לא רע','חלק מההתאמות היו קשות, וזה טבעי: בשיווק פתרון שנראה נכון לא תמיד מתאים.']:['יש מה ללמוד','זה בדיוק מה שקורה בעסקים אמיתיים: הרבה פתרונות נראים טובים, ורק אחד מתאים.'];
  var hard=Object.keys(st.hard).slice(0,3);
  root.innerHTML='';
