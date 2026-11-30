@@ -183,24 +183,68 @@ function drive(k,ok,done){
 
 function dots(){return '<ol class="ab-dots" aria-hidden="true">'+deck.map(function(d,j){return '<li class="'+(j<i?(d.ok?'ok':'no'):j===i?'cur':'')+'" data-t="'+d.r.t+'">'+(j===i?'<span class="mini"><img src="img/citi-car-mini.webp" alt="" width="52" height="80"></span>':'')+'</li>'}).join('')+'<li class="flag">🏁</li></ol>'}
 
+/* ===== הסבב: שני מקומות בתוך הסצנה, ציטי בוחר לאן להיכנס ===== */
+var VIMG={sign:'shop',chat:'door',ad:'board'};
+var VSK={sign:'לאיזו חנות להיכנס?',chat:'באיזו דלת להיכנס?',ad:'איזה שלט יעצור אתכם?'};
+function venue(o,k,tp){
+ var prev='';
+ if(tp==='sign')prev='<span class="vn-sign'+(o.fancy?' fancy':'')+(o.big?'':' busy')+'">'+(o.big?'<b>'+esc(o.big)+'</b>'+(o.sm?'<small>'+fmt(o.sm)+'</small>':''):'<b>'+esc(o.busy)+'</b><small>'+fmt(o.sm)+'</small>')+'</span>';
+ if(tp==='chat'){var s=o.m.filter(function(x){return x[0]==='s'})[0][1];prev='<span class="vn-bub">״'+fmt(s.length>64?s.slice(0,62)+'…':s)+'״</span><img class="vn-guy" data-g="'+CAST[k]+'" src="img/sales-'+CAST[k]+'-happy.webp" alt="" width="240" height="400">'}
+ if(tp==='ad')prev='<span class="vn-ad"><b>'+o.h+'</b><i>'+fmt(o.cta)+'</i></span>';
+ return '<button type="button" class="vn vt-'+tp+'" data-k="'+k+'" aria-label="'+ONE[tp]+' '+(k+1)+'. לחצו לקריאה ולבחירה">'+
+ '<span class="vn-box"><img class="vn-im dim" src="img/'+VIMG[tp]+'-dim.webp" alt=""><img class="vn-im lit" src="img/'+VIMG[tp]+'-lit.webp" alt="">'+prev+
+ '<img class="vn-bar" src="img/barrier.webp" alt="" width="292" height="300"><span class="vn-star">★</span></span>'+
+ '<span class="vn-num">'+(k+1)+'</span><span class="vn-tap">לקרוא</span></button>'}
+
+function scene(r,d){
+ return '<div class="st2" data-t="'+r.t+'"><img class="st2-bg" src="img/road-bg.webp" alt="" width="1376" height="768"><span class="st2-street" aria-hidden="true"></span>'+
+ d.o.map(function(o,k){return venue(o,k,r.t)}).join('')+
+ '<div class="st2-car" aria-hidden="true"><img src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div>'+
+ '<span class="rd-chip">'+VSK[r.t]+'</span></div>'}
+
+function fullCard(o,k,tp){return tp==='sign'?signHTML(o):tp==='chat'?chatHTML(o,k):adHTML(o)}
+
+/* חלון קריאה: התוכן המלא של מקום אחד, עם מעבר לשני ובחירה */
+var vdK=-1,vdLast=null;
+function openD(k){
+ var d=deck[i],r=d.r,vd=document.getElementById('ab-vd');if(!vd)return;
+ if(vd.hidden)vdLast=document.activeElement;
+ vdK=k;vd.hidden=false;
+ vd.querySelector('.vd-t').textContent=ONE[r.t]+' '+(k+1);
+ var body=vd.querySelector('.vd-body');body.innerHTML='<div class="ab-opt vd-opt" data-k="'+k+'">'+fullCard(d.o[k],k,r.t)+'</div>';
+ if(d.done&&r.t==='chat')[].forEach.call(body.querySelectorAll('.ph3-av img'),function(im){im.src='img/sales-'+CAST[k]+'-'+(k===d.good?'happy':'sad')+'.webp'});
+ var lg=body.querySelector('.ph3-log');if(lg)playChat(lg);
+ var o=vd.querySelector('.vd-other'),g=vd.querySelector('.vd-go');
+ o.textContent='לקרוא את '+ONE[r.t]+' '+(2-k);g.textContent='בוחרים ב'+ONE[r.t]+' '+(k+1);g.hidden=!!d.done;
+ [].forEach.call(root.querySelectorAll('.vn'),function(v){v.classList.toggle('reading',+v.dataset.k===k);if(+v.dataset.k===k)v.classList.add('seen')});
+ requestAnimationFrame(function(){vd.classList.add('on');(d.done?o:g).focus({preventScroll:true})})}
+function closeD(){var vd=document.getElementById('ab-vd');if(!vd||vd.hidden)return;vd.classList.remove('on');vd.hidden=true;vdK=-1;[].forEach.call(root.querySelectorAll('.vn'),function(v){v.classList.remove('reading')});if(vdLast&&vdLast.focus)vdLast.focus({preventScroll:true})}
+
 function round(first){
- var d=deck[i],r=d.r,L=['1','2'],h=HOST[r.t];busy=false;CAST=shuffle(['push','calm']);
- var opts=d.o.map(function(o,k){
-  var inner=r.t==='sign'?signHTML(o):r.t==='chat'?chatHTML(o,k):adHTML(o);
-  return '<div class="ab-opt" data-k="'+k+'"><span class="ab-lbl" aria-hidden="true">'+L[k]+'</span><span class="ab-stamp" aria-hidden="true"></span>'+inner+'<button class="btn ab-pick" type="button">בוחרים '+NOUN[r.t]+' '+L[k]+'</button></div>'}).join('');
+ var d=deck[i],r=d.r,h=HOST[r.t];busy=false;CAST=shuffle(['push','calm']);
  root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+dots()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
  '<div class="ab-host"><img src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="ab-say"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'</small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+
- road(r.t)+
- '<div class="ab-seg" aria-hidden="true"><button type="button" tabindex="-1" data-go="0" class="on">'+ONE[r.t]+' 1</button><button type="button" tabindex="-1" data-go="1">'+ONE[r.t]+' 2</button><span>החליקו להשוואה</span></div>'+
- '<div class="ab-stage" id="ab-st">'+opts+'</div><div id="ab-why" aria-live="polite"></div>';
- var st=document.getElementById('ab-st');
- [].forEach.call(st.querySelectorAll('.ab-opt'),function(b){b.onclick=function(){if(!busy)pick(+b.dataset.k)};
-  var hl=function(on){var rd=root.querySelector('.rd');if(rd&&!busy){if(on)rd.dataset.hl=b.dataset.k;else delete rd.dataset.hl}};
-  b.addEventListener('pointerenter',function(){hl(1)});b.addEventListener('pointerleave',function(){hl(0)});b.addEventListener('focusin',function(){hl(1)});if(fine&&!rm)tilt(b)});
- if(r.t==='chat')[].forEach.call(st.querySelectorAll('.ph3-log'),function(lg){playChat(lg)});
- seg(st);
+ scene(r,d)+
+ '<p class="st2-help">לחצו על '+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' כדי לקרוא מקרוב, ובחרו לאן ציטי ייכנס.</p>'+
+ '<div class="vd" id="ab-vd" hidden role="dialog" aria-modal="true" aria-label="קריאה מקרוב"><div class="vd-bg" data-x></div><div class="vd-card"><div class="vd-top"><b class="vd-t"></b><button type="button" class="vd-x" data-x aria-label="סגור">✕</button></div><div class="vd-body"></div><div class="vd-act"><button type="button" class="btn vd-other"></button><button type="button" class="btn p vd-go"></button></div></div></div>'+
+ '<div id="ab-why" aria-live="polite"></div>';
+ [].forEach.call(root.querySelectorAll('.vn'),function(v){v.onclick=function(){openD(+v.dataset.k)}});
+ var vd=document.getElementById('ab-vd');
+ vd.addEventListener('click',function(e){if(e.target.closest('[data-x]'))closeD()});
+ vd.querySelector('.vd-other').onclick=function(){openD(1-vdK)};
+ vd.querySelector('.vd-go').onclick=function(){var k=vdK;closeD();if(!busy)pick(k)};
  if(!first)root.querySelector('.ab-q').focus({preventScroll:true});
  if(MOB.matches)scrollTo({top:0,behavior:rm?'auto':'smooth'});else root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
+
+function drive2(k,ok,done){
+ var st=root.querySelector('.st2'),c=st.querySelector('.st2-car'),v=st.querySelectorAll('.vn')[k];
+ st.classList.add('go');
+ var sb=st.getBoundingClientRect(),vb=v.querySelector('.vn-box').getBoundingClientRect();
+ var x=((vb.left+vb.width/2)-sb.left)/sb.width*100,y=(vb.bottom-sb.top)/sb.height*100+4;
+ function fin(){st.classList.remove('go');st.classList.add('arrived');v.classList.add(ok?'win':'block');c.classList.add(ok?'yay':'bonk');done()}
+ if(rm||!c.animate){c.style.left=x+'%';c.style.top=y+'%';c.style.transform='translate(-50%,-100%) scale(.5)';fin();return}
+ var a=c.animate([{left:'50%',top:'100%',transform:'translate(-50%,-100%) scale(1)'},{left:(50+(x-50)*.35)+'%',top:(100-(100-y)*.55)+'%',transform:'translate(-50%,-100%) scale(.78)',offset:.45},{left:x+'%',top:y+'%',transform:'translate(-50%,-100%) scale(.5)'}],{duration:1200,easing:'cubic-bezier(.4,.05,.4,1)',fill:'forwards'});
+ a.onfinish=fin}
 
 /* בטלפון: שני כרטיסים שמחליקים ביניהם, ומתג 1/2 */
 function seg(st){
@@ -225,21 +269,19 @@ function confetti(el){
  el.appendChild(box);setTimeout(function(){box.remove()},1400)}
 
 function pick(k){
- busy=true;
- var d=deck[i],ok=k===d.good,st=document.getElementById('ab-st'),bs=st.querySelectorAll('.ab-opt');
+ busy=true;closeD();
+ var d=deck[i],ok=k===d.good;d.done=1;
  d.ok=ok;stat[d.r.t][1]++;if(ok)stat[d.r.t][0]++;
- st.classList.add('done');
- [].forEach.call(bs,function(b,j){var pb=b.querySelector('.ab-pick');pb.disabled=true;b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg');var s=b.querySelector('.ab-stamp');
-  if(j===d.good){b.classList.add('win');s.textContent='מוכר!';s.classList.add('ok');pb.textContent='✓ זה עובד'}
-  else{pb.textContent=j===k?'הבחירה שלך':'';}
-  if(j===k&&!ok){b.classList.add('picked');s.textContent='פחות'}
-  [].forEach.call(b.querySelectorAll('.ph3-av img,.ph3-guy'),function(im){var g=im.dataset.g||im.parentNode.dataset.g;im.src='img/sales-'+g+'-'+(j===d.good?'happy':'sad')+'.webp';im.classList.add(j===d.good?'hop':'droop')})});
+ var st=root.querySelector('.st2');st.classList.add('done');
+ [].forEach.call(st.querySelectorAll('.vn'),function(v,j){v.classList.add(j===d.good?'good':'bad');if(j===k)v.classList.add('picked');
+  var g=v.querySelector('.vn-guy');if(g){g.src='img/sales-'+g.dataset.g+'-'+(j===d.good?'happy':'sad')+'.webp';g.classList.add(j===d.good?'hop':'droop')}
+  v.setAttribute('aria-label',ONE[d.r.t]+' '+(j+1)+(j===d.good?', זה מה שמוכר':', פחות מוכר')+'. לחצו כדי לקרוא שוב')});
  if(ok){hits++;streak++;best=Math.max(best,streak);var add=100+(streak>1?(streak-1)*20:0);score+=add;bump('+'+add)}else{streak=0}
  learned.push(d.r.l);
  var host=root.querySelector('.ab-host img');host.src='img/'+HOST[d.r.t].img+'-'+(ok?'glow':'sad')+'.webp';host.classList.add(ok?'hop':'droop');
  var last=i===deck.length-1;
- var rdv=root.querySelector('.rd');if(rdv&&!rm&&!MOB.matches){var rb=rdv.getBoundingClientRect();if(rb.top<70||rb.bottom>innerHeight)rdv.scrollIntoView({block:'center',behavior:'smooth'})}
- drive(k,ok,function(){if(ok)confetti(root.querySelector('.rd'));else bs[k].classList.add('shake');reveal()});
+ if(!rm&&!MOB.matches){var rb=st.getBoundingClientRect();if(rb.top<70||rb.bottom>innerHeight)st.scrollIntoView({block:'center',behavior:'smooth'})}
+ drive2(k,ok,function(){if(ok)confetti(st);reveal()});
  function reveal(){
  var w=document.getElementById('ab-why');
  w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img class="ab-cr" src="img/'+(ok?'citi-yay':'citi-oops')+'.webp" alt="'+(ok?'ציטי קופץ משמחה':'ציטי טופח על המצח')+'" width="'+(ok?269:182)+'" height="420"><div><p class="ab-verdict">'+pickOne(ok?YES:NO)+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
@@ -253,9 +295,11 @@ function pick(k){
 function bump(t){var p=root.querySelector('.ab-score-pill');if(!p||rm)return;var s=document.createElement('span');s.className='ab-bump';s.textContent=t;p.appendChild(s);setTimeout(function(){s.remove()},900)}
 
 document.addEventListener('keydown',function(e){
- if(root.closest('.pg').hidden||busy||!root.querySelector('#ab-st')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(root.closest('.pg').hidden||!root.querySelector('.st2')||e.ctrlKey||e.metaKey||e.altKey)return;
  var tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
- if(e.key==='1'||e.key==='2'){e.preventDefault();pick(+e.key-1)}});
+ if(e.key==='Escape'){closeD();return}
+ if(busy)return;
+ if(e.key==='1'||e.key==='2'){e.preventDefault();openD(+e.key-1)}});
 
 function end(){
  var n=deck.length,lit={},litN=0;['sign','chat','ad'].forEach(function(t){var s=stat[t];lit[t]=s[1]>0&&s[0]/s[1]>=.5;if(lit[t])litN++});
