@@ -85,7 +85,16 @@ var R=[
 
 /* הדמויות של האתר מארחות כל סוג סבב */
 var HOST={sign:{n:'ר׳ משה',img:'shlomi',say:'השלט שלי צריך עזרה. איזה מהשניים?'},chat:{n:'מיקי',img:'miki',say:'הקשיבו לשתי השיחות. מי מוכר?'},ad:{n:'מודי',img:'modi',say:'שתי מודעות בעמוד שלי. איזו תעבוד?'}};
-var MODE='easy',LIVES=3,lives=3,TSEC=15,tmr=null,tEnd=0;
+var MODE='classic',LIVES=3,lives=3,TSEC=15,tmr=null,tEnd=0;
+/* הגדרות משחק: רמה, אורך ונושא */
+var LEVELS={beg:{n:'מתחיל',ic:'🌱',lives:5,t:0,d:'5 טעויות, בלי שעון'},classic:{n:'קלאסי',ic:'🚗',lives:3,t:0,d:'3 טעויות, בלי שעון'},pro:{n:'מקצוען',ic:'⏱',lives:3,t:12,d:'3 טעויות, 12 שניות לצומת'}};
+var LENS={short:{n:'מקוצר',c:6},mid:{n:'ממוצע',c:10},long:{n:'מורחב',c:99}};
+var TOPICS={all:{n:'הכול',ic:'🎲'},sign:{n:'שלטים',ic:'🪧'},chat:{n:'שיחות מכירה',ic:'💬'},ad:{n:'מודעות',ic:'📰'}};
+var CFG={lv:'classic',len:'mid',tp:'all'};
+try{var sv=JSON.parse(localStorage.getItem('ab-cfg')||'{}');if(LEVELS[sv.lv])CFG.lv=sv.lv;if(LENS[sv.len])CFG.len=sv.len;if(TOPICS[sv.tp])CFG.tp=sv.tp}catch(e){}
+function saveCfg(){try{localStorage.setItem('ab-cfg',JSON.stringify(CFG))}catch(e){}}
+function poolSize(){return CFG.tp==='all'?R.length:R.filter(function(r){return r.t===CFG.tp}).length}
+function deckLen(){return Math.min(LENS[CFG.len].c,poolSize())}
 var N=99,deck=[],i=0,score=0,streak=0,best=0,learned=[],hits=0,stat={},busy=false;
 
 /* איש מכירות: תווית מחיר עם פנים, בהשראת הדמויות של האתר */
@@ -98,8 +107,9 @@ function guy(c,mood,acc){
 
 function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
 function buildDeck(){
- var by={sign:[],chat:[],ad:[]};shuffle(R.slice()).forEach(function(r){by[r.t].push(r)});
+ var by={sign:[],chat:[],ad:[]};shuffle(R.slice()).forEach(function(r){if(CFG.tp==='all'||r.t===CFG.tp)by[r.t].push(r)});
  var out=[],ord=shuffle(['sign','chat','ad']),k=0;while(by.sign.length+by.chat.length+by.ad.length){var t=ord[k++%3];if(by[t].length)out.push(by[t].shift())}
+ out=out.slice(0,deckLen());
  return out.map(function(r){var flip=Math.random()<.5;return{r:r,o:flip?[r.o[1],r.o[0]]:r.o,good:flip?1-r.good:r.good}})}
 
 function trio(lit){
@@ -163,10 +173,17 @@ function intro(){
  '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="'+CAR+'" alt="" width="220" height="335"></div>'+'<div class="ab-intro-t">'+
  '<p class="ab-kick">לילה אחד בירושלים</p><h2 class="serif" tabindex="-1">העיר איבדה את הקול</h2>'+
  '<p>ר׳ משה תלה שלט שאף אחד לא קורא. מיקי מדבר, ואף אחד לא קונה. מודי מדפיס מודעות שאף אחד לא רואה. ציטי מניע את המכונית ויוצא לדרך. בכל צומת תבחרו לאן לנסוע, ותגלו מה באמת מוכר.</p>'+trio(null)+
- '<ul class="ab-how"><li><b>❤❤❤</b> שלוש טעויות, והדרך נגמרת</li><li><b>רצף</b> = בונוס נקודות</li><li><b>1</b> / <b>2</b> במקלדת</li></ul>'+
- '<div class="ab-modes"><button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button><button class="btn big ab-pro" type="button" id="ab-pro">⏱ מתקדמים<br><small>'+TSEC+' שניות לצומת</small></button></div></div></div>';
- document.getElementById('ab-go').onclick=function(){start('easy')};document.getElementById('ab-pro').onclick=function(){start('pro')}}
-function start(m){if(typeof m==='string')MODE=m;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
+ '<div class="ab-cfg">'+grp('lv','רמה',LEVELS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'})+
+ grp('len','אורך',LENS,function(k,o){return o.n+'<small>'+(o.c>50?'כל הצמתים':o.c+' צמתים')+'</small>'})+
+ grp('tp','נושא',TOPICS,function(k,o){return o.ic+' '+o.n})+'</div>'+
+ '<p class="ab-sum" aria-live="polite"></p>'+
+ '<div class="ab-modes one"><button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button></div></div></div>';
+ function grp(key,label,set,lab){return '<fieldset class="ab-grp"><legend>'+label+'</legend><div class="ab-chips">'+Object.keys(set).map(function(k){return '<label class="ab-chip"><input type="radio" name="ab-'+key+'" value="'+k+'"'+(CFG[key]===k?' checked':'')+'><span>'+lab(k,set[k])+'</span></label>'}).join('')+'</div></fieldset>'}
+ function sum(){var L=LEVELS[CFG.lv],n=deckLen();root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+n+' צמתים'+(CFG.tp==='all'?'':' של '+TOPICS[CFG.tp].n)+' · '+'❤'.repeat(L.lives)+(L.t?' · ⏱ '+L.t+' ש׳':'')+(LENS[CFG.len].c>poolSize()&&CFG.len!=='long'?' <small>(בנושא הזה יש רק '+poolSize()+')</small>':'')}
+ root.querySelector('.ab-cfg').addEventListener('change',function(e){var t=e.target;if(t.name){CFG[t.name.slice(3)]=t.value;saveCfg();sum()}});
+ sum();
+ document.getElementById('ab-go').onclick=function(){start()}}
+function start(){var L=LEVELS[CFG.lv];MODE=L.t?'pro':CFG.lv;LIVES=L.lives;TSEC=L.t||15;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
 
 function signHTML(o){
  var txt=o.big?'<span class="big">'+esc(o.big)+'</span>'+(o.sm?'<span class="sm">'+fmt(o.sm)+'</span>':''):'<span class="busy"><b>'+esc(o.busy)+'</b>'+fmt(o.sm)+'</span>';
@@ -382,7 +399,7 @@ function pick(k){
  else drive2(k,ok,function(){if(ok)confetti(st);reveal()});
  function reveal(){
  var w=document.getElementById('ab-why');
- w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img class="ab-cr" src="img/'+(ok?'citi-yay':'citi-oops')+'.webp" alt="'+(ok?'ציטי קופץ משמחה':'ציטי טופח על המצח')+'" width="'+(ok?269:182)+'" height="420"><div><p class="ab-verdict">'+(late?'⏰ נגמר הזמן!':pickOne(ok?YES:NO))+(!ok&&lives>0?' <span class="ab-lv">נשארו '+lives+' ❤</span>':'')+(lives<=0?' <span class="ab-lv">שלוש טעויות, הדרך נגמרה</span>':'')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
+ w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img class="ab-cr" src="img/'+(ok?'citi-yay':'citi-oops')+'.webp" alt="'+(ok?'ציטי קופץ משמחה':'ציטי טופח על המצח')+'" width="'+(ok?269:182)+'" height="420"><div><p class="ab-verdict">'+(late?'⏰ נגמר הזמן!':pickOne(ok?YES:NO))+(!ok&&lives>0?' <span class="ab-lv">נשארו '+lives+' ❤</span>':'')+(lives<=0?' <span class="ab-lv">'+(LIVES===3?'שלוש':'חמש')+' טעויות, הדרך נגמרה</span>':'')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
  '<button class="btn p" type="button" id="ab-next">'+(lives<=0?'סוף הדרך ←':last?'לתוצאה ←':'לצומת הבא ←')+'</button></div></div>';
  document.getElementById('ab-sc').textContent=score;
  var sk=root.querySelector('.ab-streak');sk.textContent='🔥 '+streak;sk.classList.toggle('on',streak>1);
@@ -420,19 +437,20 @@ function report(){
 
 function end(){
  stopT();var n=i+1,all=deck.length,out=lives<=0,lit={},litN=0;['sign','chat','ad'].forEach(function(t){var s=stat[t];lit[t]=s[1]>0&&s[0]/s[1]>=.5;if(lit[t])litN++});
+ var nA=['sign','chat','ad'].filter(function(t){return stat[t][1]>0}).length||1,allLit=litN===nA;
  var rank=hits===n?'קופירייטר של ציטי':hits>=n-2?'עין חדה של מוכר':hits>=n/2?'בדרך הנכונה':'כל מומחה התחיל מפה';
- var head=out?'עברת '+hits+' צמתים':litN===3?'הדלקת את כולם!':litN===0?'הם עדיין מחכים לך':'הדלקת '+litN+' מתוך 3';
+ var head=out?'עברת '+hits+' צמתים':allLit?(nA===3?'הדלקת את כולם!':'מצוין! עברת '+hits+' מתוך '+n):litN===0?'הם עדיין מחכים לך':'הדלקת '+litN+' מתוך '+nA;
  var rp=report();
- var msg='שלום יוסי, שיחקתי ב"מי מוכר יותר?" באתר'+(MODE==='pro'?' במצב מתקדמים':'')+' ועברתי '+hits+' צמתים מתוך '+all+'.'+(rp.best?' הכי חזק אצלי: '+AREA[rp.best].n+'.':'')+(rp.worst?' צריך חיזוק ב: '+AREA[rp.worst].n+'.':'')+' אשמח שתעזור לי להדליק גם את העסק שלי.';
+ var msg='שלום יוסי, שיחקתי ב"מי מוכר יותר?" באתר ברמת '+LEVELS[CFG.lv].n+' ועברתי '+hits+' צמתים מתוך '+all+'.'+(rp.best?' הכי חזק אצלי: '+AREA[rp.best].n+'.':'')+(rp.worst?' צריך חיזוק ב: '+AREA[rp.worst].n+'.':'')+' אשמח שתעזור לי להדליק גם את העסק שלי.';
  var uniq=learned.filter(function(x,j){return learned.indexOf(x)===j});
- var tale=out?'שלוש פניות לא נכונות, וציטי עצר בצד הדרך. אבל כל טעות כאן חוסכת טעות אמיתית בעסק. עוד נסיעה?':litN===3&&n===all?'ציטי חונה מול מגדל דוד. שלושתם מאירים, והעיר שוב שומעת אותם.':litN===0?'הלילה עוד ארוך. ציטי מתדלק דיו ויוצא לסיבוב נוסף, ואתם?':'חלק מהעיר כבר מאיר. עוד סיבוב אחד, ושלושתם יחזרו לדבר.';
- root.innerHTML='<div class="ab-end">'+(!out&&litN===3?'<img class="ab-celebrate" src="img/end-party.webp" alt="ציטי חוגג בכיכר בירושלים עם ר׳ משה, מיקי ומודי" width="1376" height="768">':trio(lit))+'<h2 class="serif" tabindex="-1">'+head+'</h2><p class="ab-tale">'+tale+'</p>'+
- '<div class="ab-score"><b>'+hits+'</b><span>מתוך '+n+' צמתים'+(MODE==='pro'?' · ⏱ מתקדמים':'')+' · '+score+' נקודות · רצף שיא '+best+'</span></div><span class="ab-rank">'+rank+'</span>'+
+ var tale=out?(LIVES===3?'שלוש':'חמש')+' פניות לא נכונות, וציטי עצר בצד הדרך. אבל כל טעות כאן חוסכת טעות אמיתית בעסק. עוד נסיעה?':litN===3&&n===all?'ציטי חונה מול מגדל דוד. שלושתם מאירים, והעיר שוב שומעת אותם.':litN===0?'הלילה עוד ארוך. ציטי מתדלק דיו ויוצא לסיבוב נוסף, ואתם?':'חלק מהעיר כבר מאיר. עוד סיבוב אחד, ושלושתם יחזרו לדבר.';
+ root.innerHTML='<div class="ab-end">'+(!out&&allLit&&nA===3?'<img class="ab-celebrate" src="img/end-party.webp" alt="ציטי חוגג בכיכר בירושלים עם ר׳ משה, מיקי ומודי" width="1376" height="768">':trio(lit))+'<h2 class="serif" tabindex="-1">'+head+'</h2><p class="ab-tale">'+tale+'</p>'+
+ '<div class="ab-score"><b>'+hits+'</b><span>מתוך '+n+' צמתים'+' · '+LEVELS[CFG.lv].ic+' '+LEVELS[CFG.lv].n+' · '+score+' נקודות · רצף שיא '+best+'</span></div><span class="ab-rank">'+rank+'</span>'+
  rp.html+'<h3 class="ab-lh">מה לקחת מהמשחק</h3><ul class="ab-learn">'+uniq.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
- '<div class="ab-btns"><button class="btn p" type="button" id="ab-again">עוד סיבוב</button><a class="btn wa" href="'+WA+encodeURIComponent(msg)+'" rel="noopener">שלחו ליוסי את התוצאה</a><a class="btn" href="#pg-quiz">לאבחון העסק</a></div></div>';
- document.getElementById('ab-again').onclick=function(){start(MODE)};
+ '<div class="ab-btns"><button class="btn p" type="button" id="ab-again">עוד סיבוב</button><button class="btn" type="button" id="ab-set">⚙ לשנות רמה ואורך</button><a class="btn wa" href="'+WA+encodeURIComponent(msg)+'" rel="noopener">שלחו ליוסי את התוצאה</a><a class="btn" href="#pg-quiz">לאבחון העסק</a></div></div>';
+ document.getElementById('ab-again').onclick=function(){start()};document.getElementById('ab-set').onclick=function(){stopT();intro();root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})};
  if(out)Snd.over();else Snd.victory();
- if(!out&&litN===3)confetti(root.querySelector('.ab-end'));
+ if(!out&&allLit)confetti(root.querySelector('.ab-end'));
  root.querySelector('h2').focus({preventScroll:true});
  root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
 
