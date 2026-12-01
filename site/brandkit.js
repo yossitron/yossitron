@@ -30,8 +30,15 @@ var STYLES=[
  ['luxury','יוקרתי','"Suez One",serif',400,'ring',function(h){return {p:hex(h,22,12),a:'#D4AF37',bg:'#F7F3EA',lbg:hex(h,22,12),lfg:'#D4AF37'}}],
  ['natural','טבעי','"Varela Round","Heebo",sans-serif',400,'leaf',function(h){return {p:hex(h,30,33),a:hex(h+35,35,72),bg:hex(h+35,40,94),lbg:hex(h+35,38,80),lfg:hex(h,35,22)}}]
 ];
-var S={name:'',cat:0,sty:1,slog:0,jit:0,tint:true,kit:null};
-try{var sv=JSON.parse(localStorage.getItem('bkit')||'null');if(sv){S.name=sv.name||'';S.cat=sv.cat|0;S.sty=sv.sty|0;S.slog=sv.slog|0;S.jit=sv.jit|0;S.tint=sv.tint!==false}}catch(e){}
+var S={name:'',cat:0,sty:1,slog:0,jit:0,tint:true,kit:null,txt:'',pool:[],own:false,print:true};
+/* חיבור למחולל הסלוגנים של האתר (מעבדת מילים): תחום → תחום בבנק, סגנון → טון */
+var LABCAT={bakery:'food',coffee:'food',food:'food',beauty:'style',hair:'style',fashion:'style',tech:'tech',law:'law',health:'health',home:'home',flowers:'retail',kids:'edu'};
+var LABCAT_R={food:0,style:3,tech:6,law:7,health:8,home:9,retail:10,edu:11,realestate:9,auto:9,clean:9,fit:8,events:10};
+var TONE={classic:'warm',modern:'bold',playful:'fun',luxury:'lux',natural:'warm'};
+function pool(){var c=CATS[S.cat],st=STYLES[S.sty],nm=S.name.trim(),out=c[4].slice(),L=window.SloganLab;
+ if(L){try{L.pick(nm,LABCAT[c[0]]||'gen',TONE[st[0]],3).concat(L.pick(nm,LABCAT[c[0]]||'gen','all',2)).forEach(function(o){if(out.indexOf(o.s)<0)out.push(o.s)})}catch(e){}}
+ var sh=out.slice(3).sort(function(){return Math.random()-.5});return out.slice(0,2).concat(sh).slice(0,6)}
+try{var sv=JSON.parse(localStorage.getItem('bkit')||'null');if(sv){S.txt=sv.txt||'';S.own=!!sv.own;S.print=sv.print!==false;S.name=sv.name||'';S.cat=sv.cat|0;S.sty=sv.sty|0;S.slog=sv.slog|0;S.jit=sv.jit|0;S.tint=sv.tint!==false}}catch(e){}
 
 /* הסמל: צורה בצבע המותג עם האייקון של התחום */
 function emblem(c,st,pal,big){
@@ -56,11 +63,11 @@ function emblemInk(c,st,ink){
   default:sh='<circle cx="12" cy="12" r="10.8" fill="none" stroke="'+ink+'" stroke-width="'+sw+'"/>'}
  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+sh+ic+'</svg>'}
 function build(){
- var c=CATS[S.cat],st=STYLES[S.sty],h=c[2]+[0,14,-14,26,-26,40][S.jit%6],pal=st[5](h),name=S.name.trim()||'העסק שלך',slog=c[4][S.slog%3];
+ var c=CATS[S.cat],st=STYLES[S.sty],h=c[2]+[0,14,-14,26,-26,40][S.jit%6],pal=st[5](h),name=S.name.trim()||'העסק שלך';if(!S.pool.length)S.pool=pool();if(!S.txt||(!S.own&&S.pool.indexOf(S.txt)<0))S.txt=S.pool[0];var slog=S.txt;
  return {c:c,st:st,pal:pal,name:name,slog:slog,
-  brand:{inkL:INK[st[0]](pal),inkD:pal.p,markInk:function(ink){return emblemInk(c,st,ink)},name:name,font:st[2],weight:st[3],fg:pal.lfg,bg:pal.lbg,ring:pal.a,mark:emblem(c,st,pal),primary:S.tint?pal.p:null,yossi:false,
+  brand:{slogan:S.print?slog:'',inkL:INK[st[0]](pal),inkD:pal.p,markInk:function(ink){return emblemInk(c,st,ink)},name:name,font:st[2],weight:st[3],fg:pal.lfg,bg:pal.lbg,ring:pal.a,mark:emblem(c,st,pal),primary:S.tint?pal.p:null,yossi:false,
    desc:name+' · '+c[1]+' · סגנון '+st[1]+' · צבעים '+pal.p+', '+pal.a+' · גופן '+st[2].split(',')[0].replace(/"/g,'')+' · סלוגן: "'+slog+'"'}}}
-function save(){try{localStorage.setItem('bkit',JSON.stringify({name:S.name,cat:S.cat,sty:S.sty,slog:S.slog,jit:S.jit,tint:S.tint,on:!!S.kit}))}catch(e){}}
+function save(){try{localStorage.setItem('bkit',JSON.stringify({txt:S.txt,own:S.own,print:S.print,name:S.name,cat:S.cat,sty:S.sty,slog:S.slog,jit:S.jit,tint:S.tint,on:!!S.kit}))}catch(e){}}
 
 box.className='bk';
 box.innerHTML='<div class="bk-form"><h2 class="serif">מחולל מיתוג לעסק</h2><p class="bk-sub">כתבו שם, בחרו תחום וסגנון, וקבלו לוגו, צבעים, גופן וסלוגן. המוצרים למטה יתעדכנו מיד.</p>'+
@@ -86,7 +93,10 @@ function showKit(k){
   '<div class="bk-logo" style="--bg:'+p.bg+';--fg:'+p.p+'"><span class="bk-em">'+emblem(k.c,k.st,p,1)+'</span><div><b style="font-family:'+k.st[2].replace(/"/g,"'")+';font-weight:'+k.st[3]+'">'+esc(k.name)+'</b><small style="color:'+p.p+'">'+esc(k.slog)+'</small></div></div>'+
   '<div class="bk-pal">'+[[p.p,'צבע ראשי'],[p.a,'צבע משני'],[p.bg,'רקע']].map(function(x){return '<span><i style="background:'+x[0]+'"></i><b>'+x[1]+'</b><small>'+x[0]+'</small></span>'}).join('')+
   '<span class="bk-font"><i style="font-family:'+k.st[2].replace(/"/g,"'")+';font-weight:'+k.st[3]+'">אב</i><b>גופן</b><small>'+k.st[2].split(',')[0].replace(/"/g,'')+'</small></span></div>'+
-  '<span class="bk-l">סלוגן</span><div class="bk-slog">'+k.c[4].map(function(t,j){return '<button type="button" class="bk-sl'+(j===S.slog%3?' on':'')+'" data-j="'+j+'">'+esc(t)+'</button>'}).join('')+'</div>'+
+  '<div class="bk-sh"><span class="bk-l">סלוגן <small>ממחולל הסלוגנים של האתר</small></span><button type="button" class="bk-smore">🎲 עוד סלוגנים</button></div>'+
+  '<div class="bk-slog">'+S.pool.map(function(t,j){return '<button type="button" class="bk-sl'+(!S.own&&t===S.txt?' on':'')+'" data-j="'+j+'">'+esc(t)+'</button>'}).join('')+'</div>'+
+  '<label class="bk-own"><span>✍️ או כתבו סלוגן משלכם</span><input id="bk-own" class="bk-oin" type="text" maxlength="48" placeholder="הסלוגן שלכם" value="'+(S.own?esc(S.txt):'')+'"></label>'+
+  '<label class="bk-tint bk-pr"><input type="checkbox" id="bk-print"'+(S.print?' checked':'')+'> להדפיס את הסלוגן על המוצרים</label>'+
   '<div class="bk-act"><button type="button" class="btn bk-more">🎲 עוד וריאציה</button><a class="btn wa" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('שלום יוסי, יצרתי באתר הצעת מיתוג ואשמח שתעצב לי מיתוג אמיתי:\n'+k.brand.desc)+'">רוצים מיתוג אמיתי? דברו עם יוסי</a></div>'+
   '<p class="bk-note">זו הדמיה ראשונית שנוצרה אוטומטית. מיתוג מקצועי כולל לוגו מקורי, שפה גרפית מלאה וקבצים לדפוס.</p>'}
 function apply(scroll){
@@ -96,14 +106,19 @@ function apply(scroll){
 function yossi(){S.kit=null;save();showYossi();box.classList.remove('made');window.BrandCat.set(null)}
 
 box.addEventListener('click',function(e){
- var b=e.target.closest('.bk-c');if(b){S.cat=+b.dataset.k;S.slog=0;marks();if(S.kit)apply();return}
- b=e.target.closest('.bk-s');if(b){S.sty=+b.dataset.k;marks();if(S.kit)apply();return}
- b=e.target.closest('.bk-sl');if(b){S.slog=+b.dataset.j;apply();return}
+ var b=e.target.closest('.bk-c');if(b){S.cat=+b.dataset.k;S.pool=[];S.own=false;marks();if(S.kit)apply();return}
+ b=e.target.closest('.bk-s');if(b){S.sty=+b.dataset.k;S.pool=[];S.own=false;marks();if(S.kit)apply();return}
+ b=e.target.closest('.bk-sl');if(b){S.txt=S.pool[+b.dataset.j];S.own=false;apply();return}
+ if(e.target.closest('.bk-smore')){S.pool=pool();S.own=false;S.txt=S.pool[0];apply();return}
  if(e.target.closest('.bk-make')){apply(true);return}
- if(e.target.closest('.bk-more')){S.jit++;S.slog++;apply();return}
+ if(e.target.closest('.bk-more')){S.jit++;apply();return}
  if(e.target.closest('.bk-yossi')){yossi()}});
-var nt;nameIn.addEventListener('input',function(){S.name=nameIn.value;clearTimeout(nt);nt=setTimeout(function(){save();if(S.kit)apply()},250)});
+var nt;nameIn.addEventListener('input',function(){S.name=nameIn.value;clearTimeout(nt);nt=setTimeout(function(){if(!S.own){S.pool=pool();S.txt=S.pool[0]}save();if(S.kit)apply()},350)});
 tintIn.addEventListener('change',function(){S.tint=tintIn.checked;if(S.kit)apply()});
+var ot;box.addEventListener('input',function(e){if(e.target.id!=='bk-own')return;var v=e.target.value.trim();clearTimeout(ot);ot=setTimeout(function(){if(v){S.txt=v;S.own=true}else{S.own=false;S.txt=S.pool[0]}var f=document.activeElement===e.target,pos=e.target.selectionStart;apply();if(f){var n=box.querySelector('#bk-own');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},600)});
+box.addEventListener('change',function(e){if(e.target.id==='bk-print'){S.print=e.target.checked;apply()}});
+/* כניסה מבחוץ: סלוגן ממעבדת המילים → מיתוג על המוצרים */
+window.BrandKit={fromSlogan:function(name,labCat,text){if(name){S.name=name;nameIn.value=name}if(LABCAT_R[labCat]!=null)S.cat=LABCAT_R[labCat];S.pool=pool();if(S.pool.indexOf(text)<0)S.pool.unshift(text);S.pool=S.pool.slice(0,6);S.txt=text;S.own=false;S.print=true;marks();apply()}};
 marks();
 var was=false;try{was=(JSON.parse(localStorage.getItem('bkit')||'{}')||{}).on}catch(e){}
 if(was)apply();else showYossi();

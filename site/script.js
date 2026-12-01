@@ -111,6 +111,7 @@ function pickSlogans(name,ck,tn,n){
   out.push({raw:c.s,s:c.s.replace(/\{x\}/g,name),t:c.t});
  }
  return out}
+window.SloganLab={pick:function(n,c,t,k){return pickSlogans(n,c,t,k)},detect:detect,label:function(k){var c=catOf(k);return c?c.l:''}};
 function cp(t){try{navigator.clipboard.writeText(t).then(function(){toast('הועתק')},function(){toast('ההעתקה נכשלה')})}catch(e){toast('ההעתקה נכשלה')}}
 $('#cat').innerHTML='<option value="auto">זיהוי תחום אוטומטי</option>'+CATS.map(function(c){return '<option value="'+c.k+'">'+c.l+'</option>'}).join('')+'<option value="gen">כללי</option>';
 $$('.tone').forEach(function(b){b.onclick=function(){tone=b.dataset.t;$$('.tone').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
@@ -121,7 +122,10 @@ function renderSl(list){
   var w=document.createElement('div'),s=document.createElement('span'),m=document.createElement('span'),b=document.createElement('button');
   s.className='t';s.textContent=o.s;m.className='m';m.textContent=TN[o.t];
   b.className='mini';b.type='button';b.textContent='העתק';b.onclick=function(){cp(o.s)};
-  w.appendChild(s);w.appendChild(m);d.appendChild(w);d.appendChild(b);box.appendChild(d)})}
+  var pr=document.createElement('button');pr.className='mini sl-prod';pr.type='button';pr.textContent='👀 על המוצרים';pr.title='ראו את הסלוגן על מוצרי מיתוג';
+  pr.onclick=function(){var nm=$('#biz').value.trim(),sel=$('#cat').value,ck=sel==='auto'?detect(nm):sel;if(window.BrandKit)BrandKit.fromSlogan(nm,ck,o.s,o.t);var a=document.createElement('a');a.href='#brandcat';document.body.appendChild(a);a.click();a.remove()};
+  var bx=document.createElement('div');bx.className='sl-btns';bx.appendChild(b);bx.appendChild(pr);
+  w.appendChild(s);w.appendChild(m);d.appendChild(w);d.appendChild(bx);box.appendChild(d)})}
 function runLab(){
  var name=$('#biz').value.trim().replace(/\s+/g,' ').slice(0,40),sel=$('#cat').value,ck=sel==='auto'?detect(name):sel,det=$('#det');
  if(sel==='auto'&&!name)det.textContent='לא הוזן שם, אז אלה רעיונות כלליים. הקלידו שם עסק כדי לקבל ניסוחים מותאמים.';

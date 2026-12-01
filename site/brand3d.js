@@ -37,7 +37,8 @@ async function logoTex(B,ink,mode){
  const fit=(max,wmax)=>{let s=max;x.font=font(s);while(x.measureText(name).width>wmax&&s>20){s-=4;x.font=font(s)}return s};
  if(stack){
   const es=H*.52;if(img)x.drawImage(img,(W-es)/2,H*.04,es,es);
-  fit(H*.27,W*.94);x.fillText(name,W/2,H*.8)}
+  if(B.slogan){fit(H*.24,W*.94);x.fillText(name,W/2,H*.72);const sl=B.slogan,sf=s=>`500 ${s}px ${B.font||'Rubik,sans-serif'}`;let ss=H*.1;x.font=sf(ss);while(x.measureText(sl).width>W*.96&&ss>14){ss-=2;x.font=sf(ss)}x.globalAlpha=.9;x.fillText(sl,W/2,H*.9);x.globalAlpha=1}
+  else{fit(H*.27,W*.94);x.fillText(name,W/2,H*.8)}}
  else{
   const es=H*.8;fit(H*.62,W-es-H*.5);const tw=x.measureText(name).width,tot=es+H*.2+tw,s0=(W-tot)/2;
   if(img)x.drawImage(img,s0+tw+H*.2,(H-es)/2,es,es);x.textAlign='left';x.direction='ltr';x.fillText(name,s0,H/2)}

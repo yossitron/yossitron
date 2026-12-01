@@ -433,3 +433,18 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 .bc-dbody .bp-head b{font-size:26px}.bc-dbody .bp-tbl{font-size:14px}.bc-dbody .bp-tbl th{font-size:12px}.bc-dbody .bp-tbl td{padding:7px 10px}.bc-dbody .bp-tv{font-size:20px}.bc-dbody .bp-tl{font-size:13.5px}
 @media (max-width:560px){.bc-dlg{place-items:end center}.bc-dpanel{width:100vw;max-height:94svh;border-radius:24px 24px 0 0;transform:translateY(100%)}.bc-dlg.on .bc-dpanel{transform:none}}
 @media (prefers-reduced-motion:reduce){.bc-dpanel,.bc-dbg,.bpc-btn{transition:none}}
+
+/* ===== סלוגן במחולל המיתוג ===== */
+.bk-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.bk-sh .bk-l{margin:0}.bk-sh small{color:#9a8558;font-weight:600;font-size:12px}
+.bk-smore{border:1.5px solid #D8CCB0;background:#fff;color:#2A1A0E;border-radius:999px;padding:5px 12px;font:700 13px "Heebo",sans-serif;cursor:pointer;white-space:nowrap}
+.bk-slog{margin-top:6px}
+.bk-sl{max-width:100%;text-align:start;overflow-wrap:anywhere}
+.bk-own{display:grid;gap:4px;margin-top:10px;font-weight:700;font-size:13.5px;color:#6C5640}
+.bk-oin{min-height:42px;padding:8px 12px;border-radius:12px;border:1.5px solid #D8CCB0;background:#fff;color:#2A1A0E;font:600 15px "Heebo",sans-serif;width:100%}
+.bk-oin:focus{outline:none;border-color:#C79A3A}
+.bk-card .bk-pr{color:#6C5640;margin-top:8px}
+.bk-card .bk-logo small{overflow-wrap:anywhere}
+/* כפתור "על המוצרים" במעבדת המילים */
+.sl-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sl-prod{background:#FFD24A!important;color:#17123F!important;border-color:#FFD24A!important;font-weight:800}
