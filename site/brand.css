@@ -319,3 +319,14 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 .b3d-pf{position:absolute;inset:0;background-size:400% 100%;background-repeat:no-repeat;opacity:0;transition:opacity .28s}
 .b3d-pf.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.b3d-pf{transition:none}}
+
+/* ===== סיבוב רציף בצילומים: המוצר במרכז, מסתובב לכל זווית ===== */
+.b3d-photo{perspective:1100px;cursor:grab}
+.b3d-photo.grab{cursor:grabbing}
+.b3d-ph{height:min(74%,560px);aspect-ratio:var(--ar,1);margin:auto;transform-style:preserve-3d;will-change:transform}
+.b3d-pf{transition:none!important;transform-origin:50% 50%;backface-visibility:hidden;will-change:opacity,transform}
+.b3d-deg{position:absolute;top:12px;inset-inline-start:14px;padding:3px 10px;border-radius:999px;background:rgba(23,18,63,.75);color:#FFD24A;font:800 13px "Rubik",sans-serif;pointer-events:none}
+/* בכרטיס: המוצר במרכז */
+.bp-pic.real{display:grid!important;place-items:center!important}
+.bp-pic.real .bp-ys{grid-area:1/1;height:76%;width:auto;max-width:84%;margin:0;align-self:center;justify-self:center}
+.bp-pic.real>.bp-rank,.bp-pic.real>.bp-360{z-index:2}
