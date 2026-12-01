@@ -58,3 +58,14 @@
  .sn-mode{padding:7px 10px;margin:5px 0;gap:9px}.sn-me{font-size:24px}.sn-mt b{font-size:15px}.sn-mt small{font-size:11.5px}
  .sn-end p{font-size:14px;margin-bottom:6px}.sn-btns .btn{padding:7px 12px;font-size:13.5px}
 }
+.sn-setup{text-align:start}.sn-setup h3{text-align:center}
+.sn-lbl{display:block;margin:10px 0 5px;font-size:13px;font-weight:800;color:#C9BC96}
+.sn-sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sn-sp button{padding:8px 4px;border-radius:14px;border:1.5px solid rgba(255,236,160,.3);background:rgba(255,255,255,.06);color:#FFF6DE;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sn-sp button span{display:block;font-size:24px;line-height:1.2}
+.sn-sp button.on{border-color:#FFC846;background:rgba(255,200,70,.22);box-shadow:0 0 0 3px rgba(255,200,70,.15)}
+.sn-setup select{width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid rgba(255,236,160,.35);background:#16204A;color:#FFF6DE;font:inherit;font-size:15px}
+.sn-cnt{text-align:center;margin:10px 0 0!important;color:#C9BC96!important;font-size:13px!important}
+@media (pointer:coarse){.sn-lbl{margin:6px 0 3px}.sn-sp button{padding:5px 2px;font-size:13px}.sn-sp button span{font-size:20px}.sn-setup select{padding:6px 10px;font-size:14px}}
+@media (pointer:coarse){.sn-mname{display:none}}
+.sn-btns{flex-wrap:nowrap}.sn-btns .btn{width:auto!important;flex:1 1 0;justify-content:center}
