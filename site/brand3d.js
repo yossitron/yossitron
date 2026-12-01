@@ -3,7 +3,7 @@ import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
 
-const YD={"power":[536,652,12],"keys":[411,440,12],"cap":[281,273,12],"pen":[112,400,12],"tote":[424,425,12],"bag":[245,247,12],"mug":[400,361,12],"thermo":[300,637,8],"cards":[228,178,12],"tshirt":[270,269,12]};
+const YD={"power":[353,662,8],"keys":[401,709,8],"cap":[674,514,8],"pen":[131,1183,8],"tote":[244,314,8],"bag":[241,311,8],"mug":[321,299,8],"thermo":[300,637,8],"cards":[319,242,8],"tshirt":[544,594,8]};
 const NAVY='#1B2563',GOLD='#D2A43A',CREAM='#EFE5CF';
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 

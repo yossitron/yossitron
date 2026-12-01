@@ -86,14 +86,14 @@ def main():
         ps = blobs(a)
         print('pieces found:', len(ps))
         ps = pick(ps, sys.argv[4]) if len(sys.argv) > 4 else ps[:12]
-    assert len(ps) == 12, f'found {len(ps)} pieces'
+    assert len(ps) in (8, 12), f'found {len(ps)} pieces'
     pad = 6
     fw = max(p.width for p in ps) + pad * 2
     fh = max(p.height for p in ps) + pad * 2
-    sheet = Image.new('RGBA', (fw * 12, fh), (0, 0, 0, 0))
+    sheet = Image.new('RGBA', (fw * len(ps), fh), (0, 0, 0, 0))
     for k, p in enumerate(ps):             # ממורכז לרוחב, מיושר לתחתית
         sheet.alpha_composite(p, (k * fw + (fw - p.width) // 2, fh - pad - p.height))
     sheet.save(dst, 'WEBP', quality=88, method=6)
-    print(f'[{fw},{fh},12]')
+    print(f'[{fw},{fh},{len(ps)}]')
 
 main()
