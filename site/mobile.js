@@ -45,7 +45,7 @@ var more=document.getElementById('tb-more'),last=null;
 function open(){last=document.activeElement;sh.hidden=false;more.setAttribute('aria-expanded','true');document.documentElement.classList.add('ms-open');requestAnimationFrame(function(){sh.classList.add('on');var f=sh.querySelector('.ms-grid a');if(f)f.focus({preventScroll:true})})}
 function close(){sh.classList.remove('on');more.setAttribute('aria-expanded','false');document.documentElement.classList.remove('ms-open');setTimeout(function(){sh.hidden=true},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);if(last&&last.focus)last.focus({preventScroll:true})}
 more.onclick=function(){sh.hidden?open():close()};
-sh.addEventListener('click',function(e){var cb=e.target.closest('a[data-pg="citi"]');if(cb){e.preventDefault();e.stopPropagation();close();setTimeout(function(){var c=document.getElementById('citi');if(c)c.click()},280);return}if(e.target.closest('[data-x]'))close();else if(e.target.closest('a'))setTimeout(close,30)});
+sh.addEventListener('click',function(e){var cb=e.target.closest('a[data-pg="citi"]');if(cb){e.preventDefault();e.stopPropagation();close();setTimeout(function(){var c=document.getElementById('citi'),p=document.getElementById('chatpop'),f=document.getElementById('chatfs');if(c&&p&&p.hidden)c.click();if(p&&f&&!p.classList.contains('full'))f.click()},280);return}if(e.target.closest('[data-x]'))close();else if(e.target.closest('a'))setTimeout(close,30)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sh.hidden)close()});
 
 /* הדגשת הלשונית של הדף הפעיל */
