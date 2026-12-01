@@ -1,0 +1,33 @@
+/* ===== משחק: נחש הקשרים ===== */
+#pg-snake{background:radial-gradient(900px 500px at 85% 0%,rgba(88,214,141,.16),transparent 70%),linear-gradient(180deg,#0F1B3D,#16204A 60%,#2A1A0E)}
+#pg-snake .ph{background:transparent;color:#FFF6DE}#pg-snake .ph h1{color:#FFF6DE}#pg-snake .ph .sub{color:#E4D6AE}
+.sn{padding:0 0 var(--sec)}
+#sn{max-width:560px;margin:0 auto;color:#FFF3CF}
+.sn-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sn-st{margin:0;font-size:17px;font-weight:700}.sn-st b{color:#FFC846;font-size:21px}
+.sn-top .btn{border-color:rgba(255,236,160,.5);color:#FFF3CF;background:rgba(255,255,255,.06)}
+.sn-cat{margin:10px 0;min-height:28px;font-size:17px;color:#E4D6AE}.sn-cat b{color:#2A1A0E;background:#FFC846;border-radius:99px;padding:1px 10px;font-weight:800}
+.sn-wrap{position:relative;border-radius:18px;overflow:hidden;border:2px solid rgba(255,236,160,.3);background:#101a3a;line-height:0}
+#sn-cv{display:block;touch-action:none}
+.sn-ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(12,18,44,.82);line-height:1.6;padding:20px}
+.sn-ov[hidden]{display:none}
+.sn-ov h3{margin:0 0 8px;font-size:26px;color:#FFC846}.sn-ov p{margin:0 0 16px;color:#FFF3CF;font-size:16px}
+.sn-ov .btn{background:#FFC846;color:#2A1A0E;border-color:#FFC846;font-size:18px}
+.sn-msg{position:absolute;inset-inline:10px;bottom:10px;margin:0;padding:7px 12px;border-radius:12px;font-size:15px;font-weight:700;line-height:1.4;background:rgba(15,27,61,.9);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}.sn-msg.on{opacity:1;transform:none}
+.sn-msg.good{background:rgba(18,58,44,.94);border-inline-start:4px solid #58D68D}
+.sn-msg.bad{background:rgba(72,24,30,.94);border-inline-start:4px solid #ff8a80}
+.sn-chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:34px;margin-top:8px;font-size:24px}.sn-chain i{font-style:normal;font-size:14px;color:#C9BC96}
+.sn-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sn-leg span{padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);font-size:14px}
+.sn-pad{display:none;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center;margin-top:14px;direction:ltr}
+.sn-pad button{border:2px solid rgba(255,236,160,.35);border-radius:14px;background:rgba(255,255,255,.08);color:#FFECA0;font-size:22px;cursor:pointer}
+.sn-pad [data-d=u]{grid-column:2}.sn-pad [data-d=l]{grid-column:1;grid-row:2}.sn-pad [data-d=d]{grid-column:2;grid-row:2}.sn-pad [data-d=r]{grid-column:3;grid-row:2}
+@media (pointer:coarse){.sn-pad{display:grid}}
+.sn-help{color:#C9BC96;font-size:14px;margin-top:12px}
+.sn-wrap{width:max-content;max-width:100%;margin-inline:auto}
+@media (pointer:coarse){
+ body:has(#pg-snake:not([hidden])) .citi,body:has(#pg-snake:not([hidden])) .fab{display:none}
+ #pg-snake .ph{padding-bottom:8px}#pg-snake .ph .sub{display:none}
+ .sn-st{font-size:15px}.sn-st b{font-size:18px}.sn-top .btn{width:auto;flex:none;padding:6px 14px;min-height:0;font-size:14px}.sn-top{flex-wrap:nowrap}
+ .sn-cat{font-size:15px;margin:6px 0}.sn-msg{font-size:14px}
+ .sn-pad{grid-template-columns:repeat(3,70px);grid-template-rows:repeat(2,52px);margin-top:8px}
+}

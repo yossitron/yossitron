@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="quiz.css">
 <link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="snake.css">
 <link rel="stylesheet" href="ab.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="brand.css">
@@ -54,7 +55,7 @@
 <header class="top"><div class="wrap nav">
   <a class="logo serif" href="#pg-home">יוסי ציטרון</a>
   <nav class="links" id="links" aria-label="ניווט ראשי">
-    <a href="#pg-home">בית</a><a href="#pg-about">עליי</a><a href="#pg-business">על העסק</a><a href="#pg-quiz">אבחון העסק</a><a href="#pg-game">משחק</a><a href="#pg-ab">מי מוכר?</a><a href="#pg-work">עבודות</a><a href="#pg-store">חנות</a><a href="#pg-brand">מיתוג</a><a href="#pg-contact">צור קשר</a>
+    <a href="#pg-home">בית</a><a href="#pg-about">עליי</a><a href="#pg-business">על העסק</a><a href="#pg-quiz">אבחון העסק</a><a href="#pg-game">משחק</a><a href="#pg-ab">מי מוכר?</a><a href="#pg-snake">נחש</a><a href="#pg-work">עבודות</a><a href="#pg-store">חנות</a><a href="#pg-brand">מיתוג</a><a href="#pg-contact">צור קשר</a>
   </nav>
   <div class="acts">
     <button class="ib" id="cartb" aria-label="עגלת קניות"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg><span id="cn">0</span></button>
@@ -105,6 +106,7 @@
   <a class="card gate" href="#pg-work"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-news"/></svg></div><h3>עבודות</h3><p>סרטונים, לוחות מבט, עסקים שעובדים איתי וכתבות.</p><span class="go">לדף ←</span></a>
   <a class="card gate" href="#pg-quiz"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></div><h3>אפיון העסק</h3><p>שאלון מפורט: ציון נראות, סלוגנים ותוכנית פרסום.</p><span class="go">לדף ←</span></a>
   <a class="card gate" href="#pg-game"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></div><h3>משחק אפיון</h3><p>בוחרים פתרון לבעיה של בעל עסק, וציטי כותב אותו.</p><span class="go">לדף ←</span></a>
+  <a class="card gate" href="#pg-snake"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></div><h3>נחש הקשרים</h3><p>מובילים את הנחש ממוצר למוצר מאותו תחום.</p><span class="go">לדף ←</span></a>
   <a class="card gate" href="#pg-ab"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-mega"/></svg></div><h3>מי מוכר יותר?</h3><p>שלטים, שיחות מכירה ומודעות. בוחרים מה עובד.</p><span class="go">לדף ←</span></a>
   <a class="card gate" href="#pg-store"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></div><h3>חנות</h3><p>חבילות שיווק ותוכן להזמנה.</p><span class="go">לדף ←</span></a>
   <a class="card gate" href="#pg-brand"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></div><h3>קטלוג מיתוג</h3><p>כוסות, שקיות, חולצות ועוד, עם הלוגו שלכם.</p><span class="go">לדף ←</span></a>
@@ -239,6 +241,9 @@
 <div class="pg" id="pg-game" data-t="משחק: בעיה ופתרון | יוסי ציטרון" hidden>
 <section class="ph"><div class="wrap"><h1 class="serif">בעיה ופתרון</h1><p class="sub">בכל שאלה בעיה אחת של בעל עסק וכמה פתרונות. בחרו, וציטי יכתוב את התשובה. בסוף מקבלים ציון.</p></div></section>
 <section class="gm"><div class="wrap"><div id="gm"></div></div></section></div>
+<div class="pg" id="pg-snake" data-t="משחק: נחש הקשרים | יוסי ציטרון" hidden>
+<section class="ph"><div class="wrap"><h1 class="serif">נחש הקשרים</h1><p class="sub">אוכלים מוצר, ואז ממשיכים רק למוצרים מאותו תחום. מוצר ששייך לשני תחומים פותח מעבר לתחום חדש.</p></div></section>
+<section class="sn"><div class="wrap"><div id="sn"></div></div></section></div>
 <div class="pg" id="pg-ab" data-t="משחק: מי מוכר יותר? | יוסי ציטרון" hidden>
 <section class="ph"><div class="wrap"><h1 class="serif">מי מוכר יותר?</h1><p class="sub">שני שלטים, שתי שיחות מכירה או שתי מודעות. בחרו מה עובד יותר, וציטי יסביר למה.</p></div></section>
 <section class="ab"><div class="wrap"><div id="ab"></div></div></section></div>
@@ -286,6 +291,7 @@
 <script src="brandkit.js"></script>
 <script type="module" src="brand3d.js"></script>
 <script src="ab.js"></script>
+<script src="snake.js"></script>
 <script src="mobile.js"></script>
 </body>
 </html>
