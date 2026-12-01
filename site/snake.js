@@ -111,7 +111,7 @@ var N=14,ON_BOARD=6,WA='https://wa.me/972585671970?text='+encodeURIComponent('ש
 var EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 root.innerHTML=
  '<div class="sn-top"><p class="sn-st"><span id="sn-mn"></span> · ניקוד <b id="sn-sc">0</b> · שיא <b id="sn-best">0</b></p>'+
- '<button class="btn" id="sn-menu" type="button">☰ סוג משחק</button></div>'+
+ '<span class="sn-tb"><button class="btn" id="sn-snd" type="button">🔊</button><button class="btn" id="sn-menu" type="button">☰ סוג משחק</button></span></div>'+
  '<div class="sn-nw"><div class="sn-need" id="sn-need"></div><p class="sn-msg" id="sn-msg" role="status"></p></div>'+
  '<div class="sn-leg" id="sn-leg"></div>'+
  '<div class="sn-wrap" id="sn-wrap"><canvas id="sn-cv" aria-label="לוח המשחק"></canvas><div class="sn-ov" id="sn-ov"></div></div>'+
@@ -121,6 +121,38 @@ root.innerHTML=
 var $=function(i){return document.getElementById(i)},cv=$('sn-cv'),cx=cv.getContext('2d');
 var mode='a',snake=null,prev,dir,nextDir,items=[],tags,need,score=0,streak,chain=[],used,alive=false,speed,last=0,parts=[],shake=0,W=0;
 var D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+/* ===== צלילים (Web Audio, בלי קבצים) ===== */
+var AU={c:null,m:null,bg:null,iv:null,st:0,nx:0,on:true};
+try{AU.on=localStorage.getItem('sn-snd')!=='0'}catch(e){}
+function ac(){if(!AU.c){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AU.c=new C();AU.m=AU.c.createGain();AU.m.gain.value=AU.on?.85:0;AU.m.connect(AU.c.destination);
+ AU.bg=AU.c.createGain();AU.bg.gain.value=.32;var lp=AU.c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;AU.bg.connect(lp);lp.connect(AU.m)}
+ if(AU.c.state==='suspended')AU.c.resume();return AU.c}
+function mf(n){return 440*Math.pow(2,(n-69)/12)}
+function tone(n,t,d,type,v,dst,slide){var c=AU.c,o=c.createOscillator(),g=c.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(mf(n),t);if(slide)o.frequency.exponentialRampToValueAtTime(mf(n+slide),t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dst||AU.m);o.start(t);o.stop(t+d+.05)}
+var NB=null;function hat(t,v){var c=AU.c;if(!NB){NB=c.createBuffer(1,c.sampleRate*.05,c.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=NB;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);s.connect(f);f.connect(g);g.connect(AU.bg);s.start(t)}
+// מנגינת רקע: C – Am – F – G, 32 שמיניות
+var CH=[[48,60,64,67],[45,57,60,64],[41,57,60,65],[43,55,59,62]];
+var MEL=[72,0,76,79,77,0,76,72,69,0,72,76,74,0,72,69,65,0,69,72,74,72,69,0,67,0,71,74,79,77,74,71];
+function bgNote(i,t){var ch=CH[i>>3],k=i&7,e=60/(104+Math.min(28,score))/2;
+ if(k===0||k===4)tone(ch[0]-12+12,t,e*3.6,'triangle',.5,AU.bg);
+ tone(ch[1+(k%3)]+12,t,e*.9,'square',.06,AU.bg);
+ if(MEL[i])tone(MEL[i],t,e*1.7,'triangle',.22,AU.bg);
+ if(k%2)hat(t,.05)}
+function bgSched(){var c=AU.c;if(!c)return;while(AU.nx<c.currentTime+.2){bgNote(AU.st,AU.nx);AU.nx+=60/(104+Math.min(28,score))/2;AU.st=(AU.st+1)%32}}
+function bgStart(){if(!AU.on||!ac())return;clearInterval(AU.iv);AU.nx=AU.c.currentTime+.08;AU.iv=setInterval(bgSched,50);bgSched()}
+function bgStop(){clearInterval(AU.iv);AU.iv=null}
+var SFX={
+ good:function(st,open){if(!AU.on||!ac())return;var t=AU.c.currentTime,b=72+Math.min(st,6)*2;[0,4,7,12].forEach(function(n,i){tone(b+n,t+i*.06,.22,'triangle',.28)});
+  if(open)[19,24].forEach(function(n,i){tone(b+n,t+.26+i*.07,.3,'sine',.18)})},
+ bad:function(){if(!AU.on||!ac())return;var t=AU.c.currentTime;AU.bg.gain.setTargetAtTime(.12,t,.02);AU.bg.gain.setTargetAtTime(.32,t+.5,.15);
+  tone(58,t,.2,'sawtooth',.16,null,-1);tone(53,t+.2,.38,'sawtooth',.16,null,-3)},
+ end:function(rec){if(!AU.on||!ac())return;var t=AU.c.currentTime+.05;
+  if(rec){[60,64,67,72,76,79].forEach(function(n,i){tone(n+12,t+i*.1,.3,'triangle',.24)});[60,64,67,72].forEach(function(n){tone(n,t+.65,1.4,'triangle',.14)})}
+  else{[67,64,62,60].forEach(function(n,i){tone(n,t+i*.2,.32,'triangle',.24)});[48,55,60,63].forEach(function(n){tone(n,t+.85,1.3,'triangle',.12)})}}
+};
+function sndBtn(){var b=$('sn-snd');if(b){b.textContent=AU.on?'🔊':'🔇';b.setAttribute('aria-label',AU.on?'השתקה':'הפעלת צלילים')}}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
 function best(m){try{return +localStorage.getItem('sn-best-'+(m||mode)+cfg.sp)||0}catch(e){return 0}}
@@ -156,7 +188,7 @@ function hud(){
  $('sn-chain').innerHTML=chain.slice(-9).map(function(c){return '<span title="'+esc(c[0])+'">'+c[1]+'</span>'}).join('<i>←</i>')}
 function pop(){var nd=$('sn-need');nd.classList.remove('pop');void nd.offsetWidth;nd.classList.add('pop')}
 var mt;function msg(t,c){var m=$('sn-msg');m.textContent=t;m.className='sn-msg on '+(c||'');clearTimeout(mt);mt=setTimeout(function(){m.classList.remove('on')},c==='bad'?1900:1500)}
-function menu(){alive=false;
+function menu(){alive=false;bgStop();
  var o=$('sn-ov');o.hidden=false;
  o.innerHTML='<div class="sn-modes"><h3>נחש הקשרים</h3><p class="sn-lead">שיווק טוב מחבר: בעיה לפתרון, ומוצר למוצר. בחרו סוג:</p>'+
   Object.keys(MODES).map(function(k){var m=MODES[k];return '<button type="button" class="sn-mode" data-m="'+k+'"><span class="sn-me">'+m[0]+'</span><span class="sn-mt"><b>'+m[1]+'</b><small>'+m[2]+'</small></span><span class="sn-lv sn-lv-'+k+'">'+m[3]+(best(k)?'<br>שיא '+best(k):'')+'</span></button>'}).join('')+'</div>';
@@ -182,10 +214,10 @@ function start(){
  if(mode!=='a')newNeed();
  fill();hud();pop();$('sn-ov').hidden=true;$('sn-msg').className='sn-msg';size();
  toGame();
- alive=true;last=performance.now()}
+ alive=true;last=performance.now();bgStart()}
 function over(t){
  alive=false;var b=best();if(score>b){try{localStorage.setItem('sn-best-'+mode+cfg.sp,score)}catch(e){}}
- var rec=score>b&&score>0?'<p class="sn-rec">🏆 שיא חדש!</p>':'';
+ bgStop();SFX.end(score>b&&score>0);var rec=score>b&&score>0?'<p class="sn-rec">🏆 שיא חדש!</p>':'';
  var o=$('sn-ov');o.hidden=false;
  o.innerHTML='<div class="sn-end"><h3>'+t+'</h3>'+rec+'<p>ניקוד <b>'+score+'</b>'+(chain.length?'<br><span class="sn-ch">'+chain.map(function(c){return c[1]}).join(' ')+'</span>':'')+'</p>'+
   '<p class="sn-biz">'+(mode==='c'?'בדיוק ככה אני עובד: מזהה את הבעיה בעסק ומתאים לה פתרון.':'בשיווק זה אותו דבר: מבינים מה הלקוח צריך, ומחברים לו את הפתרון הנכון.')+'</p>'+
@@ -206,13 +238,13 @@ function step(){
  var o=items.splice(i,1)[0];
  if(isGood(o)){
   streak++;var pts=1+Math.floor(streak/3);score+=pts;speed=Math.max(SPEEDS[cfg.sp][3],speed-5);chain.push([o.n,o.e]);
-  burst(x,y,true,'+'+pts+(streak>=3?' 🔥':''));
+  burst(x,y,true,'+'+pts+(streak>=3?' 🔥':''));SFX.good(streak,mode==='a'&&tags&&o.src[2].some(function(t){return tags.indexOf(t)<0}));
   if(mode==='a'){var pv=tags;tags=o.src[2].slice();var op=pv?tags.filter(function(t){return pv.indexOf(t)<0}):[];
    msg(o.e+' '+o.n+(op.length?' פותח מעבר ל'+op.join(' ול')+'!':' ✓')+(streak>=3?' · רצף '+streak:''),'good')}
   else{msg(need[1]+' ← '+o.e+' '+(mode==='c'?need[4]:o.n+'. נכון!')+(streak>=3?' · רצף '+streak:''),'good');newNeed()}
   items=[];fill();hud();pop();
  }else{
-  streak=0;snake.pop();prev.pop();snake.pop();prev.pop();shake=1;burst(x,y,false,'−1');
+  streak=0;snake.pop();prev.pop();snake.pop();prev.pop();shake=1;burst(x,y,false,'−1');SFX.bad();
   msg(o.e+' '+o.n+(mode==='a'?' לא שייך ל'+tags.join(' או ל'):' לא פותר את "'+need[0]+'"')+'. הנחש התקצר','bad');
   if(snake.length<2)return over('הנחש נגמר');
   fill();hud();
@@ -255,8 +287,8 @@ function frame(now){
  if(alive&&now-last>=speed){last=now;step()}
  if(!hid)draw(now);requestAnimationFrame(frame)}
 function turn(n){if(!alive)return;var a=D[n],b=D[dir];if(a[0]===-b[0]&&a[1]===-b[1])return;nextDir=n}
-function pause(){if(!alive)return;alive=false;var o=$('sn-ov');o.hidden=false;o.innerHTML='<div class="sn-end"><h3>הפסקה</h3><div class="sn-btns"><button class="btn sn-again" type="button">▶ ממשיכים</button></div></div>';
- o.querySelector('.sn-again').onclick=function(){o.hidden=true;alive=true;last=performance.now()}}
+function pause(){if(!alive)return;alive=false;bgStop();var o=$('sn-ov');o.hidden=false;o.innerHTML='<div class="sn-end"><h3>הפסקה</h3><div class="sn-btns"><button class="btn sn-again" type="button">▶ ממשיכים</button></div></div>';
+ o.querySelector('.sn-again').onclick=function(){o.hidden=true;alive=true;last=performance.now();bgStart()}}
 addEventListener('keydown',function(e){
  if(root.closest('.pg').hidden)return;
  var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r'}[e.key];
@@ -266,7 +298,8 @@ var t0=null;
 cv.addEventListener('touchstart',function(e){var t=e.touches[0];t0=[t.clientX,t.clientY]},{passive:true});
 cv.addEventListener('touchmove',function(e){if(alive)e.preventDefault()},{passive:false});
 cv.addEventListener('touchend',function(e){if(!t0)return;var t=e.changedTouches[0],dx=t.clientX-t0[0],dy=t.clientY-t0[1];t0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
-$('sn-menu').onclick=menu;
+$('sn-menu').onclick=menu;sndBtn();
+$('sn-snd').onclick=function(){AU.on=!AU.on;try{localStorage.setItem('sn-snd',AU.on?'1':'0')}catch(e){}sndBtn();if(AU.c)AU.m.gain.value=AU.on?.85:0;if(AU.on&&alive)bgStart();else bgStop()};
 document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
 addEventListener('resize',function(){if(!alive)size()});
 $('sn-mn').textContent=MODES.a[0]+' '+MODES.a[1];
