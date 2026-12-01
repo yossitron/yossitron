@@ -18,11 +18,12 @@ var ICON={
 };
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[n]+'</svg>'}
 
-var TABS=[['pg-home','בית','home'],['pg-work','עבודות','work'],['pg-ab','משחק','game'],['pg-store','חנות','shop']];
+var TABS=[['pg-home','בית','home'],['pg-business','העסק','work'],['pg-games','משחקים','game'],['pg-store','ליווי','shop']];
 var SHEET=[
- ['pg-ab','מי מוכר יותר?','game','משחק השוואות'],['pg-quiz','אבחון העסק','quiz','ציון וסלוגנים'],['pg-game','בעיה ופתרון','puzzle','משחק התאמה'],['pg-snake','נחש הקשרים','game','מוצר ממוצר'],
- ['pg-business','על העסק','users','שירותים ותהליך'],['pg-about','עליי','pen','ניסיון וכישורים'],
- ['pg-work','עבודות','work','סרטונים ולוחות'],['pg-store','חנות','shop','חבילות'],['pg-brand','קטלוג מיתוג','tag','מוצרים עם לוגו'],['pg-contact','צור קשר','chat','השאירו פרטים']
+ ['pg-about','עליי','pen','ניסיון וכישורים'],['pg-business','העסק ועבודות','users','שירותים וסרטונים'],
+ ['pg-quiz','אבחון','quiz','ציון וסלוגנים'],['pg-game','חידון התאמה','puzzle','בעיה ופתרון'],
+ ['pg-games','משחקים','game','נחש ומכונית'],['pg-brand','קטלוג מיתוג','tag','מוצרים עם לוגו'],
+ ['pg-store','ליווי עסקי','shop','חבילות'],['pg-contact','צור קשר','chat','השאירו פרטים']
 ];
 var WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מהאתר שלך');
 
@@ -49,7 +50,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sh.hidden)
 function mark(){
  var cur=null;[].forEach.call(document.querySelectorAll('.pg'),function(p){if(!p.hidden)cur=p.id});
  [].forEach.call(document.querySelectorAll('.tabbar a,.ms-grid a'),function(a){if(a.dataset.pg===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- var inTabs=TABS.some(function(t){return t[0]===cur});more.classList.toggle('cur',!inTabs&&cur!=='pg-404')}
+ if(cur==='pg-snake'||cur==='pg-ab'){var gt=bar.querySelector('[data-pg="pg-games"]');if(gt)gt.setAttribute('aria-current','page')}
+ var inTabs=TABS.some(function(t){return t[0]===cur})||cur==='pg-snake'||cur==='pg-ab';more.classList.toggle('cur',!inTabs&&cur!=='pg-404')}
 var mo=new MutationObserver(mark);
 [].forEach.call(document.querySelectorAll('.pg'),function(p){mo.observe(p,{attributes:true,attributeFilter:['hidden']})});
 mark();
