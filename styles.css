@@ -856,3 +856,5 @@ html.chat-full{overflow:hidden}
 #chatin.listening{border-color:#E5484D}
 @media (prefers-reduced-motion:reduce){.chatmic.on::after{animation:none}}
 .chatpop.full #chatq{background:transparent}
+.prod .pr small.from{display:block;margin:0 0 2px;font-size:15px}
+.cbub.bot{position:relative;padding-inline-end:40px}.cspk{min-height:0!important;min-width:0!important;box-sizing:border-box;position:absolute;inset-inline-end:6px;bottom:6px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg,transparent);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}.cspk:hover,.cspk.on{color:var(--on-btn,#fff);background:var(--btn);border-color:var(--btn)}.cspk.on svg{animation:spk 1s ease-in-out infinite alternate}@keyframes spk{to{opacity:.4}}

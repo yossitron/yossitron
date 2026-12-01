@@ -155,7 +155,8 @@ function bub(who,msg){
  d.className='cbub '+who;t.className='ctx';t.textContent=typeof msg==='string'?msg:msg.t;d.appendChild(t);
  if(msg.links){var l=document.createElement('div');l.className='clinks';
   msg.links.forEach(function(k){var a=document.createElement('a');a.className='clink';a.href=k.h;a.textContent=k.l;if(/^https/.test(k.h)){a.rel='noopener'}l.appendChild(a)});d.appendChild(l)}
- clog.appendChild(d);clog.scrollTop=clog.scrollHeight;if(who==='bot'&&window.__citiSpeak)window.__citiSpeak(d.firstChild.textContent)}
+ if(who==='bot'&&window.speechSynthesis){var sp=document.createElement('button');sp.type='button';sp.className='cspk';sp.setAttribute('aria-label','הקרא את התשובה');sp.title='הקרא';sp.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z M16 9a4 4 0 010 6 M18.5 6.5a8 8 0 010 11"/></svg>';sp.onclick=function(){if(window.__citiRead)window.__citiRead(t.textContent,sp)};d.appendChild(sp)}
+ clog.appendChild(d);clog.scrollTop=clog.scrollHeight;if(who==='bot'&&window.__citiSpeak)window.__citiSpeak(t.textContent)}
 function typing(on){
  var e=document.getElementById('chtyp');
  if(on&&!e){e=document.createElement('div');e.id='chtyp';e.className='cbub bot';e.setAttribute('aria-hidden','true');e.innerHTML='<div class="cdots"><i></i><i></i><i></i></div>';clog.appendChild(e)}
@@ -172,7 +173,7 @@ function say(msgs,chips){
    return p.then(function(){if(g!==cg)return;typing(true);return wait(rm?0:450+Math.min(800,(m.t||m).length*7))})
     .then(function(){if(g!==cg)return;typing(false);bub('bot',m)})},Promise.resolve())
  }).then(function(){if(g===cg)setQ(chips||DEF)})}
-function ask(text){bub('user',text);reply(text)}
+function ask(text){if(window.__citiHush)window.__citiHush();bub('user',text);reply(text)}
 function slog(name){
  name=name.replace(/\s+/g,' ').slice(0,40);lastName=name;
  var l=pickSlogans(name,detect(name),'all',3);lastSl=l.length?l[0].s:'';
@@ -296,6 +297,11 @@ $('#chatreset').onclick=resetChat;
  if(tts){pickVoice();try{tts.addEventListener('voiceschanged',pickVoice)}catch(e){}}
  function speak(t){if(!voice||!tts||!t)return;var u=new SpeechSynthesisUtterance(t.replace(/[•\n]+/g,'. '));u.lang='he-IL';if(hv)u.voice=hv;u.rate=1.02;tts.speak(u)}
  window.__citiSpeak=speak;
+ var cur=null;
+ function mark(b){[].forEach.call(document.querySelectorAll('.cspk.on'),function(x){x.classList.remove('on');x.setAttribute('aria-label','הקרא את התשובה')});cur=b;if(b){b.classList.add('on');b.setAttribute('aria-label','עצור הקראה')}}
+ window.__citiHush=function(){if(tts)tts.cancel();mark(null)};
+ window.__citiRead=function(t,b){if(!tts||!t)return;var same=cur===b&&tts.speaking;tts.cancel();mark(null);if(same)return;
+  var u=new SpeechSynthesisUtterance(t.replace(/[•\n]+/g,'. '));u.lang='he-IL';if(hv)u.voice=hv;u.rate=1.02;u.onend=u.onerror=function(){if(cur===b)mark(null)};mark(b);tts.speak(u)};
  function stopAll(){if(rec&&listening){try{rec.abort()}catch(e){}}if(tts)tts.cancel()}
  window.__chatClose=function(){stopAll();voice=false;setFull(false)};
  if(inp)inp.addEventListener('input',function(){if(!listening){voice=false;if(tts)tts.cancel()}});
@@ -323,11 +329,11 @@ var NEWS=[
 {o:'תחנת הרדיו (דוגמה)',h:'ראיון עם יוצר התוכן: איך כותבים טקסט שנשמע טוב באוויר',d:'חודש שנה',b:'כתיבה לרדיו שונה מכתיבה לדפוס. משפטים קצרים, קצב נכון ומילים שקל להגיד בקול.|בראיון הסביר יוצר התוכן איך הוא מתאים כל טקסט לקהל ולאופי התחנה.'},
 {o:'עיתון המסחר (דוגמה)',h:'חמש כותרות שמוכרות: טיפים מקופירייטר מירושלים',d:'חודש שנה',b:'כותרת טובה מבטיחה דבר אחד ברור. היא קצרה, ספציפית ולא מנסה להיות חכמה מדי.|יוסי ציטרון מונה חמישה כללים שאפשר ליישם כבר היום בכל מודעה ובכל דף.'},
 {o:'פורטל העסקים (דוגמה)',h:'מיזם חדש לתיווך עסקים מגיע לקהילה',d:'חודש שנה',b:'המיזם מתווך בין בעלי עסקים ומלווה אותם מא׳ ועד ת׳, כולל משא ומתן ותמחור.|ציטרון, שהוביל את המיזם, אומר שהמטרה היא לחבר אנשים נכון, בלי סיבובים מיותרים.'}];
-var PR=[{t:'חבילת סלוגן ומסרים',p:490,l:['3 הצעות סלוגן','מסר מרכזי לעסק','סבב תיקונים']},{t:'תוכן שיווקי חודשי',p:1200,l:['8 פוסטים וכותרות','התאמה לקהל היעד','סבב תיקונים בכל שבוע']},{t:'טקסט לפרסומת רדיו',p:650,l:['תסריט עד 30 שניות','שתי גרסאות','התאמה לשידור']},{t:'דף נחיתה מנצח',p:900,l:['כותרות וטקסט מלא','קריאה לפעולה','ניסוח להמרה']}];
+var PR=[{t:'יצירת סרטונים',p:1500,f:1,l:['סרטון תדמית או אנימציה','תסריט, קריינות ועריכה','גרסה לרוחב ולאורך']},{t:'בניית אתרים',p:3500,f:1,l:['אתר תדמית לעסק','טקסטים שמביאים פניות','מותאם לטלפון']},{t:'פגישת ייעוץ',p:350,f:1,l:['שעה אחת, פנים מול פנים או בזום','מניעת חסמים, ייעול ובידול','סיכום עם צעדים להמשך']},{t:'סדנת מכירות',p:1800,f:1,l:['סדנה לבעלי עסקים ולצוות','שיחת מכירה, תמחור ומשא ומתן','תרגול מעשי']},{t:'בניית מיתוג',p:2500,f:1,l:['שם, לוגו, צבעים וגופן','מסר מרכזי וסלוגן','ספר מותג קצר']},{t:'חבילת סלוגן ומסרים',p:490,l:['3 הצעות סלוגן','מסר מרכזי לעסק','סבב תיקונים']},{t:'תוכן שיווקי חודשי',p:1200,l:['8 פוסטים וכותרות','התאמה לקהל היעד','סבב תיקונים בכל שבוע']},{t:'טקסט לפרסומת רדיו',p:650,l:['תסריט עד 30 שניות','שתי גרסאות','התאמה לשידור']},{t:'דף נחיתה מנצח',p:900,l:['כותרות וטקסט מלא','קריאה לפעולה','ניסוח להמרה']}];
 var EX=['מאפיית הגליל','קפה הנחל','סטודיו אורן','מרפאת הלב','פרחי נעמי','מוסך המרכז','מלון הגבעה','חנות הכלים'];
 $('#cm').innerHTML=(CLIENTS.map(function(c){return '<span>'+c+'</span>'}).join('')+EX.map(function(c){return '<span class="ex" title="שם לדוגמה">'+c+'</span>'}).join('')).repeat(3);
 $('#pg').innerHTML=NEWS.map(function(n,i){return '<article class="prow"><small>'+n.o+' · '+n.d+'</small><h3>'+n.h+'</h3><button class="lnk" type="button" data-n="'+i+'">קרא עוד</button></article>'}).join('');
-$('#sg').innerHTML=PR.map(function(p,i){return '<div class="card prod"><h3>'+p.t+'</h3><div class="pr">'+p.p.toLocaleString('he-IL')+' ₪</div><ul>'+p.l.map(function(x){return '<li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>'+x+'</span></li>'}).join('')+'</ul><button class="btn p" type="button" data-a="'+i+'">הוסף לעגלה</button></div>'}).join('');
+$('#sg').innerHTML=PR.map(function(p,i){return '<div class="card prod"><h3>'+p.t+'</h3><div class="pr">'+(p.f?'<small class="from">החל מ־</small>':'')+p.p.toLocaleString('he-IL')+' ₪</div><ul>'+p.l.map(function(x){return '<li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>'+x+'</span></li>'}).join('')+'</ul><button class="btn p" type="button" data-a="'+i+'">הוסף לעגלה</button></div>'}).join('');
 var ti=0,tt,rvHold=false,rvVis=true;
 $('#ts').innerHTML=TS.map(function(t){return '<div class="slide"><blockquote>״'+t.q+'״</blockquote><div class="who"><b>'+t.n+'</b>, '+t.b+'</div></div>'}).join('');
 $('#td').innerHTML=TS.map(function(t,i){return '<button data-i="'+i+'" aria-label="המלצה '+(i+1)+'"></button>'}).join('');
