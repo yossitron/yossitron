@@ -76,7 +76,7 @@ function recolor(hex){
   x.putImageData(d,0,0);return [p[0],c.toDataURL('image/webp',.9)]})}))}
 var tok=0;
 /* תמונות התלת מימד של המיתוג הנוכחי (נוצרות במנוע brand3d.js) */
-var T3={thumbs:null,hero:null},YD={"power":[344,571],"keys":[342,569],"cap":[539,412],"pen":[248,563],"tote":[523,598],"bag":[464,587],"mug":[481,462],"thermo":[292,590],"cards":[499,406],"tshirt":[512,553]};
+var T3={thumbs:null,hero:null},YD={"power":[344,571],"keys":[342,569],"cap":[539,412],"pen":[248,563],"tote":[424,425,12],"bag":[464,587],"mug":[400,361,12],"thermo":[292,590],"cards":[499,406],"tshirt":[512,553]};
 function when3d(){return window.Brand3D?Promise.resolve():new Promise(function(r){document.addEventListener('brand3d-ready',r,{once:true})})}
 window.BrandCat={set:function(kit){
  BRAND=kit||YOSSI;var my=++tok;T3={thumbs:null,hero:null};render();
@@ -103,7 +103,7 @@ function card(p,n){
  var inQ=Q.some(function(x){return x.id===p[0]});
  var real=BRAND.yossi,rk='<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>';
  return '<article class="bp'+(inQ?' in':'')+'" data-id="'+p[0]+'">'+'<button type="button" class="bp-pic real" data-3d="'+p[0]+'" aria-label="'+esc(p[1])+': צפייה וסיבוב בתלת מימד">'+
-  (real?'<span class="bp-ys" style="aspect-ratio:'+YD[p[0]][0]+'/'+YD[p[0]][1]+';background-image:url(img/yossi/'+p[0]+'.webp)"></span>':T3.thumbs?'<img class="bp-real r3" src="'+T3.thumbs[p[0]]+'" alt="">':'<span class="bp-wait">יוצר הדמיה…</span>')+
+  (real?'<span class="bp-ys" style="aspect-ratio:'+YD[p[0]][0]+'/'+YD[p[0]][1]+';background-image:url(img/yossi/'+p[0]+'.webp);background-size:'+((YD[p[0]][2]||4)*100)+'% 100%"></span>':T3.thumbs?'<img class="bp-real r3" src="'+T3.thumbs[p[0]]+'" alt="">':'<span class="bp-wait">יוצר הדמיה…</span>')+
   rk+'<span class="bp-360">🔄 תלת מימד</span></button>'+
   '<div class="bp-body"><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p>'+
   '<div class="bp-opts" role="radiogroup" aria-label="סוג">'+p[3].map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(k===0)+'" class="bp-o'+(k===0?' on':'')+'">'+esc(o)+'</button>'}).join('')+'</div>'+
@@ -122,7 +122,7 @@ function scene(){
  return '<figure class="bc-hero3">'+(T3.hero?'<img src="'+T3.hero+'" alt="כל המוצרים עם המיתוג של '+esc(BRAND.name)+'" width="1376" height="768">':'<span class="bp-wait">יוצר הדמיה של כל המוצרים…</span>')+'<figcaption>כל המוצרים עם המיתוג של '+esc(BRAND.name)+'. לחצו על מוצר כדי לסובב אותו</figcaption></figure>';
  var f='';SQ.forEach(function(d){f+=label(SCENE,d)});
  return '<div class="bp-st bc-sst" style="aspect-ratio:1376/768"><img src="img/prod/scene.webp" alt="מוצרי מיתוג על דלפק של בית קפה" width="1376" height="768" loading="lazy">'+f+'</div><p class="bc-cap">כך זה נראה במציאות: המוצרים עם '+(BRAND.yossi?'המיתוג של יוסי':'המיתוג של '+esc(BRAND.name))+' על הדלפק</p>'}
-function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;el.style.backgroundPosition=(k*100/3)+'% 0'}
+function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;var n=(YD[el.parentNode.dataset['3d']]||[0,0,4])[2]||4,seq=n===12?[0,1,2,3,4,5,6,7]:[0,1,2,3];el.style.backgroundPosition=(seq[k]*100/(n-1))+'% 0'}
   el.parentNode.addEventListener('mouseenter',function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){f(k+1)},550)});el.parentNode.addEventListener('mouseleave',function(){clearInterval(t);f(0)})});watch(grid)}
 
 /* סיבוב: גרירה, חצים, ריחוף בעכבר, וסיבוב אחד כשהמוצר נכנס למסך */
