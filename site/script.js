@@ -367,12 +367,12 @@ $('#f').onsubmit=function(e){e.preventDefault()};
 /* ===== לוחות מבט ===== */
 (function(){
 var N=16,bt=$('#bt'),bd=$('#bd'),btn=$('#bpp'),paused=false;
-function fig(i,dup){var b=document.createElement('button');b.type='button';b.className='bf';b.dataset.i=i;if(dup){b.setAttribute('aria-hidden','true');b.tabIndex=-1}else b.setAttribute('aria-label','פתח לוח מבט '+(i+1)+' בהגדלה');var im=document.createElement('img');im.src='boards/mabat-'+(i<9?'0':'')+(i+1)+'.jpg';im.alt=dup?'':'לוח מבט '+(i+1);im.loading='lazy';im.decoding='async';b.appendChild(im);return b}
+function fig(i,dup){var b=document.createElement('button');b.type='button';b.className='bf';b.dataset.i=i;if(dup){b.setAttribute('aria-hidden','true');b.tabIndex=-1}else b.setAttribute('aria-label','פתח לוח מבט '+(i+1)+' בהגדלה');var im=document.createElement('img');im.src='boards/t/mabat-'+(i<9?'0':'')+(i+1)+'.webp';im.alt=dup?'':'לוח מבט '+(i+1);im.loading='lazy';im.decoding='async';b.appendChild(im);return b}
 for(var d=0;d<2;d++)for(var i=0;i<N;i++)bt.appendChild(fig(i,d===1));
 function setPause(p){paused=p;bd.classList.toggle('pz',p);btn.setAttribute('aria-pressed',p);btn.querySelector('span').textContent=p?'המשך תנועה':'עצור תנועה';btn.querySelector('use').setAttribute('href',p?'#i-play':'#i-pause')}
 btn.onclick=function(){setPause(!paused)};
 var lb=$('#lb'),img=$('#lbi'),st=$('#lbst'),cur=0,s=1,x=0,y=0,P={};
-function src(i){return 'boards/mabat-'+(i<9?'0':'')+(i+1)+'.jpg'}
+function src(i){return 'boards/mabat-'+(i<9?'0':'')+(i+1)+'.webp'}
 function ap(){img.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';$('#lbr').textContent=Math.round(s*100)+'%'}
 function zoom(n,cx,cy){n=Math.max(1,Math.min(6,n));if(n===s)return;var r=st.getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}var ox=cx-(r.left+r.width/2),oy=cy-(r.top+r.height/2);x=ox-(ox-x)*n/s;y=oy-(oy-y)*n/s;s=n;if(s===1){x=0;y=0}ap()}
 function show(i){cur=(i+N)%N;s=1;x=0;y=0;img.src=src(cur);ap();$('#lbc').textContent='לוח '+(cur+1)+' מתוך '+N;var u=src(cur);$('#lbd').href=u;}

@@ -502,3 +502,8 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 .bp-hq.bp-3d img{max-width:100%;max-height:100%;filter:none}
 /* זום בצופה הצילומים */
 .b3d-photo .b3d-ph,.b3d-photo .b3d-hq{scale:var(--z,1);transition:scale .12s ease-out}
+/* צופה: התמונה המקורית בלבד; סיבוב 360° רק במודל התלת־ממדי */
+.b3d-ph:has(.b3d-one){height:82%;max-width:90%;display:grid;place-items:center}
+.b3d-one{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;transform:scale(var(--z,1));transition:transform .2s;-webkit-user-drag:none;user-select:none}
+.b3d-card:has(.b3d-photo:not([hidden])) .b3d-ctl [data-v="front"],.b3d-card:has(.b3d-photo:not([hidden])) .b3d-ctl [data-v="side"],.b3d-card:has(.b3d-photo:not([hidden])) .b3d-ctl [data-v="back"],.b3d-card:has(.b3d-photo:not([hidden])) .b3d-ctl [data-v="top"],.b3d-card:has(.b3d-photo:not([hidden])) .b3d-ctl [data-v="spin"]{display:none}
+.b3d-photo{cursor:zoom-in}
