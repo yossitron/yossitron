@@ -126,7 +126,7 @@ root.innerHTML='<div id="bkit"></div>'+
 var grid=root.querySelector('.bc-grid');
 /* כרטיס קומפקטי ברשת: תמונה, שם ומחיר בסיסי. לחיצה פותחת את המחירון המלא */
 /* גיליונות חזית: זוויות צפופות סביב החזית לנדנוד חלק ברשת. [רוחב, גובה, מספר, זווית:מסגרת] */
-var YF={cap:[294,209,7,'-45:0,-35:1,-25:2,-12:3,0:4,20:5,35:6']};
+var YF={cap:[294,209,7,'-45:0,-35:1,-25:2,-12:3,0:4,20:5,35:6'],cards:[229,182,6,'-40:0,-26:1,-13:2,0:3,22:4,40:5']};
 /* כל גיליון מקבל מפה של זווית→מסגרת סביב החזית. השכבה העליונה מתמזגת לאט למסגרת הבאה */
 function spr(src,n,w,h,fa,cls){var bs='background-image:url('+src+');background-size:'+(n*100)+'% 100%;background-position:0 0';
  return '<span class="bp-ys'+(cls||'')+'" data-n="'+n+'" data-fa="'+fa+'" style="aspect-ratio:'+w+'/'+h+';'+bs+'"><i class="bp-ys2" style="'+bs+'"></i></span>'}
