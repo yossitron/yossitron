@@ -345,3 +345,45 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 .bc-total{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--mark) 18%,var(--surface));font-size:15px}.bc-total b{font-size:18px}.bc-total em{font-style:normal;color:#1E8E4E;font-weight:800}
 @media (max-width:760px){.bp-from b{font-size:21px}.bp-tiers li{font-size:10.5px}.bp-tiers li b{font-size:12px}.bp-price{padding:8px}.bp-sum{font-size:12px}}
 .bp p.bp-sum{display:block;-webkit-line-clamp:unset;overflow:visible}
+
+/* ===== מחיר מקצועי: מחיר ליחידה, טבלת מדרגות, סיכום ===== */
+.bp-price{display:block;padding:0;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.bp-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:10px 12px 8px;background:linear-gradient(120deg,#17123F,#27306B);color:#FFF6DE}
+.bp-head span{font-size:12.5px;font-weight:700;color:#D8CBA4}
+.bp-head b{font:900 24px/1 "Rubik","Heebo",sans-serif;color:#FFD24A;margin-inline-start:auto}
+.bp-head small{flex-basis:100%;text-align:end;font-size:11px;color:#B6B1DA;margin-top:-2px}
+.bp-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.bp-tbl th{padding:6px 8px 4px;font-size:11px;font-weight:700;color:var(--muted);text-align:start;border-bottom:1px solid var(--line)}
+.bp-tbl td{padding:6px 8px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.bp-tbl th:nth-child(1),.bp-tbl td:nth-child(1){width:40%}.bp-tbl th:nth-child(3),.bp-tbl td:nth-child(3){width:24%;text-align:center}
+.bp-tbl td:nth-child(2){font-weight:800}
+.bp-tbl td i{font-style:normal;display:inline-block;padding:1px 6px;border-radius:999px;background:#E3F6EA;color:#1E8E4E;font-weight:800;font-size:11.5px}
+.bp-tbl tr.on td{background:color-mix(in srgb,var(--mark) 22%,var(--surface))}
+.bp-tbl tr.on td:first-child{box-shadow:inset 3px 0 0 var(--mark)}
+.bp-total{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 12px 4px}
+.bp-tl{font-size:12.5px;color:var(--muted);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-tv{font:900 19px/1 "Rubik","Heebo",sans-serif;color:var(--ink);white-space:nowrap}
+.bp-save{min-height:4px;padding:0 12px 8px;font-size:12px;font-weight:800;color:#1E8E4E}
+.bp-save:empty{padding-bottom:4px}
+/* מחיר בכפתורי הסוג */
+.bp-o{display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;text-align:start;line-height:1.25}
+.bp-o::after{content:attr(data-p);font-size:11px;font-weight:800;color:var(--muted)}
+.bp-o.on::after{color:var(--ink)}
+/* טקסט שלא יוצא מהמסגרת */
+.bp,.bp-body{min-width:0}
+.bp h3,.bp p,.bp small,.bp-o{overflow-wrap:anywhere}
+.bp-q{min-width:0}
+.bp-q select,.bp-sel{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.bp-row{min-width:0}.bp-row .bp-q{flex:0 1 auto}
+.bp-add{min-width:0;white-space:nowrap}
+@media (max-width:760px){
+ .bp-head{padding:8px 9px 6px}.bp-head b{font-size:19px}.bp-head span{font-size:11px}
+ .bp-tbl{font-size:11px}.bp-tbl th{font-size:10px;padding:5px 5px 3px}.bp-tbl td{padding:5px}
+ .bp-tbl th:nth-child(1),.bp-tbl td:nth-child(1){width:44%}.bp-tbl th:nth-child(3),.bp-tbl td:nth-child(3){width:26%}
+ .bp-tbl td i{font-size:10px;padding:1px 4px}
+ .bp-total{padding:6px 9px 2px;flex-wrap:wrap}.bp-tl{font-size:11px;white-space:normal}.bp-tv{font-size:16px}
+ .bp-save{font-size:10.5px;padding:0 9px 6px}
+ .bp-add{font-size:13px;padding:8px 6px}
+}
+@media (min-width:1000px){.bp-head b{font-size:21px}.bp-tbl{font-size:12px}.bp-tbl th,.bp-tbl td{padding:5px 6px}.bp-tv{font-size:17px}}
+.bp-tl{white-space:normal!important;overflow:visible!important}.bp-total{flex-wrap:wrap}

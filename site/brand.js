@@ -6,30 +6,39 @@ var WA='972585671970';
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* [מזהה, שם, תיאור, אפשרויות, כמות מינימום, רוחב פריים, גובה פריים, תוויות לפי זווית {זווית:[x,y,w,h,סיבוב]} באחוזים מהפריים] */
 var P=[
- ['mug','כוס לשתייה חמה','ספל קרמיקה שהלקוח מחזיק כל בוקר, והלוגו איתו.',['קרמיקה','צבעונית מבפנים','כוס קסם שמשנה צבע','פורצלן מט'],24,320,304,{0:[23,44.5,29.6,24,0],1:[31.9,46.1,33.7,25.2,0]}],
- ['thermo','כוס תרמית לדרך','שומרת חום ונוסעת עם הלקוח לכל מקום.',['נירוסטה עם מכסה','350 מ״ל','500 מ״ל'],25,166,322,{0:[24,48,50,16,0],1:[24,48,50,16,0]}],
- ['tote','שקית בד','שקית לשימוש חוזר שמסתובבת בעיר שנים.',['כותנה','אלבד (בד לא ארוג)','יוטה'],50,230,362,{0:[26,58,48,16,0],1:[27,58,44,15,0]}],
- ['bag','שקית קניות איכותית','שקית נייר עבה עם ידיות חבל, לחנויות ומתנות.',['גימור מט','גימור מבריק','ידית חבל','ידית סרט'],250,322,308,{0:[24,55,50,15,0],1:[25,55,46,14,0]}],
- ['cards','כרטיסי ביקור','הדבר הראשון שנשאר ביד אחרי פגישה.',['מט','למינציה רכה','הטבעה בזהב','פינות עגולות'],100,129,91,{0:[33,44,32,20,0],1:[44,38,26,16,0]}],
- ['tshirt','חולצות','לצוות, לאירועים ולמכירה. הדפסה או רקמה.',['כותנה','דרייפיט','פולו','רקמה'],20,141,136,{0:[36,28,28,12,0]}],
- ['cap','כובע מצחייה','הלוגו בגובה העיניים של כל מי שעובר.',['רקמה','הדפסה','רשת מאחור'],25,147,100,{0:[34,38,32,14,0]}],
- ['pen','עטים ממותגים','המוצר הממותג הכי שימושי שיש.',['פלסטיק','מתכת','חריטה בלייזר'],100,576,444,{0:[34,40,32,10,-26]}],
- ['power','מטען נייד','מתנה שכולם משתמשים בה, והשם שלכם עליה.',['5,000 mAh','10,000 mAh','אלחוטי'],20,504,376,{0:[30,40,40,14,0]}],
- ['keys','מחזיק מפתחות','קטן, זול, ונשאר בכיס שנים.',['מתכת','עור','אקריליק'],50,230,402,{0:[22,66,56,14,0]}]
+ ['mug','כוס לשתייה חמה','ספל קרמיקה שהלקוח מחזיק כל בוקר, והלוגו איתו.',['קרמיקה', 'צבעונית מבפנים', 'פורצלן מט', 'כוס קסם שמשנה צבע'],24,320,304,{0:[23,44.5,29.6,24,0],1:[31.9,46.1,33.7,25.2,0]}],
+ ['thermo','כוס תרמית לדרך','שומרת חום ונוסעת עם הלקוח לכל מקום.',['350 מ״ל', 'נירוסטה 450 מ״ל', '500 מ״ל'],25,166,322,{0:[24,48,50,16,0],1:[24,48,50,16,0]}],
+ ['tote','שקית בד','שקית לשימוש חוזר שמסתובבת בעיר שנים.',['אלבד (בד לא ארוג)', 'כותנה', 'יוטה'],50,230,362,{0:[26,58,48,16,0],1:[27,58,44,15,0]}],
+ ['bag','שקית קניות איכותית','שקית נייר עבה עם ידיות חבל, לחנויות ומתנות.',['גימור מט', 'גימור מבריק', 'ידית חבל', 'ידית סרט'],250,322,308,{0:[24,55,50,15,0],1:[25,55,46,14,0]}],
+ ['cards','כרטיסי ביקור','הדבר הראשון שנשאר ביד אחרי פגישה.',['מט', 'פינות עגולות', 'למינציה רכה', 'הטבעה בזהב'],100,129,91,{0:[33,44,32,20,0],1:[44,38,26,16,0]}],
+ ['tshirt','חולצות','לצוות, לאירועים ולמכירה. הדפסה או רקמה.',['כותנה', 'דרייפיט', 'רקמה', 'פולו'],20,141,136,{0:[36,28,28,12,0]}],
+ ['cap','כובע מצחייה','הלוגו בגובה העיניים של כל מי שעובר.',['הדפסה', 'רשת מאחור', 'רקמה'],25,147,100,{0:[34,38,32,14,0]}],
+ ['pen','עטים ממותגים','המוצר הממותג הכי שימושי שיש.',['פלסטיק', 'מתכת', 'מתכת + חריטה בלייזר'],100,576,444,{0:[34,40,32,10,-26]}],
+ ['power','מטען נייד','מתנה שכולם משתמשים בה, והשם שלכם עליה.',['5,000 mAh', '10,000 mAh', 'אלחוטי'],20,504,376,{0:[30,40,40,14,0]}],
+ ['keys','מחזיק מפתחות','קטן, זול, ונשאר בכיס שנים.',['אקריליק', 'מתכת', 'עור'],50,230,402,{0:[22,66,56,14,0]}]
 ];
 var QTY=[1,10,20,25,50,100,250,500,1000,2500];
 /* מחירון: מחיר ליחידה (כולל הדפסת לוגו, לפני מע״מ), ומדרגות כמות: בסיסית, בינונית (5%), גדולה (10%) */
-var PRICE={mug:[28,100,250],thermo:[45,100,250],tote:[12,250,500],bag:[6.5,500,1000],cards:[0.8,500,1000],tshirt:[35,50,100],cap:[28,100,250],pen:[4.5,500,1000],power:[65,50,100],keys:[9,250,500]};
-function nis(v){return '₪'+(Math.round(v*100)/100).toLocaleString('he-IL',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
-function disc(id,q){var r=PRICE[id];return !r?0:q>=r[2]?.1:q>=r[1]?.05:0}
-function quote(id,q){var r=PRICE[id];if(!r)return null;var d=disc(id,q),u=r[0]*(1-d);return {unit:u,total:u*q,d:d,save:r[0]*q*d}}
-function priceBox(p){var r=PRICE[p[0]];if(!r)return '';
- return '<div class="bp-price"><div class="bp-from"><b>'+nis(r[0])+'</b><span>ליחידה</span></div><ul class="bp-tiers">'+
-  '<li><span>'+p[4].toLocaleString('he-IL')+'+</span><b>'+nis(r[0])+'</b></li>'+
-  '<li class="t2"><span>'+r[1].toLocaleString('he-IL')+'+</span><b>'+nis(r[0]*.95)+'</b><i>5%-</i></li>'+
-  '<li class="t3"><span>'+r[2].toLocaleString('he-IL')+'+</span><b>'+nis(r[0]*.9)+'</b><i>10%-</i></li></ul><p class="bp-sum" aria-live="polite"></p></div>'}
-function sumText(id,q){var o=quote(id,q);if(!o)return '';return 'סה״כ ל־'+q.toLocaleString('he-IL')+' יח׳: <b>'+nis(o.total)+'</b>'+(o.d?' <em>חיסכון '+nis(o.save)+' ('+Math.round(o.d*100)+'%)</em>':'')}
-function qtyOpts(p){var r=PRICE[p[0]]||[0,0,0],L=QTY.filter(function(q){return q>=p[4]}).slice(0,6);[r[1],r[2]].forEach(function(t){if(t&&L.indexOf(t)<0)L.push(t)});return L.sort(function(a,b){return a-b})}
+var PRICE={"mug": {"v": {"קרמיקה": 28, "צבעונית מבפנים": 32, "פורצלן מט": 36, "כוס קסם שמשנה צבע": 42}, "t": [100, 250]}, "thermo": {"v": {"350 מ״ל": 39, "נירוסטה 450 מ״ל": 45, "500 מ״ל": 52}, "t": [100, 250]}, "tote": {"v": {"אלבד (בד לא ארוג)": 7, "כותנה": 14, "יוטה": 18}, "t": [250, 500]}, "bag": {"v": {"גימור מט": 6.5, "גימור מבריק": 7, "ידית חבל": 7.5, "ידית סרט": 8.5}, "t": [500, 1000]}, "cards": {"v": {"מט": 0.6, "פינות עגולות": 0.8, "למינציה רכה": 0.9, "הטבעה בזהב": 1.6}, "t": [500, 1000]}, "tshirt": {"v": {"כותנה": 32, "דרייפיט": 38, "רקמה": 48, "פולו": 55}, "t": [50, 100]}, "cap": {"v": {"הדפסה": 26, "רשת מאחור": 29, "רקמה": 32}, "t": [100, 250]}, "pen": {"v": {"פלסטיק": 3.5, "מתכת": 9, "מתכת + חריטה בלייזר": 12}, "t": [500, 1000]}, "power": {"v": {"5,000 mAh": 49, "10,000 mAh": 69, "אלחוטי": 89}, "t": [50, 100]}, "keys": {"v": {"אקריליק": 7, "מתכת": 12, "עור": 16}, "t": [250, 500]}};
+function nis(v){return '₪'+(Math.round(v*100)/100).toLocaleString('he-IL',{minimumFractionDigits:Math.round(v*100)%100?2:0,maximumFractionDigits:2})}
+function unitOf(id,opt){var r=PRICE[id];if(!r)return 0;return r.v[opt]!=null?r.v[opt]:Math.min.apply(null,Object.keys(r.v).map(function(k){return r.v[k]}))}
+function minPrice(id){var r=PRICE[id];return r?Math.min.apply(null,Object.keys(r.v).map(function(k){return r.v[k]})):0}
+function disc(id,q){var r=PRICE[id];return !r?0:q>=r.t[1]?.1:q>=r.t[0]?.05:0}
+function quote(id,q,opt){var r=PRICE[id];if(!r)return null;var b=unitOf(id,opt),d=disc(id,q),u=b*(1-d);return {base:b,unit:u,total:u*q,d:d,save:b*q*d}}
+function fmtN(n){return n.toLocaleString('he-IL')}
+/* תיבת המחיר: מחיר לסוג שנבחר, טבלת מדרגות כמות, וסיכום */
+function priceBox(p){if(!PRICE[p[0]])return '';
+ return '<div class="bp-price" aria-live="polite"><div class="bp-head"><span>מחיר ליחידה</span><b class="bp-unit"></b><small>לפני מע״מ</small></div>'+
+  '<table class="bp-tbl"><thead><tr><th>כמות</th><th>ליחידה</th><th>הנחה</th></tr></thead><tbody></tbody></table>'+
+  '<div class="bp-total"><span class="bp-tl"></span><b class="bp-tv"></b></div><div class="bp-save"></div></div>'}
+function paintPrice(a){var id=a.dataset.id,p=byId(id),r=PRICE[id],box=a.querySelector('.bp-price');if(!box)return;
+ var sel=a.querySelector('.bp-sel'),opt=sel&&getComputedStyle(sel.parentNode).display!=='none'?sel.value:(a.querySelector('.bp-o.on')||{}).textContent,q=+a.querySelector('.bp-row select').value,o=quote(id,q,opt),b=o.base;
+ box.querySelector('.bp-unit').textContent=nis(b);
+ var rows=[[p[4],r.t[0]-1,0],[r.t[0],r.t[1]-1,.05],[r.t[1],0,.1]],ai=o.d>=.1?2:o.d>=.05?1:0;
+ box.querySelector('tbody').innerHTML=rows.map(function(x,j){return '<tr'+(j===ai?' class="on"':'')+'><td><bdi dir="ltr">'+fmtN(x[0])+(x[1]?'–'+fmtN(x[1]):'+')+'</bdi></td><td>'+nis(b*(1-x[2]))+'</td><td>'+(x[2]?'<i>'+Math.round(x[2]*100)+'%</i>':'—')+'</td></tr>'}).join('');
+ box.querySelector('.bp-tl').textContent='סה״כ ל־'+fmtN(q)+' יח׳';box.querySelector('.bp-tv').textContent=nis(o.total);
+ box.querySelector('.bp-save').textContent=o.d?'חסכתם '+nis(o.save)+' ('+Math.round(o.d*100)+'% הנחת כמות)':'';}
+function qtyOpts(p){var r=(PRICE[p[0]]||{t:[0,0]}).t,L=QTY.filter(function(q){return q>=p[4]}).slice(0,6);[r[0],r[1]].forEach(function(t){if(t&&L.indexOf(t)<0)L.push(t)});return L.sort(function(a,b){return a-b})}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function byId(id){for(var k=0;k<P.length;k++)if(P[k][0]===id)return P[k];return null}
 
@@ -118,8 +127,8 @@ function card(p,n){
   (real?'<span class="bp-ys" style="aspect-ratio:'+YD[p[0]][0]+'/'+YD[p[0]][1]+';background-image:url(img/yossi/'+p[0]+'.webp);background-size:'+((YD[p[0]][2]||4)*100)+'% 100%"></span>':T3.thumbs?'<img class="bp-real r3" src="'+T3.thumbs[p[0]]+'" alt="">':'<span class="bp-wait">יוצר הדמיה…</span>')+
   rk+'<span class="bp-360">🔄 תלת מימד</span></button>'+
   '<div class="bp-body"><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p>'+
-  '<div class="bp-opts" role="radiogroup" aria-label="סוג">'+p[3].map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(k===0)+'" class="bp-o'+(k===0?' on':'')+'">'+esc(o)+'</button>'}).join('')+'</div>'+
-  '<label class="bp-q bp-selw"><span>סוג</span><select class="bp-sel" aria-label="סוג">'+p[3].map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select></label>'+
+  '<div class="bp-opts" role="radiogroup" aria-label="סוג">'+p[3].map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(k===0)+'" class="bp-o'+(k===0?' on':'')+'" data-p="'+nis(unitOf(p[0],o))+'">'+esc(o)+'</button>'}).join('')+'</div>'+
+  '<label class="bp-q bp-selw"><span>סוג</span><select class="bp-sel" aria-label="סוג">'+p[3].map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+' · '+nis(unitOf(p[0],o))+'</option>'}).join('')+'</select></label>'+
   priceBox(p)+'<div class="bp-row"><label class="bp-q"><span>כמות</span><select aria-label="כמות">'+qtyOpts(p).map(function(q){return '<option value="'+q+'">'+q.toLocaleString('he-IL')+'</option>'}).join('')+'</select></label><button type="button" class="btn p bp-add">'+(inQ?'✓ ברשימה':'+ להצעת מחיר')+'</button></div>'+
   '<small class="bp-min">מינימום להזמנה: '+p[4].toLocaleString('he-IL')+' יח׳ · המחירים כוללים הדפסת לוגו, לפני מע״מ</small></div></article>'}
 /* תמונת אווירה: בית קפה אמיתי, והמיתוג מודפס על המוצרים שבתמונה */
@@ -134,7 +143,7 @@ function scene(){
  return '<figure class="bc-hero3">'+(T3.hero?'<img src="'+T3.hero+'" alt="כל המוצרים עם המיתוג של '+esc(BRAND.name)+'" width="1376" height="768">':'<span class="bp-wait">יוצר הדמיה של כל המוצרים…</span>')+'<figcaption>כל המוצרים עם המיתוג של '+esc(BRAND.name)+'. לחצו על מוצר כדי לסובב אותו</figcaption></figure>';
  var f='';SQ.forEach(function(d){f+=label(SCENE,d)});
  return '<div class="bp-st bc-sst" style="aspect-ratio:1376/768"><img src="img/prod/scene.webp" alt="מוצרי מיתוג על דלפק של בית קפה" width="1376" height="768" loading="lazy">'+f+'</div><p class="bc-cap">כך זה נראה במציאות: המוצרים עם '+(BRAND.yossi?'המיתוג של יוסי':'המיתוג של '+esc(BRAND.name))+' על הדלפק</p>'}
-function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp'),function(a){var s=a.querySelector('.bp-row select'),out=a.querySelector('.bp-sum');function u(){if(out)out.innerHTML=sumText(a.dataset.id,+s.value);var d=disc(a.dataset.id,+s.value);[].forEach.call(a.querySelectorAll('.bp-tiers li'),function(li,j){li.classList.toggle('on',j===(d>=.1?2:d>=.05?1:0))})}s.addEventListener('change',u);u()});[].forEach.call(grid.querySelectorAll('.bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;var n=(YD[el.parentNode.dataset['3d']]||[0,0,4])[2]||4,seq=n===12?[0,1,2,3,4,5,6,7]:[0,1,2,3];el.style.backgroundPosition=(seq[k]*100/(n-1))+'% 0'}
+function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp'),function(a){a.addEventListener('change',function(){paintPrice(a)});paintPrice(a)});[].forEach.call(grid.querySelectorAll('.bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;var n=(YD[el.parentNode.dataset['3d']]||[0,0,4])[2]||4,seq=n===12?[0,1,2,3,4,5,6,7]:[0,1,2,3];el.style.backgroundPosition=(seq[k]*100/(n-1))+'% 0'}
   el.parentNode.addEventListener('mouseenter',function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){f(k+1)},550)});el.parentNode.addEventListener('mouseleave',function(){clearInterval(t);f(0)})});watch(grid)}
 
 /* סיבוב: גרירה, חצים, ריחוף בעכבר, וסיבוב אחד כשהמוצר נכנס למסך */
@@ -157,7 +166,7 @@ grid.addEventListener('click',function(e){
  var v=e.target.closest('[data-3d]');if(v){var id=v.dataset['3d'];when3d().then(function(){Brand3D.open(id,BRAND)});return}
  var a=e.target.closest('.bp');if(!a)return;
  var o=e.target.closest('.bp-o');
- if(o){[].forEach.call(a.querySelectorAll('.bp-o'),function(x){var on=x===o;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});return}
+ if(o){[].forEach.call(a.querySelectorAll('.bp-o'),function(x){var on=x===o;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});var sl=a.querySelector('.bp-sel');if(sl)sl.value=o.textContent;paintPrice(a);return}
  if(e.target.closest('.bp-add')){
   var p=byId(a.dataset.id),sel=a.querySelector('.bp-sel'),opt=getComputedStyle(sel.parentNode).display!=='none'?sel.value:a.querySelector('.bp-o.on').textContent,qty=+a.querySelector('.bp-row select').value;
   var ex=Q.filter(function(x){return x.id===p[0]&&x.opt===opt})[0];
@@ -169,11 +178,11 @@ var fab=root.querySelector('.bc-fab'),sh=root.querySelector('.bc-sheet'),last=nu
 document.body.appendChild(fab);document.body.appendChild(sh);
 function bar(){var n=Q.length;fab.hidden=!n||!sh.hidden||pg.hidden;fab.querySelector('.bc-n').textContent=n;if(!sh.hidden)fill()}
 function msg(){var nm=!BRAND.yossi&&BRAND.name?' עבור '+BRAND.name:'';var kit=!BRAND.yossi&&BRAND.desc?'\nהמיתוג שבחרתי: '+BRAND.desc:'';var note=document.getElementById('bc-note').value.trim();
- return 'שלום יוסי, אשמח להצעת מחיר למוצרי מיתוג'+nm+':\n'+Q.map(function(x,k){var p=byId(x.id);var o=quote(p[0],x.qty);return (k+1)+'. '+p[1]+' ('+x.opt+') · '+x.qty.toLocaleString('he-IL')+' יח׳'+(o?' · '+nis(o.unit)+' ליח׳ = '+nis(o.total)+(o.d?' (הנחה '+Math.round(o.d*100)+'%)':''):'')}).join('\n')+'\nסה״כ משוער: '+nis(Q.reduce(function(s,x){var o=quote(x.id,x.qty);return s+(o?o.total:0)},0))+' לפני מע״מ'+kit+(note?'\nהערות: '+note:'')}
+ return 'שלום יוסי, אשמח להצעת מחיר למוצרי מיתוג'+nm+':\n'+Q.map(function(x,k){var p=byId(x.id);var o=quote(p[0],x.qty,x.opt);return (k+1)+'. '+p[1]+' ('+x.opt+') · '+x.qty.toLocaleString('he-IL')+' יח׳'+(o?' · '+nis(o.unit)+' ליח׳ = '+nis(o.total)+(o.d?' (הנחה '+Math.round(o.d*100)+'%)':''):'')}).join('\n')+'\nסה״כ משוער: '+nis(Q.reduce(function(s,x){var o=quote(x.id,x.qty,x.opt);return s+(o?o.total:0)},0))+' לפני מע״מ'+kit+(note?'\nהערות: '+note:'')}
 function fill(){
  var ul=sh.querySelector('.bc-list');
- ul.innerHTML=Q.length?Q.map(function(x,k){var p=byId(x.id);return '<li><span class="bc-th">'+stage(p,'mini')+'</span><div><b>'+esc(p[1])+'</b><small>'+esc(x.opt)+'</small><small class="bc-lp">'+(function(){var o=quote(p[0],x.qty);return o?nis(o.unit)+' ליח׳ · '+nis(o.total)+(o.d?' · '+Math.round(o.d*100)+'% הנחה':''):''})()+'</small></div><label class="bp-q"><span class="vh">כמות</span><input type="number" min="1" step="1" value="'+x.qty+'" data-k="'+k+'" aria-label="כמות של '+esc(p[1])+'"></label><button type="button" class="bc-rm" data-k="'+k+'" aria-label="הסרת '+esc(p[1])+'">✕</button></li>'}).join(''):'<li class="bc-empty">הרשימה ריקה. בחרו מוצרים מהקטלוג.</li>';
- var tot=Q.reduce(function(s,x){var o=quote(x.id,x.qty);return s+(o?o.total:0)},0),sv=Q.reduce(function(s,x){var o=quote(x.id,x.qty);return s+(o?o.save:0)},0),te=sh.querySelector('.bc-total');
+ ul.innerHTML=Q.length?Q.map(function(x,k){var p=byId(x.id);return '<li><span class="bc-th">'+stage(p,'mini')+'</span><div><b>'+esc(p[1])+'</b><small>'+esc(x.opt)+'</small><small class="bc-lp">'+(function(){var o=quote(p[0],x.qty,x.opt);return o?nis(o.unit)+' ליח׳ · '+nis(o.total)+(o.d?' · '+Math.round(o.d*100)+'% הנחה':''):''})()+'</small></div><label class="bp-q"><span class="vh">כמות</span><input type="number" min="1" step="1" value="'+x.qty+'" data-k="'+k+'" aria-label="כמות של '+esc(p[1])+'"></label><button type="button" class="bc-rm" data-k="'+k+'" aria-label="הסרת '+esc(p[1])+'">✕</button></li>'}).join(''):'<li class="bc-empty">הרשימה ריקה. בחרו מוצרים מהקטלוג.</li>';
+ var tot=Q.reduce(function(s,x){var o=quote(x.id,x.qty,x.opt);return s+(o?o.total:0)},0),sv=Q.reduce(function(s,x){var o=quote(x.id,x.qty,x.opt);return s+(o?o.save:0)},0),te=sh.querySelector('.bc-total');
  if(!te){te=document.createElement('p');te.className='bc-total';ul.after(te)}te.innerHTML=Q.length?'סה״כ משוער: <b>'+nis(tot)+'</b> לפני מע״מ'+(sv?' · <em>חסכתם '+nis(sv)+'</em>':''):'';
  sh.querySelector('.bc-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
  sh.querySelector('.bc-send').classList.toggle('off',!Q.length);requestAnimationFrame(function(){watch(ul)})}
