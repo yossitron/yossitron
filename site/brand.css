@@ -483,6 +483,9 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 .bk-moreS{margin-top:8px;animation:bkin .3s ease}
 .bk-moreS .bk-smore{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.bk-prod img,.bk-moreS{animation:none}}
+/* נדנוד ברשת: שכבה שנייה שמתמזגת למסגרת הסמוכה */
+.bp-ys{position:relative}
+.bp-ys2{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;pointer-events:none}
 /* סיבוב ברשת: גיליון התלת־ממד */
 .bpc-pic .bp-3d{height:auto;width:96%;max-width:96%;filter:none}
 .bp-pic.real .bp-3d{width:92%;height:auto;max-width:92%;filter:none}

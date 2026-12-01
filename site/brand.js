@@ -125,18 +125,26 @@ root.innerHTML='<div id="bkit"></div>'+
 
 var grid=root.querySelector('.bc-grid');
 /* כרטיס קומפקטי ברשת: תמונה, שם ומחיר בסיסי. לחיצה פותחת את המחירון המלא */
+/* כל גיליון מקבל מפה של זווית→מסגרת סביב החזית. השכבה העליונה מתמזגת לאט למסגרת הבאה */
+function spr(src,n,w,h,fa,cls){var bs='background-image:url('+src+');background-size:'+(n*100)+'% 100%;background-position:0 0';
+ return '<span class="bp-ys'+(cls||'')+'" data-n="'+n+'" data-fa="'+fa+'" style="aspect-ratio:'+w+'/'+h+';'+bs+'"><i class="bp-ys2" style="'+bs+'"></i></span>'}
 function picHTML(p){var id=p[0];
- if(BRAND.yossi){var y=YD[id];return '<span class="bp-ys" data-n="'+(y[2]||4)+'" style="aspect-ratio:'+y[0]+'/'+y[1]+';background-image:url(img/yossi/'+id+'.webp);background-size:'+((y[2]||4)*100)+'% 100%"></span>'}
+ if(BRAND.yossi){var y=YD[id],n=y[2]||4;return spr('img/yossi/'+id+'.webp',n,y[0],y[1],n===12?'-45:7,0:0,45:1':'0:0,90:1')}
  var t=T3.thumbs&&T3.thumbs[id];if(!t)return '<span class="bp-wait">יוצר הדמיה…</span>';
- return '<span class="bp-ys bp-3d" data-n="'+t.n+'" style="aspect-ratio:'+t.w+'/'+t.h+';background-image:url('+t.src+');background-size:'+(t.n*100)+'% 100%"></span>'}
-/* סיבוב אוטומטי של המוצרים ברשת: שעון אחד לכל הגיליונות שעל המסך */
+ return spr(t.src,t.n,t.w,t.h,t.fa,' bp-3d')}
+/* תנועה עדינה: נדנוד איטי סביב החזית עם המיתוג, לא סיבוב מלא */
 var SPIN=[],SIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){e.target._vis=e.isIntersecting})}):null,RM=matchMedia('(prefers-reduced-motion:reduce)');
-function seqOf(n){var L=n===12?8:n,a=[];for(var k=0;k<L;k++)a.push(k);return a}
-function frame(el,k){var n=+el.dataset.n||4,q=seqOf(n);el.style.backgroundPosition=(q[(k%q.length+q.length)%q.length]*100/(n-1))+'% 0'}
-function spinAll(scope){[].forEach.call(scope.querySelectorAll('.bp-ys[data-n]'),function(el,j){if(el._sp)return;el._sp=1;el._off=j*230;el._vis=!SIO;if(SIO)SIO.observe(el);SPIN.push(el);
- var hb=el.closest('button');if(hb)hb.addEventListener('mouseenter',function(){el._hov=1});if(hb)hb.addEventListener('mouseleave',function(){el._hov=0;if(RM.matches)frame(el,0)})})}
-(function tick(t){requestAnimationFrame(tick);SPIN=SPIN.filter(function(el){return el.isConnected});
- SPIN.forEach(function(el){if(!el._vis||(RM.matches&&!el._hov))return;var n=+el.dataset.n||4,per=n===12?(el.classList.contains('bp-3d')?220:420):720,k=Math.floor((t+el._off)/per);if(k!==el._k){el._k=k;frame(el,k)}})})(0);
+function pos(el,k){var n=+el.dataset.n||4;return (k*100/(n-1))+'% 0'}
+function sway(el,a){var M=el._fa,i=0;while(i<M.length-2&&a>M[i+1][0])i++;
+ var A=M[i],B=M[i+1],t=Math.max(0,Math.min(1,(a-A[0])/(B[0]-A[0])));t=t*t*(3-2*t);
+ var near=t<.5?A:B,far=t<.5?B:A,w=t<.5?t:1-t;
+ if(el._f!==near[1]){el._f=near[1];el.style.backgroundPosition=pos(el,near[1])}
+ if(el._g!==far[1]){el._g=far[1];el._two.style.backgroundPosition=pos(el,far[1])}
+ el._two.style.opacity=(w*2*.92).toFixed(3)}
+function spinAll(scope){[].forEach.call(scope.querySelectorAll('.bp-ys[data-fa]'),function(el,j){if(el._sp)return;el._sp=1;el._off=j*1.7;el._vis=!SIO;el._two=el.querySelector('.bp-ys2');
+ el._fa=el.dataset.fa.split(',').map(function(x){x=x.split(':');return [+x[0],+x[1]]});if(SIO)SIO.observe(el);SPIN.push(el);sway(el,0)})}
+(function tick(t){requestAnimationFrame(tick);SPIN=SPIN.filter(function(el){return el.isConnected});if(RM.matches)return;
+ SPIN.forEach(function(el){if(!el._vis)return;var M=el._fa,amp=Math.min(-M[0][0],M[M.length-1][0])*.85;sway(el,amp*Math.sin(t/1700+el._off))})})(0);
 function compact(p,n){var inQ=Q.some(function(x){return x.id===p[0]});
  return '<article class="bpc'+(inQ?' in':'')+'" data-id="'+p[0]+'"><button type="button" class="bpc-btn" aria-haspopup="dialog" aria-label="'+esc(p[1])+', החל מ־'+nis(minPrice(p[0]))+' ליחידה. לחצו למחירון המלא">'+
   '<span class="bpc-pic">'+picHTML(p)+'<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>'+(inQ?'<span class="bpc-in">✓ ברשימה</span>':'')+'</span>'+

@@ -145,7 +145,7 @@ let R0=null;
 function snapRenderer(){if(R0)return R0;R0=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R0.outputColorSpace=THREE.SRGBColorSpace;R0.toneMapping=THREE.ACESFilmicToneMapping;R0.toneMappingExposure=1.05;R0.setPixelRatio(1);return R0}
 const IDS=['mug','thermo','tote','bag','cards','tshirt','cap','pen','power','keys'];
 /* לכל מוצר: גיליון של N זוויות זה לצד זה (סיבוב מלא), כדי שהכרטיס ברשת יסתובב בלי מנוע תלת־ממד חי */
-const TW=360,TH=270,TN=12;
+const TW=360,TH=270,SW=[-40,-30,-20,-10,0,10,20,30,40],TN=SW.length;
 async function thumbs(B,alive){
  const r=snapRenderer();r.setSize(TW,TH);const out={};
  const sheet=document.createElement('canvas');sheet.width=TW*TN;sheet.height=TH;const sx=sheet.getContext('2d');
@@ -154,8 +154,9 @@ async function thumbs(B,alive){
   const scene=stageFor(r),{w,size}=place(await model(id,B),scene);
   const cam=new THREE.PerspectiveCamera(30,TW/TH,.1,50),d=Math.max(size.x,size.y*1.25,size.z)*2.3+.4;cam.position.set(0,d*.32,d);cam.lookAt(0,0,0);
   sx.clearRect(0,0,sheet.width,TH);
-  for(let k=0;k<TN;k++){w.rotation.y=-.45+k*Math.PI*2/TN;r.render(scene,cam);sx.drawImage(r.domElement,k*TW,0)}
-  out[id]={src:sheet.toDataURL('image/webp',.88),n:TN,w:TW,h:TH};dispose(scene);
+  /* זוויות סביב החזית בלבד, כל 10°, לנדנוד חלק */
+  for(let k=0;k<TN;k++){w.rotation.y=-.3+SW[k]*Math.PI/180;r.render(scene,cam);sx.drawImage(r.domElement,k*TW,0)}
+  out[id]={src:sheet.toDataURL('image/webp',.88),n:TN,w:TW,h:TH,fa:SW.map((a,k)=>a+':'+k).join(',')};dispose(scene);
   await new Promise(res=>setTimeout(res,0))}
  return out}
 async function hero(B){
@@ -176,7 +177,7 @@ function viewerUI(){
  document.body.appendChild(d);
  const cv=d.querySelector('canvas'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setPixelRatio(Math.min(2,devicePixelRatio));
  const cam=new THREE.PerspectiveCamera(32,1,.05,50),ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.autoRotate=!rm;ctl.autoRotateSpeed=2.2;ctl.minPolarAngle=.15;ctl.maxPolarAngle=Math.PI/2+.25;
- V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'3d'};
+ V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'photo'};
  ctl.addEventListener('start',()=>{setSpin(false);d.querySelector('.b3d-hint').classList.add('off')});
  /* מצב צילומים: 4 זוויות אמיתיות, גרירה מחליפה זווית */
  /* מצב צילומים: זווית רציפה 0–360 בגרירה, מעבר חלק בין הצילומים האמיתיים והטיה למעלה ולמטה */
@@ -186,7 +187,9 @@ function viewerUI(){
  V.el=0;
  /* 12 צילומים: 8 זוויות בגובה העיניים (כל 45°), 3 מלמעלה בזווית 45° (חזית, צד, גב), ומבט ישר מלמעלה */
  V.render12=()=>{const L=ph.querySelectorAll('.b3d-pf'),a=((V.ang%360)+360)%360,el=V.el;let f,off;
-  if(el<28){const i=Math.round(a/45)%8;f=i;off=a-i*45;if(off>180)off-=360}
+  if(el<28){const i0=Math.floor(a/45)%8,i1=(i0+1)%8;let t=(a-i0*45)/45;t=Math.max(0,Math.min(1,(t-.2)/.6));t=t*t*(3-2*t);
+   L.forEach((x,j)=>{const o=j===i0?1-t:j===i1?t:0,off=j===i0?a-i0*45:j===i1?a-(i0+1)*45:0;x.style.opacity=o.toFixed(3);if(o)x.style.transform='rotateY('+Math.max(-14,Math.min(14,off*.3)).toFixed(2)+'deg) rotateX('+(el*.35).toFixed(1)+'deg)'});
+   ph.firstChild.style.transform='';const dg=ph.querySelector('.b3d-deg');if(dg)dg.textContent=Math.round(a)+'°';return}
   else if(el<70){const opts=[[0,8],[90,9],[180,10],[360,8]];let best=opts[0];for(const o of opts)if(Math.abs(a-o[0])<Math.abs(a-best[0]))best=o;f=best[1];off=a-best[0]}
   else{f=11;off=0}
   L.forEach((x,j)=>{x.style.opacity=j===f?1:0;if(j===f)x.style.transform='rotateY('+Math.max(-20,Math.min(20,off*.45)).toFixed(2)+'deg) rotateX('+(el<28?el*.35:el<70?(el-49)*.3:0).toFixed(1)+'deg)'});
@@ -198,7 +201,7 @@ function viewerUI(){
    el.style.opacity=o.toFixed(3);el.style.transform='rotateY('+(Math.max(-24,Math.min(24,off*.5))).toFixed(2)+'deg)'});
   ph.firstChild.style.transform='rotateX('+V.tilt.toFixed(1)+'deg)';
   const dg=ph.querySelector('.b3d-deg');if(dg)dg.textContent=Math.round(a)+'°'};
- function tick(t){raf=requestAnimationFrame(tick);if(auto&&!drag){const dt=Math.min(50,t-(last||t));V.ang+=dt*.04;V.render()}last=t}
+ let ph0=0;function tick(t){raf=requestAnimationFrame(tick);if(auto&&!drag){if(!last)ph0=t-Math.asin(Math.max(-1,Math.min(1,(((V.ang+180)%360+360)%360-180)/38)))*2200;V.ang=38*Math.sin((t-ph0)/2200);V.render()}last=t}
  V.pspin=on=>{auto=on&&!rm;cancelAnimationFrame(raf);last=0;if(on&&!d.hidden)raf=requestAnimationFrame(tick)};
  V.to=(a,el)=>{auto=false;const e0=V.el,e1=el==null?0:el,s0=V.ang,sm=((s0%360)+360)%360;let dlt=a-sm;if(dlt>180)dlt-=360;if(dlt<-180)dlt+=360;const t0=performance.now(),T=rm?1:600,t1=V.tilt;
   (function st(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);V.ang=s0+dlt*e;V.tilt=t1*(1-e);V.el=e0+(e1-e0)*e;V.render();if(k<1)requestAnimationFrame(st)})(t0)};
