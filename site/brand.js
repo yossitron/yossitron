@@ -131,10 +131,10 @@ var YF={cap:[294,209,7,'-45:0,-35:1,-25:2,-12:3,0:4,20:5,35:6'],cards:[229,182,6
 function spr(src,n,w,h,fa,cls){var bs='background-image:url('+src+');background-size:'+(n*100)+'% 100%;background-position:0 0';
  return '<span class="bp-ys'+(cls||'')+'" data-n="'+n+'" data-fa="'+fa+'" style="aspect-ratio:'+w+'/'+h+';'+bs+'"><i class="bp-ys2" style="'+bs+'"></i></span>'}
 function picHTML(p){var id=p[0];
- if(BRAND.yossi&&YF[id]){var f=YF[id];return spr('img/yossi/front/'+id+'.webp',f[2],f[0],f[1],f[3])}
- if(BRAND.yossi){var y=YD[id],n=y[2]||4;return spr('img/yossi/'+id+'.webp',n,y[0],y[1],n===12?'-45:7,0:0,45:1':'0:0,90:1')}
+ /* המיתוג של יוסי: הצילום החד מהחזית, עם הטיה תלת־ממדית רציפה (CSS) במקום החלפת תמונות */
+ if(BRAND.yossi)return '<span class="bp-hq" style="--d:'+(-(P.findIndex(function(x){return x[0]===id})*1.3)).toFixed(1)+'s"><img src="img/yossi/hq/'+id+'.webp" alt="" draggable="false"></span>';
  var t=T3.thumbs&&T3.thumbs[id];if(!t)return '<span class="bp-wait">יוצר הדמיה…</span>';
- return spr(t.src,t.n,t.w,t.h,t.fa,' bp-3d')}
+ return '<span class="bp-hq bp-3d" style="--d:'+(-(P.findIndex(function(x){return x[0]===id})*1.3)).toFixed(1)+'s"><img src="'+t.src+'" alt="" draggable="false"></span>'}
 /* תנועה עדינה: נדנוד איטי סביב החזית עם המיתוג, לא סיבוב מלא */
 var SPIN=[],SIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){e.target._vis=e.isIntersecting})}):null,RM=matchMedia('(prefers-reduced-motion:reduce)');
 function pos(el,k){var n=+el.dataset.n||4;return (k*100/(n-1))+'% 0'}

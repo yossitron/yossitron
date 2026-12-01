@@ -145,18 +145,15 @@ let R0=null;
 function snapRenderer(){if(R0)return R0;R0=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R0.outputColorSpace=THREE.SRGBColorSpace;R0.toneMapping=THREE.ACESFilmicToneMapping;R0.toneMappingExposure=1.05;R0.setPixelRatio(1);return R0}
 const IDS=['mug','thermo','tote','bag','cards','tshirt','cap','pen','power','keys'];
 /* לכל מוצר: גיליון של N זוויות זה לצד זה (סיבוב מלא), כדי שהכרטיס ברשת יסתובב בלי מנוע תלת־ממד חי */
-const TW=360,TH=270,SW=[-40,-30,-20,-10,0,10,20,30,40],TN=SW.length;
+/* תמונה חדה אחת לכל מוצר (פי 2), והתנועה ברשת נעשית ב־CSS */
+const TW=720,TH=540;
 async function thumbs(B,alive){
  const r=snapRenderer();r.setSize(TW,TH);const out={};
- const sheet=document.createElement('canvas');sheet.width=TW*TN;sheet.height=TH;const sx=sheet.getContext('2d');
  for(const id of IDS){
   if(alive&&!alive())return null;
   const scene=stageFor(r),{w,size}=place(await model(id,B),scene);
-  const cam=new THREE.PerspectiveCamera(30,TW/TH,.1,50),d=Math.max(size.x,size.y*1.25,size.z)*2.3+.4;cam.position.set(0,d*.32,d);cam.lookAt(0,0,0);
-  sx.clearRect(0,0,sheet.width,TH);
-  /* זוויות סביב החזית בלבד, כל 10°, לנדנוד חלק */
-  for(let k=0;k<TN;k++){w.rotation.y=-.3+SW[k]*Math.PI/180;r.render(scene,cam);sx.drawImage(r.domElement,k*TW,0)}
-  out[id]={src:sheet.toDataURL('image/webp',.88),n:TN,w:TW,h:TH,fa:SW.map((a,k)=>a+':'+k).join(',')};dispose(scene);
+  const cam=new THREE.PerspectiveCamera(30,TW/TH,.1,50),d=Math.max(size.x,size.y*1.25,size.z)*2.1+.3;cam.position.set(0,d*.3,d);cam.lookAt(0,0,0);
+  w.rotation.y=-.22;r.render(scene,cam);out[id]={src:r.domElement.toDataURL('image/webp',.9),w:TW,h:TH};dispose(scene);
   await new Promise(res=>setTimeout(res,0))}
  return out}
 async function hero(B){
@@ -187,7 +184,11 @@ function viewerUI(){
  V.el=0;
  /* 12 צילומים: 8 זוויות בגובה העיניים (כל 45°), 3 מלמעלה בזווית 45° (חזית, צד, גב), ומבט ישר מלמעלה */
  V.render12=()=>{const L=ph.querySelectorAll('.b3d-pf'),a=((V.ang%360)+360)%360,el=V.el;let f,off;
-  if(el<28){const i0=Math.floor(a/45)%8,i1=(i0+1)%8;let t=(a-i0*45)/45;t=Math.max(0,Math.min(1,(t-.2)/.6));t=t*t*(3-2*t);
+  /* ליד החזית: הצילום החד מתנדנד ברצף (הטיה תלת־ממדית), ורק בסיבוב רחוק עוברים לשאר הזוויות */
+  const sa=a>180?a-360:a,wq=V.hq?Math.max(0,Math.min(1,1-(Math.abs(sa)-24)/14))*Math.max(0,Math.min(1,1-(el-10)/12)):0;
+  if(V.hq){V.hq.style.opacity=wq.toFixed(3);V.hq.style.transform='rotateY('+(Math.max(-26,Math.min(26,sa*.7))).toFixed(2)+'deg) rotateX('+(el*.5).toFixed(1)+'deg)'}
+  ph.firstChild.style.opacity=(1-wq).toFixed(3);
+  if(el<28){const i0=Math.floor(a/45)%8,i1=(i0+1)%8;let t=(a-i0*45)/45;t=Math.max(0,Math.min(1,(t-.12)/.76));t=t*t*(3-2*t);
    L.forEach((x,j)=>{const o=j===i0?1-t:j===i1?t:0,off=j===i0?a-i0*45:j===i1?a-(i0+1)*45:0;x.style.opacity=o.toFixed(3);if(o)x.style.transform='rotateY('+Math.max(-14,Math.min(14,off*.3)).toFixed(2)+'deg) rotateX('+(el*.35).toFixed(1)+'deg)'});
    ph.firstChild.style.transform='';const dg=ph.querySelector('.b3d-deg');if(dg)dg.textContent=Math.round(a)+'°';return}
   else if(el<70){const opts=[[0,8],[90,9],[180,10],[360,8]];let best=opts[0];for(const o of opts)if(Math.abs(a-o[0])<Math.abs(a-best[0]))best=o;f=best[1];off=a-best[0]}
@@ -201,13 +202,13 @@ function viewerUI(){
    el.style.opacity=o.toFixed(3);el.style.transform='rotateY('+(Math.max(-24,Math.min(24,off*.5))).toFixed(2)+'deg)'});
   ph.firstChild.style.transform='rotateX('+V.tilt.toFixed(1)+'deg)';
   const dg=ph.querySelector('.b3d-deg');if(dg)dg.textContent=Math.round(a)+'°'};
- let ph0=0;function tick(t){raf=requestAnimationFrame(tick);if(auto&&!drag){if(!last)ph0=t-Math.asin(Math.max(-1,Math.min(1,(((V.ang+180)%360+360)%360-180)/38)))*2200;V.ang=38*Math.sin((t-ph0)/2200);V.render()}last=t}
+ let ph0=0;function tick(t){raf=requestAnimationFrame(tick);if(auto&&!drag){if(!last)ph0=t-Math.asin(Math.max(-1,Math.min(1,(((V.ang+180)%360+360)%360-180)/20)))*2600;V.ang=20*Math.sin((t-ph0)/2600);V.render()}last=t}
  V.pspin=on=>{auto=on&&!rm;cancelAnimationFrame(raf);last=0;if(on&&!d.hidden)raf=requestAnimationFrame(tick)};
  V.to=(a,el)=>{auto=false;const e0=V.el,e1=el==null?0:el,s0=V.ang,sm=((s0%360)+360)%360;let dlt=a-sm;if(dlt>180)dlt-=360;if(dlt<-180)dlt+=360;const t0=performance.now(),T=rm?1:600,t1=V.tilt;
   (function st(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);V.ang=s0+dlt*e;V.tilt=t1*(1-e);V.el=e0+(e1-e0)*e;V.render();if(k<1)requestAnimationFrame(st)})(t0)};
  ph.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:V.ang,t:V.tilt,el:V.el};setSpin(false);d.querySelector('.b3d-hint').classList.add('off');ph.classList.add('grab');try{ph.setPointerCapture(e.pointerId)}catch(_){}});
- ph.addEventListener('pointermove',e=>{if(!drag)return;V.ang=drag.a-(e.clientX-drag.x)*.55;if(V.n12)V.el=Math.max(0,Math.min(90,drag.el+(e.clientY-drag.y)*.45));else V.tilt=Math.max(-16,Math.min(16,drag.t-(e.clientY-drag.y)*.12));V.render()});
- const up=()=>{if(drag){drag=null;ph.classList.remove('grab')}};ph.addEventListener('pointerup',up);ph.addEventListener('pointercancel',up);ph.addEventListener('dragstart',e=>e.preventDefault());
+ ph.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),na=drag.a-(e.clientX-drag.x)*.55;if(drag.pt){const dt=Math.max(1,now-drag.pt);drag.v=.8*(na-drag.pa)/dt+.2*(drag.v||0)}drag.pt=now;drag.pa=na;V.ang=na;if(V.n12)V.el=Math.max(0,Math.min(90,drag.el+(e.clientY-drag.y)*.45));else V.tilt=Math.max(-16,Math.min(16,drag.t-(e.clientY-drag.y)*.12));V.render()});
+ const up=()=>{if(drag){let v=(performance.now()-(drag.pt||0)<80?drag.v:0)||0;drag=null;ph.classList.remove('grab');if(!rm&&Math.abs(v)>.02){let lt=performance.now();(function glide(t){if(drag||Math.abs(v)<.004)return;const dt=Math.min(40,t-lt);lt=t;V.ang+=v*dt;v*=Math.pow(.993,dt);V.render();requestAnimationFrame(glide)})(lt)}}};ph.addEventListener('pointerup',up);ph.addEventListener('pointercancel',up);ph.addEventListener('dragstart',e=>e.preventDefault());
  ph.addEventListener('wheel',e=>{e.preventDefault();setSpin(false);V.ang+=e.deltaY*.25+e.deltaX*.25;V.render()},{passive:false});
  function setSpin(on){ctl.autoRotate=on&&!V.photo;if(V.photo&&V.pspin)V.pspin(on);d.querySelector('[data-v="spin"]').setAttribute('aria-pressed',on)}
  d.addEventListener('click',e=>{
@@ -232,7 +233,7 @@ async function show(id,B){
  V.id=id;V.B=B;const d=V.d;d.querySelector('.b3d-t').textContent=(window.BrandCat&&BrandCat.title(id))||id;
  const canPhoto=!!(B.yossi&&YD[id]),photo=canPhoto&&V.mode==='photo',mb=d.querySelector('[data-v="mode"]');mb.hidden=!canPhoto;mb.textContent=photo?'🧊 תלת מימד חלק':'📷 צילום אמיתי';mb.setAttribute('aria-pressed',photo);const ph=d.querySelector('.b3d-photo');V.photo=photo;ph.hidden=!photo;d.querySelector('canvas').style.visibility=photo?'hidden':'';
  V.n12=photo&&YD[id][2]===12;d.querySelector('[data-v="top"]').hidden=photo&&!V.n12;d.querySelector('.b3d-hint').textContent=V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
- if(photo){const[w,h]=YD[id];ph.firstChild.style.aspectRatio=w+'/'+h;const N=YD[id][2]||4,seq=N===12?[0,1,2,3,4,5,6,7,8,9,10,11]:[0,1,2,3,2,1];ph.firstChild.innerHTML=seq.map(k=>'<i class="b3d-pf" style="background-image:url(img/yossi/'+id+'.webp);background-size:'+(N*100)+'% 100%;background-position:'+(k*100/(N-1))+'% 0"></i>').join('');V.ang=0;V.tilt=0;V.el=0;V.render();
+ if(photo){const[w,h]=YD[id];ph.firstChild.style.aspectRatio=w+'/'+h;const N=YD[id][2]||4,seq=N===12?[0,1,2,3,4,5,6,7,8,9,10,11]:[0,1,2,3,2,1];ph.firstChild.innerHTML=seq.map(k=>'<i class="b3d-pf" style="background-image:url(img/yossi/'+id+'.webp);background-size:'+(N*100)+'% 100%;background-position:'+(k*100/(N-1))+'% 0"></i>').join('');let hq=ph.querySelector('.b3d-hq');if(!hq){hq=document.createElement('img');hq.className='b3d-hq';hq.alt='';hq.draggable=false;ph.insertBefore(hq,ph.querySelector('.b3d-deg'))}hq.src='img/yossi/hq/'+id+'.webp';V.hq=hq;V.ang=0;V.tilt=0;V.el=0;V.render();
   d.querySelector('.b3d-load').hidden=true;V.setSpin(!rm);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;
  const scene=stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
  const {size}=place(obj,scene);if(V.scene)dispose(V.scene);V.scene=scene;
