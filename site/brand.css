@@ -114,7 +114,7 @@
  .bc-fab b{display:none}
  .bc-list li{grid-template-columns:44px 1fr auto auto;gap:8px}
  .bc-list .bp-art{width:44px}
- body:has(#pg-brand:not([hidden])) .citi{display:none}
+
 }
 @media (orientation:landscape) and (max-height:520px){
  .bc-bar{position:static}

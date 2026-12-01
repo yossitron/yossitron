@@ -146,7 +146,7 @@ addEventListener('pointermove',function(e){if(!dg)return;ry+=(e.clientX-lx)*.6;r
 var bc=$('#bc');function fl(){bc.classList.toggle('flip')}
 bc.onclick=function(e){if(!e.target.closest('a'))fl()};bc.onkeydown=function(e){if(e.target.closest('a'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();fl()}};
 var DEF=['מי זה יוסי?','מה הוא עושה?','איפה הוא עבד?','כישורים','סלוגן לעסק שלי','יצירת קשר'];
-var clog=$('#chatlog'),cqs=$('#chatq'),lastName='',st=null,chain=Promise.resolve(),cg=0;
+var clog=$('#chatlog'),cqs=$('#chatq'),lastSl='',lastName='',st=null,chain=Promise.resolve(),cg=0;
 var LINKS=[{l:'שלח הודעה בוואטסאפ',h:'https://wa.me/972585671970?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C'},{l:'חיוג: 058-5671970',h:'tel:0585671970'},{l:'שלח מייל',h:'mailto:y0504590062@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8&body=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%0A%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%9B%D7%AA%D7%99%D7%91%D7%94%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%9F.%0A%D7%A9%D7%9E%D7%99%3A%20%0A%D7%94%D7%A2%D7%A1%D7%A7%3A%20%0A%D7%91%D7%9E%D7%94%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%96%D7%95%D7%A8%3A%20%0A'}];
 function norm(s){return s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳'.,!?;:()\-]/g,' ').replace(/\s+/g,' ').trim()}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
@@ -175,20 +175,20 @@ function say(msgs,chips){
 function ask(text){bub('user',text);reply(text)}
 function slog(name){
  name=name.replace(/\s+/g,' ').slice(0,40);lastName=name;
- var l=pickSlogans(name,detect(name),'all',3);
- say(['הנה שלושה רעיונות עבור '+name+':',l.map(function(o){return '• '+o.s}).join('\n')],['עוד רעיונות','פתח במעבדת מילים','יצירת קשר','מה הוא עושה?'])}
+ var l=pickSlogans(name,detect(name),'all',3);lastSl=l.length?l[0].s:'';
+ say(['הנה שלושה רעיונות עבור '+name+':',l.map(function(o){return '• '+o.s}).join('\n')],['עוד רעיונות','הצג על מוצרים','יצירת קשר','מה הוא עושה?'])}
 var IN=[
  {re:/(תן|תכתוב|תכין|רוצה|צריך|אפשר|תציע|תמצא|יש).{0,20}סלוגן|סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן/,f:function(raw,q){
   var m=raw.replace(/[\u0591-\u05C7]/g,'').match(/סלוגן (?:ל|עבור )(?!עסק)(.+)/);
   if(m&&m[1].trim().length>1)return slog(m[1].replace(/[?!.]+$/,'').trim());
   if(/עוד/.test(q)&&lastName)return slog(lastName);
   st='slogan';say(['בשמחה. מה שם העסק או התחום שלו? למשל: מאפיית הכפר.'],['מאפייה','מוסך','חנות פרחים','ביטול'])}},
- {re:/מעבדת/,f:function(){
-  say(['פותח את מעבדת המילים, שם אפשר לבחור סגנון ותחום.'],['יצירת קשר','איפה הוא עבד?','כישורים']);
-  chain=chain.then(function(){$('#biz').value=lastName;goTo('lab');$('#go').click()})}},
+ {re:/על מוצרים|מעבדת|מחולל|מיתוג/,f:function(){
+  say(['פותח את דף המיתוג: הסלוגן, לוגו וצבעים לעסק, על כל המוצרים.'],['יצירת קשר','איפה הוא עבד?','כישורים']);
+  chain=chain.then(function(){if(lastName&&window.BrandKit)BrandKit.fromSlogan(lastName,detect(lastName),lastSl);if($('#biz'))$('#biz').value=lastName;goTo('brandcat');window.closeChat&&window.closeChat()})}},
  {re:/טופס/,f:function(){
   say(['מעביר אתכם לטופס יצירת הקשר. ההודעה שתמלאו תיפתח בוואטסאפ או במייל, מוכנה לשליחה.'],DEF);
-  chain=chain.then(function(){goTo('contact')})}},
+  chain=chain.then(function(){goTo('contact');window.closeChat&&window.closeChat()})}},
  {re:/קשר|טלפון|טלפן|התקשר|מייל|אימייל|דוא|וואטסאפ|ווטסאפ|וואצאפ|פרטי|לפנות/,m:[{t:'אפשר ליצור קשר עם יוסי כך:\n• טלפון: 058-5671970\n• מייל: y0504590062@gmail.com',links:LINKS}],c:['לטופס יצירת קשר','מה הוא עושה?','איפה הוא עבד?']},
  {re:/מחיר|עולה|עלות|תמחור|תשלום|הצעת מחיר/,m:['המחירים בחנות באתר הם לדוגמה בלבד. להצעת מחיר אמיתית כדאי לפנות ליוסי ישירות.',{t:'דרכי יצירת קשר:',links:LINKS}],c:['מה הוא עושה?','סלוגן לעסק שלי']},
  {re:/זמינות|זמין|פנוי|לוח זמנים|דדליין|מתי (אפשר|יוכל|יכול|מתפנה)/,m:['אין לי מידע על הזמינות הנוכחית של יוסי. הדרך המהירה לברר היא הודעה בוואטסאפ.',{t:'יצירת קשר:',links:LINKS}],c:DEF},
@@ -208,7 +208,7 @@ var IN=[
  {re:/להתראות|ביי|יום טוב|שבת שלום|לילה טוב/,m:['להתראות. אפשר לחזור ולשאול בכל עת.'],c:DEF},
  {re:/^(שלום|היי|הי|הלו|אהלן|בוקר טוב|ערב טוב|צהריים טובים|מה נשמע|hello|hi)/,m:['שלום. אני העוזר הדיגיטלי של יוסי ציטרון. במה אפשר לעזור?'],c:DEF}
 ];
-var NOTNAME=DEF.concat(['לטופס יצירת קשר','קול חי','לוח מבט','עסקי ברזל','Yostart','פתח במעבדת מילים','עוד רעיונות']);
+var NOTNAME=DEF.concat(['לטופס יצירת קשר','קול חי','לוח מבט','עסקי ברזל','Yostart','פתח במעבדת מילים','הצג על מוצרים','עוד רעיונות']);
 /* ===== מאגר ידע כללי ותשובות יצירתיות ===== */
 var KB=[
 {k:/כותרת|כותרות/,a:'כותרת טובה עושה שלושה דברים: מבטיחה תועלת ברורה, מדברת אל הקורא עצמו, ונקראת בפחות משלוש שניות.\n• התחילו מהתועלת, לא מהשם שלכם\n• מספר או פרט מדויק מוסיפים אמינות ("3 דקות" טוב מ"מהר")\n• חתכו כל מילה שאפשר להוריד\n• כתבו 10 גרסאות ובחרו, הראשונה כמעט אף פעם לא הטובה\nאם תגידו לי על מה הכותרת, אנסח כמה רעיונות.'},
@@ -437,7 +437,11 @@ if(io&&!matchMedia('(hover:hover)').matches){var io2=new IntersectionObserver(fu
 /* ציטי: קמע */
 var ci=$('#citi');
 if(ci){setTimeout(function(){ci.classList.add('hi');setTimeout(function(){ci.classList.remove('hi')},4200)},3500);
- ci.addEventListener('click',function(){setTimeout(function(){var i=$('#chatin');if(i)try{i.focus({preventScroll:true})}catch(e){}},900)})}
+ ci.addEventListener('click',function(){$('#chatpop').hidden?openChat():closeChat()})}
+window.openChat=function(){var p=$('#chatpop');if(!p)return;p.hidden=false;ci.setAttribute('aria-expanded','true');ci.classList.add('open');requestAnimationFrame(function(){p.classList.add('on');var i=$('#chatin');if(i&&matchMedia('(hover:hover)').matches)try{i.focus({preventScroll:true})}catch(e){}});var cl=document.getElementById('chatlog');if(cl)cl.scrollTop=cl.scrollHeight};
+window.closeChat=function(){var p=$('#chatpop');if(!p||p.hidden)return;p.classList.remove('on');p.hidden=true;ci.setAttribute('aria-expanded','false');ci.classList.remove('open')};
+if($('#chatx'))$('#chatx').onclick=function(){closeChat();ci.focus()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#chatpop')&&!$('#chatpop').hidden){closeChat();ci.focus()}});
 /* ציטי ליד כותרות בעמודים הפנימיים */
 $$('.pg:not(#pg-home):not(#pg-404) .ph h1').forEach(function(h){var im=document.createElement('img');im.className='phc';im.src='img/citi.webp';im.alt='ציטי';im.width=60;im.height=60;im.loading='lazy';h.insertBefore(im,h.firstChild)});
 /* 404 */
