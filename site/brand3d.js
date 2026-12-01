@@ -23,7 +23,7 @@ function dark(c,k){return new THREE.Color(c).multiplyScalar(k)}
 const IMGS={};
 function loadImg(src){return IMGS[src]||(IMGS[src]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src}))}
 function markSrc(B,ink){
- if(B.yossi)return 'img/citi-badge.webp';
+ if(B.yossi)return 'img/citi-badge-hq.webp';
  let svg=B.markInk?B.markInk(ink):'';
  svg=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" ');
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
@@ -60,7 +60,7 @@ const BUILD={
   const bot=new THREE.Mesh(new THREE.CircleGeometry(.48,64),M.cream());bot.rotation.x=-Math.PI/2;bot.position.y=-.5;g.add(bot);
   const ob=new THREE.Mesh(new THREE.CircleGeometry(.52,64),body);ob.rotation.x=Math.PI/2;ob.position.y=-.55;g.add(ob);
   const rim=new THREE.Mesh(new THREE.RingGeometry(.48,.52,96),M.cream());rim.rotation.x=-Math.PI/2;rim.position.y=.55;g.add(rim);
-  const h=new THREE.Mesh(new THREE.TorusGeometry(.28,.065,20,48,Math.PI),body);h.rotation.z=-Math.PI/2;h.position.set(.52,0,0);h.scale.set(1,1.05,1);g.add(h);
+  const h=new THREE.Mesh(new THREE.TorusGeometry(.28,.065,20,48,Math.PI),body);h.rotation.z=-Math.PI/2;h.position.set(.52,0,0);h.scale.set(1,1.05,1);h.userData.side=1;g.add(h);
   const p=arcPrint(.523,.523,.78,1.7,printMat(await logoTex(B,B.inkL),true));p.position.y=-.02;g.add(p);return g},
  async thermo(B,base){const g=new THREE.Group(),body=M.matte(base);
   g.add(new THREE.Mesh(new THREE.CylinderGeometry(.38,.31,1.3,96,1,true),body));
@@ -133,7 +133,7 @@ function stageFor(renderer){
  const rim=new THREE.DirectionalLight('#FFD58A',.9);rim.position.set(-3,2,-3);scene.add(rim);
  scene.add(new THREE.AmbientLight('#ffffff',.25));return scene}
 function place(obj,scene){
- const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+ const box=new THREE.Box3().setFromObject(obj),s=box.getSize(new THREE.Vector3()),cb=new THREE.Box3();obj.updateMatrixWorld(true);obj.traverse(m=>{if(m.isMesh&&!m.userData.side)cb.expandByObject(m)});const c=box.getCenter(new THREE.Vector3()),cc=cb.getCenter(new THREE.Vector3());c.x=cc.x;c.z=cc.z;/* מרכז לפי גוף המוצר, בלי ידית שבולטת לצד */
  obj.position.sub(c);const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:SHT,transparent:true,depthWrite:false}));
  sh.rotation.x=-Math.PI/2;sh.position.y=-s.y/2-.01;sh.scale.set(s.x*1.5+.3,s.z*1.5+.4,1);
  const w=new THREE.Group();w.add(obj);w.add(sh);scene.add(w);return {w,size:s}}
@@ -174,7 +174,7 @@ function viewerUI(){
  document.body.appendChild(d);
  const cv=d.querySelector('canvas'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setPixelRatio(Math.min(2,devicePixelRatio));
  const cam=new THREE.PerspectiveCamera(32,1,.05,50),ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.autoRotate=!rm;ctl.autoRotateSpeed=2.2;ctl.minPolarAngle=.15;ctl.maxPolarAngle=Math.PI/2+.25;
- V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'photo'};
+ V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'3d'};
  ctl.addEventListener('start',()=>{setSpin(false);d.querySelector('.b3d-hint').classList.add('off')});
  /* מצב צילומים: 4 זוויות אמיתיות, גרירה מחליפה זווית */
  /* מצב צילומים: זווית רציפה 0–360 בגרירה, מעבר חלק בין הצילומים האמיתיים והטיה למעלה ולמטה */
@@ -234,7 +234,7 @@ function go(k){const [az,el]=VIEWS[k],c=V.ctl,cam=V.cam,start=cam.position.clone
   cam.position.setFromSpherical(new THREE.Spherical(s.radius+(en.radius-s.radius)*e,s.phi+(en.phi-s.phi)*e,s.theta+dth*e));c.update();if(k<1)tween=requestAnimationFrame(step)})(t0)}
 async function show(id,B){
  V.id=id;V.B=B;const d=V.d;d.querySelector('.b3d-t').textContent=(window.BrandCat&&BrandCat.title(id))||id;
- const canPhoto=!!(B.yossi&&YD[id]),photo=canPhoto&&V.mode==='photo',mb=d.querySelector('[data-v="mode"]');mb.hidden=!canPhoto;mb.textContent=photo?'🔄 תצוגת 360°':'📷 התמונה המקורית';mb.setAttribute('aria-pressed',photo);const ph=d.querySelector('.b3d-photo');V.photo=photo;ph.hidden=!photo;d.querySelector('canvas').style.visibility=photo?'hidden':'';
+ const canPhoto=!!(B.yossi&&YD[id]),photo=canPhoto&&V.mode==='photo',mb=d.querySelector('[data-v="mode"]');mb.hidden=true;mb.textContent=photo?'🔄 תצוגת 360°':'📷 התמונה המקורית';mb.setAttribute('aria-pressed',photo);const ph=d.querySelector('.b3d-photo');V.photo=photo;ph.hidden=!photo;d.querySelector('canvas').style.visibility=photo?'hidden':'';
  V.n12=photo&&YD[id][2]>=8;V.noTop=photo&&YD[id][2]===8;d.querySelector('[data-v="top"]').hidden=photo;d.querySelector('.b3d-hint').textContent=V.noTop?'צביטה, גלגלת או לחיצה כפולה לזום · ל־360° לחצו למטה':V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
  if(photo){ph.firstChild.style.aspectRatio='';ph.firstChild.innerHTML='<img class="b3d-one" src="img/yossi/hq/'+id+'.webp" alt="" draggable="false">';const oh=ph.querySelector('.b3d-hq');if(oh)oh.remove();V.hq=null;V.ang=0;V.tilt=0;V.el=0;if(V.setZoom)V.setZoom(1);const dg=ph.querySelector('.b3d-deg');if(dg)dg.hidden=true;
   d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;
