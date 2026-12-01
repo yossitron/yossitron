@@ -1,0 +1,840 @@
+/* ===== מערכת עיצוב: דיו, סימון צהוב, עט אדום של מגיה ===== */
+:root{
+ --bg:#F6F5FB;--surface:#FFFFFF;--ink:#17123F;--muted:#5B5876;--line:#E3E0F0;
+ --mark:#FFD24A;--on-mark:#17123F;--red:#F0476B;
+ --btn:#5B3FE0;--on-btn:#FFFFFF;
+ --deep:#17123F;--on-deep:#F3F1FF;--deep-muted:#B6B1DA;--deep-line:rgba(255,255,255,.14);
+ --band:#E9E5FA;--on-band:#17123F;
+ --r:14px;--sec:clamp(64px,9vw,116px);
+ color-scheme:light;box-sizing:border-box;
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0C0A1F;--surface:#16132E;--ink:#F1EFFC;--muted:#A29EC8;--line:#2A2650;
+ --btn:#FFD24A;--on-btn:#17123F;--deep:#1B1650;--band:#16132E;--on-band:#F1EFFC;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0C0A1F;--surface:#16132E;--ink:#F1EFFC;--muted:#A29EC8;--line:#2A2650;
+ --btn:#FFD24A;--on-btn:#17123F;--deep:#1B1650;--band:#16132E;--on-band:#F1EFFC;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 "Heebo",system-ui,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.serif{font-family:"Rubik","Heebo",sans-serif}
+.i{width:1.25em;height:1.25em;flex:none;vertical-align:-.22em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:6px}
+.deep :focus-visible,.band :focus-visible{outline-color:var(--mark)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== כותרת עליונה ===== */
+#bar{position:fixed;top:0;right:0;height:3px;width:0;background:var(--red);z-index:70}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:59}
+.nav{display:flex;align-items:center;gap:24px;height:68px}
+.logo{font-weight:900;font-size:24px;text-decoration:none;color:var(--ink);background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 92%/100% 9px;padding-inline:2px}
+.links{display:flex;align-items:center;gap:22px;margin-inline:auto}
+.links a{text-decoration:none;color:var(--muted);font-size:16px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.links a:hover{color:var(--ink);border-color:var(--mark)}
+.acts{display:flex;gap:8px;align-items:center}
+.ib{background:none;border:1px solid var(--line);color:var(--ink);min-width:44px;height:44px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 15px "Heebo",sans-serif;transition:border-color .15s,background .15s}
+.ib:hover{border-color:var(--ink)}
+#cartb{border-radius:22px;padding:0 14px}
+#cn{min-width:20px;height:20px;border-radius:10px;background:var(--mark);color:var(--on-mark);font-size:12px;font-weight:800;line-height:20px;text-align:center;padding:0 5px}
+#burger{display:none}
+
+/* ===== כפתורים ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:10px;font:700 17px "Heebo",sans-serif;text-decoration:none;border:2px solid var(--btn);cursor:pointer;background:transparent;color:var(--ink);transition:transform .15s,background .15s,color .15s}
+.btn.p{background:var(--btn);color:var(--on-btn)}
+.btn:hover{transform:translateY(-2px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.deep .btn,.band .btn{color:var(--on-deep);border-color:var(--on-deep)}
+.deep .btn.p{background:var(--mark);color:var(--on-mark);border-color:var(--mark)}
+
+/* ===== Hero: הרגע הבולט, מחיקת הקלישאה וכתיבה מחדש ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.75fr 1fr;gap:48px;align-items:center;padding-block:clamp(48px,8vw,100px) clamp(48px,7vw,88px)}
+.stale{margin:0 0 18px;font-size:19px;color:var(--muted)}
+.stale span{background:linear-gradient(var(--red),var(--red)) no-repeat 100% 56%/0 2px;animation:strike .7s .5s forwards ease-in-out,fade .5s 1.2s forwards}
+@keyframes strike{to{background-size:100% 2px}}
+@keyframes fade{to{opacity:.55}}
+h1{font-weight:900;font-size:clamp(44px,7.2vw,82px);line-height:1.08;margin:0 0 26px;letter-spacing:-.015em}
+.hl{white-space:nowrap;background:linear-gradient(var(--mark),var(--mark)) no-repeat 100% 100%/0 100%;color:var(--on-mark);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:sweep .9s 1.4s forwards cubic-bezier(.6,.05,.2,1)}
+@keyframes sweep{to{background-size:100% 100%}}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:30em;margin:0 0 30px}
+.hero-meta{margin:26px 0 0;color:var(--muted);font-size:15px;display:flex;gap:8px;align-items:center}
+.scene{perspective:900px;width:180px;height:180px;margin:52px auto 44px;touch-action:pan-y;cursor:grab;user-select:none}
+.cube{position:relative;width:180px;height:180px;transform-style:preserve-3d}
+.cf{position:absolute;inset:0;display:grid;place-items:center;font:800 32px "Rubik","Heebo",sans-serif;border:1.5px solid var(--mark);background:var(--deep);color:var(--mark);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf:nth-child(1){transform:translateZ(90px)}.cf:nth-child(2){transform:rotateY(90deg) translateZ(90px)}.cf:nth-child(3){transform:rotateY(180deg) translateZ(90px)}.cf:nth-child(4){transform:rotateY(-90deg) translateZ(90px)}.cf:nth-child(5){transform:rotateX(90deg) translateZ(90px)}.cf:nth-child(6){transform:rotateX(-90deg) translateZ(90px)}
+.hint{text-align:center;color:var(--muted);font-size:14px;margin:30px 0 0}
+
+/* ===== פס מילים ===== */
+.strip{background:var(--deep);color:var(--on-deep);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip div{display:inline-block;animation:mq 34s linear infinite;font:800 22px "Rubik","Heebo",sans-serif}
+.strip span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mark);margin:0 28px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* ===== מקטעים ===== */
+section{padding-block:var(--sec)}
+h2{font-weight:900;font-size:clamp(32px,5vw,52px);margin:0 0 12px;line-height:1.15;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 40px;max-width:36em;font-size:19px}
+.deep{background:var(--deep);color:var(--on-deep)}
+.deep .sub{color:var(--deep-muted)}
+.band{background:var(--band);color:var(--on-band)}
+.tg{display:inline-block;background:var(--mark);color:var(--on-mark);border-radius:999px;font:700 13px "Heebo",sans-serif;padding:2px 12px;vertical-align:middle;margin-inline-start:8px;letter-spacing:0}
+
+/* מספרים */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding-block:56px}
+.stat{padding-inline:20px;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0;padding-inline-start:0}
+.stat b{display:block;font:800 clamp(40px,6vw,64px)/1.1 "Rubik","Heebo",sans-serif}
+.stat span{color:var(--muted);font-size:16px;display:block;margin-top:4px}
+
+/* שירותים */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab,.tone{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 20px;border-radius:999px;font:500 16px "Heebo",sans-serif;cursor:pointer;transition:border-color .15s}
+.tab:hover,.tone:hover{border-color:var(--ink)}
+.tab[aria-pressed="true"],.tone[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.svc{display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
+.svc:hover{border-color:var(--ink)}
+.svc[hidden]{display:none}
+.ic{width:52px;height:52px;border-radius:12px;background:var(--deep);color:var(--mark);display:grid;place-items:center;margin-bottom:12px;font-size:26px}
+.svc h3{margin:0;font-size:22px;line-height:1.3}
+.svc p{margin:0;color:var(--muted);font-size:16.5px}
+
+/* מעבדת מילים (כהה) */
+.gen{display:grid;gap:16px;background:transparent;border:0;padding:0}
+.deep input,.deep select{background:rgba(255,255,255,.07);border-color:var(--deep-line);color:var(--on-deep)}
+.deep input::placeholder{color:var(--deep-muted)}
+.deep select option{color:#17123F}
+.deep .tone{background:transparent;color:var(--on-deep);border-color:var(--deep-line)}
+.deep .tone:hover{border-color:var(--on-deep)}
+.deep .tone[aria-pressed="true"]{background:var(--mark);color:var(--on-mark);border-color:var(--mark)}
+input,select,textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 17px "Heebo",sans-serif}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.tones{display:flex;gap:8px;flex-wrap:wrap}
+.det{margin:0;color:var(--deep-muted);font-size:15px;min-height:24px}
+.slph{color:var(--deep-muted);padding:18px 0;font-size:19px}
+.sli{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border:1px solid var(--deep-line);border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:12px;animation:bin .3s ease-out}
+.sli .t{display:block;font:800 clamp(22px,3.6vw,32px)/1.35 "Rubik","Heebo",sans-serif}
+.sli .m{display:block;color:var(--mark);font-size:14px;margin-top:2px;font-weight:700}
+.mini{flex:none;border:1px solid var(--deep-line);background:transparent;color:var(--on-deep);border-radius:8px;padding:8px 14px;font:500 15px "Heebo",sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.mini:hover{border-color:var(--mark);color:var(--mark)}
+@keyframes bin{from{opacity:0;transform:translateY(6px)}}
+
+/* לפני / אחרי בסגנון הגהה */
+.ba-h{font-size:28px;margin:64px 0 8px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ba .card{padding:26px}
+.ba p{margin:0}
+.ba .l{color:var(--deep-muted);font-weight:700;font-size:15px;margin-bottom:10px;display:block}
+.ba .before{background:transparent;border:1px dashed var(--deep-line)}
+.ba .before p{color:var(--deep-muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.ba .after{background:var(--mark);color:var(--on-mark);border-color:var(--mark)}
+.ba .after .l{color:var(--on-mark);opacity:.75}
+.ba .after p{font:800 26px/1.35 "Rubik","Heebo",sans-serif}
+
+/* החלון הדיגיטלי */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dgrid{grid-template-columns:1.5fr 1fr;align-items:start}
+.chatw{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -20px rgba(14,27,51,.35)}
+.chath{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--deep);color:var(--on-deep)}
+.chatav{width:44px;height:44px;flex:none;border-radius:50%;background:var(--mark);color:var(--on-mark);display:grid;place-items:center;font:800 16px "Rubik","Heebo",sans-serif;position:relative}
+.chatav::after{content:"";position:absolute;bottom:0;inset-inline-end:0;width:11px;height:11px;border-radius:50%;background:#28C840;border:2px solid var(--deep)}
+.chath b{display:block;line-height:1.25}
+.chath small{opacity:.8;font-size:13px}
+.chath .rs{white-space:nowrap;margin-inline-start:auto;background:none;border:1px solid var(--deep-line);color:inherit;border-radius:8px;padding:6px 12px;font:500 13px "Heebo",sans-serif;cursor:pointer}
+#chatlog{height:380px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.cbub{max-width:88%;padding:11px 15px;border-radius:14px;font-size:16px;line-height:1.6;animation:bin .25s ease-out}
+.cbub.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-end-start-radius:4px}
+.cbub.user{align-self:flex-end;background:var(--btn);color:var(--on-btn);border-end-end-radius:4px}
+.ctx{white-space:pre-line}
+.clinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.clink{display:inline-block;padding:7px 12px;border-radius:8px;background:var(--mark);color:var(--on-mark);font-weight:700;font-size:15px;text-decoration:none}
+.cdots{display:flex;gap:5px;padding:5px 2px}
+.cdots i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.cdots i:nth-child(2){animation-delay:.15s}.cdots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#chatq{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);min-height:58px;align-content:flex-start;background:var(--surface)}
+.cqr{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;border-radius:999px;font:500 15px "Heebo",sans-serif;cursor:pointer;transition:border-color .15s}
+.cqr:hover{border-color:var(--ink)}
+#chatform{display:flex;gap:8px;padding:0 16px 16px;background:var(--surface)}
+#chatform input{flex:1;min-width:0}
+#chatform .btn{padding:10px 22px;flex:0 0 auto}
+.bc{perspective:1000px;width:100%;max-width:400px;aspect-ratio:1.75;margin:auto;cursor:pointer}
+.bci{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s}
+.bc.flip .bci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:0 24px 50px -18px rgba(14,27,51,.55)}
+.front{background:var(--deep);color:var(--on-deep);border:1px solid var(--deep-line)}.front b{font:800 32px "Rubik","Heebo",sans-serif;color:var(--mark)}
+.back{background:var(--mark);color:var(--on-mark);transform:rotateY(180deg);font-weight:500;line-height:2}.back a{font-weight:800;text-decoration:none}
+.back .i{margin-inline-end:6px}
+
+/* ניסיון */
+.tl details{border-top:1px solid var(--line)}
+.tl details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:22px 0;list-style:none;display:grid;grid-template-columns:130px 1fr auto;gap:16px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary .yr{font:800 28px/1 "Rubik","Heebo",sans-serif;color:var(--muted);direction:ltr;text-align:right;unicode-bidi:isolate}
+summary .tt{font-weight:700;font-size:20px;line-height:1.4}
+summary .tt small{display:block;font-weight:400;color:var(--muted);font-size:16px}
+summary::after{content:"+";font-size:28px;line-height:1;color:var(--muted)}
+details[open] summary::after{content:"–"}
+details[open] .yr{color:var(--ink)}
+details p{margin:0 146px 24px 0;color:var(--muted);max-width:38em}
+
+/* כישורים */
+.sk3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sk3 h3{margin:0 0 6px;font-size:21px}
+.sk3 p{margin:0;color:var(--muted);font-size:16.5px}
+
+/* עסקים שעובדים איתנו */
+.cl{border-block:1px solid var(--line);background:var(--surface);padding:18px 0;overflow:hidden;white-space:nowrap}
+.cl div{display:inline-block;animation:mq 36s linear infinite}
+.cl:hover div{animation-play-state:paused}
+.cl span{display:inline-block;margin:0 8px;padding:9px 24px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:var(--ink)}
+.cl .ex{border-style:dashed;color:var(--muted);font-weight:500}
+#clients{padding-bottom:0}
+#clients .sub{margin-bottom:32px}
+
+/* המלצות */
+.band h2{margin-bottom:34px}
+.slide{display:none}.slide.on{display:block}
+.slide blockquote{font:800 clamp(26px,4.4vw,46px)/1.3 "Rubik","Heebo",sans-serif;margin:0 0 20px;max-width:24em;text-wrap:balance}
+.who{font-size:17px}
+.cc{display:flex;align-items:center;gap:14px;margin-top:34px}
+.dots{display:flex;gap:8px}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;background:transparent;cursor:pointer;padding:0;opacity:.45}
+.dots button.on{background:currentColor;opacity:1}
+.band .ib{border-color:currentColor;color:inherit}
+
+/* כותבים עלינו */
+.prow{display:grid;grid-template-columns:230px 1fr auto;gap:24px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.prow:last-child{border-bottom:1px solid var(--line)}
+.prow small{color:var(--muted);font-size:15px}
+.prow h3{margin:0;font:800 clamp(21px,2.6vw,28px)/1.35 "Rubik","Heebo",sans-serif}
+.lnk{background:none;border:0;border-bottom:2px solid var(--mark);color:var(--ink);font:700 16px "Heebo",sans-serif;padding:2px 0;cursor:pointer;white-space:nowrap}
+.lnk:hover{background:var(--mark);color:var(--on-mark)}
+
+/* חנות */
+.prod{display:flex;flex-direction:column}
+.prod h3{margin:0 0 4px;font-size:22px}
+.prod .pr{font:800 40px/1.1 "Rubik","Heebo",sans-serif;margin:8px 0 14px}
+.prod .pr small{font:500 16px "Heebo",sans-serif;color:var(--muted);margin-inline-start:4px}
+.prod ul{margin:0 0 22px;padding:0;list-style:none;color:var(--muted);font-size:16.5px;display:grid;gap:8px;flex:1}
+.prod li{display:flex;gap:10px;align-items:flex-start}
+.prod li .i{color:var(--ink);margin-top:5px}
+.prod .btn{width:100%}
+
+/* יצירת קשר (כהה) */
+#contact h2{font-size:clamp(38px,6vw,68px)}
+form{display:grid;gap:12px}
+.contact-info{background:rgba(255,255,255,.05);border-color:var(--deep-line);display:grid;gap:14px;align-content:start}
+.contact-info p{margin:0;display:flex;gap:12px;align-items:center}
+.contact-info a{font-weight:700;text-decoration:none}
+.contact-info .i{color:var(--mark)}
+.deep textarea{background:rgba(255,255,255,.07);border-color:var(--deep-line);color:var(--on-deep)}
+.deep textarea::placeholder{color:var(--deep-muted)}
+footer{padding:34px 0 96px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+/* צפים */
+.fab{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);inset-inline-start:20px;z-index:40;display:flex;flex-direction:column;gap:10px}
+.fab a,.fab button{width:54px;height:54px;border-radius:50%;border:0;background:#1FA855;color:#fff;font-size:26px;display:grid;place-items:center;text-decoration:none;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.fab button{background:var(--deep);color:var(--mark);font-size:22px;opacity:0;pointer-events:none;transition:opacity .2s;border:1px solid var(--deep-line)}
+.fab button.on{opacity:1;pointer-events:auto}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--deep);color:var(--on-deep);padding:10px 22px;border-radius:999px;font-size:16px;opacity:0;transition:opacity .25s;z-index:95;pointer-events:none;border:1px solid var(--deep-line)}
+#toast.on{opacity:1}
+
+/* מגירת עגלה ומודל */
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(400px,92vw);background:var(--surface);border-right:1px solid var(--line);z-index:90;padding:26px;transform:translateX(-105%);transition:transform .3s;overflow:auto;box-shadow:0 0 60px rgba(0,0,0,.3)}
+.drawer.open{transform:none}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;padding:6px}
+.modal{position:fixed;inset:0;background:rgba(12,10,31,.7);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.modal[hidden]{display:none}
+.mc{background:var(--surface);color:var(--ink);border-radius:18px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:52px 32px 32px;position:relative;animation:pop .35s}
+.mc .ib{position:absolute;top:14px;left:14px}
+.mc p{max-width:34em}
+@keyframes pop{from{transform:perspective(800px) rotateX(-14deg) scale(.94);opacity:0}}
+
+/* ===== מובייל ===== */
+@media (max-width:860px){
+ .nav{gap:12px}
+ .links{display:none;position:absolute;top:68px;inset-inline:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line);margin:0}
+ .links.open{display:flex}
+ .links a{padding:14px 0;font-size:19px;border-bottom:1px solid var(--line)}
+ .acts{margin-inline-start:auto}
+ #burger{display:inline-flex}
+ .hero-in{grid-template-columns:1fr;gap:24px}
+ .scene{width:150px;height:150px}.cube{width:150px;height:150px}
+ .cf{font-size:26px}
+ .cf:nth-child(1){transform:translateZ(75px)}.cf:nth-child(2){transform:rotateY(90deg) translateZ(75px)}.cf:nth-child(3){transform:rotateY(180deg) translateZ(75px)}.cf:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}.cf:nth-child(5){transform:rotateX(90deg) translateZ(75px)}.cf:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+ .stats{grid-template-columns:1fr 1fr;row-gap:30px}
+ .stat:nth-child(3){border-inline-start:0;padding-inline-start:0}
+ .row2,.ba,.cgrid,.dgrid{grid-template-columns:1fr}
+ #chatlog{height:340px}.cbub{max-width:92%}
+ summary{grid-template-columns:80px 1fr auto;gap:12px}
+ summary .yr{font-size:22px}
+ details p{margin:0 0 22px}
+ .prow{grid-template-columns:1fr;gap:8px}
+ .btn{flex:1 1 100%}
+ #chatform .btn{flex:0 0 auto}
+ body{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto}
+ .stale span{background-size:100% 2px;opacity:.55}
+ .hl{background-size:100% 100%}
+ .strip div,.cl div{animation:none}
+}
+
+/* ===== שכבת ליטוש ===== */
+.deep{background:linear-gradient(165deg,var(--deep),color-mix(in srgb,var(--deep) 80%,#000))}
+.hero{background:radial-gradient(900px 480px at 14% 45%,color-mix(in srgb,var(--mark) 20%,transparent),transparent 70%),radial-gradient(700px 420px at 90% 0%,color-mix(in srgb,var(--ink) 7%,transparent),transparent 70%),var(--bg)}
+.card{box-shadow:0 1px 2px rgba(23,18,63,.05),0 14px 30px -20px rgba(23,18,63,.35)}
+.deep .card,.deep .sli{box-shadow:none}
+.svc{transition:border-color .2s,transform .2s,box-shadow .2s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(23,18,63,.45)}
+.ic{background:linear-gradient(145deg,var(--deep),color-mix(in srgb,var(--deep) 62%,#6C5CE7));box-shadow:0 8px 16px -8px rgba(23,18,63,.6)}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--mark);margin-top:16px}
+#contact h2::after,.band h2::after{display:none}
+.slide blockquote::before{content:"״";display:block;font:800 96px/.7 "Rubik","Heebo",sans-serif;color:var(--on-band);opacity:.18;margin-bottom:6px}
+.btn{border-radius:12px}
+.btn.p{box-shadow:0 10px 22px -12px rgba(23,18,63,.7)}
+.deep .btn.p{box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
+.cf{border-color:color-mix(in srgb,var(--mark) 80%,transparent)}
+.chatw{box-shadow:0 28px 56px -24px rgba(23,18,63,.45)}
+
+/* ===== לוחות מבט ===== */
+#boards{padding:72px 0 56px;overflow:hidden}
+.bd{overflow:hidden;padding:26px 0 34px;perspective:1400px;direction:rtl}
+.bt{display:flex;gap:22px;width:max-content;animation:bmq 90s linear infinite}
+.bd:hover .bt,.bd.pz .bt,.bd:focus-within .bt{animation-play-state:paused}
+@keyframes bmq{to{transform:translateX(50%)}}
+.bf{flex:none;width:min(78vw,430px);margin:0;padding:0;background:#fff;border:0;border-radius:6px;cursor:zoom-in;box-shadow:0 18px 40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);transform:rotateY(0) translateZ(0);transition:transform .35s,box-shadow .35s;position:relative;overflow:hidden}
+.bf img{display:block;width:100%;height:auto}
+.bf:hover,.bf:focus-visible{transform:translateY(-8px) scale(1.04);box-shadow:0 28px 54px rgba(0,0,0,.55);z-index:2;outline:none}
+.bf:focus-visible{outline:3px solid var(--mark)}
+.bf .no{position:absolute;top:8px;right:8px;background:var(--mark);color:var(--on-mark);font:700 13px "Heebo",sans-serif;padding:3px 10px;border-radius:999px}
+.bctl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.bb2{display:inline-flex;align-items:center;gap:8px;background:var(--mark);color:var(--on-mark);border:0;border-radius:999px;padding:11px 22px;font:700 15px "Heebo",sans-serif;cursor:pointer}
+.bb2 .i{width:18px;height:18px}
+.bhint{font-size:14px;opacity:.75}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:120;background:rgba(6,10,18,.96);display:flex;flex-direction:column;color:#fff}
+.lb[hidden]{display:none}
+.lbbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(255,255,255,.06);flex-wrap:wrap}
+.lbs{flex:1}
+.lbc{font:600 14px "Heebo",sans-serif;opacity:.85;margin-inline:6px}
+.lbb{min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px "Heebo",sans-serif;cursor:pointer;text-decoration:none;padding:0 12px}
+.lbb:hover{background:rgba(255,255,255,.18)}
+.lbb b{font-weight:700}
+#lbd{background:var(--mark);color:var(--on-mark);border-color:var(--mark)}
+.lbst{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;display:flex;align-items:center;justify-content:center}
+.lbst.dr{cursor:grabbing}
+.lbst img{max-width:96%;max-height:96%;user-select:none;-webkit-user-drag:none;transform-origin:center;will-change:transform;background:#fff;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+.lbn{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.lbnr{right:12px}.lbnl{left:12px}
+.lbh{margin:0;padding:8px 12px 12px;text-align:center;font-size:13px;opacity:.65}
+@media (max-width:860px){.lbh{display:none}.lbn{top:auto;bottom:16px;margin:0}.bhint{display:none}}
+@media (prefers-reduced-motion:reduce){.bt{animation:none}.bd{overflow-x:auto}}
+.lbbar{position:relative;z-index:3;background:#1A1545}.lbh{position:relative;z-index:3;background:#0E0B26}
+
+/* ===== דפים ===== */
+.pg[hidden]{display:none}
+.pg{animation:pgin .4s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}}
+.ph{padding:56px 0 24px;border-bottom:1px solid var(--line);margin-bottom:8px;background:radial-gradient(700px 260px at 85% 0%,color-mix(in srgb,var(--mark) 16%,transparent),transparent 70%)}
+.ph h1{font-size:clamp(36px,5vw,56px);margin:0 0 10px;line-height:1.15}
+.ph .sub{margin:0;max-width:640px}
+.lead{font-size:clamp(19px,2.2vw,24px);line-height:1.8;max-width:820px;margin:0;color:var(--ink)}
+#gate,#process,#bizintro{padding:56px 0 24px}
+#bizintro{padding-bottom:8px}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.gate{text-decoration:none;color:inherit;display:block;transition:transform .2s,box-shadow .2s,border-color .2s}
+.gate:hover,.gate:focus-visible{transform:translateY(-4px);border-color:var(--mark);box-shadow:0 14px 30px rgba(23,18,63,.12)}
+.gate h3{margin:10px 0 6px}.gate p{margin:0 0 14px;color:var(--muted)}
+.gate .go{font-weight:700;font-size:15px}
+.proc{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.proc li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;position:relative}
+.proc b{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--mark);color:var(--on-mark);align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+.proc h3{margin:0 0 6px;font-size:20px}.proc p{margin:0;color:var(--muted)}
+.links a[aria-current="page"]{color:var(--ink);border-color:var(--mark)}
+@media (max-width:860px){.gates{grid-template-columns:repeat(2,1fr)}.proc{grid-template-columns:repeat(2,1fr)}.ph{padding:40px 0 18px}}
+@media (max-width:520px){.gates,.proc{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pg{animation:none}}
+#bizintro+#services{padding-top:44px!important}
+
+/* ===== אפקטים ===== */
+.aur{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aur i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+.aur i:nth-child(1){width:46vw;height:46vw;max-width:560px;max-height:560px;background:#FFD24A;top:-12%;inset-inline-start:-6%;animation:dr1 16s ease-in-out infinite alternate}
+.aur i:nth-child(2){width:38vw;height:38vw;max-width:460px;max-height:460px;background:#8B7CF6;bottom:-18%;inset-inline-end:8%;animation:dr2 19s ease-in-out infinite alternate;opacity:.38}
+.aur i:nth-child(3){width:26vw;height:26vw;max-width:320px;max-height:320px;background:#F0476B;top:30%;inset-inline-end:34%;animation:dr3 14s ease-in-out infinite alternate;opacity:.2}
+@keyframes dr1{to{transform:translate(18vw,10vh) scale(1.2)}}
+@keyframes dr2{to{transform:translate(-16vw,-12vh) scale(1.15)}}
+@keyframes dr3{to{transform:translate(-10vw,14vh) scale(.8)}}
+[data-theme="dark"] .aur i{opacity:.28}
+.rotl{margin:14px 0 0;font-size:clamp(20px,2.4vw,26px);font-weight:700;color:var(--ink)}
+.rotw{display:inline-block;color:var(--ink);background:linear-gradient(transparent 62%,var(--mark) 62% 92%,transparent 92%);padding-inline:6px;transition:opacity .28s,transform .28s}
+.rotw.sw{opacity:0;transform:translateY(8px)}
+.giant{overflow:hidden;padding:34px 0 10px;direction:rtl;border-block:1px solid var(--line);margin-top:56px;background:var(--surface)}
+.gt{display:flex;align-items:center;gap:38px;width:max-content;font-family:"Rubik","Heebo",sans-serif;font-weight:900;font-size:clamp(60px,11vw,150px);line-height:1.05;white-space:nowrap;animation:mq 46s linear infinite;padding-block:0 8px}
+.gt.b{animation:mqr 52s linear infinite}
+.gt span{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.gt.b span{color:var(--mark);-webkit-text-stroke:0}
+.gt em{font-style:normal;color:var(--red);font-size:.45em}
+@keyframes mqr{from{transform:translateX(50%)}to{transform:translateX(0)}}
+.giant:hover .gt{animation-play-state:paused}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .2s;will-change:transform}
+.tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);background-image:radial-gradient(280px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--mark) 26%,transparent),transparent 62%)}
+.deep .tilt:hover{background-image:radial-gradient(280px circle at var(--gx,50%) var(--gy,50%),rgba(255,210,74,.16),transparent 62%)}
+.glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mark) 34%,transparent),transparent 65%);pointer-events:none;z-index:60;opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;will-change:transform}
+.glow.on{opacity:.9}
+[data-theme="dark"] .glow{mix-blend-mode:screen;opacity:.5}
+.curtain{position:fixed;inset:0;z-index:150;background:linear-gradient(135deg,#FFD24A 0 50%,#17123F 50%);display:flex;align-items:center;justify-content:center;transform:translateY(101%);pointer-events:none;visibility:hidden}
+.curtain span{font:800 clamp(44px,9vw,110px) "Rubik","Heebo",sans-serif;color:#fff;mix-blend-mode:difference;letter-spacing:-1px}
+.curtain.go{visibility:visible;animation:cur .95s cubic-bezier(.76,0,.24,1) both}
+@keyframes cur{0%{transform:translateY(101%)}42%,58%{transform:translateY(0)}100%{transform:translateY(-101%)}}
+.btn.p,.bb2{transition:transform .2s,box-shadow .2s}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}
+.btn.p:hover::after{transform:translateX(120%)}
+.btn.p{position:relative;overflow:hidden}
+h2.serif::after{transition:width .6s}
+@media (prefers-reduced-motion:reduce){.aur i,.gt{animation:none}.curtain{display:none}.glow{display:none}}
+@media (hover:none){.glow{display:none}}
+.rotl{margin-bottom:24px!important}
+
+/* ===== טיפוגרפיה ופלטה עדכנית ===== */
+h1.serif,h2.serif{letter-spacing:-.02em;font-weight:800}
+h3{font-family:"Rubik","Heebo",sans-serif;font-weight:700}
+.logo{font-family:"Rubik","Heebo",sans-serif;font-weight:800;letter-spacing:-.01em}
+.btn.p{background:linear-gradient(135deg,#6B4DF0,#4B2FD0);border-color:transparent;color:#fff;box-shadow:0 10px 24px -10px rgba(91,63,224,.7)}
+.btn.p:hover{filter:brightness(1.08)}
+[data-theme="dark"] .btn.p{background:linear-gradient(135deg,#FFD24A,#FFB938);color:#17123F;box-shadow:0 10px 24px -10px rgba(255,210,74,.5)}
+.deep{background:linear-gradient(160deg,#1B1650,#120E38 70%)}
+.band{background:linear-gradient(160deg,#EDE9FD,#E4E0F8)}
+[data-theme="dark"] .band{background:#16132E}
+.stat b{background:linear-gradient(135deg,#5B3FE0,#F0476B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{background:radial-gradient(900px 480px at 14% 45%,rgba(255,210,74,.28),transparent 70%),radial-gradient(700px 420px at 90% 0%,rgba(108,92,231,.14),transparent 70%),var(--bg)}
+
+/* סרטונים */
+#videos,#promovid{padding:56px 0 24px}
+.vg{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;align-items:flex-start}
+.vc{margin:0;background:var(--surface,#fff);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(23,18,63,.10)}
+.vc video{display:block;width:100%;background:#0C0A1F}
+.vc figcaption{padding:14px 18px 18px}.vc h3{margin:0 0 6px}.vc p{margin:0;color:var(--muted)}
+.v16x9{flex:1 1 440px;max-width:560px}.v9x16{flex:0 1 300px}
+.v9x16 video{aspect-ratio:9/16;object-fit:contain}.v16x9 video{aspect-ratio:16/9}
+.vhero{max-width:860px;margin:22px 0 10px}
+@media (max-width:620px){.v16x9,.v9x16{flex:1 1 100%;max-width:100%}.v9x16 video{max-height:70vh}}
+
+.vrow{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin:22px 0 10px}.vrow .vhero{flex:1 1 480px;max-width:640px;margin:0}.vrow .v9x16{flex:0 1 300px}@media (max-width:620px){.vrow .v9x16,.vrow .vhero{flex:1 1 100%;max-width:100%}}
+
+/* ===== ערכת נושא: ציטי והמילים (לילה לזריחה) ===== */
+:root{--night:#0F1B3D;--brown:#2A1A0E;--gold:#FFC846;--pale:#FFECA0;--wa:#25D366;
+ --bg:#FFF9E6;--surface:#FFFDF4;--ink:#2A1A0E;--muted:#6C5640;--line:#EBD9A5;
+ --mark:#FFC846;--on-mark:#2A1A0E;--red:#B8452E;--btn:#0F1B3D;--on-btn:#FFECA0;
+ --deep:#0F1B3D;--on-deep:#FFF3CF;--deep-muted:#C9BC96;--deep-line:rgba(255,236,160,.18);
+ --band:#FFF0BF;--on-band:#2A1A0E;--r:18px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0B1430;--surface:#14214A;--ink:#FFF3CF;--muted:#C2B58F;--line:#26345F;--btn:#FFC846;--on-btn:#2A1A0E;--deep:#0F1B3D;--band:#14214A;--on-band:#FFF3CF}}
+:root[data-theme="dark"]{--bg:#0B1430;--surface:#14214A;--ink:#FFF3CF;--muted:#C2B58F;--line:#26345F;--btn:#FFC846;--on-btn:#2A1A0E;--deep:#0F1B3D;--band:#14214A;--on-band:#FFF3CF}
+body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .36 0 0 0 0 .16 0 0 0 .06 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:soft-light;background:radial-gradient(1100px 600px at 50% 112%,rgba(255,190,60,calc(var(--dawn,0)*.7)),transparent 70%),linear-gradient(180deg,rgba(15,27,61,calc(.22 - var(--dawn,0)*.22)),transparent 45%)}
+#bar{background:linear-gradient(90deg,#FFC846,#B8452E)}
+.btn{border-radius:999px}
+.btn.p{background:linear-gradient(135deg,#FFD66B,#FFC846 55%,#F0A532);color:#2A1A0E;border-color:transparent;box-shadow:0 12px 26px -12px rgba(240,165,50,.9)}
+[data-theme="dark"] .btn.p{background:linear-gradient(135deg,#FFD66B,#FFC846 55%,#F0A532);color:#2A1A0E}
+.btn.wa{background:var(--wa);color:#07260F;border-color:transparent;font-weight:800;box-shadow:0 12px 26px -12px rgba(37,211,102,.8)}
+.btn.wa.big{font-size:clamp(18px,2.4vw,22px);padding:18px 34px;display:inline-flex;align-items:center;gap:10px}
+.card,.vc,.svc{border-radius:22px;box-shadow:0 2px 0 rgba(255,255,255,.55) inset,0 18px 34px -24px rgba(90,60,10,.6)}
+.deep .card,.deep .sli{box-shadow:none}
+.deep{background:radial-gradient(700px 360px at 12% 0%,rgba(255,200,70,.2),transparent 70%),linear-gradient(165deg,#15244F,#0F1B3D 70%)}
+.band{background:linear-gradient(160deg,#FFF3CB,#FFE79B)}
+[data-theme="dark"] .band{background:#14214A}
+.stat b{background:linear-gradient(135deg,#F0A532,#B8452E);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.serif::after{background:linear-gradient(90deg,#FFC846,#B8452E)!important}
+.gt span{-webkit-text-stroke:2px #7A4F14}.gt.b span{color:#FFC846}.gt em{color:#B8452E}
+.curtain{background:linear-gradient(135deg,#FFC846 0 50%,#0F1B3D 50%)}
+.strip{background:#0F1B3D;color:#FFECA0}
+.logo{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 92%/100% 9px}
+/* לילה → זריחה */
+.night{--ink:#FFF3CF;--muted:#D3C6A0;--line:rgba(255,236,160,.22);--surface:rgba(255,255,255,.07);color:var(--ink);background:radial-gradient(760px 520px at 16% 8%,rgba(255,200,80,.3),transparent 70%),linear-gradient(180deg,#0F1B3D 0%,#16204A 55%,#2A1A0E 130%)}
+.hero.night{border-bottom:0}
+.night .aur i:nth-child(1){background:#FFC846}.night .aur i:nth-child(2){background:#3B4CC0;opacity:.3}.night .aur i:nth-child(3){background:#B8452E;opacity:.14}
+.night h1,.night h2{color:#FFF6DE}
+.night .btn:not(.p):not(.wa){border-color:rgba(255,236,160,.5);color:#FFF3CF;background:rgba(255,255,255,.06)}
+.kick{margin:0 0 10px;color:#FFC846;font-weight:800;letter-spacing:.04em;font-size:15px}
+.hero h1{margin:0;font-size:clamp(34px,5.2vw,64px);line-height:1.12}
+.hero .stale{margin:22px 0 0;font-size:14px;color:#a9a083}
+.hero .btns{flex-wrap:wrap}
+.s1,.s2{display:inline-block}
+.js .s1{animation:rise .9s .25s both cubic-bezier(.2,.7,.2,1)}
+.js .s2{animation:rise .9s 1.35s both cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.gold{color:#FFC846}
+.ink{position:relative;display:inline-block;white-space:normal}
+.ink .inkl{position:absolute;inset-inline:-2%;bottom:-.28em;width:104%;height:.34em;overflow:visible;pointer-events:none}
+.ink .inkl path{fill:none;stroke:#FFC846;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,200,70,.9));stroke-dasharray:1;stroke-dashoffset:1}
+.ink:not(.gold) .inkl path{stroke:#E0A02A;filter:none}
+.ink.in .inkl path{animation:draw 1.3s .2s forwards cubic-bezier(.6,0,.2,1)}
+.hero .ink .inkl path{animation:draw 1.4s 2.1s forwards cubic-bezier(.6,0,.2,1)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ink .spk{position:absolute;top:-.55em;inset-inline-start:-.3em;color:#FFE08A;font-size:.5em;opacity:0}
+.ink.in .spk{animation:tw 2.6s 1s infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(40deg)}}
+/* הירו: קשת אבן עם וידאו */
+.hcol{display:flex;justify-content:center}
+.arch{width:min(100%,400px);padding:12px;border-radius:999px 999px 26px 26px/300px 300px 26px 26px;background:linear-gradient(135deg,#F2D79B,#D3A25C 55%,#A97A3E);box-shadow:0 34px 50px -26px rgba(0,0,0,.7),0 0 0 2px rgba(255,236,160,.25)}
+.archin{border-radius:999px 999px 16px 16px/280px 280px 16px 16px;overflow:hidden;background:#0F1B3D;aspect-ratio:3/4.2}
+.hv{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.arch{width:min(100%,320px)}}
+/* בעיה: שלושה כרטיסים */
+#problem,#svcteaser{padding:var(--sec) 0}
+#problem .sub{margin-bottom:34px}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.pc{background:rgba(255,255,255,.06);border:1px solid rgba(255,236,160,.2);border-radius:24px;padding:14px 14px 22px;cursor:pointer;outline-offset:4px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.pimg{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#0F1B3D}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,filter .7s ease,transform 1.2s ease}
+.pimg .sad{filter:saturate(.45) brightness(.78)}
+.pimg .glw{opacity:0}
+.pc h3{margin:16px 6px 2px;font-size:24px;color:#FFC846}
+.pc .pb{margin:0 6px;font-weight:700;color:#FFF3CF}
+.pc .pa{margin:8px 6px 0;color:#FFECA0;font-size:15px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s}
+.pc.awake{transform:translateY(-6px);border-color:#FFC846;box-shadow:0 0 0 1px #FFC846,0 24px 50px -22px rgba(255,200,70,.7)}
+.pc.awake .sad{opacity:0;transform:scale(1.04)}.pc.awake .glw{opacity:1}
+.pc.awake .pa{max-height:80px;opacity:1}
+.hintp{margin:22px 0 0;color:#D3C6A0;font-size:14px;text-align:center}
+@media (hover:hover){.pc:hover{transform:translateY(-6px)}}
+@media (max-width:760px){.pcards{grid-template-columns:1fr;max-width:420px;margin-inline:auto}.pimg{aspect-ratio:4/3}}
+/* תפנית */
+#twist .tw-top{padding:calc(var(--sec)*.8) 0 clamp(36px,6vw,64px);background:linear-gradient(180deg,#2A1A0E,#5E3B10);color:#FFF3CF}
+#twist h2{color:#FFF6DE;font-size:clamp(30px,5vw,58px);line-height:1.2;margin:0}
+#twist .tw-bot{padding:clamp(36px,6vw,64px) 0 var(--sec);background:linear-gradient(180deg,#5E3B10,#E0A02A 45%,#FFC846);color:#2A1A0E}
+.tw-in{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.lead2{margin:0 0 18px;font-size:clamp(18px,2vw,22px);line-height:1.8;font-weight:500;color:#2A1A0E}
+.msg{margin:0;font-size:clamp(22px,3vw,34px);line-height:1.3;font-weight:800;color:#0F1B3D}
+.tw-fig{margin:0;border-radius:26px;overflow:hidden;border:6px solid #FFECA0;box-shadow:0 30px 50px -28px rgba(42,26,14,.8);max-width:380px;justify-self:center}
+.tw-fig img{display:block;width:100%;height:auto}
+@media (max-width:760px){.tw-in{grid-template-columns:1fr}}
+/* שירותים (מבוא) */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.sv{display:block;text-decoration:none;color:inherit;padding:26px 24px;background:var(--surface);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.sv:hover{transform:translateY(-5px);border-color:var(--mark)}
+.sv b{display:block;font-size:26px;margin-bottom:6px;color:var(--ink)}
+.sv span{color:var(--muted)}
+#svcteaser{background-image:radial-gradient(circle at 50% 100%,transparent 0 34px,rgba(201,154,85,.22) 35px 38px,transparent 39px);background-size:96px 56px}
+@media (max-width:760px){.sgrid{grid-template-columns:1fr}}
+/* סיום */
+#cta{padding:var(--sec) 0;background:linear-gradient(180deg,#FFC846,#FFE08A 70%,#FFECA0);color:#2A1A0E;--ink:#2A1A0E;--muted:#4C3A22}
+#cta h2{margin:0 0 14px;color:#2A1A0E;font-size:clamp(30px,5vw,56px)}
+.cta-in{display:grid;grid-template-columns:260px 1fr;gap:clamp(20px,5vw,60px);align-items:center}
+.cta-citi{width:100%;max-width:260px;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 24px 24px/200px 200px 24px 24px;border:6px solid #FFF3CF;box-shadow:0 26px 40px -22px rgba(42,26,14,.7);justify-self:center}
+.cta-tel{margin:0 0 22px;font-size:clamp(28px,4vw,44px);font-weight:900;font-family:"Rubik","Heebo",sans-serif}
+.cta-tel a{text-decoration:none;color:#2A1A0E}
+.ink.in .inkl path{stroke:#B8452E}
+#cta .ink .inkl path{stroke:#7A2E1C;filter:none}
+@media (max-width:700px){.cta-in{grid-template-columns:1fr;text-align:center}.cta-citi{max-width:200px}}
+/* ציטי: קמע */
+.citi{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:65;display:flex;align-items:center;gap:10px;text-decoration:none;color:#2A1A0E}
+.citi img{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #FFC846;background:#0F1B3D;box-shadow:0 10px 24px -8px rgba(0,0,0,.6),0 0 0 4px rgba(255,200,70,.25);animation:cf 3.6s ease-in-out infinite}
+@keyframes cf{50%{transform:translateY(-5px)}}
+.citi .cb{background:#FFF3CF;color:#2A1A0E;font-weight:800;font-size:14px;padding:9px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s;pointer-events:none;white-space:nowrap}
+.citi.hi .cb,.citi:hover .cb,.citi:focus-visible .cb{opacity:1;transform:none}
+@media (max-width:520px){.citi img{width:54px;height:54px}.citi .cb{display:none}}
+.chatav{overflow:hidden;padding:0}.chatav img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.phc{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #FFC846;vertical-align:middle;margin-inline-end:14px;background:#0F1B3D}
+.ph h1{display:flex;align-items:center}
+.fof{text-align:center;padding-block:60px}.fof img{width:200px;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 20px 20px/130px 130px 20px 20px;border:5px solid #FFC846}
+.fof h1{font-size:clamp(60px,12vw,120px);margin:10px 0;display:block}
+/* כניסה לאזורים */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .s1,.js .s2{animation:none}.ink .inkl path{stroke-dashoffset:0!important;animation:none!important}.citi img{animation:none}.pc,.pimg img{transition:none}}
+@media (max-width:860px){.hero-in{padding-block:36px 44px}}
+#twist{padding:0!important}
+.cta-citi{width:260px;height:340px;max-width:none;aspect-ratio:auto;object-position:50% 30%}
+@media (max-width:700px){.cta-citi{width:190px;height:250px}}
+
+/* תיקון חיתוך: יחס טבעי של התמונות */
+.arch{border-radius:34px;padding:10px;width:min(100%,380px)}
+.archin{border-radius:26px;aspect-ratio:540/768}
+.pimg{aspect-ratio:720/1024}
+@media (max-width:760px){.pimg{aspect-ratio:720/1024}.pcards{max-width:340px}}
+.tw-fig img{aspect-ratio:720/1024}
+.cta-citi{width:min(100%,280px);height:auto;aspect-ratio:720/1024;object-fit:cover;object-position:50% 50%;border-radius:30px}
+@media (max-width:700px){.cta-citi{width:220px;height:auto}}
+.citi img,.phc,.chatav img{object-position:50% 22%}
+/* חבורה */
+#gang{padding:var(--sec) 0 calc(var(--sec)*.8);background:linear-gradient(180deg,#FFC846 0,#B8782A 14%,#2A1A0E 38%,#0F1B3D 100%)}
+#gang h2{color:#FFF6DE}#gang .sub{color:#E4D6AE}
+.gtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(18px,calc((100vw - 1100px)/2)) 30px;margin-top:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gc{flex:0 0 min(70vw,250px);scroll-snap-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,236,160,.25);border-radius:22px;padding:10px 10px 18px;color:#FFF3CF;font:inherit;cursor:pointer;text-align:center;transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s,border-color .3s,box-shadow .3s}
+.gc img{display:block;width:100%;aspect-ratio:720/1024;object-fit:cover;border-radius:15px}
+.gc b{display:block;margin-top:12px;font-size:22px;color:#FFC846}
+.gb{display:block;margin-top:6px;min-height:3.2em;font-size:15px;line-height:1.5;color:#FFECA0}
+.gc.on{border-color:#FFC846;box-shadow:0 0 0 1px #FFC846,0 24px 44px -20px rgba(255,200,70,.75)}
+.gc.on .gb{color:#fff;font-weight:700}
+@media (min-width:1100px){.gtrack{justify-content:center}}
+/* בועת ציטי בהירו */
+.hcol{position:relative}
+.hbub2{position:absolute;z-index:3;top:6%;inset-inline-start:-4%;max-width:190px;background:#FFF3CF;color:#2A1A0E;font-weight:800;font-size:15px;line-height:1.35;padding:11px 15px;border-radius:18px 18px 4px 18px;box-shadow:0 14px 28px -12px rgba(0,0,0,.6);animation:bobb 4s ease-in-out infinite}
+@keyframes bobb{50%{transform:translateY(-6px)}}
+@media (max-width:860px){.hbub2{inset-inline-start:0;top:-2%;font-size:13px;max-width:160px}}
+/* שובל דיו */
+#inktrail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+/* הטיה בכרטיסים */
+.pc{transform-style:preserve-3d}
+@media (prefers-reduced-motion:reduce){.hbub2{animation:none}.gc{transition:none}#inktrail{display:none}}
+#gang{padding-top:calc(var(--sec)*1.7);background:linear-gradient(180deg,#FFC846 0,#8A5A1C 12%,#2A1A0E 26%,#0F1B3D 100%)}
+.gc img{height:auto!important;width:100%}
+.gc{flex:0 0 min(62vw,230px)}
+@media (min-width:900px){
+ .gtrack{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;overflow:visible;max-width:1100px;margin-inline:auto;padding:30px 18px}
+ .gc{flex:none;min-width:0}
+}
+/* ===== פישוט: נקי, קריא, נגיש ===== */
+html{font-size:106.25%}
+body{line-height:1.75}
+:root{--sec:clamp(44px,7vw,84px)}
+:focus-visible{outline:3px solid #0F6CBD;outline-offset:3px;border-radius:6px}
+.night :focus-visible,#gang :focus-visible,.deep :focus-visible{outline-color:#FFE08A}
+a,button,summary,.tab,.pc{min-height:44px}
+.btn{min-height:50px;font-size:17px}
+p,li{max-width:68ch}
+.sub{color:var(--muted)}
+.night .sub,.deep .sub{color:#E4D6AE}
+/* הסרת רעש ויזואלי מדף הבית (התוכן נשאר בקוד) */
+#pg-home .strip,#pg-home .giant,.hero .stale,.hero .rotl,.hero .hero-meta,.hero .aur,.citi .cb{display:none!important}
+.hero canvas#cv{opacity:.35}
+.ink .spk{display:none}
+body::after{display:none}
+.card,.vc,.svc{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 18px -14px rgba(90,60,10,.45)}
+/* היררכיה: כותרת ברורה לכל אזור */
+#pg-home section h2{font-size:clamp(28px,4.4vw,44px);line-height:1.25;margin:0 0 12px}
+#pg-home section .sub{font-size:clamp(16px,1.8vw,19px);margin:0 0 24px}
+/* הירו */
+.hero-in{gap:clamp(20px,4vw,48px)}
+.hero h1{font-size:clamp(32px,4.6vw,56px)}
+.hero .lead{font-size:clamp(17px,1.9vw,20px);margin:18px 0 22px;color:#F1E6C4}
+.hero .btns{gap:12px}
+/* בעיה: כרטיסים קומפקטיים, במובייל גלילה צדדית */
+.pc{padding:10px 10px 18px}
+.pc .pa{max-height:none;opacity:1;font-size:16px}
+.pc:not(.awake) .pa{opacity:.55}
+.hintp{display:none}
+@media (max-width:760px){
+ .pcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:none;margin-inline:calc(-1*var(--gut,18px));padding:6px var(--gut,18px) 14px;scrollbar-width:none}
+ .pcards::-webkit-scrollbar{display:none}
+ .pc{flex:0 0 74vw;max-width:300px;scroll-snap-align:center}
+}
+/* תפנית */
+#twist .tw-top{padding:clamp(36px,6vw,64px) 0 28px}
+#twist .tw-bot{padding:28px 0 clamp(36px,6vw,64px)}
+.tw-fig{max-width:300px}
+/* שירותים */
+#svcteaser{background-image:none}
+.sv{padding:22px}
+.sv b{font-size:24px}.sv span{font-size:17px}
+/* מספרים: שורה קטנה */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0}
+.stat{padding:14px 10px}.stat b{font-size:clamp(26px,4vw,38px)}.stat span{font-size:14px;line-height:1.4}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* סרטונים בדף הבית: סדר ובהירות */
+#promovid{padding:var(--sec) 0}
+#promovid .vrow{gap:18px}
+/* לאן נעבור: רשת קומפקטית */
+#gate{padding:var(--sec) 0}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gate{padding:18px;display:flex;flex-direction:column;gap:4px}
+.gate p{font-size:15px;margin:0}
+.gate h3{font-size:20px;margin:0}
+@media (max-width:700px){.gates{grid-template-columns:repeat(2,1fr);gap:10px}.gate{padding:14px}.gate p{display:none}.gate .ic{margin-bottom:4px}}
+/* המלצות */
+#reviews{padding:var(--sec) 0}
+/* ציטי בפינה: רק האייקון */
+.citi img{width:56px;height:56px;animation:none}
+/* מגע ונגישות */
+.tab{padding-inline:18px}
+@media (max-width:760px){html{font-size:106.25%}.wrap{padding-inline:18px}}
+/* ===== תנועה עדינה ===== */
+@media (prefers-reduced-motion:no-preference){
+ .js .rv{transition-delay:calc(var(--i,0)*90ms)}
+ .js .rv:not(.in){transform:translateY(26px) scale(.985)}
+ .arch{animation:archf 7s ease-in-out infinite}
+ @keyframes archf{50%{translate:0 -8px}}
+ .btn.p,.btn.wa{position:relative;overflow:hidden}
+ .btn.p::after,.btn.wa::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5s 2s infinite}
+ @keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+ .btn.wa.big{animation:ring 2.8s infinite}
+ @keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+ .citi img{animation:cwave 6s ease-in-out infinite}
+ @keyframes cwave{0%,80%,100%{transform:none}86%{transform:rotate(-8deg) translateY(-4px)}92%{transform:rotate(6deg) translateY(-2px)}}
+ .sv .ic,.gate .ic{transition:transform .35s}
+ .sv:hover .ic,.gate:hover .ic{transform:rotate(-8deg) scale(1.1)}
+ .gate{transition:transform .25s,border-color .25s}
+ .gate:hover{transform:translateY(-4px);border-color:var(--mark)}
+ .tw-fig img{transition:transform .2s linear;will-change:transform}
+ .pc.awake .pimg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,220,120,.35),transparent 60%);animation:pulse 2.6s ease-in-out infinite;pointer-events:none}
+ @keyframes pulse{50%{opacity:.35}}
+ .stat{transition:transform .3s}.stat:hover{transform:translateY(-3px)}
+ .ph h1 .phc{animation:cwave 7s 1s ease-in-out infinite}
+ .vc{transition:transform .3s}.vc:hover{transform:translateY(-4px)}
+}
+/* סרטונים: זוגות ושורה רחבה */
+.vgrid{display:flex;flex-direction:column;gap:22px;margin-top:24px}
+.vpair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.vpair .vc,.vwide .vc{max-width:none;width:100%;flex:none}
+.vpair .v9x16 video{aspect-ratio:9/16;max-height:78vh}
+.vpair .v16x9 video{aspect-ratio:16/9}
+.vwide .vc{max-width:none}.vwide video{aspect-ratio:16/9}
+#promovid .vpair{max-width:640px;margin:22px auto 8px}
+@media (max-width:620px){.vpair{gap:10px}.vc figcaption{padding:10px 12px 14px}.vc h3{font-size:16px}.vc p{font-size:14px}}
+@media (max-width:620px){.vpair:has(.v16x9){grid-template-columns:1fr}}
+.archin{aspect-ratio:9/16!important}.arch{width:min(100%,330px)!important}@media (max-width:860px){.arch{width:min(100%,280px)!important}}
+/* ===== הדמויות: סרט נע ===== */
+.pstrip{position:relative}
+.pcards{display:flex!important;grid-template-columns:none!important;gap:18px;overflow-x:auto;scroll-snap-type:none;max-width:none!important;margin-inline:0;padding:8px 4px 18px;scrollbar-width:none}
+.pcards::-webkit-scrollbar{display:none}
+.pc{flex:0 0 min(74vw,290px);max-width:none;scroll-snap-align:center}
+.pimg{cursor:pointer}
+.tap{position:absolute;z-index:3;inset-inline:0;bottom:12px;margin-inline:auto;width:max-content;background:#FFC846;color:#2A1A0E;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.pc:not(.awake) .tap{animation:tapb 1.8s ease-in-out infinite}
+.pc.awake .tap{background:#FFF3CF}
+@keyframes tapb{50%{transform:translateY(-4px) scale(1.05)}}
+.parr{position:absolute;top:38%;z-index:5;width:48px;height:48px;border-radius:50%;border:2px solid #FFC846;background:rgba(15,27,61,.85);color:#FFC846;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 22px -8px rgba(0,0,0,.7)}
+.parr:hover{background:#FFC846;color:#2A1A0E}
+.parr.pr{inset-inline-start:-6px}.parr.pl{inset-inline-end:-6px}
+@media (max-width:760px){.parr{width:42px;height:42px;top:30%}.parr.pr{inset-inline-start:2px}.parr.pl{inset-inline-end:2px}}
+.hintp{display:block!important;margin:6px 0 0;color:#FFECA0;font-weight:700;font-size:16px}
+@media (prefers-reduced-motion:reduce){.pc:not(.awake) .tap{animation:none}}
+/* ===== סרט נע עם נורות (גרסה נקייה) ===== */
+.parr,.tap,.hintp{display:none!important}
+.pstrip{direction:ltr;overflow:hidden;margin-inline:calc(-1*var(--gut,18px));padding:10px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ptrack{display:flex;width:max-content;animation:film 38s linear infinite;direction:ltr}
+.pstrip.paused .ptrack{animation-play-state:paused}
+@keyframes film{to{transform:translateX(-50%)}}
+.ptrack .pc{direction:rtl;flex:0 0 min(62vw,250px);margin-inline-end:16px;cursor:pointer}
+.ptrack .pc .pa{max-height:none;opacity:1}
+.ptrack .pc:not(.awake) .pa{opacity:.5}
+.bulb{position:absolute;z-index:3;top:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(15,27,61,.82);color:#9AA3BF;border:1.5px solid rgba(255,255,255,.25);font-style:normal;transition:all .4s}
+.bulb em{font-style:normal;font-weight:800;font-size:14px}
+.pc.awake .bulb{background:#FFC846;color:#2A1A0E;border-color:#FFE08A;box-shadow:0 0 0 4px rgba(255,200,70,.3),0 0 22px 6px rgba(255,200,70,.65)}
+.pc.awake .bulb svg{fill:#FFF3CF}
+.pc:not(.awake) .bulb svg{animation:blink 2.6s infinite}
+@keyframes blink{0%,86%,100%{opacity:1}92%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ptrack{animation:none;overflow-x:auto}.pstrip{overflow-x:auto}.pc .bulb svg{animation:none!important}}
+
+.pstrip + .pcards{display:none!important}
+
+.ptrack{animation:none!important;will-change:transform}
+.pstrip{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.pstrip.grab{cursor:grabbing}
+.pstrip img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ptrack{transform:none!important}.pstrip{overflow-x:auto;touch-action:auto}}
+.archin{position:relative}
+.hsnd{position:absolute;z-index:4;top:12px;inset-inline-start:12px;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #FFC846;background:rgba(15,27,61,.85);color:#FFECA0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.7)}
+.hsnd:hover{background:#FFC846;color:#2A1A0E}
+.arch:focus-visible{outline:3px solid #FFE08A;outline-offset:4px}
+.hsnd{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;gap:0}
+.vsolo{display:flex;justify-content:center}.vsolo .vc{width:min(100%,320px)}
+#promovid .vrow{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:center;margin:22px 0 8px}
+#promovid .vrow .vhero{flex:1 1 440px;max-width:640px;margin:0}
+#promovid .vrow .v9x16{flex:0 1 280px}
+@media (max-width:620px){#promovid .vrow .v9x16{flex:1 1 100%;max-width:340px;margin-inline:auto}}
+#cpt{position:fixed;inset-inline:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin-inline:auto;width:max-content;max-width:90vw;z-index:200;background:#0F1B3D;color:#FFECA0;border:2px solid #FFC846;border-radius:999px;padding:12px 22px;font-weight:800;font-size:16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+#cpt.on{opacity:1;transform:none}
+
+/* המלצות: כפתורים גדולים ומעבר אוטומטי */
+#reviews .cc{gap:18px;margin-top:30px}
+#reviews .cc .ib{min-width:clamp(56px,6vw,72px);height:clamp(56px,6vw,72px);border-width:2px}
+#reviews .cc .ib .i{width:clamp(24px,2.6vw,32px);height:clamp(24px,2.6vw,32px)}
+#reviews .dots{gap:12px}
+#reviews .dots button{width:16px;height:16px;position:relative}
+#reviews .dots button::after{content:"";position:absolute;inset:-14px -6px}
+@media (prefers-reduced-motion:no-preference){#reviews .slide.on{animation:rvIn .6s ease both}@keyframes rvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+#reviews .dots button{min-width:0;min-height:0;aspect-ratio:1}
+#ts{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+@media (min-width:1000px){#gate .gates{grid-template-columns:repeat(4,1fr)}}
+
+/* לוחות מבט: כפתורי חצים */
+.bnav{padding:0;width:48px;height:48px;justify-content:center}
+.bd{user-select:none;-webkit-user-select:none}
+.bd img{-webkit-user-drag:none;pointer-events:none}
+
+/* סרטוני דף העבודות: סרט נע אופקי */
+#videos .vgrid{flex-direction:row;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:6px 4px 18px;margin-top:22px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;cursor:grab}
+#videos .vgrid.dr{scroll-behavior:auto;scroll-snap-type:none;cursor:grabbing}
+#videos .vwide,#videos .vpair,#videos .vsolo{display:contents}
+#videos .vgrid .vc{flex:none;width:auto;max-width:none;scroll-snap-align:center;display:flex;flex-direction:column}
+#videos .vgrid .vc video{height:clamp(190px,30vw,290px);width:auto;max-height:none;aspect-ratio:16/9}
+#videos .vgrid .v9x16 video{aspect-ratio:9/16}
+#videos .vgrid .vc figcaption{max-width:min(100%,520px);padding:12px 16px 16px}
+#videos .vgrid .v9x16 figcaption{max-width:calc(clamp(190px,30vw,290px)*9/16)}
+#videos .vgrid .vc h3{font-size:17px}#videos .vgrid .vc p{font-size:14px}
+#videos .vgrid:focus-visible{outline:3px solid var(--mark);outline-offset:4px}
+.vctl{display:flex;gap:12px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){#videos .vgrid{scroll-behavior:auto}}
+#videos .vgrid{align-items:flex-start}
+#videos .vgrid .vc video{height:clamp(170px,22vw,230px)}
+#videos .vgrid .v9x16 figcaption{max-width:calc(clamp(170px,22vw,230px)*9/16)}
+#videos .vgrid .v9x16 figcaption h3{font-size:15px}
+#videos .vgrid .v9x16{width:clamp(190px,22vw,230px)}
+#videos .vgrid .v9x16 video{margin-inline:auto}
+#videos .vgrid .v9x16 figcaption{max-width:none}
+
+/* סרטוני העבודות: חצים בצדדים, ללא הצמדה כדי לא להפריע לתנועה */
+#videos .vstrip-w{position:relative}
+#videos .vgrid{scroll-snap-type:none!important}
+#videos .vctl{display:contents}
+#videos .vctl .bnav{position:absolute;top:calc(clamp(170px,22vw,230px)/2 + 6px);transform:translateY(-50%);z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#videos #vprev{right:-10px}#videos #vnext{left:-10px}
+@media (max-width:620px){#videos #vprev{right:4px}#videos #vnext{left:4px}#videos .vctl .bnav{width:42px;height:42px}}
+#videos .vgrid{scroll-behavior:auto!important}
+/* סרטוני העבודות: רוחב כרטיס קבוע כדי שהטקסט יישאר שלם ומקופל בתוך הכרטיס */
+#videos .vgrid .v16x9{width:calc(clamp(170px,22vw,230px)*16/9)}
+#videos .vgrid .vc figcaption{max-width:none;overflow-wrap:anywhere}
+#videos .vgrid .vc video{width:100%;height:auto}
+#videos .vgrid .v16x9 video{aspect-ratio:16/9}
+#videos .vgrid .v9x16 video{width:auto;height:clamp(170px,22vw,230px)}
+#videos .vstrip-w{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+#videos .vstrip-w .bnav{-webkit-mask-image:none;mask-image:none}
+@media (max-width:620px){#videos .vgrid .v16x9{width:calc(clamp(170px,56vw,230px)*16/9)}}
+#videos .vstrip-w{-webkit-mask-image:none;mask-image:none}
+@media (max-width:620px){#videos .vgrid .v16x9{width:calc(170px*16/9)}}
+
+/* ===== כפתור הבוט: זמין בכל דף, ברור שזה צ'אט ===== */
+button.citi{border:0;background:none;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.citi-av{position:relative;display:block;flex:none}
+.citi-av img{display:block}
+.citi-dot{position:absolute;top:-4px;right:-6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35);animation:cdot 2.4s ease-in-out infinite}
+@keyframes cdot{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.18)}}
+.citi .cb{display:grid!important;gap:1px;opacity:1!important;transform:none!important;pointer-events:none;text-align:start;line-height:1.2}
+.citi .cb b{font-size:15px}.citi .cb small{font-size:11.5px;font-weight:600;color:#6C5640}
+.citi.open .cb{display:none!important}
+.citi.open .citi-dot{background:#17123F;animation:none}
+.citi:focus-visible .citi-av img{outline:3px solid #FFC846;outline-offset:3px}
+/* חלון הצ'אט */
+.chatpop{position:fixed;z-index:88;left:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 28px));max-height:min(560px,calc(100svh - 130px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);opacity:0;transform:translateY(14px) scale(.97);transform-origin:0 100%;transition:opacity .22s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.chatpop[hidden]{display:none}
+.chatpop.on{opacity:1;transform:none}
+.chatpop .chatw{flex:1;min-height:0;display:flex;flex-direction:column;margin:0;border-radius:0;height:auto}
+.chatpop #chatlog{flex:1;min-height:180px;max-height:none;overflow:auto}
+.chatpop .chath{gap:10px}
+.chatx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.7);color:#17123F;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+ .citi .cb{display:none!important}
+ .chatpop{left:8px;right:8px;width:auto;bottom:calc(var(--tb,64px) + 82px + env(safe-area-inset-bottom,0px));max-height:calc(100svh - var(--tb,64px) - 150px)}
+ body:has(#pg-brand:not([hidden])) .citi{display:flex}
+}
+@media (prefers-reduced-motion:reduce){.citi-dot{animation:none}.chatpop{transition:none}}
+/* כרטיס הביקור בדף יצירת קשר */
+.bcard{padding:0 0 var(--sec)}
+.bcard .wrap{text-align:center}
+.bcard .bc{margin:18px auto 0}
