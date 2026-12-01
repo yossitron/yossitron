@@ -387,3 +387,49 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 }
 @media (min-width:1000px){.bp-head b{font-size:21px}.bp-tbl{font-size:12px}.bp-tbl th,.bp-tbl td{padding:5px 6px}.bp-tv{font-size:17px}}
 .bp-tl{white-space:normal!important;overflow:visible!important}.bp-total{flex-wrap:wrap}
+
+/* ===== רשת קומפקטית: כל המוצרים יחד, תמונה, שם ומחיר בסיסי ===== */
+.bc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.bpc{min-width:0}
+.bpc-btn{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer;box-shadow:0 12px 26px -22px rgba(23,18,63,.6);transition:transform .2s,box-shadow .2s,border-color .2s}
+.bpc-btn:hover{transform:translateY(-4px);box-shadow:0 22px 36px -24px rgba(23,18,63,.7);border-color:var(--mark)}
+.bpc-btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bpc.in .bpc-btn{border-color:var(--mark);box-shadow:0 0 0 2px var(--mark)}
+.bpc-pic{position:relative;display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(70% 22% at 50% 90%,rgba(23,18,63,.16),transparent 70%),radial-gradient(90% 85% at 50% 35%,#FFFDF6,#EFE6CC)}
+.bpc-pic .bp-ys{height:80%;width:auto;max-width:84%;grid-area:1/1;filter:drop-shadow(0 12px 12px rgba(23,18,63,.28));transition:transform .3s}
+.bpc-btn:hover .bp-ys{transform:translateY(-3px) scale(1.04)}
+.bpc-pic .bp-real{width:100%;height:100%;object-fit:contain;grid-area:1/1}
+.bpc-pic .bp-wait{grid-area:1/1}
+.bpc-pic .bp-rank{top:8px;inset-inline-start:8px;font-size:12px;padding:2px 8px}
+.bpc-in{position:absolute;bottom:8px;inset-inline-end:8px;padding:2px 9px;border-radius:999px;background:#2FBF71;color:#fff;font:800 11.5px/1.5 "Heebo",sans-serif}
+.bpc-b{display:grid;gap:4px;padding:10px 12px 12px;min-width:0}
+.bpc-n{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.bpc-p{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.bpc-p small{font-size:12px;color:var(--muted);font-weight:700}
+.bpc-p strong{font:900 20px/1 "Rubik","Heebo",sans-serif;color:var(--ink)}
+.bpc-go{font-size:12.5px;font-weight:800;color:#8A6A2A}
+.bpc-btn:hover .bpc-go{color:var(--ink)}
+@media (max-width:1100px){.bc-grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:860px){.bc-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.bc-grid{grid-template-columns:repeat(2,1fr);gap:10px}.bpc-n{font-size:14.5px}.bpc-p strong{font-size:18px}.bpc-b{padding:8px 10px 10px}}
+@media (orientation:landscape) and (max-height:520px){.bc-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== חלון המוצר ===== */
+.bc-dlg{position:fixed;inset:0;z-index:91;display:grid;place-items:center}
+.bc-dlg[hidden]{display:none}
+.bc-dbg{position:absolute;inset:0;background:rgba(8,6,24,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.bc-dlg.on .bc-dbg{opacity:1}
+.bc-dpanel{position:relative;width:min(94vw,460px);max-height:92svh;overflow:auto;border-radius:24px;background:var(--surface);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);transform:translateY(20px) scale(.97);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s;overscroll-behavior:contain}
+.bc-dlg.on .bc-dpanel{transform:none;opacity:1}
+.bc-dx{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(23,18,63,.85);color:#FFF6DE;font-size:17px;cursor:pointer}
+.bc-dx:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bc-dbody .bp{border:0;border-radius:0;box-shadow:none;transform:none!important}
+.bc-dbody .bp-pic{aspect-ratio:4/3}
+.bc-dbody .bp-body{padding:16px 18px 20px;gap:10px}
+.bc-dbody .bp h3{font-size:22px}.bc-dbody .bp p{font-size:15px;-webkit-line-clamp:unset;display:block}
+.bc-dbody .bp-opts{display:flex}.bc-dbody .bp-selw{display:none}
+.bc-dbody .bp-opts .bp-o{display:inline-flex!important}
+.bc-dbody .bp-row{flex-direction:row;align-items:end}.bc-dbody .bp-row .bp-q{flex:0 0 120px}
+.bc-dbody .bp-head b{font-size:26px}.bc-dbody .bp-tbl{font-size:14px}.bc-dbody .bp-tbl th{font-size:12px}.bc-dbody .bp-tbl td{padding:7px 10px}.bc-dbody .bp-tv{font-size:20px}.bc-dbody .bp-tl{font-size:13.5px}
+@media (max-width:560px){.bc-dlg{place-items:end center}.bc-dpanel{width:100vw;max-height:94svh;border-radius:24px 24px 0 0;transform:translateY(100%)}.bc-dlg.on .bc-dpanel{transform:none}}
+@media (prefers-reduced-motion:reduce){.bc-dpanel,.bc-dbg,.bpc-btn{transition:none}}

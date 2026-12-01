@@ -120,6 +120,12 @@ root.innerHTML='<div id="bkit"></div>'+
  '<label class="bc-f">הערות (צבעים, תאריך יעד, כתובת למשלוח)<textarea id="bc-note" rows="2"></textarea></label><div class="bc-act"><a class="btn wa bc-send" rel="noopener">שליחה ליוסי בוואטסאפ</a><button type="button" class="btn bc-clear">ניקוי הרשימה</button></div><p class="bc-fine">המחיר תלוי בכמות, בחומר ובמספר צבעי ההדפסה. יוסי יחזור אליכם עם הצעה מסודרת והדמיה.</p></div></div>';
 
 var grid=root.querySelector('.bc-grid');
+/* כרטיס קומפקטי ברשת: תמונה, שם ומחיר בסיסי. לחיצה פותחת את המחירון המלא */
+function picHTML(p){return BRAND.yossi?'<span class="bp-ys" style="aspect-ratio:'+YD[p[0]][0]+'/'+YD[p[0]][1]+';background-image:url(img/yossi/'+p[0]+'.webp);background-size:'+((YD[p[0]][2]||4)*100)+'% 100%"></span>':T3.thumbs?'<img class="bp-real r3" src="'+T3.thumbs[p[0]]+'" alt="">':'<span class="bp-wait">יוצר הדמיה…</span>'}
+function compact(p,n){var inQ=Q.some(function(x){return x.id===p[0]});
+ return '<article class="bpc'+(inQ?' in':'')+'" data-id="'+p[0]+'"><button type="button" class="bpc-btn" aria-haspopup="dialog" aria-label="'+esc(p[1])+', החל מ־'+nis(minPrice(p[0]))+' ליחידה. לחצו למחירון המלא">'+
+  '<span class="bpc-pic">'+picHTML(p)+'<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>'+(inQ?'<span class="bpc-in">✓ ברשימה</span>':'')+'</span>'+
+  '<span class="bpc-b"><b class="bpc-n">'+esc(p[1])+'</b><span class="bpc-p"><small>החל מ־</small><strong>'+nis(minPrice(p[0]))+'</strong><small>ליח׳</small></span><span class="bpc-go">מחירון ופרטים ←</span></span></button></article>'}
 function card(p,n){
  var inQ=Q.some(function(x){return x.id===p[0]});
  var real=BRAND.yossi,rk='<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>';
@@ -143,8 +149,8 @@ function scene(){
  return '<figure class="bc-hero3">'+(T3.hero?'<img src="'+T3.hero+'" alt="כל המוצרים עם המיתוג של '+esc(BRAND.name)+'" width="1376" height="768">':'<span class="bp-wait">יוצר הדמיה של כל המוצרים…</span>')+'<figcaption>כל המוצרים עם המיתוג של '+esc(BRAND.name)+'. לחצו על מוצר כדי לסובב אותו</figcaption></figure>';
  var f='';SQ.forEach(function(d){f+=label(SCENE,d)});
  return '<div class="bp-st bc-sst" style="aspect-ratio:1376/768"><img src="img/prod/scene.webp" alt="מוצרי מיתוג על דלפק של בית קפה" width="1376" height="768" loading="lazy">'+f+'</div><p class="bc-cap">כך זה נראה במציאות: המוצרים עם '+(BRAND.yossi?'המיתוג של יוסי':'המיתוג של '+esc(BRAND.name))+' על הדלפק</p>'}
-function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp'),function(a){a.addEventListener('change',function(){paintPrice(a)});paintPrice(a)});[].forEach.call(grid.querySelectorAll('.bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;var n=(YD[el.parentNode.dataset['3d']]||[0,0,4])[2]||4,seq=n===12?[0,1,2,3,4,5,6,7]:[0,1,2,3];el.style.backgroundPosition=(seq[k]*100/(n-1))+'% 0'}
-  el.parentNode.addEventListener('mouseenter',function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){f(k+1)},550)});el.parentNode.addEventListener('mouseleave',function(){clearInterval(t);f(0)})});watch(grid)}
+function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(compact).join('');[].forEach.call(grid.querySelectorAll('.bpc .bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;var n=(YD[el.closest('[data-id]').dataset.id]||[0,0,4])[2]||4,seq=n===12?[0,1,2,3,4,5,6,7]:[0,1,2,3];el.style.backgroundPosition=(seq[k]*100/(n-1))+'% 0'}
+  var hb=el.closest('button');hb.addEventListener('mouseenter',function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){f(k+1)},550)});hb.addEventListener('mouseleave',function(){clearInterval(t);f(0)})});watch(grid)}
 
 /* סיבוב: גרירה, חצים, ריחוף בעכבר, וסיבוב אחד כשהמוצר נכנס למסך */
 function spin(pic){
@@ -162,7 +168,18 @@ function spin(pic){
  if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){if(!drag&&!auto)play(1)},300+Math.random()*500)}},{threshold:.6});io.observe(pic)}}
 
 document.addEventListener('brand3d-add',function(e){var p=byId(e.detail);if(!p)return;if(!Q.some(function(x){return x.id===p[0]}))Q.push({id:p[0],opt:p[3][0],qty:QTY.filter(function(q){return q>=p[4]})[0]});save();bar();render()});
-grid.addEventListener('click',function(e){
+/* חלון המוצר: מחירון מלא, סוגים, כמויות והוספה להצעה */
+var dlg=document.createElement('div');dlg.className='bc-dlg';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','פרטי מוצר ומחירון');
+dlg.innerHTML='<div class="bc-dbg" data-dx></div><div class="bc-dpanel"><button type="button" class="bc-dx" data-dx aria-label="סגור">✕</button><div class="bc-dbody"></div></div>';document.body.appendChild(dlg);
+var dLast=null;
+function openDetail(id){var n=P.findIndex(function(x){return x[0]===id}),p=P[n];dLast=document.activeElement;
+ var b=dlg.querySelector('.bc-dbody');b.innerHTML=card(p,n);var a=b.querySelector('.bp');a.addEventListener('change',function(){paintPrice(a)});paintPrice(a);watch(b);
+ dlg.hidden=false;document.documentElement.classList.add('ms-open');requestAnimationFrame(function(){dlg.classList.add('on');dlg.querySelector('.bc-dx').focus({preventScroll:true})});bar()}
+function closeDetail(){if(dlg.hidden)return;dlg.classList.remove('on');dlg.hidden=true;if(sh.hidden)document.documentElement.classList.remove('ms-open');render();bar();if(dLast&&dLast.focus){var t=grid.querySelector('.bpc[data-id="'+(dLast.closest&&dLast.closest('[data-id]')?dLast.closest('[data-id]').dataset.id:'')+'"] .bpc-btn');(t||dLast).focus({preventScroll:true})}}
+dlg.addEventListener('click',function(e){if(e.target.closest('[data-dx]'))return closeDetail();cardAct(e)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dlg.hidden&&(!document.querySelector('.b3d')||document.querySelector('.b3d').hidden))closeDetail()});
+grid.addEventListener('click',function(e){var c=e.target.closest('.bpc');if(c)openDetail(c.dataset.id)});
+function cardAct(e){
  var v=e.target.closest('[data-3d]');if(v){var id=v.dataset['3d'];when3d().then(function(){Brand3D.open(id,BRAND)});return}
  var a=e.target.closest('.bp');if(!a)return;
  var o=e.target.closest('.bp-o');
@@ -171,12 +188,12 @@ grid.addEventListener('click',function(e){
   var p=byId(a.dataset.id),sel=a.querySelector('.bp-sel'),opt=getComputedStyle(sel.parentNode).display!=='none'?sel.value:a.querySelector('.bp-o.on').textContent,qty=+a.querySelector('.bp-row select').value;
   var ex=Q.filter(function(x){return x.id===p[0]&&x.opt===opt})[0];
   if(ex)ex.qty=qty;else Q.push({id:p[0],opt:opt,qty:qty});
-  save();a.classList.add('in','pop');setTimeout(function(){a.classList.remove('pop')},500);a.querySelector('.bp-add').textContent='✓ נוסף';bar()}});
+  save();a.classList.add('in','pop');setTimeout(function(){a.classList.remove('pop')},500);a.querySelector('.bp-add').textContent='✓ נוסף להצעת המחיר';bar()}}
 
 /* הסרגל הצף והגיליון, ישירות בגוף הדף כדי שיכסו את המסך כראוי */
 var fab=root.querySelector('.bc-fab'),sh=root.querySelector('.bc-sheet'),last=null,pg=root.closest('.pg');
 document.body.appendChild(fab);document.body.appendChild(sh);
-function bar(){var n=Q.length;fab.hidden=!n||!sh.hidden||pg.hidden;fab.querySelector('.bc-n').textContent=n;if(!sh.hidden)fill()}
+function bar(){var n=Q.length;fab.hidden=!n||!sh.hidden||pg.hidden||!dlg.hidden;fab.querySelector('.bc-n').textContent=n;if(!sh.hidden)fill()}
 function msg(){var nm=!BRAND.yossi&&BRAND.name?' עבור '+BRAND.name:'';var kit=!BRAND.yossi&&BRAND.desc?'\nהמיתוג שבחרתי: '+BRAND.desc:'';var note=document.getElementById('bc-note').value.trim();
  return 'שלום יוסי, אשמח להצעת מחיר למוצרי מיתוג'+nm+':\n'+Q.map(function(x,k){var p=byId(x.id);var o=quote(p[0],x.qty,x.opt);return (k+1)+'. '+p[1]+' ('+x.opt+') · '+x.qty.toLocaleString('he-IL')+' יח׳'+(o?' · '+nis(o.unit)+' ליח׳ = '+nis(o.total)+(o.d?' (הנחה '+Math.round(o.d*100)+'%)':''):'')}).join('\n')+'\nסה״כ משוער: '+nis(Q.reduce(function(s,x){var o=quote(x.id,x.qty,x.opt);return s+(o?o.total:0)},0))+' לפני מע״מ'+kit+(note?'\nהערות: '+note:'')}
 function fill(){
@@ -186,7 +203,7 @@ function fill(){
  if(!te){te=document.createElement('p');te.className='bc-total';ul.after(te)}te.innerHTML=Q.length?'סה״כ משוער: <b>'+nis(tot)+'</b> לפני מע״מ'+(sv?' · <em>חסכתם '+nis(sv)+'</em>':''):'';
  sh.querySelector('.bc-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
  sh.querySelector('.bc-send').classList.toggle('off',!Q.length);requestAnimationFrame(function(){watch(ul)})}
-function open(){last=document.activeElement;fill();sh.hidden=false;fab.hidden=true;document.documentElement.classList.add('ms-open');requestAnimationFrame(function(){sh.classList.add('on');sh.querySelector('.bc-x').focus({preventScroll:true})})}
+function open(){closeDetail();last=document.activeElement;fill();sh.hidden=false;fab.hidden=true;document.documentElement.classList.add('ms-open');requestAnimationFrame(function(){sh.classList.add('on');sh.querySelector('.bc-x').focus({preventScroll:true})})}
 function close(){sh.classList.remove('on');document.documentElement.classList.remove('ms-open');sh.hidden=true;bar();render();if(last&&last.focus)last.focus({preventScroll:true})}
 fab.addEventListener('click',open);
 sh.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close();var rmb=e.target.closest('.bc-rm');if(rmb){Q.splice(+rmb.dataset.k,1);save();fill();if(!Q.length)close()}});
