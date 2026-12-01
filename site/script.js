@@ -155,7 +155,8 @@ function bub(who,msg){
  d.className='cbub '+who;t.className='ctx';t.textContent=typeof msg==='string'?msg:msg.t;d.appendChild(t);
  if(msg.links){var l=document.createElement('div');l.className='clinks';
   msg.links.forEach(function(k){var a=document.createElement('a');a.className='clink';a.href=k.h;a.textContent=k.l;if(/^https/.test(k.h)){a.rel='noopener'}l.appendChild(a)});d.appendChild(l)}
- clog.appendChild(d);clog.scrollTop=clog.scrollHeight;if(who==='bot'&&window.__citiSpeak)window.__citiSpeak(d.firstChild.textContent)}
+ if(who==='bot'&&window.speechSynthesis){var sp=document.createElement('button');sp.type='button';sp.className='cspk';sp.setAttribute('aria-label','הקרא את התשובה');sp.title='הקרא';sp.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z M16 9a4 4 0 010 6 M18.5 6.5a8 8 0 010 11"/></svg>';sp.onclick=function(){if(window.__citiRead)window.__citiRead(t.textContent,sp)};d.appendChild(sp)}
+ clog.appendChild(d);clog.scrollTop=clog.scrollHeight;if(who==='bot'&&window.__citiSpeak)window.__citiSpeak(t.textContent)}
 function typing(on){
  var e=document.getElementById('chtyp');
  if(on&&!e){e=document.createElement('div');e.id='chtyp';e.className='cbub bot';e.setAttribute('aria-hidden','true');e.innerHTML='<div class="cdots"><i></i><i></i><i></i></div>';clog.appendChild(e)}
@@ -172,7 +173,7 @@ function say(msgs,chips){
    return p.then(function(){if(g!==cg)return;typing(true);return wait(rm?0:450+Math.min(800,(m.t||m).length*7))})
     .then(function(){if(g!==cg)return;typing(false);bub('bot',m)})},Promise.resolve())
  }).then(function(){if(g===cg)setQ(chips||DEF)})}
-function ask(text){bub('user',text);reply(text)}
+function ask(text){if(window.__citiHush)window.__citiHush();bub('user',text);reply(text)}
 function slog(name){
  name=name.replace(/\s+/g,' ').slice(0,40);lastName=name;
  var l=pickSlogans(name,detect(name),'all',3);lastSl=l.length?l[0].s:'';
@@ -296,6 +297,11 @@ $('#chatreset').onclick=resetChat;
  if(tts){pickVoice();try{tts.addEventListener('voiceschanged',pickVoice)}catch(e){}}
  function speak(t){if(!voice||!tts||!t)return;var u=new SpeechSynthesisUtterance(t.replace(/[•\n]+/g,'. '));u.lang='he-IL';if(hv)u.voice=hv;u.rate=1.02;tts.speak(u)}
  window.__citiSpeak=speak;
+ var cur=null;
+ function mark(b){[].forEach.call(document.querySelectorAll('.cspk.on'),function(x){x.classList.remove('on');x.setAttribute('aria-label','הקרא את התשובה')});cur=b;if(b){b.classList.add('on');b.setAttribute('aria-label','עצור הקראה')}}
+ window.__citiHush=function(){if(tts)tts.cancel();mark(null)};
+ window.__citiRead=function(t,b){if(!tts||!t)return;var same=cur===b&&tts.speaking;tts.cancel();mark(null);if(same)return;
+  var u=new SpeechSynthesisUtterance(t.replace(/[•\n]+/g,'. '));u.lang='he-IL';if(hv)u.voice=hv;u.rate=1.02;u.onend=u.onerror=function(){if(cur===b)mark(null)};mark(b);tts.speak(u)};
  function stopAll(){if(rec&&listening){try{rec.abort()}catch(e){}}if(tts)tts.cancel()}
  window.__chatClose=function(){stopAll();voice=false;setFull(false)};
  if(inp)inp.addEventListener('input',function(){if(!listening){voice=false;if(tts)tts.cancel()}});
