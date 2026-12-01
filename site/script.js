@@ -113,7 +113,7 @@ function pickSlogans(name,ck,tn,n){
  return out}
 window.SloganLab={pick:function(n,c,t,k){return pickSlogans(n,c,t,k)},detect:detect,label:function(k){var c=catOf(k);return c?c.l:''}};
 function cp(t){try{navigator.clipboard.writeText(t).then(function(){toast('הועתק')},function(){toast('ההעתקה נכשלה')})}catch(e){toast('ההעתקה נכשלה')}}
-$('#cat').innerHTML='<option value="auto">זיהוי תחום אוטומטי</option>'+CATS.map(function(c){return '<option value="'+c.k+'">'+c.l+'</option>'}).join('')+'<option value="gen">כללי</option>';
+if($('#cat'))$('#cat').innerHTML='<option value="auto">זיהוי תחום אוטומטי</option>'+CATS.map(function(c){return '<option value="'+c.k+'">'+c.l+'</option>'}).join('')+'<option value="gen">כללי</option>';
 $$('.tone').forEach(function(b){b.onclick=function(){tone=b.dataset.t;$$('.tone').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
 function renderSl(list){
  var box=$('#sl');box.innerHTML='';lastList=list;
@@ -132,10 +132,10 @@ function runLab(){
  else if(ck==='gen')det.textContent=sel==='gen'?'ניסוחים כלליים, לכל סוג עסק.':'לא זיהיתי תחום מסוים, אז הניסוחים כלליים. אפשר לבחור תחום ידנית.';
  else det.textContent='תחום: '+catOf(ck).l+'.';
  renderSl(pickSlogans(name,ck,tone,3))}
-$('#go').onclick=runLab;
-$('#biz').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();runLab()}};
-$('#cpa').onclick=function(){if(lastList.length)cp(lastList.map(function(o){return o.s}).join('\n'));else toast('קודם צרו רעיונות')};
-$('#cpm').onclick=function(){cp('y0504590062@gmail.com')};
+if($('#go'))$('#go').onclick=runLab;
+if($('#biz'))$('#biz').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();runLab()}};
+if($('#cpa'))$('#cpa').onclick=function(){if(lastList.length)cp(lastList.map(function(o){return o.s}).join('\n'));else toast('קודם צרו רעיונות')};
+if($('#cpm'))$('#cpm').onclick=function(){cp('y0504590062@gmail.com')};
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var cube=$('#cube'),rx=-20,ry=30,dg=false,lx=0,ly=0,au=true;
 function sc(){cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}sc();

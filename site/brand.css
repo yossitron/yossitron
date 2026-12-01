@@ -448,3 +448,21 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 /* כפתור "על המוצרים" במעבדת המילים */
 .sl-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .sl-prod{background:#FFD24A!important;color:#17123F!important;border-color:#FFD24A!important;font-weight:800}
+
+/* ===== מחולל מאוחד: מיתוג + סלוגנים ===== */
+.bk-l i{display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-end:7px;border-radius:50%;background:#FFC846;color:#17123F;font:900 13px/1 "Rubik",sans-serif;font-style:normal;vertical-align:1px}
+.bk-l small{color:#B6B1DA;font-weight:600;font-size:12px;margin-inline-start:6px}
+.bk-det{display:block;min-height:18px;margin-top:5px;color:#9BEFB9;font-size:13px;font-weight:700}
+.bk-tones{display:flex;flex-wrap:wrap;gap:6px}
+.bk-t{padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,236,160,.25);background:rgba(255,255,255,.05);color:#FFF3CF;font:600 14px "Heebo",sans-serif;cursor:pointer}
+.bk-t.on{background:#FFC846;border-color:#FFC846;color:#17123F;font-weight:800}
+.bk-t:focus-visible{outline:3px solid #FFE08A;outline-offset:2px}
+.bk-slist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.bk-slist li{display:flex;align-items:stretch;gap:6px;border-radius:12px;border:1.5px solid #E3D6B2;background:#fff;overflow:hidden}
+.bk-slist li.on{border-color:#C79A3A;background:#FFF6DA;box-shadow:0 0 0 1px #C79A3A}
+.bk-slist .bk-sl{flex:1;display:flex;align-items:center;gap:9px;min-width:0;border:0;background:none;border-radius:0;padding:9px 10px;text-align:start;font:600 14.5px/1.35 "Heebo",sans-serif;color:#2A1A0E;cursor:pointer;overflow-wrap:anywhere}
+.bk-rad{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #C9B98F}
+.bk-slist li.on .bk-rad{border-color:#C79A3A;background:radial-gradient(circle,#C79A3A 45%,transparent 50%)}
+.bk-cp{flex:none;border:0;border-inline-start:1px solid #EEE4C8;background:#FBF6E8;color:#6C5640;font:700 12.5px "Heebo",sans-serif;padding:0 12px;cursor:pointer}
+.bk-cp:hover{background:#FFEFC2;color:#2A1A0E}
+.bk-sl:focus-visible,.bk-cp:focus-visible{outline:3px solid #C79A3A;outline-offset:-3px}
