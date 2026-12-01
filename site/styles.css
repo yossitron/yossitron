@@ -856,3 +856,4 @@ html.chat-full{overflow:hidden}
 #chatin.listening{border-color:#E5484D}
 @media (prefers-reduced-motion:reduce){.chatmic.on::after{animation:none}}
 .chatpop.full #chatq{background:transparent}
+.prod .pr small.from{display:block;margin:0 0 2px;font-size:15px}
