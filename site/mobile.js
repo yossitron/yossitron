@@ -15,6 +15,7 @@ var ICON={
  chat:'<path d="M4 5h16v11H9l-5 4V5z"/>',
  tag:'<path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z M8 8h.01"/>',
  mail:'<path d="M3 6h18v12H3z M3 7l9 6 9-6"/>',
+ bot:'<path d="M6 8h12a2 2 0 012 2v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7a2 2 0 012-2z M12 4v4 M9 13h.01 M15 13h.01 M10 16h4"/>',
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/>'
 };
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[n]+'</svg>'}
@@ -23,7 +24,8 @@ var TABS=[['pg-home','בית','home'],['pg-business','העסק','work'],['pg-gam
 var SHEET=[
  ['pg-about','עליי','pen','ניסיון וכישורים'],['pg-business','על העסק','users','שירותים וסרטונים'],
  ['pg-quiz','אבחון','quiz','ציון וסלוגנים'],['pg-game','חידון התאמה','puzzle','בעיה ופתרון'],['pg-games','משחקים','game','נחש ומכונית'],['pg-store','ליווי עסקי','shop','שירותים ומחירים'],
- ['pg-brand','קטלוג מיתוג','tag','מוצרים עם לוגו'],['pg-contact','צור קשר','chat','השאירו פרטים']
+ ['pg-brand','קטלוג מיתוג','tag','מוצרים עם לוגו'],['pg-contact','צור קשר','chat','השאירו פרטים'],
+ ['citi','ציטי','bot','שיחה עם הבוט']
 ];
 var WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מהאתר שלך');
 
@@ -43,7 +45,7 @@ var more=document.getElementById('tb-more'),last=null;
 function open(){last=document.activeElement;sh.hidden=false;more.setAttribute('aria-expanded','true');document.documentElement.classList.add('ms-open');requestAnimationFrame(function(){sh.classList.add('on');var f=sh.querySelector('.ms-grid a');if(f)f.focus({preventScroll:true})})}
 function close(){sh.classList.remove('on');more.setAttribute('aria-expanded','false');document.documentElement.classList.remove('ms-open');setTimeout(function(){sh.hidden=true},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);if(last&&last.focus)last.focus({preventScroll:true})}
 more.onclick=function(){sh.hidden?open():close()};
-sh.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close();else if(e.target.closest('a'))setTimeout(close,30)});
+sh.addEventListener('click',function(e){var cb=e.target.closest('a[data-pg="citi"]');if(cb){e.preventDefault();e.stopPropagation();close();setTimeout(function(){var c=document.getElementById('citi');if(c)c.click()},280);return}if(e.target.closest('[data-x]'))close();else if(e.target.closest('a'))setTimeout(close,30)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sh.hidden)close()});
 
 /* הדגשת הלשונית של הדף הפעיל */
