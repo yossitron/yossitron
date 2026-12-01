@@ -84,7 +84,7 @@
 
 ## משימות פתוחות ורעיונות
 1. **מחירון אמיתי** מיוסי, להחליף את ההערכות ב־`PRICE` ואת כמויות המינימום.
-3. **GitHub Pages (1.12):** הענף `gh-pages` נדחף (עותק של `site/` עם noindex, robots.txt ו־.nojekyll). מחכה שיוסי יפעיל ב־Settings → Pages → Branch: gh-pages / root. הכתובת: https://yossitron.github.io/yossitron/ . אחרי כל שינוי באתר צריך לעדכן גם את `gh-pages` (ה־API של Pages חסום מכאן). שם גם הטיית הטלפון במשחק תעבוד.
+3. **GitHub Pages (פעיל מ־1.12):** https://yossitron.github.io/yossitron/ . מוגש מהענף `gh-pages`, שהוא עותק של `site/` עם noindex, robots.txt ו־.nojekyll. הפרסום רץ דרך ה־workflow `.github/workflows/pages.yml` בענף הזה, כי דחיפות מהסשן לא מפעילות את הבנייה הרגילה של Pages. **עדכון:** מעתיקים את `site/.` לעותק של `gh-pages` (לא לדרוס את `.github/`), עושים commit ודוחפים. ה־workflow מפרסם תוך כדקה. גם כאן מעדכנים רק אחרי "מאשר" מיוסי, כדי שיתאים לאתר החי. הקבצים שהיו רק ב־Artifact (סרטונים, `boards/`, תמונות הדמויות) נוספו ל־`site/`.
 4. **פרסום בגוגל:** דורש דומיין עצמאי.
 5. **דמויות נוספות:** הוצע ליוסי ליצור דמויות של אנשי מכירות ושיווק נוספים. עוד לא התקבלו.
 
