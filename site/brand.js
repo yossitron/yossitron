@@ -99,10 +99,14 @@ var tok=0;
 /* תמונות התלת מימד של המיתוג הנוכחי (נוצרות במנוע brand3d.js) */
 var T3={thumbs:null,hero:null},YD={"power":[344,571],"keys":[342,569],"cap":[539,412],"pen":[248,563],"tote":[424,425,12],"bag":[464,587],"mug":[400,361,12],"thermo":[292,590],"cards":[499,406],"tshirt":[512,553]};
 function when3d(){return window.Brand3D?Promise.resolve():new Promise(function(r){document.addEventListener('brand3d-ready',r,{once:true})})}
+function fire(){document.dispatchEvent(new CustomEvent('brandcat-hero'))}
 window.BrandCat={set:function(kit){
- BRAND=kit||YOSSI;var my=++tok;T3={thumbs:null,hero:null};render();
- if(BRAND.yossi)return Promise.resolve();
- return when3d().then(function(){return Brand3D.thumbs(BRAND)}).then(function(t){if(my!==tok)return;T3.thumbs=t;render();return Brand3D.hero(BRAND)}).then(function(h){if(my!==tok||!h)return;T3.hero=h;render()}).catch(function(e){console.warn(e)})},
+ var was=!BRAND.yossi;BRAND=kit||YOSSI;var my=++tok;if(BRAND.yossi||!was)T3={thumbs:null,hero:null};render();
+ if(BRAND.yossi){fire();return Promise.resolve()}
+ function ok(){return my===tok}
+ /* קודם התמונה של כל המוצרים (מהירה, מוצגת גם במחולל), ואחר כך גיליונות הסיבוב לרשת */
+ return when3d().then(function(){return Brand3D.hero(BRAND)}).then(function(h){if(!ok()||!h)return;T3.hero=h;render();fire();return Brand3D.thumbs(BRAND,ok)}).then(function(t){if(!ok()||!t)return;T3.thumbs=t;render()}).catch(function(e){console.warn(e)})},
+ hero:function(){return BRAND.yossi?null:T3.hero},
  title:function(id){var p=byId(id);return p?p[1]:id},
  yossi:YOSSI};
 
@@ -121,7 +125,18 @@ root.innerHTML='<div id="bkit"></div>'+
 
 var grid=root.querySelector('.bc-grid');
 /* כרטיס קומפקטי ברשת: תמונה, שם ומחיר בסיסי. לחיצה פותחת את המחירון המלא */
-function picHTML(p){return BRAND.yossi?'<span class="bp-ys" style="aspect-ratio:'+YD[p[0]][0]+'/'+YD[p[0]][1]+';background-image:url(img/yossi/'+p[0]+'.webp);background-size:'+((YD[p[0]][2]||4)*100)+'% 100%"></span>':T3.thumbs?'<img class="bp-real r3" src="'+T3.thumbs[p[0]]+'" alt="">':'<span class="bp-wait">יוצר הדמיה…</span>'}
+function picHTML(p){var id=p[0];
+ if(BRAND.yossi){var y=YD[id];return '<span class="bp-ys" data-n="'+(y[2]||4)+'" style="aspect-ratio:'+y[0]+'/'+y[1]+';background-image:url(img/yossi/'+id+'.webp);background-size:'+((y[2]||4)*100)+'% 100%"></span>'}
+ var t=T3.thumbs&&T3.thumbs[id];if(!t)return '<span class="bp-wait">יוצר הדמיה…</span>';
+ return '<span class="bp-ys bp-3d" data-n="'+t.n+'" style="aspect-ratio:'+t.w+'/'+t.h+';background-image:url('+t.src+');background-size:'+(t.n*100)+'% 100%"></span>'}
+/* סיבוב אוטומטי של המוצרים ברשת: שעון אחד לכל הגיליונות שעל המסך */
+var SPIN=[],SIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){e.target._vis=e.isIntersecting})}):null,RM=matchMedia('(prefers-reduced-motion:reduce)');
+function seqOf(n){var L=n===12?8:n,a=[];for(var k=0;k<L;k++)a.push(k);return a}
+function frame(el,k){var n=+el.dataset.n||4,q=seqOf(n);el.style.backgroundPosition=(q[(k%q.length+q.length)%q.length]*100/(n-1))+'% 0'}
+function spinAll(scope){[].forEach.call(scope.querySelectorAll('.bp-ys[data-n]'),function(el,j){if(el._sp)return;el._sp=1;el._off=j*230;el._vis=!SIO;if(SIO)SIO.observe(el);SPIN.push(el);
+ var hb=el.closest('button');if(hb)hb.addEventListener('mouseenter',function(){el._hov=1});if(hb)hb.addEventListener('mouseleave',function(){el._hov=0;if(RM.matches)frame(el,0)})})}
+(function tick(t){requestAnimationFrame(tick);SPIN=SPIN.filter(function(el){return el.isConnected});
+ SPIN.forEach(function(el){if(!el._vis||(RM.matches&&!el._hov))return;var n=+el.dataset.n||4,per=n===12?(el.classList.contains('bp-3d')?220:420):720,k=Math.floor((t+el._off)/per);if(k!==el._k){el._k=k;frame(el,k)}})})(0);
 function compact(p,n){var inQ=Q.some(function(x){return x.id===p[0]});
  return '<article class="bpc'+(inQ?' in':'')+'" data-id="'+p[0]+'"><button type="button" class="bpc-btn" aria-haspopup="dialog" aria-label="'+esc(p[1])+', החל מ־'+nis(minPrice(p[0]))+' ליחידה. לחצו למחירון המלא">'+
   '<span class="bpc-pic">'+picHTML(p)+'<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>'+(inQ?'<span class="bpc-in">✓ ברשימה</span>':'')+'</span>'+
@@ -130,7 +145,7 @@ function card(p,n){
  var inQ=Q.some(function(x){return x.id===p[0]});
  var real=BRAND.yossi,rk='<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>';
  return '<article class="bp'+(inQ?' in':'')+'" data-id="'+p[0]+'">'+'<button type="button" class="bp-pic real" data-3d="'+p[0]+'" aria-label="'+esc(p[1])+': צפייה וסיבוב בתלת מימד">'+
-  (real?'<span class="bp-ys" style="aspect-ratio:'+YD[p[0]][0]+'/'+YD[p[0]][1]+';background-image:url(img/yossi/'+p[0]+'.webp);background-size:'+((YD[p[0]][2]||4)*100)+'% 100%"></span>':T3.thumbs?'<img class="bp-real r3" src="'+T3.thumbs[p[0]]+'" alt="">':'<span class="bp-wait">יוצר הדמיה…</span>')+
+  picHTML(p)+
   rk+'<span class="bp-360">🔄 תלת מימד</span></button>'+
   '<div class="bp-body"><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p>'+
   '<div class="bp-opts" role="radiogroup" aria-label="סוג">'+p[3].map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(k===0)+'" class="bp-o'+(k===0?' on':'')+'" data-p="'+nis(unitOf(p[0],o))+'">'+esc(o)+'</button>'}).join('')+'</div>'+
@@ -149,8 +164,7 @@ function scene(){
  return '<figure class="bc-hero3">'+(T3.hero?'<img src="'+T3.hero+'" alt="כל המוצרים עם המיתוג של '+esc(BRAND.name)+'" width="1376" height="768">':'<span class="bp-wait">יוצר הדמיה של כל המוצרים…</span>')+'<figcaption>כל המוצרים עם המיתוג של '+esc(BRAND.name)+'. לחצו על מוצר כדי לסובב אותו</figcaption></figure>';
  var f='';SQ.forEach(function(d){f+=label(SCENE,d)});
  return '<div class="bp-st bc-sst" style="aspect-ratio:1376/768"><img src="img/prod/scene.webp" alt="מוצרי מיתוג על דלפק של בית קפה" width="1376" height="768" loading="lazy">'+f+'</div><p class="bc-cap">כך זה נראה במציאות: המוצרים עם '+(BRAND.yossi?'המיתוג של יוסי':'המיתוג של '+esc(BRAND.name))+' על הדלפק</p>'}
-function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(compact).join('');[].forEach.call(grid.querySelectorAll('.bpc .bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;var n=(YD[el.closest('[data-id]').dataset.id]||[0,0,4])[2]||4,seq=n===12?[0,1,2,3,4,5,6,7]:[0,1,2,3];el.style.backgroundPosition=(seq[k]*100/(n-1))+'% 0'}
-  var hb=el.closest('button');hb.addEventListener('mouseenter',function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){f(k+1)},550)});hb.addEventListener('mouseleave',function(){clearInterval(t);f(0)})});watch(grid)}
+function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(compact).join('');spinAll(grid);watch(grid)}
 
 /* סיבוב: גרירה, חצים, ריחוף בעכבר, וסיבוב אחד כשהמוצר נכנס למסך */
 function spin(pic){
@@ -173,7 +187,7 @@ var dlg=document.createElement('div');dlg.className='bc-dlg';dlg.hidden=true;dlg
 dlg.innerHTML='<div class="bc-dbg" data-dx></div><div class="bc-dpanel"><button type="button" class="bc-dx" data-dx aria-label="סגור">✕</button><div class="bc-dbody"></div></div>';document.body.appendChild(dlg);
 var dLast=null;
 function openDetail(id){var n=P.findIndex(function(x){return x[0]===id}),p=P[n];dLast=document.activeElement;
- var b=dlg.querySelector('.bc-dbody');b.innerHTML=card(p,n);var a=b.querySelector('.bp');a.addEventListener('change',function(){paintPrice(a)});paintPrice(a);watch(b);
+ var b=dlg.querySelector('.bc-dbody');b.innerHTML=card(p,n);var a=b.querySelector('.bp');a.addEventListener('change',function(){paintPrice(a)});paintPrice(a);watch(b);spinAll(b);
  dlg.hidden=false;document.documentElement.classList.add('ms-open');requestAnimationFrame(function(){dlg.classList.add('on');dlg.querySelector('.bc-dx').focus({preventScroll:true})});bar()}
 function closeDetail(){if(dlg.hidden)return;dlg.classList.remove('on');dlg.hidden=true;if(sh.hidden)document.documentElement.classList.remove('ms-open');render();bar();if(dLast&&dLast.focus){var t=grid.querySelector('.bpc[data-id="'+(dLast.closest&&dLast.closest('[data-id]')?dLast.closest('[data-id]').dataset.id:'')+'"] .bpc-btn');(t||dLast).focus({preventScroll:true})}}
 dlg.addEventListener('click',function(e){if(e.target.closest('[data-dx]'))return closeDetail();cardAct(e)});

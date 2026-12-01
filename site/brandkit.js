@@ -30,7 +30,7 @@ var STYLES=[
  ['luxury','יוקרתי','"Suez One",serif',400,'ring',function(h){return {p:hex(h,22,12),a:'#D4AF37',bg:'#F7F3EA',lbg:hex(h,22,12),lfg:'#D4AF37'}}],
  ['natural','טבעי','"Varela Round","Heebo",sans-serif',400,'leaf',function(h){return {p:hex(h,30,33),a:hex(h+35,35,72),bg:hex(h+35,40,94),lbg:hex(h+35,38,80),lfg:hex(h,35,22)}}]
 ];
-var S={name:'',cat:0,sty:1,slog:0,jit:0,tint:true,kit:null,txt:'',pool:[],own:false,print:true,tone:'auto',manual:false};
+var S={more:false,name:'',cat:0,sty:1,slog:0,jit:0,tint:true,kit:null,txt:'',pool:[],own:false,print:true,tone:'auto',manual:false};
 var TONES=[['auto','לפי הסגנון'],['fun','מצחיק'],['lux','יוקרתי'],['warm','חם ומשפחתי'],['bold','ישיר ומכירתי']];
 /* זיהוי תחום משם העסק */
 var DET=[[/מאפ|לחם|עוג|קונדיט|בייגל/,0],[/קפה|קפיטריה|בר קפה/,1],[/מסעד|אוכל|פיצ|שווארמ|בורגר|סושי|גריל|קייטרינג|פלאפל/,2],[/יופי|קוסמט|ציפורנ|איפור|טיפוח|לק |גבות|ספא/,3],[/מספר|ספר |שיער|ברבר|תספורת/,4],[/אופנ|בגד|בוטיק|הלבשה|נעל/,5],[/טכנו|מחשב|אפליק|תוכנ|סייבר|דיגיטל|הייטק/,6],[/עו"ד|עורך דין|משפט|חשבון|רו"ח|ביטוח|פיננס|משכנת/,7],[/רפוא|קליניק|פיזיו|בריאות|רופא|דיאט|פסיכו|שיניים/,8],[/שיפוצ|בני|אינסטל|חשמלא|ריהוט|נגר|צבע|מטבח/,9],[/פרח|מתנ|זר/,10],[/ילד|גן |חינוך|לימוד|שיעור|חוג|מורה/,11]];
@@ -68,7 +68,7 @@ function emblemInk(c,st,ink){
   default:sh='<circle cx="12" cy="12" r="10.8" fill="none" stroke="'+ink+'" stroke-width="'+sw+'"/>'}
  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+sh+ic+'</svg>'}
 function build(){
- var c=CATS[S.cat],st=STYLES[S.sty],h=c[2]+[0,14,-14,26,-26,40][S.jit%6],pal=st[5](h),name=S.name.trim()||'העסק שלך';if(!S.pool.length)S.pool=pool();if(!S.txt||(!S.own&&S.pool.indexOf(S.txt)<0))S.txt=S.pool[0];var slog=S.txt;
+ var c=CATS[S.cat],st=STYLES[S.sty],h=c[2]+[0,28,-28,55,-55,95,-95,180][S.jit%8],pal=st[5](h),name=S.name.trim()||'העסק שלך';if(!S.pool.length)S.pool=pool();if(!S.txt||(!S.own&&S.pool.indexOf(S.txt)<0))S.txt=S.pool[0];var slog=S.txt;
  return {c:c,st:st,pal:pal,name:name,slog:slog,
   brand:{slogan:S.print?slog:'',inkL:INK[st[0]](pal),inkD:pal.p,markInk:function(ink){return emblemInk(c,st,ink)},name:name,font:st[2],weight:st[3],fg:pal.lfg,bg:pal.lbg,ring:pal.a,mark:emblem(c,st,pal),primary:S.tint?pal.p:null,yossi:false,
    desc:name+' · '+c[1]+' · סגנון '+st[1]+' · צבעים '+pal.p+', '+pal.a+' · גופן '+st[2].split(',')[0].replace(/"/g,'')+' · סלוגן: "'+slog+'"'}}}
@@ -93,32 +93,41 @@ function showYossi(){
  card.innerHTML='<span class="bk-tag">המיתוג של יוסי ציטרון</span><div class="bk-logo" style="--bg:#17123F;--fg:#FFF6DE"><span class="bk-em"><img src="img/citi-badge.webp" alt="ציטי, העט של יוסי"></span><div><b style="font-family:Rubik,Heebo,sans-serif;font-weight:800">יוסי ציטרון</b><small>מסר פשוט. כותרת שנתפסת.</small></div></div>'+
   '<div class="bk-pal">'+[['#17123F','כחול לילה'],['#FFD24A','זהב'],['#FFF6DE','שמנת']].map(function(x){return '<span><i style="background:'+x[0]+'"></i><b>'+x[1]+'</b><small>'+x[0]+'</small></span>'}).join('')+'</div>'+
   '<p class="bk-note">כך נראים המוצרים עם המיתוג שלי, וציטי מלווה כל אחד מהם. רוצים לראות את העסק שלכם? מלאו שם, תחום וסגנון.</p>'}
+function prodHTML(){var h=window.BrandCat.hero&&window.BrandCat.hero();
+ return (h?'<img src="'+h+'" alt="המוצרים עם המיתוג החדש" width="1376" height="768">':'<span class="bp-wait">מדפיס את המיתוג על המוצרים…</span>')}
 function showKit(k){
- var p=k.pal;
- card.innerHTML='<span class="bk-tag">הצעת מיתוג ל'+esc(k.name)+'</span>'+
-  '<div class="bk-logo" style="--bg:'+p.bg+';--fg:'+p.p+'"><span class="bk-em">'+emblem(k.c,k.st,p,1)+'</span><div><b style="font-family:'+k.st[2].replace(/"/g,"'")+';font-weight:'+k.st[3]+'">'+esc(k.name)+'</b><small style="color:'+p.p+'">'+esc(k.slog)+'</small></div></div>'+
+ var p=k.pal,fnt=k.st[2].replace(/"/g,"'");
+ card.innerHTML='<span class="bk-tag">⭐ ההמלצה שלנו ל'+esc(k.name)+'</span>'+
+  '<div class="bk-logo" style="--bg:'+p.bg+';--fg:'+p.p+'"><span class="bk-em">'+emblem(k.c,k.st,p,1)+'</span><div><b style="font-family:'+fnt+';font-weight:'+k.st[3]+'">'+esc(k.name)+'</b><small style="color:'+p.p+'">'+esc(k.slog)+'</small></div></div>'+
+  '<div class="bk-sh"><span class="bk-l">צבעים וגופן</span><button type="button" class="bk-more">🎨 לעיצוב חדש</button></div>'+
   '<div class="bk-pal">'+[[p.p,'צבע ראשי'],[p.a,'צבע משני'],[p.bg,'רקע']].map(function(x){return '<span><i style="background:'+x[0]+'"></i><b>'+x[1]+'</b><small>'+x[0]+'</small></span>'}).join('')+
-  '<span class="bk-font"><i style="font-family:'+k.st[2].replace(/"/g,"'")+';font-weight:'+k.st[3]+'">אב</i><b>גופן</b><small>'+k.st[2].split(',')[0].replace(/"/g,'')+'</small></span></div>'+
-  '<div class="bk-sh"><span class="bk-l">סלוגן <small>ממחולל הסלוגנים של האתר</small></span><button type="button" class="bk-smore">🎲 עוד סלוגנים</button></div>'+
-  '<ul class="bk-slist">'+S.pool.map(function(t,j){var on=!S.own&&t===S.txt;return '<li class="'+(on?'on':'')+'"><button type="button" class="bk-sl" data-j="'+j+'" aria-pressed="'+on+'"><span class="bk-rad" aria-hidden="true"></span>'+esc(t)+'</button><button type="button" class="bk-cp" data-c="'+j+'" aria-label="העתקת הסלוגן">העתק</button></li>'}).join('')+'</ul>'+
-  '<label class="bk-own"><span>✍️ או כתבו סלוגן משלכם</span><input id="bk-own" class="bk-oin" type="text" maxlength="48" placeholder="הסלוגן שלכם" value="'+(S.own?esc(S.txt):'')+'"></label>'+
+  '<span class="bk-font"><i style="font-family:'+fnt+';font-weight:'+k.st[3]+'">אב</i><b>גופן</b><small>'+k.st[2].split(',')[0].replace(/"/g,'')+'</small></span></div>'+
+  '<figure class="bk-prod">'+prodHTML()+'<figcaption><button type="button" class="bk-tocat">לכל המוצרים והמחירים ↓</button></figcaption></figure>'+
+  '<div class="bk-sh"><span class="bk-l">'+(S.own?'הסלוגן שלכם':'הסלוגן המומלץ')+'</span><button type="button" class="bk-togl" aria-expanded="'+!!S.more+'">'+(S.more?'▲ הסתרת הסלוגנים':'💬 סלוגנים נוספים')+'</button></div>'+
+  (S.more?'':'<div class="bk-rec"><b>'+esc(k.slog)+'</b><button type="button" class="bk-cp" data-t="'+esc(k.slog)+'" aria-label="העתקת הסלוגן">העתק</button></div>')+
+  (S.more?'<div class="bk-moreS"><ul class="bk-slist">'+S.pool.map(function(t,j){var on=!S.own&&t===S.txt;return '<li class="'+(on?'on':'')+'"><button type="button" class="bk-sl" data-j="'+j+'" aria-pressed="'+on+'"><span class="bk-rad" aria-hidden="true"></span>'+esc(t)+'</button><button type="button" class="bk-cp" data-t="'+esc(t)+'" aria-label="העתקת הסלוגן">העתק</button></li>'}).join('')+'</ul>'+
+   '<button type="button" class="bk-smore">🎲 החליפו לסלוגנים אחרים</button>'+
+   '<label class="bk-own"><span>✍️ או כתבו סלוגן משלכם</span><input id="bk-own" class="bk-oin" type="text" maxlength="48" placeholder="הסלוגן שלכם" value="'+(S.own?esc(S.txt):'')+'"></label></div>':'')+
   '<label class="bk-tint bk-pr"><input type="checkbox" id="bk-print"'+(S.print?' checked':'')+'> להדפיס את הסלוגן על המוצרים</label>'+
-  '<div class="bk-act"><button type="button" class="btn bk-more">🎲 עוד וריאציה</button><a class="btn wa" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('שלום יוסי, יצרתי באתר הצעת מיתוג ואשמח שתעצב לי מיתוג אמיתי:\n'+k.brand.desc)+'">רוצים מיתוג אמיתי? דברו עם יוסי</a></div>'+
+  '<div class="bk-act"><a class="btn wa" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('שלום יוסי, יצרתי באתר הצעת מיתוג ואשמח שתעצב לי מיתוג אמיתי:\n'+k.brand.desc)+'">רוצים מיתוג אמיתי? דברו עם יוסי</a></div>'+
   '<p class="bk-note">זו הדמיה ראשונית שנוצרה אוטומטית. מיתוג מקצועי כולל לוגו מקורי, שפה גרפית מלאה וקבצים לדפוס.</p>'}
+document.addEventListener('brandcat-hero',function(){var f=card.querySelector('.bk-prod');if(f&&S.kit){var c=f.querySelector('figcaption');f.innerHTML=prodHTML();f.appendChild(c)}});
 function apply(scroll){
  var k=build();S.kit=k;save();showKit(k);box.classList.add('made');
  window.BrandCat.set(k.brand);
- if(scroll){var g=document.querySelector('.bc-head');if(g)setTimeout(function(){g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})},250)}}
+ if(scroll){var g=matchMedia('(max-width:860px)').matches?card:box;if(g)setTimeout(function(){g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})},250)}}
 function yossi(){S.kit=null;save();showYossi();box.classList.remove('made');window.BrandCat.set(null)}
 
 box.addEventListener('click',function(e){
  var b=e.target.closest('.bk-c');if(b){S.manual=true;S.cat=+b.dataset.k;S.pool=[];S.own=false;marks();if(S.kit)apply();return}
  b=e.target.closest('.bk-s');if(b){S.sty=+b.dataset.k;S.pool=[];S.own=false;marks();if(S.kit)apply();return}
- b=e.target.closest('.bk-cp');if(b){var tx=S.pool[+b.dataset.c];try{navigator.clipboard.writeText(tx).then(function(){b.textContent='✓ הועתק';setTimeout(function(){b.textContent='העתק'},1400)})}catch(_){}return}
+ b=e.target.closest('.bk-cp');if(b){var tx=b.dataset.t;try{navigator.clipboard.writeText(tx).then(function(){b.textContent='✓ הועתק';setTimeout(function(){b.textContent='העתק'},1400)})}catch(_){}return}
  b=e.target.closest('.bk-t');if(b){S.tone=b.dataset.t;S.pool=[];S.own=false;marks();if(S.kit)apply();return}
  b=e.target.closest('.bk-sl');if(b){S.txt=S.pool[+b.dataset.j];S.own=false;apply();return}
  if(e.target.closest('.bk-smore')){S.pool=pool();S.own=false;S.txt=S.pool[0];apply();return}
- if(e.target.closest('.bk-make')){apply(true);return}
+ if(e.target.closest('.bk-make')){S.more=false;apply(true);return}
+ if(e.target.closest('.bk-togl')){S.more=!S.more;showKit(S.kit);var t=card.querySelector('.bk-togl');if(t)t.focus({preventScroll:true});return}
+ if(e.target.closest('.bk-tocat')){var g=document.querySelector('.bc-grid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(e.target.closest('.bk-more')){S.jit++;apply();return}
  if(e.target.closest('.bk-yossi')){yossi()}});
 var nt;nameIn.addEventListener('input',function(){S.name=nameIn.value;autoCat();clearTimeout(nt);nt=setTimeout(function(){if(!S.own){S.pool=pool();S.txt=S.pool[0]}save();if(S.kit)apply()},350)});

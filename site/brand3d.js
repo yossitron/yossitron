@@ -144,12 +144,19 @@ async function model(id,B){return BUILD[id](B,baseColor(B))}
 let R0=null;
 function snapRenderer(){if(R0)return R0;R0=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R0.outputColorSpace=THREE.SRGBColorSpace;R0.toneMapping=THREE.ACESFilmicToneMapping;R0.toneMappingExposure=1.05;R0.setPixelRatio(1);return R0}
 const IDS=['mug','thermo','tote','bag','cards','tshirt','cap','pen','power','keys'];
-async function thumbs(B){
- const r=snapRenderer();r.setSize(640,480);const out={};
+/* לכל מוצר: גיליון של N זוויות זה לצד זה (סיבוב מלא), כדי שהכרטיס ברשת יסתובב בלי מנוע תלת־ממד חי */
+const TW=360,TH=270,TN=12;
+async function thumbs(B,alive){
+ const r=snapRenderer();r.setSize(TW,TH);const out={};
+ const sheet=document.createElement('canvas');sheet.width=TW*TN;sheet.height=TH;const sx=sheet.getContext('2d');
  for(const id of IDS){
-  const scene=stageFor(r),{w,size}=place(await model(id,B),scene);w.rotation.y=-.45;
-  const cam=new THREE.PerspectiveCamera(30,640/480,.1,50),d=Math.max(size.x,size.y*1.25,size.z)*2.3+.4;cam.position.set(0,d*.32,d);cam.lookAt(0,0,0);
-  r.render(scene,cam);out[id]=r.domElement.toDataURL('image/webp',.92);dispose(scene)}
+  if(alive&&!alive())return null;
+  const scene=stageFor(r),{w,size}=place(await model(id,B),scene);
+  const cam=new THREE.PerspectiveCamera(30,TW/TH,.1,50),d=Math.max(size.x,size.y*1.25,size.z)*2.3+.4;cam.position.set(0,d*.32,d);cam.lookAt(0,0,0);
+  sx.clearRect(0,0,sheet.width,TH);
+  for(let k=0;k<TN;k++){w.rotation.y=-.45+k*Math.PI*2/TN;r.render(scene,cam);sx.drawImage(r.domElement,k*TW,0)}
+  out[id]={src:sheet.toDataURL('image/webp',.88),n:TN,w:TW,h:TH};dispose(scene);
+  await new Promise(res=>setTimeout(res,0))}
  return out}
 async function hero(B){
  const r=snapRenderer();r.setSize(1376,768);const scene=stageFor(r);
