@@ -23,7 +23,7 @@ function dark(c,k){return new THREE.Color(c).multiplyScalar(k)}
 const IMGS={};
 function loadImg(src){return IMGS[src]||(IMGS[src]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src}))}
 function markSrc(B,ink){
- if(B.yossi)return 'img/citi-badge.webp';
+ if(B.yossi)return 'img/citi-badge-hq.webp';
  let svg=B.markInk?B.markInk(ink):'';
  svg=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" ');
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
@@ -60,7 +60,7 @@ const BUILD={
   const bot=new THREE.Mesh(new THREE.CircleGeometry(.48,64),M.cream());bot.rotation.x=-Math.PI/2;bot.position.y=-.5;g.add(bot);
   const ob=new THREE.Mesh(new THREE.CircleGeometry(.52,64),body);ob.rotation.x=Math.PI/2;ob.position.y=-.55;g.add(ob);
   const rim=new THREE.Mesh(new THREE.RingGeometry(.48,.52,96),M.cream());rim.rotation.x=-Math.PI/2;rim.position.y=.55;g.add(rim);
-  const h=new THREE.Mesh(new THREE.TorusGeometry(.28,.065,20,48,Math.PI),body);h.rotation.z=-Math.PI/2;h.position.set(.52,0,0);h.scale.set(1,1.05,1);g.add(h);
+  const h=new THREE.Mesh(new THREE.TorusGeometry(.28,.065,20,48,Math.PI),body);h.rotation.z=-Math.PI/2;h.position.set(.52,0,0);h.scale.set(1,1.05,1);h.userData.side=1;g.add(h);
   const p=arcPrint(.523,.523,.78,1.7,printMat(await logoTex(B,B.inkL),true));p.position.y=-.02;g.add(p);return g},
  async thermo(B,base){const g=new THREE.Group(),body=M.matte(base);
   g.add(new THREE.Mesh(new THREE.CylinderGeometry(.38,.31,1.3,96,1,true),body));
@@ -133,7 +133,7 @@ function stageFor(renderer){
  const rim=new THREE.DirectionalLight('#FFD58A',.9);rim.position.set(-3,2,-3);scene.add(rim);
  scene.add(new THREE.AmbientLight('#ffffff',.25));return scene}
 function place(obj,scene){
- const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+ const box=new THREE.Box3().setFromObject(obj),s=box.getSize(new THREE.Vector3()),cb=new THREE.Box3();obj.updateMatrixWorld(true);obj.traverse(m=>{if(m.isMesh&&!m.userData.side)cb.expandByObject(m)});const c=box.getCenter(new THREE.Vector3()),cc=cb.getCenter(new THREE.Vector3());c.x=cc.x;c.z=cc.z;/* מרכז לפי גוף המוצר, בלי ידית שבולטת לצד */
  obj.position.sub(c);const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:SHT,transparent:true,depthWrite:false}));
  sh.rotation.x=-Math.PI/2;sh.position.y=-s.y/2-.01;sh.scale.set(s.x*1.5+.3,s.z*1.5+.4,1);
  const w=new THREE.Group();w.add(obj);w.add(sh);scene.add(w);return {w,size:s}}
@@ -174,7 +174,7 @@ function viewerUI(){
  document.body.appendChild(d);
  const cv=d.querySelector('canvas'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setPixelRatio(Math.min(2,devicePixelRatio));
  const cam=new THREE.PerspectiveCamera(32,1,.05,50),ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.autoRotate=!rm;ctl.autoRotateSpeed=2.2;ctl.minPolarAngle=.15;ctl.maxPolarAngle=Math.PI/2+.25;
- V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'photo'};
+ V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'3d'};
  ctl.addEventListener('start',()=>{setSpin(false);d.querySelector('.b3d-hint').classList.add('off')});
  /* מצב צילומים: 4 זוויות אמיתיות, גרירה מחליפה זווית */
  /* מצב צילומים: זווית רציפה 0–360 בגרירה, מעבר חלק בין הצילומים האמיתיים והטיה למעלה ולמטה */
@@ -186,11 +186,11 @@ function viewerUI(){
  V.render12=()=>{const L=ph.querySelectorAll('.b3d-pf'),a=((V.ang%360)+360)%360,el=V.el;let f,off;
   /* ליד החזית: הצילום החד מתנדנד ברצף (הטיה תלת־ממדית), ורק בסיבוב רחוק עוברים לשאר הזוויות */
   const sa=a>180?a-360:a,wq=V.hq?Math.max(0,Math.min(1,1-(Math.abs(sa)-24)/14))*Math.max(0,Math.min(1,1-(el-10)/12)):0;
-  if(V.hq){V.hq.style.opacity=wq.toFixed(3);V.hq.style.transform='rotateY('+(Math.max(-26,Math.min(26,sa*.7))).toFixed(2)+'deg) rotateX('+(el*.5).toFixed(1)+'deg)'}
+  const tx=V.noTop?V.tilt:el*.5;if(V.hq){V.hq.style.opacity=wq.toFixed(3);V.hq.style.transform='rotateY('+(Math.max(-26,Math.min(26,sa*.7))).toFixed(2)+'deg) rotateX('+tx.toFixed(1)+'deg)'}
   ph.firstChild.style.opacity=(1-wq).toFixed(3);
-  if(el<28){const i0=Math.floor(a/45)%8,i1=(i0+1)%8;let t=(a-i0*45)/45;t=Math.max(0,Math.min(1,(t-.3)/.4));t=t*t*(3-2*t);
-   L.forEach((x,j)=>{const o=j===i0?1-t:j===i1?t:0,off=j===i0?a-i0*45:j===i1?a-(i0+1)*45:0;x.style.opacity=o.toFixed(3);if(o)x.style.transform='rotateY('+Math.max(-14,Math.min(14,off*.3)).toFixed(2)+'deg) rotateX('+(el*.35).toFixed(1)+'deg)'});
-   ph.firstChild.style.transform='';const dg=ph.querySelector('.b3d-deg');if(dg)dg.textContent=Math.round(a)+'°';return}
+  if(el<28){const i0=Math.floor(a/45)%8,i1=(i0+1)%8;let t=(a-i0*45)/45;t=Math.max(0,Math.min(1,(t-.44)/.12));t=t*t*(3-2*t);
+   L.forEach((x,j)=>{const o=j===i0?1-t:j===i1?t:0,off=j===i0?a-i0*45:j===i1?a-(i0+1)*45:0;x.style.opacity=o.toFixed(3);if(o)x.style.transform='rotateY('+Math.max(-14,Math.min(14,off*.3)).toFixed(2)+'deg) rotateX('+(V.noTop?V.tilt:el*.35).toFixed(1)+'deg)'});
+   ph.firstChild.style.transform='';const dg=ph.querySelector('.b3d-deg');if(dg)dg.textContent=Math.round(a)+'°'+(V.noTop&&Math.abs(V.tilt)>3?' · '+(V.tilt>0?'מלמעלה ':'מלמטה ')+Math.round(Math.abs(V.tilt))+'°':'');return}
   else if(el<70){const opts=[[0,8],[90,9],[180,10],[360,8]];let best=opts[0];for(const o of opts)if(Math.abs(a-o[0])<Math.abs(a-best[0]))best=o;f=best[1];off=a-best[0]}
   else{f=11;off=0}
   L.forEach((x,j)=>{x.style.opacity=j===f?1:0;if(j===f)x.style.transform='rotateY('+Math.max(-20,Math.min(20,off*.45)).toFixed(2)+'deg) rotateX('+(el<28?el*.35:el<70?(el-49)*.3:0).toFixed(1)+'deg)'});
@@ -206,15 +206,18 @@ function viewerUI(){
  V.pspin=on=>{auto=on&&!rm;cancelAnimationFrame(raf);last=0;if(on&&!d.hidden)raf=requestAnimationFrame(tick)};
  V.to=(a,el)=>{auto=false;const e0=V.el,e1=el==null?0:el,s0=V.ang,sm=((s0%360)+360)%360;let dlt=a-sm;if(dlt>180)dlt-=360;if(dlt<-180)dlt+=360;const t0=performance.now(),T=rm?1:600,t1=V.tilt;
   (function st(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);V.ang=s0+dlt*e;V.tilt=t1*(1-e);V.el=e0+(e1-e0)*e;V.render();if(k<1)requestAnimationFrame(st)})(t0)};
- ph.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:V.ang,t:V.tilt,el:V.el};setSpin(false);d.querySelector('.b3d-hint').classList.add('off');ph.classList.add('grab');try{ph.setPointerCapture(e.pointerId)}catch(_){}});
- ph.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),na=drag.a-(e.clientX-drag.x)*.55;if(drag.pt){const dt=Math.max(1,now-drag.pt);drag.v=.8*(na-drag.pa)/dt+.2*(drag.v||0)}drag.pt=now;drag.pa=na;V.ang=na;if(V.n12)V.el=V.noTop?0:Math.max(0,Math.min(90,drag.el+(e.clientY-drag.y)*.45));else V.tilt=Math.max(-16,Math.min(16,drag.t-(e.clientY-drag.y)*.12));V.render()});
- const up=()=>{if(drag){let v=(performance.now()-(drag.pt||0)<80?drag.v:0)||0;drag=null;ph.classList.remove('grab');if(!rm&&Math.abs(v)>.02){let lt=performance.now();(function glide(t){if(drag||Math.abs(v)<.004)return;const dt=Math.min(40,t-lt);lt=t;V.ang+=v*dt;v*=Math.pow(.993,dt);V.render();requestAnimationFrame(glide)})(lt)}}};ph.addEventListener('pointerup',up);ph.addEventListener('pointercancel',up);ph.addEventListener('dragstart',e=>e.preventDefault());
- ph.addEventListener('wheel',e=>{e.preventDefault();setSpin(false);V.ang+=e.deltaY*.25+e.deltaX*.25;V.render()},{passive:false});
+ const PT=new Map();let pinch=null;V.zoom=1;V.setZoom=z=>{V.zoom=Math.max(1,Math.min(3,z));ph.style.setProperty('--z',V.zoom.toFixed(3))};
+ ph.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const [p1,p2]=[...PT.values()];pinch={d:Math.hypot(p1[0]-p2[0],p1[1]-p2[1]),z:V.zoom};drag=null;return}drag={x:e.clientX,y:e.clientY,a:V.ang,t:V.tilt,el:V.el};setSpin(false);d.querySelector('.b3d-hint').classList.add('off');ph.classList.add('grab');try{ph.setPointerCapture(e.pointerId)}catch(_){}});
+ ph.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,[e.clientX,e.clientY]);if(pinch&&PT.size===2){const [p1,p2]=[...PT.values()];V.setZoom(pinch.z*Math.hypot(p1[0]-p2[0],p1[1]-p2[1])/pinch.d);return}if(!drag)return;const now=performance.now(),na=drag.a-(e.clientX-drag.x)*.55/V.zoom,nt=Math.max(-32,Math.min(32,drag.t-(e.clientY-drag.y)*.3/V.zoom));if(drag.pt){const dt=Math.max(1,now-drag.pt);drag.v=.8*(na-drag.pa)/dt+.2*(drag.v||0);drag.vt=.8*(nt-drag.pv)/dt+.2*(drag.vt||0)}drag.pt=now;drag.pa=na;drag.pv=nt;V.ang=na;if(V.noTop)V.tilt=0;else if(V.n12)V.el=Math.max(0,Math.min(90,drag.el+(e.clientY-drag.y)*.45));else V.tilt=Math.max(-16,Math.min(16,drag.t-(e.clientY-drag.y)*.12));V.render()});
+ const up=e=>{if(e&&e.pointerId!=null)PT.delete(e.pointerId);if(PT.size<2)pinch=null;if(drag){const fresh=performance.now()-(drag.pt||0)<80;let v=(fresh?drag.v:0)||0,vt=0;drag=null;ph.classList.remove('grab');if(!rm&&(Math.abs(v)>.02||Math.abs(vt)>.02)){let lt=performance.now();(function glide(t){if(drag)return;if(Math.abs(v)<.004&&Math.abs(vt)<.004)return settle();const dt=Math.min(40,t-lt);lt=t;V.ang+=v*dt;V.tilt=Math.max(-32,Math.min(32,V.tilt+vt*dt));const k=Math.pow(.993,dt);v*=k;vt*=k;V.render();requestAnimationFrame(glide)})(lt)}else settle()}};
+ /* בסוף תנועה: נחיתה רכה על הזווית הקרובה (חזית חדה או אחד מ־8 הצילומים), כדי שלא יישאר מיזוג באמצע */
+ function settle(){if(!V.photo||rm)return;const a=V.ang,sa=((a%360)+540)%360-180;if(V.hq&&Math.abs(sa)<26)return;const tg=Math.round(a/45)*45;if(Math.abs(tg-a)<.5)return;const t0=performance.now();(function st(t){if(drag)return;const q=Math.min(1,(t-t0)/380),e=1-Math.pow(1-q,3);V.ang=a+(tg-a)*e;V.render();if(q<1)requestAnimationFrame(st)})(t0)}ph.addEventListener('pointerup',up);ph.addEventListener('pointercancel',up);ph.addEventListener('dblclick',()=>V.setZoom(V.zoom>1.4?1:2));ph.addEventListener('dragstart',e=>e.preventDefault());
+ ph.addEventListener('wheel',e=>{e.preventDefault();setSpin(false);V.setZoom(V.zoom*Math.exp(-e.deltaY*.0015))},{passive:false});
  function setSpin(on){ctl.autoRotate=on&&!V.photo;if(V.photo&&V.pspin)V.pspin(on);d.querySelector('[data-v="spin"]').setAttribute('aria-pressed',on)}
  d.addEventListener('click',e=>{
   if(e.target.closest('[data-x]'))return close();
   const n=e.target.closest('.b3d-nav');if(n){const i=(IDS.indexOf(V.id)+ +n.dataset.d+IDS.length)%IDS.length;return show(IDS[i],V.B)}
-  const v=e.target.closest('[data-v]');if(v&&v.dataset.v==='mode'){V.mode=V.mode==='photo'?'3d':'photo';return show(V.id,V.B)}if(v){const k=v.dataset.v;if(k==='spin')return setSpin(v.getAttribute('aria-pressed')!=='true');setSpin(false);if(V.photo)return k==='top'?V.to(V.ang,90):V.to({front:0,side:90,back:180}[k]);go(k)}
+  const v=e.target.closest('[data-v]');if(v&&v.dataset.v==='mode'){V.mode=V.mode==='photo'?'3d':'photo';return show(V.id,V.B)}if(v){const k=v.dataset.v;if(k==='spin')return setSpin(v.getAttribute('aria-pressed')!=='true');setSpin(false);if(V.photo){if(k==='top'&&V.noTop){const t0=performance.now(),s0=V.tilt;return (function st(t){const q=Math.min(1,(t-t0)/600),e2=1-Math.pow(1-q,3);V.tilt=s0+(30-s0)*e2;V.render();if(q<1)requestAnimationFrame(st)})(t0)}return k==='top'?V.to(V.ang,90):V.to({front:0,side:90,back:180}[k])}go(k)}
   if(e.target.closest('.b3d-add'))document.dispatchEvent(new CustomEvent('brand3d-add',{detail:V.id}))});
  addEventListener('keydown',e=>{if(d.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const s=e.key==='ArrowLeft'?.35:-.35;setSpin(false);if(V.photo){V.ang+=s>0?-15:15;V.render()}else rotateBy(s)}});
  function rotateBy(a){const p=cam.position.clone().sub(ctl.target);p.applyAxisAngle(new THREE.Vector3(0,1,0),a);cam.position.copy(ctl.target).add(p)}
@@ -231,10 +234,10 @@ function go(k){const [az,el]=VIEWS[k],c=V.ctl,cam=V.cam,start=cam.position.clone
   cam.position.setFromSpherical(new THREE.Spherical(s.radius+(en.radius-s.radius)*e,s.phi+(en.phi-s.phi)*e,s.theta+dth*e));c.update();if(k<1)tween=requestAnimationFrame(step)})(t0)}
 async function show(id,B){
  V.id=id;V.B=B;const d=V.d;d.querySelector('.b3d-t').textContent=(window.BrandCat&&BrandCat.title(id))||id;
- const canPhoto=!!(B.yossi&&YD[id]),photo=canPhoto&&V.mode==='photo',mb=d.querySelector('[data-v="mode"]');mb.hidden=!canPhoto;mb.textContent=photo?'🧊 תלת מימד חלק':'📷 צילום אמיתי';mb.setAttribute('aria-pressed',photo);const ph=d.querySelector('.b3d-photo');V.photo=photo;ph.hidden=!photo;d.querySelector('canvas').style.visibility=photo?'hidden':'';
- V.n12=photo&&YD[id][2]>=8;V.noTop=photo&&YD[id][2]===8;d.querySelector('[data-v="top"]').hidden=photo&&(!V.n12||V.noTop);d.querySelector('.b3d-hint').textContent=V.noTop?'👆 גררו הצידה לסיבוב':V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
- if(photo){const[w,h]=YD[id];ph.firstChild.style.aspectRatio=w+'/'+h;const N=YD[id][2]||4,seq=N===12?[0,1,2,3,4,5,6,7,8,9,10,11]:N===8?[0,1,2,3,4,5,6,7]:[0,1,2,3,2,1];ph.firstChild.innerHTML=seq.map(k=>'<i class="b3d-pf" style="background-image:url(img/yossi/'+id+'.webp);background-size:'+(N*100)+'% 100%;background-position:'+(k*100/(N-1))+'% 0"></i>').join('');let hq=ph.querySelector('.b3d-hq');if(!hq){hq=document.createElement('img');hq.className='b3d-hq';hq.alt='';hq.draggable=false;ph.insertBefore(hq,ph.querySelector('.b3d-deg'))}hq.src='img/yossi/hq/'+id+'.webp';V.hq=hq;V.ang=0;V.tilt=0;V.el=0;V.render();
-  d.querySelector('.b3d-load').hidden=true;V.setSpin(!rm);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;
+ const canPhoto=!!(B.yossi&&YD[id]),photo=canPhoto&&V.mode==='photo',mb=d.querySelector('[data-v="mode"]');mb.hidden=true;mb.textContent=photo?'🔄 תצוגת 360°':'📷 התמונה המקורית';mb.setAttribute('aria-pressed',photo);const ph=d.querySelector('.b3d-photo');V.photo=photo;ph.hidden=!photo;d.querySelector('canvas').style.visibility=photo?'hidden':'';
+ V.n12=photo&&YD[id][2]>=8;V.noTop=photo&&YD[id][2]===8;d.querySelector('[data-v="top"]').hidden=photo;d.querySelector('.b3d-hint').textContent=V.noTop?'צביטה, גלגלת או לחיצה כפולה לזום · ל־360° לחצו למטה':V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
+ if(photo){ph.firstChild.style.aspectRatio='';ph.firstChild.innerHTML='<img class="b3d-one" src="img/yossi/hq/'+id+'.webp" alt="" draggable="false">';const oh=ph.querySelector('.b3d-hq');if(oh)oh.remove();V.hq=null;V.ang=0;V.tilt=0;V.el=0;if(V.setZoom)V.setZoom(1);const dg=ph.querySelector('.b3d-deg');if(dg)dg.hidden=true;
+  d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;
  const scene=stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
  const {size}=place(obj,scene);if(V.scene)dispose(V.scene);V.scene=scene;
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=need*1.55+Math.max(size.z,.3);V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
