@@ -97,7 +97,7 @@ function recolor(hex){
   x.putImageData(d,0,0);return [p[0],c.toDataURL('image/webp',.9)]})}))}
 var tok=0;
 /* תמונות התלת מימד של המיתוג הנוכחי (נוצרות במנוע brand3d.js) */
-var T3={thumbs:null,hero:null},YD={"power":[536,652,12],"keys":[342,569],"cap":[281,273,12],"pen":[248,563],"tote":[424,425,12],"bag":[245,247,12],"mug":[400,361,12],"thermo":[189,264,12],"cards":[228,178,12],"tshirt":[270,269,12]};
+var T3={thumbs:null,hero:null},YD={"power":[536,652,12],"keys":[411,440,12],"cap":[281,273,12],"pen":[112,400,12],"tote":[424,425,12],"bag":[245,247,12],"mug":[400,361,12],"thermo":[189,264,12],"cards":[228,178,12],"tshirt":[270,269,12]};
 function when3d(){return window.Brand3D?Promise.resolve():new Promise(function(r){document.addEventListener('brand3d-ready',r,{once:true})})}
 function fire(){document.dispatchEvent(new CustomEvent('brandcat-hero'))}
 window.BrandCat={set:function(kit){
