@@ -155,7 +155,7 @@ function bub(who,msg){
  d.className='cbub '+who;t.className='ctx';t.textContent=typeof msg==='string'?msg:msg.t;d.appendChild(t);
  if(msg.links){var l=document.createElement('div');l.className='clinks';
   msg.links.forEach(function(k){var a=document.createElement('a');a.className='clink';a.href=k.h;a.textContent=k.l;if(/^https/.test(k.h)){a.rel='noopener'}l.appendChild(a)});d.appendChild(l)}
- clog.appendChild(d);clog.scrollTop=clog.scrollHeight}
+ clog.appendChild(d);clog.scrollTop=clog.scrollHeight;if(who==='bot'&&window.__citiSpeak)window.__citiSpeak(d.firstChild.textContent)}
 function typing(on){
  var e=document.getElementById('chtyp');
  if(on&&!e){e=document.createElement('div');e.id='chtyp';e.className='cbub bot';e.setAttribute('aria-hidden','true');e.innerHTML='<div class="cdots"><i></i><i></i><i></i></div>';clog.appendChild(e)}
@@ -284,6 +284,35 @@ function resetChat(){
  say(['שלום. אני העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי מי הוא, מה הוא עושה, איפה עבד ואיך יוצרים איתו קשר.','בחרו שאלה למטה או כתבו משלכם.'],DEF)}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
 $('#chatreset').onclick=resetChat;
+/* צ׳אט: מסך מלא ושאלה קולית (זיהוי דיבור בעברית, ותשובה בקול אחרי שאלה קולית) */
+(function(){
+ var pop=$('#chatpop'),fs=$('#chatfs'),mic=$('#chatmic'),inp=$('#chatin');if(!pop)return;
+ function setFull(on){pop.classList.toggle('full',on);document.documentElement.classList.toggle('chat-full',on);
+  if(fs){fs.setAttribute('aria-pressed',on);fs.setAttribute('aria-label',on?'יציאה ממסך מלא':'הגדלה למסך מלא');fs.title=on?'יציאה ממסך מלא':'מסך מלא'}
+  pop.setAttribute('aria-modal',on?'true':'false');if(clog)clog.scrollTop=clog.scrollHeight}
+ if(fs)fs.onclick=function(){setFull(!pop.classList.contains('full'))};
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,tts=window.speechSynthesis,rec=null,listening=false,voice=false,heard='',hv=null;
+ function pickVoice(){if(!tts)return;var v=tts.getVoices().filter(function(x){return /^he|^iw/i.test(x.lang)});hv=v[0]||null}
+ if(tts){pickVoice();try{tts.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+ function speak(t){if(!voice||!tts||!t)return;var u=new SpeechSynthesisUtterance(t.replace(/[•\n]+/g,'. '));u.lang='he-IL';if(hv)u.voice=hv;u.rate=1.02;tts.speak(u)}
+ window.__citiSpeak=speak;
+ function stopAll(){if(rec&&listening){try{rec.abort()}catch(e){}}if(tts)tts.cancel()}
+ window.__chatClose=function(){stopAll();voice=false;setFull(false)};
+ if(inp)inp.addEventListener('input',function(){if(!listening){voice=false;if(tts)tts.cancel()}});
+ if(!SR||!mic)return;
+ mic.hidden=false;
+ function ui(on){listening=on;mic.classList.toggle('on',on);mic.setAttribute('aria-pressed',on);mic.setAttribute('aria-label',on?'עצירת ההקלטה':'שאלה בקול');inp.classList.toggle('listening',on);inp.placeholder=on?'מקשיב… דברו עכשיו':'כתבו שאלה על יוסי...'}
+ mic.onclick=function(){
+  if(listening){try{rec.stop()}catch(e){}return}
+  if(tts)tts.cancel();
+  rec=new SR();rec.lang='he-IL';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;heard='';
+  rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;heard=t;inp.value=t};
+  rec.onerror=function(e){ui(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')bub('bot','כדי לשאול בקול צריך לאשר גישה למיקרופון בדפדפן 🎙️');else if(e.error==='no-speech')bub('bot','לא שמעתי כלום. נסו שוב 🙂')};
+  rec.onend=function(){ui(false);var t=(heard||'').trim();if(t){inp.value='';voice=true;ask(t.slice(0,200))}};
+  try{rec.start();ui(true)}catch(e){ui(false)}
+ };
+})();
+
 resetChat();
 var CLIENTS=['עסקי ברזל','Yostart','לוח מבט','קול חי','בית דפוס תשב״ץ'];
 var TS=[{q:'הטקסט שיוסי כתב לנו הפך מסר מסובך למשפט אחד שכולם הבינו.',n:'דנה',b:'מאפיית הגליל (דוגמה)'},{q:'עבודה מהירה, מקצועית ובגובה העיניים. הקהל שלנו הגיב מיד.',n:'אורן',b:'סטודיו אורן (דוגמה)'},{q:'קיבלנו סלוגן וכותרות שמרגישים כמו שלנו. ממליץ בחום.',n:'נעמי',b:'פרחי נעמי (דוגמה)'},{q:'הפרסומת לרדיו נכתבה בדיוק בטון שחיפשנו, ובלי סבבים אינסופיים.',n:'משה',b:'מוסך המרכז (דוגמה)'},{q:'דף הנחיתה החדש הביא יותר פניות כבר בשבוע הראשון.',n:'רונית',b:'מרפאת הלב (דוגמה)'}];
@@ -439,7 +468,7 @@ var ci=$('#citi');
 if(ci){setTimeout(function(){ci.classList.add('hi');setTimeout(function(){ci.classList.remove('hi')},4200)},3500);
  ci.addEventListener('click',function(){$('#chatpop').hidden?openChat():closeChat()})}
 window.openChat=function(){var p=$('#chatpop');if(!p)return;p.hidden=false;ci.setAttribute('aria-expanded','true');ci.classList.add('open');requestAnimationFrame(function(){p.classList.add('on');var i=$('#chatin');if(i&&matchMedia('(hover:hover)').matches)try{i.focus({preventScroll:true})}catch(e){}});var cl=document.getElementById('chatlog');if(cl)cl.scrollTop=cl.scrollHeight};
-window.closeChat=function(){var p=$('#chatpop');if(!p||p.hidden)return;p.classList.remove('on');p.hidden=true;ci.setAttribute('aria-expanded','false');ci.classList.remove('open')};
+window.closeChat=function(){var p=$('#chatpop');if(!p||p.hidden)return;if(window.__chatClose)window.__chatClose();p.classList.remove('on');p.hidden=true;ci.setAttribute('aria-expanded','false');ci.classList.remove('open')};
 if($('#chatx'))$('#chatx').onclick=function(){closeChat();ci.focus()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#chatpop')&&!$('#chatpop').hidden){closeChat();ci.focus()}});
 /* ציטי ליד כותרות בעמודים הפנימיים */
