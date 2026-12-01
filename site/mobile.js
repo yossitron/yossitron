@@ -14,11 +14,12 @@ var ICON={
  laptop:'<path d="M5 6h14v9H5z M3 19h18"/>',
  chat:'<path d="M4 5h16v11H9l-5 4V5z"/>',
  tag:'<path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z M8 8h.01"/>',
+ mail:'<path d="M3 6h18v12H3z M3 7l9 6 9-6"/>',
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/>'
 };
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[n]+'</svg>'}
 
-var TABS=[['pg-home','בית','home'],['pg-business','העסק','work'],['pg-games','משחקים','game'],['pg-store','ליווי','shop']];
+var TABS=[['pg-home','בית','home'],['pg-business','העסק','work'],['pg-games','משחקים','game'],['pg-store','שירותים','shop']];
 var SHEET=[
  ['pg-about','עליי','pen','ניסיון וכישורים'],['pg-business','על העסק','users','שירותים וסרטונים'],
  ['pg-quiz','אבחון','quiz','ציון וסלוגנים'],['pg-game','חידון התאמה','puzzle','בעיה ופתרון'],['pg-games','משחקים','game','נחש ומכונית'],['pg-store','ליווי עסקי','shop','שירותים ומחירים'],
@@ -35,7 +36,7 @@ var sh=document.createElement('div');sh.className='msheet';sh.hidden=true;sh.set
 sh.innerHTML='<div class="ms-bg" data-x></div><div class="ms-panel"><span class="ms-grip" aria-hidden="true"></span>'+
  '<div class="ms-head"><img src="img/citi.webp" alt="" width="44" height="44"><div><b>לאן הולכים?</b><small>כל הדפים באתר</small></div><button type="button" class="ms-x" data-x aria-label="סגור"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div>'+
  '<div class="ms-grid">'+SHEET.map(function(t){return '<a href="#'+t[0]+'" data-pg="'+t[0]+'"><span class="ms-ic">'+ic(t[2])+'</span><b>'+t[1]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div>'+
- '<div class="ms-cta"><a class="btn wa" href="'+WA+'" rel="noopener">'+ic('chat')+' וואטסאפ</a><a class="btn" href="tel:0585671970">'+ic('phone')+' 058-5671970</a></div></div>';
+ '<div class="ms-cta"><a class="btn wa" href="'+WA+'" rel="noopener">'+ic('chat')+' וואטסאפ</a><a class="btn" href="tel:0585671970">'+ic('phone')+' <span dir="ltr">058-5671970</span></a><a class="btn" href="mailto:y0504590062@gmail.com?subject='+encodeURIComponent('פנייה מהאתר')+'">'+ic('mail')+' מייל</a></div></div>';
 document.body.appendChild(sh);
 
 var more=document.getElementById('tb-more'),last=null;
