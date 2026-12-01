@@ -20,7 +20,7 @@ function ic(n){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="cu
 
 var TABS=[['pg-home','בית','home'],['pg-work','עבודות','work'],['pg-ab','משחק','game'],['pg-store','חנות','shop']];
 var SHEET=[
- ['pg-ab','מי מוכר יותר?','game','משחק השוואות'],['pg-quiz','אבחון העסק','quiz','ציון וסלוגנים'],['pg-game','בעיה ופתרון','puzzle','משחק התאמה'],
+ ['pg-ab','מי מוכר יותר?','game','משחק השוואות'],['pg-quiz','אבחון העסק','quiz','ציון וסלוגנים'],['pg-game','בעיה ופתרון','puzzle','משחק התאמה'],['pg-snake','נחש הקשרים','game','מוצר ממוצר'],
  ['pg-business','על העסק','users','שירותים ותהליך'],['pg-about','עליי','pen','ניסיון וכישורים'],
  ['pg-work','עבודות','work','סרטונים ולוחות'],['pg-store','חנות','shop','חבילות'],['pg-brand','קטלוג מיתוג','tag','מוצרים עם לוגו'],['pg-contact','צור קשר','chat','השאירו פרטים']
 ];
