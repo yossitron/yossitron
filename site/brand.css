@@ -330,3 +330,18 @@ button.bp-pic{display:grid;width:100%;border:0;padding:0;font:inherit;cursor:poi
 .bp-pic.real{display:grid!important;place-items:center!important}
 .bp-pic.real .bp-ys{grid-area:1/1;height:76%;width:auto;max-width:84%;margin:0;align-self:center;justify-self:center}
 .bp-pic.real>.bp-rank,.bp-pic.real>.bp-360{z-index:2}
+
+/* ===== מחירים ומדרגות הנחה ===== */
+.bp-price{display:grid;gap:6px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--mark) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--mark) 45%,var(--line))}
+.bp-from{display:flex;align-items:baseline;gap:6px}
+.bp-from b{font:900 26px/1 "Rubik","Heebo",sans-serif;color:var(--ink)}.bp-from span{color:var(--muted);font-size:13px;font-weight:700}
+.bp-tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.bp-tiers li{position:relative;display:grid;justify-items:center;gap:1px;padding:5px 2px;border-radius:10px;background:var(--surface);border:1.5px solid var(--line);font-size:12px;color:var(--muted);transition:border-color .2s,background .2s}
+.bp-tiers li b{font-size:14px;color:var(--ink)}
+.bp-tiers li i{position:absolute;top:-8px;inset-inline-end:-4px;padding:1px 6px;border-radius:999px;background:#2FBF71;color:#fff;font:800 10.5px/1.4 "Heebo",sans-serif;font-style:normal}
+.bp-tiers li.on{border-color:var(--mark);background:color-mix(in srgb,var(--mark) 28%,var(--surface))}
+.bp-sum{margin:0;font-size:13.5px;color:var(--ink)}.bp-sum b{font-size:15px}.bp-sum em{font-style:normal;color:#1E8E4E;font-weight:800}
+.bc-lp{display:block;color:var(--ink)!important;font-weight:700}
+.bc-total{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--mark) 18%,var(--surface));font-size:15px}.bc-total b{font-size:18px}.bc-total em{font-style:normal;color:#1E8E4E;font-weight:800}
+@media (max-width:760px){.bp-from b{font-size:21px}.bp-tiers li{font-size:10.5px}.bp-tiers li b{font-size:12px}.bp-price{padding:8px}.bp-sum{font-size:12px}}
+.bp p.bp-sum{display:block;-webkit-line-clamp:unset;overflow:visible}

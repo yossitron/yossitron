@@ -18,6 +18,18 @@ var P=[
  ['keys','מחזיק מפתחות','קטן, זול, ונשאר בכיס שנים.',['מתכת','עור','אקריליק'],50,230,402,{0:[22,66,56,14,0]}]
 ];
 var QTY=[1,10,20,25,50,100,250,500,1000,2500];
+/* מחירון: מחיר ליחידה (כולל הדפסת לוגו, לפני מע״מ), ומדרגות כמות: בסיסית, בינונית (5%), גדולה (10%) */
+var PRICE={mug:[28,100,250],thermo:[45,100,250],tote:[12,250,500],bag:[6.5,500,1000],cards:[0.8,500,1000],tshirt:[35,50,100],cap:[28,100,250],pen:[4.5,500,1000],power:[65,50,100],keys:[9,250,500]};
+function nis(v){return '₪'+(Math.round(v*100)/100).toLocaleString('he-IL',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
+function disc(id,q){var r=PRICE[id];return !r?0:q>=r[2]?.1:q>=r[1]?.05:0}
+function quote(id,q){var r=PRICE[id];if(!r)return null;var d=disc(id,q),u=r[0]*(1-d);return {unit:u,total:u*q,d:d,save:r[0]*q*d}}
+function priceBox(p){var r=PRICE[p[0]];if(!r)return '';
+ return '<div class="bp-price"><div class="bp-from"><b>'+nis(r[0])+'</b><span>ליחידה</span></div><ul class="bp-tiers">'+
+  '<li><span>'+p[4].toLocaleString('he-IL')+'+</span><b>'+nis(r[0])+'</b></li>'+
+  '<li class="t2"><span>'+r[1].toLocaleString('he-IL')+'+</span><b>'+nis(r[0]*.95)+'</b><i>5%-</i></li>'+
+  '<li class="t3"><span>'+r[2].toLocaleString('he-IL')+'+</span><b>'+nis(r[0]*.9)+'</b><i>10%-</i></li></ul><p class="bp-sum" aria-live="polite"></p></div>'}
+function sumText(id,q){var o=quote(id,q);if(!o)return '';return 'סה״כ ל־'+q.toLocaleString('he-IL')+' יח׳: <b>'+nis(o.total)+'</b>'+(o.d?' <em>חיסכון '+nis(o.save)+' ('+Math.round(o.d*100)+'%)</em>':'')}
+function qtyOpts(p){var r=PRICE[p[0]]||[0,0,0],L=QTY.filter(function(q){return q>=p[4]}).slice(0,6);[r[1],r[2]].forEach(function(t){if(t&&L.indexOf(t)<0)L.push(t)});return L.sort(function(a,b){return a-b})}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function byId(id){for(var k=0;k<P.length;k++)if(P[k][0]===id)return P[k];return null}
 
@@ -108,8 +120,8 @@ function card(p,n){
   '<div class="bp-body"><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p>'+
   '<div class="bp-opts" role="radiogroup" aria-label="סוג">'+p[3].map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(k===0)+'" class="bp-o'+(k===0?' on':'')+'">'+esc(o)+'</button>'}).join('')+'</div>'+
   '<label class="bp-q bp-selw"><span>סוג</span><select class="bp-sel" aria-label="סוג">'+p[3].map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select></label>'+
-  '<div class="bp-row"><label class="bp-q"><span>כמות</span><select aria-label="כמות">'+QTY.filter(function(q){return q>=p[4]}).slice(0,6).map(function(q){return '<option value="'+q+'">'+q.toLocaleString('he-IL')+'</option>'}).join('')+'</select></label><button type="button" class="btn p bp-add">'+(inQ?'✓ ברשימה':'+ להצעת מחיר')+'</button></div>'+
-  '<small class="bp-min">מינימום להזמנה: '+p[4].toLocaleString('he-IL')+' יח׳</small></div></article>'}
+  priceBox(p)+'<div class="bp-row"><label class="bp-q"><span>כמות</span><select aria-label="כמות">'+qtyOpts(p).map(function(q){return '<option value="'+q+'">'+q.toLocaleString('he-IL')+'</option>'}).join('')+'</select></label><button type="button" class="btn p bp-add">'+(inQ?'✓ ברשימה':'+ להצעת מחיר')+'</button></div>'+
+  '<small class="bp-min">מינימום להזמנה: '+p[4].toLocaleString('he-IL')+' יח׳ · המחירים כוללים הדפסת לוגו, לפני מע״מ</small></div></article>'}
 /* תמונת אווירה: בית קפה אמיתי, והמיתוג מודפס על המוצרים שבתמונה */
 var SCENE=['scene','','',[],0,1376,768,{}],SQ=[
  {q:[[22.2,45.4],[41.6,45.4],[41.6,55.6],[22.2,55.6]],c:0},
@@ -122,7 +134,7 @@ function scene(){
  return '<figure class="bc-hero3">'+(T3.hero?'<img src="'+T3.hero+'" alt="כל המוצרים עם המיתוג של '+esc(BRAND.name)+'" width="1376" height="768">':'<span class="bp-wait">יוצר הדמיה של כל המוצרים…</span>')+'<figcaption>כל המוצרים עם המיתוג של '+esc(BRAND.name)+'. לחצו על מוצר כדי לסובב אותו</figcaption></figure>';
  var f='';SQ.forEach(function(d){f+=label(SCENE,d)});
  return '<div class="bp-st bc-sst" style="aspect-ratio:1376/768"><img src="img/prod/scene.webp" alt="מוצרי מיתוג על דלפק של בית קפה" width="1376" height="768" loading="lazy">'+f+'</div><p class="bc-cap">כך זה נראה במציאות: המוצרים עם '+(BRAND.yossi?'המיתוג של יוסי':'המיתוג של '+esc(BRAND.name))+' על הדלפק</p>'}
-function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;var n=(YD[el.parentNode.dataset['3d']]||[0,0,4])[2]||4,seq=n===12?[0,1,2,3,4,5,6,7]:[0,1,2,3];el.style.backgroundPosition=(seq[k]*100/(n-1))+'% 0'}
+function render(){var hp=root.querySelector('.bc-head p');if(hp)hp.textContent=BRAND.yossi?'לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד מכל כיוון. רוצים לראות את העסק שלכם? צרו מיתוג במחולל למעלה.':'המוצרים עם המיתוג של '+BRAND.name+'. לחצו על מוצר כדי לראות ולסובב אותו בתלת מימד.';root.querySelector('.bc-scene').innerHTML=scene();watch(root.querySelector('.bc-scene'));grid.innerHTML=P.map(card).join('');[].forEach.call(grid.querySelectorAll('.bp'),function(a){var s=a.querySelector('.bp-row select'),out=a.querySelector('.bp-sum');function u(){if(out)out.innerHTML=sumText(a.dataset.id,+s.value);var d=disc(a.dataset.id,+s.value);[].forEach.call(a.querySelectorAll('.bp-tiers li'),function(li,j){li.classList.toggle('on',j===(d>=.1?2:d>=.05?1:0))})}s.addEventListener('change',u);u()});[].forEach.call(grid.querySelectorAll('.bp-ys'),function(el){var t=null,k=0;function f(n){k=n%4;var n=(YD[el.parentNode.dataset['3d']]||[0,0,4])[2]||4,seq=n===12?[0,1,2,3,4,5,6,7]:[0,1,2,3];el.style.backgroundPosition=(seq[k]*100/(n-1))+'% 0'}
   el.parentNode.addEventListener('mouseenter',function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){f(k+1)},550)});el.parentNode.addEventListener('mouseleave',function(){clearInterval(t);f(0)})});watch(grid)}
 
 /* סיבוב: גרירה, חצים, ריחוף בעכבר, וסיבוב אחד כשהמוצר נכנס למסך */
@@ -157,10 +169,12 @@ var fab=root.querySelector('.bc-fab'),sh=root.querySelector('.bc-sheet'),last=nu
 document.body.appendChild(fab);document.body.appendChild(sh);
 function bar(){var n=Q.length;fab.hidden=!n||!sh.hidden||pg.hidden;fab.querySelector('.bc-n').textContent=n;if(!sh.hidden)fill()}
 function msg(){var nm=!BRAND.yossi&&BRAND.name?' עבור '+BRAND.name:'';var kit=!BRAND.yossi&&BRAND.desc?'\nהמיתוג שבחרתי: '+BRAND.desc:'';var note=document.getElementById('bc-note').value.trim();
- return 'שלום יוסי, אשמח להצעת מחיר למוצרי מיתוג'+nm+':\n'+Q.map(function(x,k){var p=byId(x.id);return (k+1)+'. '+p[1]+' ('+x.opt+') · '+x.qty.toLocaleString('he-IL')+' יח׳'}).join('\n')+kit+(note?'\nהערות: '+note:'')}
+ return 'שלום יוסי, אשמח להצעת מחיר למוצרי מיתוג'+nm+':\n'+Q.map(function(x,k){var p=byId(x.id);var o=quote(p[0],x.qty);return (k+1)+'. '+p[1]+' ('+x.opt+') · '+x.qty.toLocaleString('he-IL')+' יח׳'+(o?' · '+nis(o.unit)+' ליח׳ = '+nis(o.total)+(o.d?' (הנחה '+Math.round(o.d*100)+'%)':''):'')}).join('\n')+'\nסה״כ משוער: '+nis(Q.reduce(function(s,x){var o=quote(x.id,x.qty);return s+(o?o.total:0)},0))+' לפני מע״מ'+kit+(note?'\nהערות: '+note:'')}
 function fill(){
  var ul=sh.querySelector('.bc-list');
- ul.innerHTML=Q.length?Q.map(function(x,k){var p=byId(x.id);return '<li><span class="bc-th">'+stage(p,'mini')+'</span><div><b>'+esc(p[1])+'</b><small>'+esc(x.opt)+'</small></div><label class="bp-q"><span class="vh">כמות</span><input type="number" min="1" step="1" value="'+x.qty+'" data-k="'+k+'" aria-label="כמות של '+esc(p[1])+'"></label><button type="button" class="bc-rm" data-k="'+k+'" aria-label="הסרת '+esc(p[1])+'">✕</button></li>'}).join(''):'<li class="bc-empty">הרשימה ריקה. בחרו מוצרים מהקטלוג.</li>';
+ ul.innerHTML=Q.length?Q.map(function(x,k){var p=byId(x.id);return '<li><span class="bc-th">'+stage(p,'mini')+'</span><div><b>'+esc(p[1])+'</b><small>'+esc(x.opt)+'</small><small class="bc-lp">'+(function(){var o=quote(p[0],x.qty);return o?nis(o.unit)+' ליח׳ · '+nis(o.total)+(o.d?' · '+Math.round(o.d*100)+'% הנחה':''):''})()+'</small></div><label class="bp-q"><span class="vh">כמות</span><input type="number" min="1" step="1" value="'+x.qty+'" data-k="'+k+'" aria-label="כמות של '+esc(p[1])+'"></label><button type="button" class="bc-rm" data-k="'+k+'" aria-label="הסרת '+esc(p[1])+'">✕</button></li>'}).join(''):'<li class="bc-empty">הרשימה ריקה. בחרו מוצרים מהקטלוג.</li>';
+ var tot=Q.reduce(function(s,x){var o=quote(x.id,x.qty);return s+(o?o.total:0)},0),sv=Q.reduce(function(s,x){var o=quote(x.id,x.qty);return s+(o?o.save:0)},0),te=sh.querySelector('.bc-total');
+ if(!te){te=document.createElement('p');te.className='bc-total';ul.after(te)}te.innerHTML=Q.length?'סה״כ משוער: <b>'+nis(tot)+'</b> לפני מע״מ'+(sv?' · <em>חסכתם '+nis(sv)+'</em>':''):'';
  sh.querySelector('.bc-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
  sh.querySelector('.bc-send').classList.toggle('off',!Q.length);requestAnimationFrame(function(){watch(ul)})}
 function open(){last=document.activeElement;fill();sh.hidden=false;fab.hidden=true;document.documentElement.classList.add('ms-open');requestAnimationFrame(function(){sh.classList.add('on');sh.querySelector('.bc-x').focus({preventScroll:true})})}
