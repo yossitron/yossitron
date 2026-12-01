@@ -21,7 +21,7 @@ function ic(n){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="cu
 var TABS=[['pg-home','בית','home'],['pg-business','העסק','work'],['pg-games','משחקים','game'],['pg-store','ליווי','shop']];
 var SHEET=[
  ['pg-about','עליי','pen','ניסיון וכישורים'],['pg-business','על העסק','users','שירותים וסרטונים'],
- ['pg-quiz','אבחון','quiz','ציון וסלוגנים'],['pg-games','משחקים','game','נחש ומכונית'],['pg-store','ליווי עסקי','shop','שירותים ומחירים'],
+ ['pg-quiz','אבחון','quiz','ציון וסלוגנים'],['pg-game','חידון התאמה','puzzle','בעיה ופתרון'],['pg-games','משחקים','game','נחש ומכונית'],['pg-store','ליווי עסקי','shop','שירותים ומחירים'],
  ['pg-brand','קטלוג מיתוג','tag','מוצרים עם לוגו'],['pg-contact','צור קשר','chat','השאירו פרטים']
 ];
 var WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מהאתר שלך');
