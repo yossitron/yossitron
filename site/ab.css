@@ -882,3 +882,14 @@
 @keyframes wzin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 .ab-sum{font-size:18px}
 @media (prefers-reduced-motion:reduce){.ab-cfg.wz .ab-grp{animation:none}}
+/* רמה ידנית */
+.ab-cus .ab-ml{margin:14px 0 6px;color:#FFE6A6;font-weight:800;font-size:16px;text-align:center}
+.ab-cfg.wz .ab-cus .ab-chips{grid-template-columns:repeat(4,1fr)!important;gap:8px}
+.ab-cfg.wz .ab-cus .ab-chip span{min-height:56px;font-size:15px;padding:8px 4px}
+.ab-cus #ab-cus-ok{display:block;width:100%;margin-top:20px}
+/* בלי שעון */
+.ab-notime .st2-timer{display:none!important}
+/* חיצים */
+.ab-arw{display:flex;justify-content:center;gap:28px;margin:12px 0 4px}
+.ab-arw button{width:84px;height:84px;border-radius:50%;border:2px solid #FFC846;background:rgba(255,200,70,.14);color:#FFE6A6;font-size:38px;cursor:pointer;touch-action:manipulation;transition:transform .12s,background .2s}
+.ab-arw button:active{transform:scale(.92);background:rgba(255,200,70,.32)}

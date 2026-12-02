@@ -18,66 +18,66 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 /* כל סבב: שתי אפשרויות. good = האינדקס של האפשרות שמוכרת יותר. p = שם העיקרון. */
 var R=[
  /* ---- שלטים ---- */
- {t:'sign',s:'הריח לא מגיע לרחוב. השלט צריך להביא אותו.',p:'מסר אחד',q:'איזה שלט יכניס יותר אנשים?',ctx:'עוברים ברגל, מבט של שנייה.',
+ {t:'sign',d:1,tp:'brand',sec:['food'],s:'הריח לא מגיע לרחוב. השלט צריך להביא אותו.',p:'מסר אחד',q:'איזה שלט יכניס יותר אנשים?',ctx:'עוברים ברגל, מבט של שנייה.',
   o:[{busy:'מאפיית הכפר',sm:'מאפים טריים, לחמים, עוגות, עוגיות, בורקסים, פיתות, לחמניות, מגשי אירוח והזמנות לאירועים. כשר למהדרין. פתוח א׳ עד ה׳ 6:00 עד 20:00'},{big:'לחם חם.',sm:'כל בוקר מ־6:00'}],good:1,
   w:'בשנייה וחצי העין קולטת שלוש או ארבע מילים, לא רשימה. "לחם חם" מייצר תמונה וריח, ומכניס פנימה. את כל שאר המוצרים הלקוח יגלה בתוך החנות.',l:'לשלט יש תפקיד אחד: לעצור ולהכניס. מסר אחד בלבד.'},
- {t:'sign',s:'אותו רחוב, אותו מחיר. רק אחת מלאה בהורים.',p:'מיצוב לנישה',q:'לאן יבואו הורים עם ילדים?',ctx:'שתיהן גוזרות ילדים באותו מחיר.',
+ {t:'sign',d:2,tp:'brand',sec:['fashion','service'],s:'אותו רחוב, אותו מחיר. רק אחת מלאה בהורים.',p:'מיצוב לנישה',q:'לאן יבואו הורים עם ילדים?',ctx:'שתיהן גוזרות ילדים באותו מחיר.',
   o:[{big:'מספרת שלום',sm:'תספורות לכל המשפחה · גברים, נשים וילדים'},{big:'תספורת בלי בכי',sm:'כיסא מכונית, סרט מצויר ומדבקה בסוף'}],good:1,
   w:'"לכל המשפחה" מנסה לדבר עם כולם, ולכן לא מדבר עם אף אחד. השלט השני פוגע בדיוק בפחד של ההורה, ונותן לו סיבה לבחור דווקא בו, גם אם הוא גוזר גם מבוגרים.',l:'מי שמדבר לכולם לא נבחר על ידי אף אחד. בוחרים קהל.'},
- {t:'sign',s:'אחד מוכר משקפיים. השני רק נשמע מרשים.',p:'תועלת מול תכונה',q:'איזה שלט ימכור יותר?',ctx:'העוברים כבר יודעים שהם צריכים משקפיים.',
+ {t:'sign',d:2,tp:'mkt',sec:['fashion'],s:'אחד מוכר משקפיים. השני רק נשמע מרשים.',p:'תועלת מול תכונה',q:'איזה שלט ימכור יותר?',ctx:'העוברים כבר יודעים שהם צריכים משקפיים.',
   o:[{big:'משקפיים תוך שעה',sm:'בדיקת ראייה ומסגרת, וחוזרים הביתה רואים'},{big:'מעבדה ממוחשבת',sm:'טכנולוגיה מתקדמת לליטוש עדשות'}],good:0,
   w:'"מעבדה ממוחשבת" היא תכונה: מה יש לעסק. "תוך שעה" היא תועלת: מה הלקוח מקבל. הלקוח לא קונה מעבדה, הוא קונה לצאת מהקניון עם משקפיים על האף.',l:'מוכרים את מה שהלקוח מקבל, לא את מה שיש לך.'},
- {t:'sign',s:'שלט מהמם. אבל מהתחנה ממול רואים משהו?',p:'קריאוּת ממרחק',q:'איזה שלט ייקרא מעבר לכביש?',ctx:'אותו טקסט, 20 מטר מהמדרכה ממול.',
+ {t:'sign',d:1,tp:'brand',sec:['elec','service'],s:'שלט מהמם. אבל מהתחנה ממול רואים משהו?',p:'קריאוּת ממרחק',q:'איזה שלט ייקרא מעבר לכביש?',ctx:'אותו טקסט, 20 מטר מהמדרכה ממול.',
   o:[{big:'תיקון טלפונים',sm:'במקום, תוך 30 דקות',fancy:true},{big:'תיקון טלפונים',sm:'במקום, תוך 30 דקות'}],good:1,
   w:'שלט "יפה" באותיות דקות, מסולסלות ובניגוד חלש נעלם במרחק. מה שקובע הוא ניגוד חזק בין הטקסט לרקע ואות עבה ופשוטה. העיצוב משרת את הקריאה, לא להפך.',l:'ניגוד ועובי אות לפני יופי.'},
- {t:'sign',s:'נהג ב־60 קמ״ש. יש לכם שנייה אחת.',p:'שבע מילים',q:'איזה שלט יביא נהגים לקפה?',ctx:'שלט ליד צומת, תנועה מהירה.',
+ {t:'sign',d:1,tp:'ads',sec:['food'],s:'נהג ב־60 קמ״ש. יש לכם שנייה אחת.',p:'שבע מילים',q:'איזה שלט יביא נהגים לקפה?',ctx:'שלט ליד צומת, תנועה מהירה.',
   o:[{big:'קפה. 2 דק׳ מכאן.',sm:'פנייה ראשונה ימינה ←'},{busy:'בית קפה ומסעדה חלבית ״הגבעה״',sm:'ארוחות בוקר, סלטים, פסטות, טוסטים, מאפים, קינוחים, משקאות חמים וקרים, חניה, אירועים קטנים, משלוחים'}],good:0,
   w:'נהג קורא בערך שבע מילים בזמן שהוא חולף. השלט הראשון עונה על שלוש השאלות היחידות שמעניינות אותו: מה, כמה רחוק ואיך מגיעים. את השני אי אפשר לקרוא בלי לעצור את האוטו.',l:'שלט דרכים: עד שבע מילים, ופעולה ברורה.'},
 
  /* ---- שיחות מכירה ---- */
- {t:'chat',s:'״אני מחפש מזרן.״ יש לכם עשר שניות.',p:'אבחון לפני המלצה',q:'מי יסגור את העסקה?',ctx:'הלקוח לא מכיר את הסוגים.',
+ {t:'chat',d:2,tp:'sales',sec:['home'],s:'״אני מחפש מזרן.״ יש לכם עשר שניות.',p:'אבחון לפני המלצה',q:'מי יסגור את העסקה?',ctx:'הלקוח לא מכיר את הסוגים.',
   o:[{n:'אבי',m:[['c','שלום, אני מחפש מזרן.'],['s','יש לנו 40 דגמים! קפיצים, ויסקו, לטקס, היברידי. עכשיו מבצע 1+1 ו־12 תשלומים.'],['c','אה... וואו. אני אסתובב קצת.']]},
      {n:'בני',m:[['c','שלום, אני מחפש מזרן.'],['s','בשמחה. על איזה צד אתה ישן בדרך כלל?'],['c','על הצד. ולפעמים כואב לי הגב בבוקר.'],['s','אז תשכב רגע על זה. הוא רך בכתפיים ותומך בגב. איך זה מרגיש?']]}],good:1,
   w:'יותר מדי אפשרויות משתקות את הלקוח, והוא בורח "להסתובב". בני אבחן קודם, ואז הציע פתרון אחד שמתחבר לבעיה שהלקוח עצמו אמר בקול. קשה להגיד לא למשהו שמתאים בדיוק למה שאמרת.',l:'קודם אבחון, אחר כך המלצה אחת.'},
- {t:'chat',s:'״זה יקר לי.״ הארנק כבר ביד.',p:'ערך לפני הנחה',q:'מי ימכור בלי לשרוף מחיר?',ctx:'מכונת כביסה. הלקוחה כמעט סגרה.',
+ {t:'chat',d:3,tp:'sales',sec:['elec','home'],s:'״זה יקר לי.״ הארנק כבר ביד.',p:'ערך לפני הנחה',q:'מי ימכור בלי לשרוף מחיר?',ctx:'מכונת כביסה. הלקוחה כמעט סגרה.',
   o:[{n:'דודי',m:[['c','זה יקר לי.'],['s','בסדר, אני מוריד לך 20%. רק אל תספרי לאף אחד 😉'],['c','רגע, אז כמה זה באמת שווה?']]},
      {n:'רחלי',m:[['c','זה יקר לי.'],['s','אני מבינה. יקר לעומת מה?'],['c','לעומת הדגם הפשוט.'],['s','זה חוסך מים, שקט, ועם אחריות לחמש שנים. יוצא בערך 2 ש״ח ליום. רוצה שנעמיד אותם זה ליד זה?']]}],good:1,
   w:'הנחה מיידית מלמדת את הלקוחה שהמחיר היה מנופח, ומעלה חשד לגבי כל השאר. רחלי ביררה מול מה המחיר "יקר", ואז פירקה אותו לערך יומי. ההתנגדות לא הייתה למחיר אלא לחוסר בהירות לגבי מה מקבלים.',l:'על "יקר" עונים בערך ובהשוואה, לא בהנחה.'},
- {t:'chat',s:'״אני צריך לחשוב על זה.״',p:'צעד הבא מוגדר',q:'מי ימשיך את המכירה?',ctx:'פגישה על סלוגן לעסק.',
+ {t:'chat',d:3,tp:'sales',sec:['service'],s:'״אני צריך לחשוב על זה.״',p:'צעד הבא מוגדר',q:'מי ימשיך את המכירה?',ctx:'פגישה על סלוגן לעסק.',
   o:[{n:'שמעון',m:[['c','נשמע טוב, אני צריך לחשוב על זה.'],['s','בטח, תחשוב בנחת. יום טוב!']]},
      {n:'יעל',m:[['c','נשמע טוב, אני צריך לחשוב על זה.'],['s','בטח. מה הדבר העיקרי שאתה רוצה לבדוק?'],['c','בעיקר את התקציב.'],['s','אשלח לך עכשיו שתי חבילות עם מחיר. נדבר ביום חמישי בעשר?']]}],good:1,
   w:'"אני צריך לחשוב" כמעט תמיד מסתיר ספק אחד ספציפי. יעל חשפה אותו, טיפלה בו, וקבעה צעד הבא עם יום ושעה. שיחה שנגמרת בלי צעד הבא היא שיחה שנגמרה.',l:'כל שיחה נסגרת בצעד הבא, עם תאריך.'},
- {t:'chat',s:'״כמה עולה אתר?״',p:'עיגון מחיר',q:'איזו תשובה תביא עסקה גדולה?',ctx:'בעל עסק בלי מושג במחירים.',
+ {t:'chat',d:3,tp:'sales',sec:['service'],s:'״כמה עולה אתר?״',p:'עיגון מחיר',q:'איזו תשובה תביא עסקה גדולה?',ctx:'בעל עסק בלי מושג במחירים.',
   o:[{n:'אורי',m:[['c','כמה עולה אצלכם אתר?'],['s','6,000 ש״ח.'],['c','וואו. אני אבדוק עוד הצעות.']]},
      {n:'מיכל',m:[['c','כמה עולה אצלכם אתר?'],['s','יש שלוש חבילות: בסיס ב־3,500, מומלצת ב־6,000 עם חנות וקידום, ופרימיום ב־11,000.'],['s','רוב העסקים בגודל שלך בוחרים את המומלצת.'],['c','אז כנראה המומלצת.']]}],good:1,
   w:'מחיר בודד נמדד מול כלום, ולכן נראה גבוה. כשיש חבילה יקרה יותר, האמצעית נראית סבירה (עיגון), והמשפט "רוב העסקים בגודל שלך" נותן ללקוח אישור חברתי לבחור בה.',l:'שלוש אפשרויות ועוגן גבוה הופכים את האמצעית לבחירה טבעית.'},
- {t:'chat',s:'אבא נבוך מול מדף טלפונים.',p:'תכונה ← תועלת',q:'מי מדבר בשפה שלו?',ctx:'הלקוח לא מבין במפרטים.',
+ {t:'chat',d:2,tp:'sales',sec:['elec'],s:'אבא נבוך מול מדף טלפונים.',p:'תכונה ← תועלת',q:'מי מדבר בשפה שלו?',ctx:'הלקוח לא מבין במפרטים.',
   o:[{n:'גיל',m:[['c','למה דווקא הטלפון הזה?'],['s','מעבד שמונה ליבות, 12 ג׳יגה זיכרון, מצלמה של 50 מגה־פיקסל עם צמצם 1.8.'],['c','אהה... ומה זה אומר?']]},
      {n:'שירה',m:[['c','למה דווקא הטלפון הזה?'],['s','יש לך ילדים קטנים? הוא מצלם חד גם באולם חשוך, בהופעה של הגן.'],['c','זה בדיוק מה שתמיד יוצא לי מטושטש!']]}],good:1,
   w:'גיל מנה תכונות, והלקוח נשאר עם "ומה זה אומר?". שירה תרגמה את אותה מצלמה לרגע בחיים של הלקוח. אנשים לא קונים מפרט, הם קונים את התמונה שתהיה להם.',l:'כל תכונה מתורגמת לרגע בחיים של הלקוח.'},
 
  /* ---- מודעות ---- */
- {t:'ad',s:'רוב הקוראים קוראים רק כותרת.',p:'כותרת בגוף שני',q:'איזו מודעה תביא טלפונים?',ctx:'עלון שכונתי, קליניקת פיזיותרפיה.',
+ {t:'ad',d:1,tp:'ads',sec:['*'],s:'רוב הקוראים קוראים רק כותרת.',p:'כותרת בגוף שני',q:'איזו מודעה תביא טלפונים?',ctx:'עלון שכונתי, קליניקת פיזיותרפיה.',
   o:[{h:'פיזיותרפיה מתקדמת',b:'שיטות טיפול חדשניות, צוות מקצועי ומנוסה, ציוד חדיש. קליניקה מאובזרת במיקום מרכזי.',cta:'לפרטים: 02־000־0000'},
      {h:'כואב לך הגב <span class="np-mark">כבר בבוקר?</span>',b:'רוב המטופלים שלנו מרגישים הבדל אחרי שלושה טיפולים. הטיפול הראשון כולל אבחון מלא.',cta:'תורים השבוע: 02־000־0000'}],good:1,
   w:'80% מהקוראים קוראים רק כותרת. "מתקדמת" ו"חדשנית" כותבות כל הקליניקות. שאלה בגוף שני גורמת לקורא שכואב לו להגיד "זה אני", והגוף נותן לו סיבה להתקשר השבוע.',l:'הכותרת עושה 80% מהעבודה. כותבים אותה אל הקורא.'},
- {t:'ad',s:'הקוראים בבית, עם קפה וזמן.',p:'אורך לפי ההחלטה',q:'איזו מודעה תמלא את הקורס?',ctx:'8 מפגשים ב־880 ש״ח.',
+ {t:'ad',d:3,tp:'mkt',sec:['*'],s:'הקוראים בבית, עם קפה וזמן.',p:'אורך לפי ההחלטה',q:'איזו מודעה תמלא את הקורס?',ctx:'8 מפגשים ב־880 ש״ח.',
   o:[{h:'קורס בישול',b:'נרשמים עכשיו!',cta:'02־000־0000'},
      {h:'8 ערבים, <span class="np-mark">8 ארוחות שבת</span>',small:['כל ערב מבשלים מנה שלמה ולוקחים הביתה','ימי שני 19:30, במרכז הקהילתי','קבוצה של 12 משתתפים בלבד','880 ש״ח לכל הקורס, כולל חומרי גלם'],cta:'שריון מקום: 02־000־0000'}],good:1,
   w:'כאן דווקא הארוכה מנצחת. ככל שההחלטה יקרה ומחייבת יותר, הקורא צריך יותר מידע כדי להגיד כן: מתי, איפה, כמה ומה יוצא לו. קצר מתאים לשלט ולקנייה ספונטנית, לא להתחייבות של חודשיים.',l:'כמה לכתוב? כמה שההחלטה דורשת.'},
- {t:'ad',s:'אותו מזגן, אותו מחיר.',p:'הנעה לפעולה',q:'איזו מודעה תצלצל?',ctx:'לפני הקיץ, אותו עמוד בעיתון.',
+ {t:'ad',d:1,tp:'ads',sec:['elec','home'],s:'אותו מזגן, אותו מחיר.',p:'הנעה לפעולה',q:'איזו מודעה תצלצל?',ctx:'לפני הקיץ, אותו עמוד בעיתון.',
   o:[{h:'מבצע מזגנים!',b:'המחירים הכי טובים בעיר. התקנה מקצועית ושירות אמין.',cta:'לפרטים נוספים'},
      {h:'מזגן שקט, <span class="np-mark">מותקן תוך 48 שעות</span>',b:'כולל פירוק הישן ופינוי. שלחו "מזגן" בוואטסאפ וקבלו מחירון תוך דקה.',cta:'וואטסאפ: 058־000־0000'}],good:1,
   w:'"לפרטים נוספים" משאיר לקורא להבין לבד מה לעשות, ורוב האנשים לא יעשו כלום. המודעה השנייה נותנת הבטחה שאפשר לבדוק (48 שעות) ופעולה אחת, קלה ומיידית: מילה אחת בוואטסאפ.',l:'פעולה אחת, קלה, עם תמורה מיידית.'},
- {t:'ad',s:'כל אינסטלטור ״הכי טוב״.',p:'הוכחה חברתית ספציפית',q:'מי נראה אמין יותר?',ctx:'שתי מודעות של אותו בעל מקצוע.',
+ {t:'ad',d:2,tp:'mkt',sec:['service'],s:'כל אינסטלטור ״הכי טוב״.',p:'הוכחה חברתית ספציפית',q:'מי נראה אמין יותר?',ctx:'שתי מודעות של אותו בעל מקצוע.',
   o:[{h:'הלקוחות שלנו מרוצים!',b:'שירות ברמה הגבוהה ביותר. שביעות רצון של 100%.',cta:'02־000־0000'},
      {h:'״הגיעו תוך שעה וסידרו את הדוד לפני שבת״',b:'רחל לוי, בית שמש',cta:'אינסטלציה ש. אוחיון · 02־000־0000'}],good:1,
   w:'"100% שביעות רצון" נשמע כמו פרסומת, כי זו פרסומת. ציטוט עם שם, עיר ופרט קטן ("לפני שבת") נשמע כמו אדם אמיתי שאפשר לבדוק. ההוכחה משכנעת לפי מידת הפירוט שלה.',l:'המלצה עם שם, מקום ופרט אחד מדויק.'},
- {t:'ad',s:'אותו מחיר, שני ניסוחים.',p:'מסגור מחיר',q:'איזה ניסוח יביא הרשמות?',ctx:'מנוי שנתי לחדר כושר.',
+ {t:'ad',d:3,tp:'mkt',sec:['*'],s:'אותו מחיר, שני ניסוחים.',p:'מסגור מחיר',q:'איזה ניסוח יביא הרשמות?',ctx:'מנוי שנתי לחדר כושר.',
   o:[{h:'מנוי שנתי ב־1,095 ש״ח',b:'חדר כושר מאובזר, חוגים וסאונה.',cta:'הרשמה: 02־000־0000'},
      {h:'<span class="np-mark">3 ש״ח ביום.</span> פחות מקפה.',b:'מנוי שנתי עם חדר כושר מאובזר, חוגים וסאונה.',cta:'הרשמה: 02־000־0000'}],good:1,
   w:'1,095 ש״ח נמדד מול חשבון הבנק. 3 ש״ח ביום נמדד מול קפה, שהקורא קונה בלי לחשוב. אותו מחיר בדיוק, אבל המסגור קובע מול מה משווים אותו.',l:'המחיר נשפט לפי מה שמשווים אליו. בוחרים את ההשוואה.'},
- {t:'ad',s:'מספר אחד הופך פרסומת להוכחה.',p:'מספרים מדויקים',q:'מה ישכנע משפחות לעבור?',ctx:'חברת חשמל, עיתון מקומי.',
+ {t:'ad',d:2,tp:'mkt',sec:['*'],s:'מספר אחד הופך פרסומת להוכחה.',p:'מספרים מדויקים',q:'מה ישכנע משפחות לעבור?',ctx:'חברת חשמל, עיתון מקומי.',
   o:[{h:'מאות לקוחות מרוצים',b:'כבר עברו אלינו וחוסכים כסף בכל חודש.',cta:'בדיקת חיסכון: 02־000־0000'},
      {h:'1,247 משפחות בבית שמש',b:'כבר עברו אלינו. החיסכון הממוצע: 41 ש״ח בחודש.',cta:'בדיקת חיסכון: 02־000־0000'}],good:1,
   w:'"מאות" ו"חוסכים" הם מילים עגולות שכל אחד יכול לכתוב. 1,247 ו־41 ש״ח נשמעים כמו מספרים שמישהו באמת ספר, ולכן הם אמינים יותר. וגם "בבית שמש" אומר לקורא: אנשים כמוך.',l:'מספר מדויק אמין יותר ממספר עגול.'}
@@ -87,21 +87,24 @@ var R=[
 var HOST={sign:{n:'ר׳ משה',img:'shlomi',say:'השלט שלי צריך עזרה. איזה מהשניים?'},chat:{n:'מיקי',img:'miki',say:'הקשיבו לשתי השיחות. מי מוכר?'},ad:{n:'מודי',img:'modi',say:'שתי מודעות בעמוד שלי. איזו תעבוד?'}};
 var MODE='classic',LIVES=3,lives=3,TSEC=15,tmr=null,tEnd=0;
 /* הגדרות משחק: רמה, אורך ונושא */
-var LEVELS={beg:{n:'מתחיל',ic:'🌱',lives:5,t:0,d:'5 טעויות, בלי שעון'},classic:{n:'קלאסי',ic:'🚗',lives:3,t:0,d:'3 טעויות, בלי שעון'},pro:{n:'מקצוען',ic:'⏱',lives:3,t:12,d:'3 טעויות, 12 שניות לצומת'},drive:{n:'נהיגה',ic:'🏎',lives:3,t:12,d:'נוסעים ומזיזים את האוטו לצד הנכון'}};
-var LENS={short:{n:'מקוצר',c:6},mid:{n:'ממוצע',c:10},long:{n:'מורחב',c:99}};
-var TOPICS={all:{n:'הכול',ic:'🎲'},sign:{n:'שלטים',ic:'🪧'},chat:{n:'שיחות מכירה',ic:'💬'},ad:{n:'מודעות',ic:'📰'}};
-var CTLS={drag:{n:'גרירה',ic:'👆',d:'אצבע או עכבר'},tilt:{n:'הטיה',ic:'📱',d:'מטים את הטלפון, בלי מגע'}};
+var LEVELS={beg:{n:'מתחיל',ic:'🌱',d:1,t:0,lives:5,s:'שאלות קלות · בלי שעון · 5 טעויות'},adv:{n:'מתקדם',ic:'🚗',d:2,t:20,lives:3,s:'שאלות בינוניות · 20 שניות · 3 טעויות'},pro:{n:'מקצוען',ic:'🏆',d:3,t:10,lives:2,s:'שאלות קשות · 10 שניות · 2 טעויות'},custom:{n:'ידני',ic:'🎛',s:'בוחרים קושי, זמן וטעויות'}};
+var CD={0:'מעורב',1:'קל',2:'בינוני',3:'קשה'},CT={0:'בלי שעון',20:'20 שניות',12:'12 שניות',8:'8 שניות'},CL={1:'טעות אחת',2:'2 טעויות',3:'3 טעויות',5:'5 טעויות'};
+function lvl(){var L=LEVELS[CFG.lv];return CFG.lv==='custom'?{d:+CFG.cd,t:+CFG.ct,lives:+CFG.cl}:L}
+var LENS={short:{n:'קצר',c:5},mid:{n:'בינוני',c:8},long:{n:'ארוך',c:12}};
+var TOPICS={all:{n:'הכול',ic:'🎲'},sales:{n:'מכירות',ic:'💬'},mkt:{n:'שיווק',ic:'📣'},brand:{n:'מיתוג',ic:'✨'},ads:{n:'פרסום',ic:'📰'}};
+var SECS={all:{n:'כל העסקים',ic:'🏙'},food:{n:'מזון',ic:'🍞'},elec:{n:'חשמל ואלקטרוניקה',ic:'🔌'},fashion:{n:'אופנה ויופי',ic:'👗'},home:{n:'בית וריהוט',ic:'🛋'},service:{n:'שירותים ובעלי מקצוע',ic:'🧰'}};
+var CTLS={arrows:{n:'חיצים',ic:'↔️',d:'לוחצים על חץ, והאוטו פונה'},click:{n:'לחיצה',ic:'👆',d:'נוגעים במה שמוכר יותר'},drag:{n:'הזזה',ic:'✋',d:'גוררים את האוטו לצד הנכון'},tilt:{n:'הטיה',ic:'📱',d:'מטים את הטלפון, בלי מגע'}};
 var CAN_TILT='DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches;
 /* בתוך מסגרת (כמו התצוגה ב־claude.ai) הדפדפן חוסם את חיישן התנועה. מציגים הטיה רק כשהיא באמת זמינה */
 var IN_FRAME=true;try{IN_FRAME=window.self!==window.top}catch(e){}
 var TILT_LIVE=false;
 if(CAN_TILT)addEventListener('deviceorientation',function probe(e){if(e.gamma!=null){TILT_LIVE=true;removeEventListener('deviceorientation',probe);}});
 function tiltOK(){return CAN_TILT&&(TILT_LIVE||!IN_FRAME)}
-var CFG={lv:'classic',len:'mid',tp:'all',ctl:'drag'};
-try{var sv=JSON.parse(localStorage.getItem('ab-cfg')||'{}');if(LEVELS[sv.lv])CFG.lv=sv.lv;if(LENS[sv.len])CFG.len=sv.len;if(TOPICS[sv.tp])CFG.tp=sv.tp;if(CTLS[sv.ctl])CFG.ctl=sv.ctl}catch(e){}
-function saveCfg(){try{localStorage.setItem('ab-cfg',JSON.stringify(CFG))}catch(e){}}
-function poolSize(){return CFG.tp==='all'?R.length:R.filter(function(r){return r.t===CFG.tp}).length}
-function deckLen(){return Math.min(LENS[CFG.len].c,poolSize())}
+var CFG={ctl:'click',tp:'all',lv:'beg',cd:2,ct:12,cl:3,len:'mid',sec:'all'};
+try{var sv=JSON.parse(localStorage.getItem('ab-cfg2')||'{}');[['ctl',CTLS],['tp',TOPICS],['lv',LEVELS],['cd',CD],['ct',CT],['cl',CL],['len',LENS],['sec',SECS]].forEach(function(x){if(sv[x[0]]!=null&&x[1][sv[x[0]]])CFG[x[0]]=sv[x[0]]})}catch(e){}
+if(CFG.ctl==='tilt'&&!CAN_TILT)CFG.ctl='drag';
+function saveCfg(){try{localStorage.setItem('ab-cfg2',JSON.stringify(CFG))}catch(e){}}
+function deckLen(){return Math.min(LENS[CFG.len].c,R.length)}
 var N=99,deck=[],i=0,score=0,streak=0,best=0,learned=[],hits=0,stat={},busy=false;
 
 /* איש מכירות: תווית מחיר עם פנים, בהשראת הדמויות של האתר */
@@ -114,9 +117,10 @@ function guy(c,mood,acc){
 
 function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
 function buildDeck(){
- var by={sign:[],chat:[],ad:[]};shuffle(R.slice()).forEach(function(r){if(CFG.tp==='all'||r.t===CFG.tp)by[r.t].push(r)});
- var out=[],ord=shuffle(['sign','chat','ad']),k=0;while(by.sign.length+by.chat.length+by.ad.length){var t=ord[k++%3];if(by[t].length)out.push(by[t].shift())}
- out=out.slice(0,deckLen());
+ /* קודם השאלות שמתאימות לתחום העסק, לנושא ולקושי, ואז השאר. מהקל לקשה */
+ var dl=lvl().d;
+ var out=shuffle(R.slice()).map(function(r){var sc=(CFG.sec==='all'||r.sec.indexOf('*')>-1||r.sec.indexOf(CFG.sec)>-1?4:0)+(CFG.tp==='all'||r.tp===CFG.tp?3:0)+(dl?2-Math.min(2,Math.abs(r.d-dl)):0);return{r:r,sc:sc}}).sort(function(a,b){return b.sc-a.sc}).slice(0,deckLen()).map(function(x){return x.r});
+ out=shuffle(out).sort(function(a,b){return a.d-b.d});
  return out.map(function(r){var flip=Math.random()<.5;return{r:r,o:flip?[r.o[1],r.o[0]]:r.o,good:flip?1-r.good:r.good}})}
 
 function trio(lit){
@@ -180,19 +184,23 @@ function intro(){preload();
  '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="'+CAR+'" alt="" width="220" height="335"></div>'+'<div class="ab-intro-t">'+
  '<p class="ab-kick">לילה אחד בירושלים</p><h2 class="serif" tabindex="-1">העיר איבדה את הקול</h2>'+
  '<p>ציטי יוצא לדרך. בכל צומת: לאן נוסעים? מה מוכר יותר?</p>'+trio(null)+
- '<div class="ab-wzn"><button type="button" class="ab-wzb" id="ab-back">→ חזרה</button><span class="ab-wzs"></span></div><div class="ab-cfg wz">'+grp('lv','רמה',LEVELS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'})+
- grp('len','אורך',LENS,function(k,o){return o.n+'<small>'+(o.c>50?'כל הצמתים':o.c+' צמתים')+'</small>'})+
+ '<div class="ab-wzn"><button type="button" class="ab-wzb" id="ab-back">→ חזרה</button><span class="ab-wzs"></span></div><div class="ab-cfg wz">'+grp('ctl','צורה',CTLS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'},function(k){return k!=='tilt'||CAN_TILT})+
  grp('tp','נושא',TOPICS,function(k,o){return o.ic+' '+o.n})+
- (CAN_TILT?grp('ctl','שליטה בנהיגה',CTLS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'}):'')+'</div>'+
+ grp('lv','רמה',LEVELS,function(k,o){return o.ic+' '+o.n+'<small>'+o.s+'</small>'})+
+ '<fieldset class="ab-grp ab-cus"><legend>רמה ידנית</legend>'+mini('cd','קושי השאלות',CD)+mini('ct','זמן לכל צומת',CT)+mini('cl','כמה טעויות מותר',CL)+'<button type="button" class="btn p big" id="ab-cus-ok">המשך ←</button></fieldset>'+
+ grp('len','אורך',LENS,function(k,o){return o.n+'<small>'+o.c+' צמתים</small>'})+
+ grp('sec','תחום העסק',SECS,function(k,o){return o.ic+' '+o.n})+'</div>'+
  '<p class="ab-sum" aria-live="polite"></p>'+
  '<div class="ab-modes one"><button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button></div></div></div>';
- function grp(key,label,set,lab){return '<fieldset class="ab-grp"><legend>'+label+'</legend><div class="ab-chips">'+Object.keys(set).map(function(k){return '<label class="ab-chip"><input type="radio" name="ab-'+key+'" value="'+k+'"'+(CFG[key]===k?' checked':'')+'><span>'+lab(k,set[k])+'</span></label>'}).join('')+'</div></fieldset>'}
- function sum(){var L=LEVELS[CFG.lv],n=deckLen();root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+n+' צמתים'+(CFG.tp==='all'?'':' של '+TOPICS[CFG.tp].n)+' · '+'❤'.repeat(L.lives)+(L.t?' · ⏱ '+L.t+' ש׳':'')+(CFG.lv==='drive'&&tiltOK()&&CFG.ctl==='tilt'?' · 📱 הטיה':'')+(LENS[CFG.len].c>poolSize()&&CFG.len!=='long'?' <small>(בנושא הזה יש רק '+poolSize()+')</small>':'')}
+ function mini(key,label,set){return '<p class="ab-ml">'+label+'</p><div class="ab-chips ab-mini">'+Object.keys(set).map(function(k){return '<label class="ab-chip"><input type="radio" name="ab-'+key+'" value="'+k+'"'+(String(CFG[key])===k?' checked':'')+'><span>'+set[k]+'</span></label>'}).join('')+'</div>'}
+ function grp(key,label,set,lab,ok){return '<fieldset class="ab-grp"><legend>'+label+'</legend><div class="ab-chips">'+Object.keys(set).filter(ok||function(){return 1}).map(function(k){return '<label class="ab-chip"><input type="radio" name="ab-'+key+'" value="'+k+'"'+(CFG[key]===k?' checked':'')+'><span>'+lab(k,set[k])+'</span></label>'}).join('')+'</div></fieldset>'}
+ function sum(){var L=LEVELS[CFG.lv],v=lvl(),C=CTLS[CFG.ctl];root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+deckLen()+' צמתים · '+TOPICS[CFG.tp].n+' · '+SECS[CFG.sec].n+'<br>'+C.ic+' '+C.n+' · '+'❤'.repeat(v.lives)+' · '+(v.t?'⏱ '+v.t+' ש׳':'בלי שעון')}
  var gs=[].slice.call(root.querySelectorAll('.ab-grp')),cur=0,sm=root.querySelector('.ab-sum'),go=root.querySelector('.ab-modes'),bk=document.getElementById('ab-back'),st=root.querySelector('.ab-wzs');
- function vis(){return gs.filter(function(g,j){return j<3||(CFG.lv==='drive'&&tiltOK())})}
+ function vis(){return gs.filter(function(g){return !g.classList.contains('ab-cus')||CFG.lv==='custom'})}
  function show(){var v=vis(),done=cur>=v.length;gs.forEach(function(g){g.hidden=true});if(!done)v[cur].hidden=false;sm.hidden=go.hidden=!done;bk.style.visibility=cur?'visible':'hidden';st.textContent=done?'מוכנים לצאת לדרך':'שלב '+(cur+1)+' מתוך '+v.length;if(done)sum()}
+ document.getElementById('ab-cus-ok').onclick=function(){cur++;show();root.querySelector('.ab-wzn').scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})};
  bk.onclick=function(){if(cur>0){cur--;show()}};
- root.querySelector('.ab-cfg').addEventListener('click',function(e){var t=e.target;if(t.matches('input[type=radio]')&&t.name){CFG[t.name.slice(3)]=t.value;saveCfg();var c=cur;setTimeout(function(){if(cur===c){cur++;show();root.querySelector('.ab-wzn').scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}},220)}});
+ root.querySelector('.ab-cfg').addEventListener('click',function(e){var t=e.target;if(t.matches('input[type=radio]')&&t.name){CFG[t.name.slice(3)]=t.value;saveCfg();if(t.closest('.ab-cus'))return;var c=cur;setTimeout(function(){if(cur===c){cur++;show();root.querySelector('.ab-wzn').scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}},220)}});
  show();
  document.getElementById('ab-go').onclick=function(){start()}}
 /* הטיית הטלפון: הרשאה (באייפון חייבת לבוא מלחיצה), והאזנה לחיישן */
@@ -203,7 +211,7 @@ function useTilt(){
  if(!tiltOn){tiltOn=true;addEventListener('deviceorientation',onOri)}
  var D=window.DeviceOrientationEvent;
  if(D&&typeof D.requestPermission==='function')D.requestPermission().then(function(r){if(r!=='granted')TILT=false}).catch(function(){TILT=false})}
-function start(){var L=LEVELS[CFG.lv];TILT=tiltOK()&&CFG.lv==='drive'&&CFG.ctl==='tilt';if(TILT)useTilt();MODE=CFG.lv==='drive'?'drive':L.t?'pro':CFG.lv;LIVES=L.lives;TSEC=L.t||15;Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
+function start(){var L=lvl(),dr=CFG.ctl!=='click';TILT=CFG.ctl==='tilt'&&tiltOK();if(TILT)useTilt();MODE=dr?'drive':L.t?'pro':'classic';LIVES=L.lives;TSEC=L.t||(dr?40:15);root.classList.toggle('ab-notime',!L.t);root.classList.toggle('ab-arrows',CFG.ctl==='arrows');Snd.start();lives=LIVES;stopT();deck=buildDeck();i=0;score=0;streak=0;best=0;hits=0;learned=[];stat={sign:[0,0],chat:[0,0],ad:[0,0]};round(true)}
 
 function signHTML(o){
  var txt=o.big?'<span class="big">'+esc(o.big)+'</span>'+(o.sm?'<span class="sm">'+fmt(o.sm)+'</span>':''):'<span class="busy"><b>'+esc(o.busy)+'</b>'+fmt(o.sm)+'</span>';
@@ -295,7 +303,7 @@ function scene(r,d,h){
  return '<div class="st2" data-t="'+r.t+'"><div class="st2-in"><img class="st2-bg" src="img/road-bg.webp" alt="" width="1376" height="768"><span class="st2-street" aria-hidden="true"></span>'+
  d.o.map(function(o,k){return venue(o,k,r.t)}).join('')+
  '<div class="st2-car" aria-hidden="true"><img src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div></div>'+
- '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+((MODE==='pro'||MODE==='drive')?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+(MODE==='drive'?'<span class="st2-hint" aria-hidden="true">'+(TILT?'📱 הטו את הטלפון לצד הנכון והחזיקו':'👆 גררו את האוטו ושחררו מול הבחירה')+'</span><span class="st2-nt">לא זוהה חיישן הטיה. גררו את האוטו באצבע</span>':'')+'</div>'}
+ '<div class="st2-q"><img class="st2-host" src="img/'+h.img+'-sad.webp" alt="'+h.n+'" width="720" height="1024"><div class="st2-qt"><small>'+h.n+' · צומת '+(i+1)+' מתוך '+deck.length+'<span> · '+VSK[r.t]+'</span></small><p class="ab-s">'+esc(r.s)+'</p><h2 class="ab-q serif" tabindex="-1">'+esc(r.q)+'</h2><p class="ab-ctx2">'+esc(r.ctx)+'</p></div></div>'+((MODE==='pro'||MODE==='drive')?'<div class="st2-timer" aria-hidden="true"><i></i><b>'+TSEC+'</b></div>':'')+(MODE==='drive'?'<span class="st2-hint" aria-hidden="true">'+(TILT?'📱 הטו את הטלפון לצד הנכון והחזיקו':CFG.ctl==='arrows'?'⬅ ➡ לחצו על החץ לצד הנכון':'👆 גררו את האוטו ושחררו מול הבחירה')+'</span><span class="st2-nt">לא זוהה חיישן הטיה. גררו את האוטו באצבע</span>':'')+'</div>'}
 
 function fullCard(o,k,tp){return tp==='sign'?signHTML(o):tp==='chat'?chatHTML(o,k):adHTML(o)}
 
@@ -331,10 +339,11 @@ function round(first,fromDoor){
  var d=deck[i],r=d.r,h=HOST[r.t];busy=false;CAST=shuffle(['push','calm']);
  root.innerHTML='<div class="ab-top"><div class="ab-score-pill">ניקוד <b id="ab-sc">'+score+'</b></div>'+hearts()+dots()+sndBtn()+'<span class="ab-streak'+(streak>1?' on':'')+'">🔥 '+streak+'</span></div>'+
  scene(r,d,h)+
- '<p class="st2-help">'+(MODE==='drive'?'גררו את האוטו לצד שמוכר יותר ושחררו, וציטי פונה. במקלדת: חצים ו־Enter.':'לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס.')+'</p>'+
+ (MODE==='drive'&&CFG.ctl==='arrows'?'<div class="ab-arw"><button type="button" data-k="0" aria-label="ימינה">➡</button><button type="button" data-k="1" aria-label="שמאלה">⬅</button></div>':'')+'<p class="st2-help">'+(MODE==='drive'?(CFG.ctl==='arrows'?'לחצו על החץ לצד שמוכר יותר.':CFG.ctl==='tilt'?'הטו את הטלפון לצד שמוכר יותר.':'גררו את האוטו לצד שמוכר יותר ושחררו.'):'לחצו על ה'+(r.t==='sign'?'חנות':r.t==='chat'?'דלת':'שלט')+' שמוכר יותר, וציטי ייכנס.')+'</p>'+
  '<div class="vd" id="ab-vd" hidden role="dialog" aria-modal="true" aria-label="קריאה מקרוב"><div class="vd-bg" data-x></div><div class="vd-card"><div class="vd-top"><b class="vd-t"></b><button type="button" class="vd-x" data-x aria-label="סגור">✕</button></div><div class="vd-body"></div><div class="vd-act"><button type="button" class="btn vd-other"></button><button type="button" class="btn p vd-go"></button></div></div></div>'+
  '<div id="ab-why" aria-live="polite"></div>';
  [].forEach.call(root.querySelectorAll('.vn'),function(v){var k=+v.dataset.k;v.querySelector('.vn-hit').onclick=function(){if(busy){if(Date.now()-pickT>700)return void openD(k);return}else if(MODE==='drive'){if(drv)drv.steer(k)}else pick(k)}});
+ [].forEach.call(root.querySelectorAll('.ab-arw button'),function(b){b.onclick=function(){if(busy||!drv)return;var D=drv;D.steer(+b.dataset.k);setTimeout(function(){if(drv===D&&!busy)D.go()},380)}});
  var vd=document.getElementById('ab-vd');
  vd.addEventListener('click',function(e){if(e.target.closest('[data-x]'))closeD()});
  vd.querySelector('.vd-other').onclick=function(){openD(1-vdK)};
@@ -388,7 +397,7 @@ var drv=null;
 function startDrive(delay){
  stopDrive();var st=root.querySelector('.st2');if(!st)return;
  var c=st.querySelector('.st2-car'),el=st.querySelector('.st2-timer'),vns=st.querySelectorAll('.vn');
- var D={x:50,tx:50,st:st,down:false};drv=D;st.classList.add('drivemode');if(TILT)st.classList.add('tiltmode');else if(tiltOK()&&CFG.lv==='drive'&&CFG.ctl==='tilt')st.classList.add('notilt');D.base=null;D.hold=0;D.hs=-1;
+ var D={x:50,tx:50,st:st,down:false};drv=D;st.classList.add('drivemode');if(TILT)st.classList.add('tiltmode');else if(CFG.ctl==='tilt')st.classList.add('notilt');D.base=null;D.hold=0;D.hs=-1;
  function aim(px){D.tx=Math.max(20,Math.min(80,px))}
  function fromEv(e){var r=st.getBoundingClientRect();aim((e.clientX-r.left)/r.width*100)}
  D.h={down:function(e){if(busy||e.target.closest('.st2-q'))return;if(e.pointerType==='mouse'&&!e.target.closest('button'))e.preventDefault();D.down=true;try{st.setPointerCapture(e.pointerId)}catch(_){}fromEv(e);st.classList.add('touched')},
@@ -493,7 +502,7 @@ function pick(k){
  else drive2(k,ok,function(){if(ok)confetti(st);reveal()});
  function reveal(){
  var w=document.getElementById('ab-why');
- w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img class="ab-cr" src="img/'+(ok?'citi-yay':'citi-oops')+'.webp" alt="'+(ok?'ציטי קופץ משמחה':'ציטי טופח על המצח')+'" width="'+(ok?269:182)+'" height="420"><div><p class="ab-verdict">'+(late?(MODE==='drive'?'🚧 נשארתם באמצע הכביש!':'⏰ נגמר הזמן!'):pickOne(ok?YES:NO))+(!ok&&lives>0?' <span class="ab-lv">נשארו '+lives+' ❤</span>':'')+(lives<=0?' <span class="ab-lv">'+(LIVES===3?'שלוש':'חמש')+' טעויות, הדרך נגמרה</span>':'')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
+ w.innerHTML='<div class="ab-why '+(ok?'good':'bad')+'"><img class="ab-cr" src="img/'+(ok?'citi-yay':'citi-oops')+'.webp" alt="'+(ok?'ציטי קופץ משמחה':'ציטי טופח על המצח')+'" width="'+(ok?269:182)+'" height="420"><div><p class="ab-verdict">'+(late?(MODE==='drive'?'🚧 נשארתם באמצע הכביש!':'⏰ נגמר הזמן!'):pickOne(ok?YES:NO))+(!ok&&lives>0?' <span class="ab-lv">נשארו '+lives+' ❤</span>':'')+(lives<=0?' <span class="ab-lv">'+(LIVES===1?'טעות אחת':({2:'שתי',3:'שלוש',5:'חמש'}[LIVES])+' טעויות')+', הדרך נגמרה</span>':'')+' <span class="ab-pr">העיקרון: '+esc(d.r.p)+'</span></p><h3>'+esc(d.r.l)+'</h3><p>'+esc(d.r.w)+'</p>'+
  '<button class="btn p" type="button" id="ab-next">'+(lives<=0?'סוף הדרך ←':last?'לתוצאה ←':'לצומת הבא ←')+'</button></div></div>';
  document.getElementById('ab-sc').textContent=score;
  var sk=root.querySelector('.ab-streak');sk.textContent='🔥 '+streak;sk.classList.toggle('on',streak>1);
@@ -541,7 +550,7 @@ function end(){
  var rp=report();
  var msg='שלום יוסי, שיחקתי ב"לאן נוסעים?" באתר ברמת '+LEVELS[CFG.lv].n+' ועברתי '+hits+' צמתים מתוך '+all+'.'+(rp.best?' הכי חזק אצלי: '+AREA[rp.best].n+'.':'')+(rp.worst?' צריך חיזוק ב: '+AREA[rp.worst].n+'.':'')+' אשמח שתעזור לי להדליק גם את העסק שלי.';
  var uniq=learned.filter(function(x,j){return learned.indexOf(x)===j});
- var tale=out?(LIVES===3?'שלוש':'חמש')+' פניות לא נכונות, וציטי עצר בצד הדרך. אבל כל טעות כאן חוסכת טעות אמיתית בעסק. עוד נסיעה?':litN===3&&n===all?'ציטי חונה מול מגדל דוד. שלושתם מאירים, והעיר שוב שומעת אותם.':litN===0?'הלילה עוד ארוך. ציטי מתדלק דיו ויוצא לסיבוב נוסף, ואתם?':'חלק מהעיר כבר מאיר. עוד סיבוב אחד, ושלושתם יחזרו לדבר.';
+ var tale=out?(LIVES===1?'פנייה לא נכונה':({2:'שתי',3:'שלוש',5:'חמש'}[LIVES])+' פניות לא נכונות')+', וציטי עצר בצד הדרך. אבל כל טעות כאן חוסכת טעות אמיתית בעסק. עוד נסיעה?':litN===3&&n===all?'ציטי חונה מול מגדל דוד. שלושתם מאירים, והעיר שוב שומעת אותם.':litN===0?'הלילה עוד ארוך. ציטי מתדלק דיו ויוצא לסיבוב נוסף, ואתם?':'חלק מהעיר כבר מאיר. עוד סיבוב אחד, ושלושתם יחזרו לדבר.';
  root.innerHTML='<div class="ab-end">'+(!out&&allLit&&nA===3?'<img class="ab-celebrate" src="img/end-party.webp" alt="ציטי חוגג בכיכר בירושלים עם ר׳ משה, מיקי ומודי" width="1376" height="768">':trio(lit))+'<h2 class="serif" tabindex="-1">'+head+'</h2><p class="ab-tale">'+tale+'</p>'+
  '<div class="ab-score"><b>'+hits+'</b><span>מתוך '+n+' צמתים'+' · '+LEVELS[CFG.lv].ic+' '+LEVELS[CFG.lv].n+' · '+score+' נקודות · רצף שיא '+best+'</span></div><span class="ab-rank">'+rank+'</span>'+
  rp.html+'<h3 class="ab-lh">מה לקחת מהמשחק</h3><ul class="ab-learn">'+uniq.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+
