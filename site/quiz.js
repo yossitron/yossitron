@@ -242,6 +242,19 @@ function plan(ch,miss){
   ['שבוע 4','ערוץ שני והמשך','הוסף את '+second+'. הכן הודעה קבועה למתעניינים ואל תיתן להם להיעלם.']]}
 
 /* ---------- תצוגת תוצאה ---------- */
+function services(){
+ var SV={brand:['מיתוג עסקי','שם, לוגו, צבעים ומסר אחד',2500,'#pg-store'],copy:['סלוגן ומסרים','מילים שמבדלות ומוכרות',490,'#pg-store'],land:['דף נחיתה','עמוד אחד שמביא פניות',900,'#pg-store'],site:['בניית אתר','אתר שמציג ומביא לקוחות',3500,'#pg-store'],video:['סרטון תדמית','העסק שלך, על המסך',1500,'#pg-store'],consult:['פגישת ייעוץ','מסירים חסמים, יוצאים עם תוכנית',350,'#pg-store'],sales:['סדנת מכירות','הופכים מתעניינים לקונים',1800,'#pg-store'],content:['תוכן חודשי','פוסטים וכותרות, בלי לחשוב',1200,'#pg-store'],radio:['פרסומת רדיו','30 שניות שכל העיר שומעת',650,'#pg-store'],products:['מוצרי מיתוג','הלוגו שלך על כוסות, שקיות וכרטיסים',0,'#pg-brand']};
+ var sc={},why={};function add(k,n,w){sc[k]=(sc[k]||0)+n;if(w)(why[k]=why[k]||[]).push([n,w])}
+ var pn=PAIN[A.pain],pw=pn?pn[0]:'',P={unknown:{brand:3,video:3,content:2,products:2,radio:1},nobuy:{copy:3,land:3,sales:2},ghost:{sales:4,consult:2,land:1},comp:{brand:3,copy:3,consult:2},season:{content:3,products:2,radio:2},time:{content:4,consult:2,video:1}}[A.pain]||{};
+ Object.keys(P).forEach(function(k){add(k,P[k]+.5,pw)});
+ var G={leads:{land:2,sales:2,site:1},brand:{brand:2,products:2,video:1},launch:{brand:2,site:2,video:2,copy:1},sale:{copy:2,radio:2,land:1},hire:{video:2,content:1}}[A.goal]||{},gw=A.goal?'המטרה: '+optLabel('goal',A.goal):'';
+ Object.keys(G).forEach(function(k){add(k,G[k],gw)});
+ var MS={logo:{brand:2},site:{site:2,land:1},card:{products:2},sign:{products:1,copy:1},photos:{video:1},price:{land:1}};
+ missing().forEach(function(m){var o=MS[m]||{};Object.keys(o).forEach(function(k){add(k,o[k],'חסר לך: '+MISS[m][0])})});
+ if(!A.usp)add('copy',2,'עוד אין מסר שמבדל אותך');
+ if(A.budget==='xs')add('consult',1,'מתחילים בקטן, עם תוכנית ברורה');
+ var ks=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]});if(!ks.length)ks=['consult','brand','copy'];
+ var used={};return ks.slice(0,4).map(function(k){var v=SV[k],r=(why[k]||[]).sort(function(a,b){return b[0]-a[0]}).filter(function(x){return !used[x[1]]})[0],w=r?r[1]:'';if(w)used[w]=1;return {t:v[0],d:v[1],p:v[2],h:v[3],w:w}})}
 function result(){
  var M=metrics(),sc=Math.round(M.reduce(function(a,b){return a+b.v},0)/M.length),ti=tier(sc),sl=slogans(),hd=headlines(),ch=channels(),sp=split(ch),miss=missing(),pl=plan(ch,miss);
  var d=el('div','qres'),circ=2*Math.PI*52;
@@ -259,13 +272,14 @@ function result(){
  h+='</div>';
  h+='<div class="qcard"><h3 class="serif">מתי ואיך</h3><ul class="qchk"><li><b>תזמון</b><span>'+esc(TIM[A.timing]||TIM.all)+'</span></li><li><b>הזמן שלך</b><span>'+esc(EFF[A.time]||EFF.h1)+'</span></li>'+(A.repeat==='once'?'<li><b>לקוחות חוזרים</b><span>הלקוחות שלך קונים פעם אחת. כדאי לבקש המלצה ולשלוח הצעה לחידוש כדי שיחזרו.</span></li>':'<li><b>לקוחות חוזרים</b><span>יש לך לקוחות שחוזרים. הטבה קטנה או מועדון לקוחות יחזקו את זה.</span></li>')+'</ul></div>';
  h+='<div class="qcard"><h3 class="serif">תוכנית ל-30 יום</h3><ol class="qwk">'+pl.map(function(x){return '<li><b>'+esc(x[0])+'</b><div><strong>'+esc(x[1])+'</strong><p>'+esc(x[2])+'</p></div></li>'}).join('')+'</ol></div>';
+ var sv=services();h+='<div class="qcard qsv"><p class="qk">השירותים שלנו, בשבילך</p><h3 class="serif">מה העסק שלך צריך, לפי הסדר</h3><ol class="qsvl">'+sv.map(function(x,i){return '<li><a href="'+x.h+'"><b>'+(i+1)+'</b><div><strong>'+esc(x.t)+'</strong><span>'+esc(x.d)+'</span>'+(x.w?'<em>'+esc(x.w)+'</em>':'')+'</div><i>'+(x.p?'החל מ־'+x.p.toLocaleString('he-IL')+' ₪':'לקטלוג')+' ←</i></a></li>'}).join('')+'</ol><a class="btn p" href="#pg-store">לכל השירותים והמחירים</a></div>';
  h+='<div class="qcard qcta"><h3 class="serif">רוצה שנעשה את זה ביחד?</h3><p class="qlead">שלח ליוסי את התוכנית. הוא יחזור אליך עם סלוגן מלוטש ותוכנית פרסום מפורטת.</p><div class="qbtns"><a class="btn wa" id="qwa" href="'+WA+'" rel="noopener">שלח ליוסי בוואטסאפ</a><button type="button" class="btn" id="qcpall">העתק את התוכנית</button><button type="button" class="btn" id="qre">התחל מחדש</button></div></div>';
  d.innerHTML=h;view(d);
  var ring=d.querySelector('.qr1'),num=d.querySelector('.qnum');
  if(rm){ring.setAttribute('stroke-dashoffset',ring.dataset.v);num.textContent=sc}
  else{requestAnimationFrame(function(){ring.style.transition='stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)';ring.setAttribute('stroke-dashoffset',ring.dataset.v)});
   var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1600);num.textContent=Math.round(sc*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
- var sum='שלום יוסי, מילאתי את האבחון באתר.\nעסק: '+nm()+'\nתחום: '+(subLabel()||optLabel('sector',A.sector))+'\nמטרה: '+optLabel('goal',A.goal)+'\nמה מעכב: '+(PAIN[A.pain]?PAIN[A.pain][0]:'')+'\nתקציב: '+optLabel('budget',A.budget)+'\nציון נראות: '+sc+'\nסלוגן שאהבתי: '+sl[0]+'\nערוץ ראשון שהומלץ: '+ch[0].t+'\nאשמח לשמוע ממך.';
+ var sum='שלום יוסי, מילאתי את האבחון באתר.\nעסק: '+nm()+'\nתחום: '+(subLabel()||optLabel('sector',A.sector))+'\nמטרה: '+optLabel('goal',A.goal)+'\nמה מעכב: '+(PAIN[A.pain]?PAIN[A.pain][0]:'')+'\nתקציב: '+optLabel('budget',A.budget)+'\nציון נראות: '+sc+'\nסלוגן שאהבתי: '+sl[0]+'\nערוץ ראשון שהומלץ: '+ch[0].t+'\nהשירות הראשון שהומלץ: '+sv[0].t+'\nאשמח לשמוע ממך.';
  d.querySelector('#qwa').href=WA+'?text='+encodeURIComponent(sum);
  function copy(txt,btn){function ok(){var o=btn.textContent;btn.textContent='הועתק';setTimeout(function(){btn.textContent=o},1600)}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fb(txt,ok)});return}}catch(e){}fb(txt,ok)}

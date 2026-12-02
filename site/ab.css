@@ -869,3 +869,16 @@
 @media (max-width:760px){.st2-nt{bottom:30%}}
 .st2.tiltmode .vn.aim .vn-num{background:conic-gradient(#58D68D calc(var(--hold,0) * 1turn),#FFC846 0)}
 @media (max-width:760px){.ab-grp:nth-child(3) .ab-chips{grid-template-columns:repeat(4,1fr)}.ab-grp:nth-child(4) .ab-chips{grid-template-columns:repeat(2,1fr)}}
+/* בחירת הגדרות: שלב אחרי שלב, בגדול */
+.ab-wzn{display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:14px auto 6px}
+.ab-wzb{background:none;border:0;color:#FFC846;font:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:8px 4px}
+.ab-wzs{color:#B6B1DA;font-size:14px;font-weight:700}
+.ab-cfg.wz{max-width:560px;margin:0 auto 10px}
+.ab-cfg.wz .ab-grp legend{width:100%;text-align:center;font-size:26px;margin-bottom:14px}
+.ab-cfg.wz .ab-chips{grid-template-columns:1fr 1fr!important;gap:12px}
+.ab-cfg.wz .ab-chip span{min-height:96px;font-size:20px;padding:14px 12px;border-radius:18px}
+.ab-cfg.wz .ab-chip small{font-size:13.5px;margin-top:4px}
+.ab-cfg.wz .ab-grp{animation:wzin .3s ease}
+@keyframes wzin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.ab-sum{font-size:18px}
+@media (prefers-reduced-motion:reduce){.ab-cfg.wz .ab-grp{animation:none}}

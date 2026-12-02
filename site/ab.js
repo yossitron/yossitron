@@ -95,7 +95,7 @@ var CAN_TILT='DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').
 /* בתוך מסגרת (כמו התצוגה ב־claude.ai) הדפדפן חוסם את חיישן התנועה. מציגים הטיה רק כשהיא באמת זמינה */
 var IN_FRAME=true;try{IN_FRAME=window.self!==window.top}catch(e){}
 var TILT_LIVE=false;
-if(CAN_TILT)addEventListener('deviceorientation',function probe(e){if(e.gamma!=null){TILT_LIVE=true;removeEventListener('deviceorientation',probe);var cg=root&&root.querySelectorAll('.ab-grp')[3];if(cg&&CFG.lv==='drive')cg.hidden=false}});
+if(CAN_TILT)addEventListener('deviceorientation',function probe(e){if(e.gamma!=null){TILT_LIVE=true;removeEventListener('deviceorientation',probe);}});
 function tiltOK(){return CAN_TILT&&(TILT_LIVE||!IN_FRAME)}
 var CFG={lv:'classic',len:'mid',tp:'all',ctl:'drag'};
 try{var sv=JSON.parse(localStorage.getItem('ab-cfg')||'{}');if(LEVELS[sv.lv])CFG.lv=sv.lv;if(LENS[sv.len])CFG.len=sv.len;if(TOPICS[sv.tp])CFG.tp=sv.tp;if(CTLS[sv.ctl])CFG.ctl=sv.ctl}catch(e){}
@@ -179,17 +179,21 @@ function intro(){preload();
  root.innerHTML='<div class="ab-intro">'+road('intro')+
  '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="'+CAR+'" alt="" width="220" height="335"></div>'+'<div class="ab-intro-t">'+
  '<p class="ab-kick">לילה אחד בירושלים</p><h2 class="serif" tabindex="-1">העיר איבדה את הקול</h2>'+
- '<p>ר׳ משה תלה שלט שאף אחד לא קורא. מיקי מדבר, ואף אחד לא קונה. מודי מדפיס מודעות שאף אחד לא רואה. ציטי מניע את המכונית ויוצא לדרך. בכל צומת תבחרו לאן לנסוע, ותגלו מה באמת מוכר.</p>'+trio(null)+
- '<div class="ab-cfg">'+grp('lv','רמה',LEVELS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'})+
+ '<p>ציטי יוצא לדרך. בכל צומת: לאן נוסעים? מה מוכר יותר?</p>'+trio(null)+
+ '<div class="ab-wzn"><button type="button" class="ab-wzb" id="ab-back">→ חזרה</button><span class="ab-wzs"></span></div><div class="ab-cfg wz">'+grp('lv','רמה',LEVELS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'})+
  grp('len','אורך',LENS,function(k,o){return o.n+'<small>'+(o.c>50?'כל הצמתים':o.c+' צמתים')+'</small>'})+
  grp('tp','נושא',TOPICS,function(k,o){return o.ic+' '+o.n})+
  (CAN_TILT?grp('ctl','שליטה בנהיגה',CTLS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'}):'')+'</div>'+
  '<p class="ab-sum" aria-live="polite"></p>'+
  '<div class="ab-modes one"><button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button></div></div></div>';
  function grp(key,label,set,lab){return '<fieldset class="ab-grp"><legend>'+label+'</legend><div class="ab-chips">'+Object.keys(set).map(function(k){return '<label class="ab-chip"><input type="radio" name="ab-'+key+'" value="'+k+'"'+(CFG[key]===k?' checked':'')+'><span>'+lab(k,set[k])+'</span></label>'}).join('')+'</div></fieldset>'}
- function sum(){var L=LEVELS[CFG.lv],n=deckLen();var cg=root.querySelectorAll('.ab-grp')[3];if(cg)cg.hidden=CFG.lv!=='drive'||!tiltOK();root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+n+' צמתים'+(CFG.tp==='all'?'':' של '+TOPICS[CFG.tp].n)+' · '+'❤'.repeat(L.lives)+(L.t?' · ⏱ '+L.t+' ש׳':'')+(CFG.lv==='drive'&&tiltOK()&&CFG.ctl==='tilt'?' · 📱 הטיה':'')+(LENS[CFG.len].c>poolSize()&&CFG.len!=='long'?' <small>(בנושא הזה יש רק '+poolSize()+')</small>':'')}
- root.querySelector('.ab-cfg').addEventListener('change',function(e){var t=e.target;if(t.name){CFG[t.name.slice(3)]=t.value;saveCfg();sum()}});
- sum();
+ function sum(){var L=LEVELS[CFG.lv],n=deckLen();root.querySelector('.ab-sum').innerHTML='<b>'+L.ic+' '+L.n+'</b> · '+n+' צמתים'+(CFG.tp==='all'?'':' של '+TOPICS[CFG.tp].n)+' · '+'❤'.repeat(L.lives)+(L.t?' · ⏱ '+L.t+' ש׳':'')+(CFG.lv==='drive'&&tiltOK()&&CFG.ctl==='tilt'?' · 📱 הטיה':'')+(LENS[CFG.len].c>poolSize()&&CFG.len!=='long'?' <small>(בנושא הזה יש רק '+poolSize()+')</small>':'')}
+ var gs=[].slice.call(root.querySelectorAll('.ab-grp')),cur=0,sm=root.querySelector('.ab-sum'),go=root.querySelector('.ab-modes'),bk=document.getElementById('ab-back'),st=root.querySelector('.ab-wzs');
+ function vis(){return gs.filter(function(g,j){return j<3||(CFG.lv==='drive'&&tiltOK())})}
+ function show(){var v=vis(),done=cur>=v.length;gs.forEach(function(g){g.hidden=true});if(!done)v[cur].hidden=false;sm.hidden=go.hidden=!done;bk.style.visibility=cur?'visible':'hidden';st.textContent=done?'מוכנים לצאת לדרך':'שלב '+(cur+1)+' מתוך '+v.length;if(done)sum()}
+ bk.onclick=function(){if(cur>0){cur--;show()}};
+ root.querySelector('.ab-cfg').addEventListener('click',function(e){var t=e.target;if(t.matches('input[type=radio]')&&t.name){CFG[t.name.slice(3)]=t.value;saveCfg();var c=cur;setTimeout(function(){if(cur===c){cur++;show();root.querySelector('.ab-wzn').scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}},220)}});
+ show();
  document.getElementById('ab-go').onclick=function(){start()}}
 /* הטיית הטלפון: הרשאה (באייפון חייבת לבוא מלחיצה), והאזנה לחיישן */
 var TILT=false,tiltV=0,tiltSeen=false,tiltOn=false;
@@ -535,7 +539,7 @@ function end(){
  var rank=hits===n?'קופירייטר של ציטי':hits>=n-2?'עין חדה של מוכר':hits>=n/2?'בדרך הנכונה':'כל מומחה התחיל מפה';
  var head=out?'עברת '+hits+' צמתים':allLit?(nA===3?'הדלקת את כולם!':'מצוין! עברת '+hits+' מתוך '+n):litN===0?'הם עדיין מחכים לך':'הדלקת '+litN+' מתוך '+nA;
  var rp=report();
- var msg='שלום יוסי, שיחקתי ב"מי מוכר יותר?" באתר ברמת '+LEVELS[CFG.lv].n+' ועברתי '+hits+' צמתים מתוך '+all+'.'+(rp.best?' הכי חזק אצלי: '+AREA[rp.best].n+'.':'')+(rp.worst?' צריך חיזוק ב: '+AREA[rp.worst].n+'.':'')+' אשמח שתעזור לי להדליק גם את העסק שלי.';
+ var msg='שלום יוסי, שיחקתי ב"לאן נוסעים?" באתר ברמת '+LEVELS[CFG.lv].n+' ועברתי '+hits+' צמתים מתוך '+all+'.'+(rp.best?' הכי חזק אצלי: '+AREA[rp.best].n+'.':'')+(rp.worst?' צריך חיזוק ב: '+AREA[rp.worst].n+'.':'')+' אשמח שתעזור לי להדליק גם את העסק שלי.';
  var uniq=learned.filter(function(x,j){return learned.indexOf(x)===j});
  var tale=out?(LIVES===3?'שלוש':'חמש')+' פניות לא נכונות, וציטי עצר בצד הדרך. אבל כל טעות כאן חוסכת טעות אמיתית בעסק. עוד נסיעה?':litN===3&&n===all?'ציטי חונה מול מגדל דוד. שלושתם מאירים, והעיר שוב שומעת אותם.':litN===0?'הלילה עוד ארוך. ציטי מתדלק דיו ויוצא לסיבוב נוסף, ואתם?':'חלק מהעיר כבר מאיר. עוד סיבוב אחד, ושלושתם יחזרו לדבר.';
  root.innerHTML='<div class="ab-end">'+(!out&&allLit&&nA===3?'<img class="ab-celebrate" src="img/end-party.webp" alt="ציטי חוגג בכיכר בירושלים עם ר׳ משה, מיקי ומודי" width="1376" height="768">':trio(lit))+'<h2 class="serif" tabindex="-1">'+head+'</h2><p class="ab-tale">'+tale+'</p>'+
