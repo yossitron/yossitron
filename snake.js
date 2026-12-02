@@ -107,7 +107,7 @@ var MODES={a:['🔗','מוצר למוצר','שרשרת של מוצרים קשו�
  c:['🚀','בעיות של עסקים','לכל בעיה בעסק יש פתרון שיווקי. בוחרים סוג עסק ותחום.','מתקדם']};
 var SPEEDS={s:['🐢','איטי',300,175],n:['🐍','רגיל',230,125],f:['⚡','מהיר',165,90]};
 var cfg={sp:'n',bt:'*',dom:'*'};try{var sc=JSON.parse(localStorage.getItem('sn-cfg'));if(sc)cfg=Object.assign(cfg,sc)}catch(e){}
-var N=14,ON_BOARD=6,WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, שיחקתי בנחש הקשרים באתר ויש לי בעיה בעסק שצריכה פתרון');
+var N=14,ON_BOARD=6,WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, שיחקתי ב"נחש עסקי" באתר ויש לי בעיה בעסק שצריכה פתרון');
 var EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 root.innerHTML=
  '<div class="sn-top"><p class="sn-st"><span id="sn-mn"></span> · ניקוד <b id="sn-sc">0</b> · שיא <b id="sn-best">0</b></p>'+
@@ -190,7 +190,7 @@ function pop(){var nd=$('sn-need');nd.classList.remove('pop');void nd.offsetWidt
 var mt;function msg(t,c){var m=$('sn-msg');m.textContent=t;m.className='sn-msg on '+(c||'');clearTimeout(mt);mt=setTimeout(function(){m.classList.remove('on')},c==='bad'?1900:1500)}
 function menu(){alive=false;bgStop();
  var o=$('sn-ov');o.hidden=false;
- o.innerHTML='<div class="sn-modes"><h3>נחש הקשרים</h3><p class="sn-lead">שיווק טוב מחבר: בעיה לפתרון, ומוצר למוצר. בחרו סוג:</p>'+
+ o.innerHTML='<div class="sn-modes"><h3>נחש עסקי</h3><p class="sn-lead">השוואה ופתרון. בחרו סוג:</p>'+
   Object.keys(MODES).map(function(k){var m=MODES[k];return '<button type="button" class="sn-mode" data-m="'+k+'"><span class="sn-me">'+m[0]+'</span><span class="sn-mt"><b>'+m[1]+'</b><small>'+m[2]+'</small></span><span class="sn-lv sn-lv-'+k+'">'+m[3]+(best(k)?'<br>שיא '+best(k):'')+'</span></button>'}).join('')+'</div>';
  o.querySelectorAll('.sn-mode').forEach(function(b){b.onclick=function(){mode=b.dataset.m;setup()}})}
 function toGame(){var hd=document.querySelector('header'),tb=root.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:70)-6;if(Math.abs(scrollY-tb)>8)scrollTo({top:tb,behavior:'smooth'})}

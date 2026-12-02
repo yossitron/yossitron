@@ -869,3 +869,40 @@
 @media (max-width:760px){.st2-nt{bottom:30%}}
 .st2.tiltmode .vn.aim .vn-num{background:conic-gradient(#58D68D calc(var(--hold,0) * 1turn),#FFC846 0)}
 @media (max-width:760px){.ab-grp:nth-child(3) .ab-chips{grid-template-columns:repeat(4,1fr)}.ab-grp:nth-child(4) .ab-chips{grid-template-columns:repeat(2,1fr)}}
+/* בחירת הגדרות: שלב אחרי שלב, בגדול */
+.ab-wzn{display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:14px auto 6px}
+.ab-wzb{background:none;border:0;color:#FFC846;font:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:8px 4px}
+.ab-wzs{color:#B6B1DA;font-size:14px;font-weight:700}
+.ab-cfg.wz{max-width:560px;margin:0 auto 10px}
+.ab-cfg.wz .ab-grp legend{width:100%;text-align:center;font-size:26px;margin-bottom:14px}
+.ab-cfg.wz .ab-chips{grid-template-columns:1fr 1fr!important;gap:12px}
+.ab-cfg.wz .ab-chip span{min-height:96px;font-size:20px;padding:14px 12px;border-radius:18px}
+.ab-cfg.wz .ab-chip small{font-size:13.5px;margin-top:4px}
+.ab-cfg.wz .ab-grp{animation:wzin .3s ease}
+@keyframes wzin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.ab-sum{font-size:18px}
+@media (prefers-reduced-motion:reduce){.ab-cfg.wz .ab-grp{animation:none}}
+/* רמה ידנית */
+.ab-cus .ab-ml{margin:14px 0 6px;color:#FFE6A6;font-weight:800;font-size:16px;text-align:center}
+.ab-cfg.wz .ab-cus .ab-chips{grid-template-columns:repeat(4,1fr)!important;gap:8px}
+.ab-cfg.wz .ab-cus .ab-chip span{min-height:56px;font-size:15px;padding:8px 4px}
+.ab-cus #ab-cus-ok{display:block;width:100%;margin-top:20px}
+/* בלי שעון */
+.ab-notime .st2-timer{display:none!important}
+/* חיצים */
+.ab-arw{display:flex;justify-content:center;gap:28px;margin:12px 0 4px}
+.ab-arw button{width:84px;height:84px;border-radius:50%;border:2px solid #FFC846;background:rgba(255,200,70,.14);color:#FFE6A6;font-size:38px;cursor:pointer;touch-action:manipulation;transition:transform .12s,background .2s}
+.ab-arw button:active{transform:scale(.92);background:rgba(255,200,70,.32)}
+/* טלפון: כל שלב של הבחירה נכנס במסך אחד */
+@media (max-width:760px){
+ .ab-intro .ab-vid{height:20svh!important}.ab-vid-car{width:17%}
+ .ab-intro .ab-kick{display:none}.ab-intro h2{font-size:23px!important;margin:8px 0 2px!important}.ab-intro-t>p{font-size:14px!important;margin:0 0 4px!important}
+ .ab-wzn{margin:4px auto 0}
+ .ab-cfg.wz .ab-grp legend{font-size:21px;margin-bottom:8px}
+ .ab-cfg.wz .ab-chips{gap:8px}
+ .ab-cfg.wz .ab-chip span{min-height:70px;font-size:17px;padding:8px}
+ .ab-cfg.wz .ab-chip small{font-size:12.5px}
+ .ab-cfg.wz .ab-cus .ab-chip span{min-height:46px;font-size:14px}
+ .ab-cus .ab-ml{margin:8px 0 4px;font-size:14.5px}
+}
+.ab-modes[hidden],.ab-sum[hidden],.ab-grp[hidden]{display:none!important}
