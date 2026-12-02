@@ -893,3 +893,16 @@
 .ab-arw{display:flex;justify-content:center;gap:28px;margin:12px 0 4px}
 .ab-arw button{width:84px;height:84px;border-radius:50%;border:2px solid #FFC846;background:rgba(255,200,70,.14);color:#FFE6A6;font-size:38px;cursor:pointer;touch-action:manipulation;transition:transform .12s,background .2s}
 .ab-arw button:active{transform:scale(.92);background:rgba(255,200,70,.32)}
+/* טלפון: כל שלב של הבחירה נכנס במסך אחד */
+@media (max-width:760px){
+ .ab-intro .ab-vid{height:20svh!important}.ab-vid-car{width:17%}
+ .ab-intro .ab-kick{display:none}.ab-intro h2{font-size:23px!important;margin:8px 0 2px!important}.ab-intro-t>p{font-size:14px!important;margin:0 0 4px!important}
+ .ab-wzn{margin:4px auto 0}
+ .ab-cfg.wz .ab-grp legend{font-size:21px;margin-bottom:8px}
+ .ab-cfg.wz .ab-chips{gap:8px}
+ .ab-cfg.wz .ab-chip span{min-height:70px;font-size:17px;padding:8px}
+ .ab-cfg.wz .ab-chip small{font-size:12.5px}
+ .ab-cfg.wz .ab-cus .ab-chip span{min-height:46px;font-size:14px}
+ .ab-cus .ab-ml{margin:8px 0 4px;font-size:14.5px}
+}
+.ab-modes[hidden],.ab-sum[hidden],.ab-grp[hidden]{display:none!important}
