@@ -111,7 +111,7 @@ var N=14,ON_BOARD=6,WA='https://wa.me/972585671970?text='+encodeURIComponent('ש
 var EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 root.innerHTML=
  '<div class="sn-top"><p class="sn-st"><span id="sn-mn"></span> · ניקוד <b id="sn-sc">0</b> · שיא <b id="sn-best">0</b></p>'+
- '<span class="sn-tb"><button class="btn" id="sn-snd" type="button">🔊</button><button class="btn" id="sn-menu" type="button">☰ סוג משחק</button></span></div>'+
+ '<span class="sn-tb"><button class="btn" id="sn-snd" type="button">🔊</button><button class="btn" id="sn-rs" type="button" aria-label="משחק חוזר" title="משחק חוזר, אותן הגדרות">🔁</button><button class="btn" id="sn-set" type="button" aria-label="שינוי הגדרות" title="שינוי הגדרות">⚙️</button><button class="btn" id="sn-menu" type="button" aria-label="סוג משחק">☰<span class="sn-mtx"> סוג משחק</span></button></span></div>'+
  '<div class="sn-nw"><div class="sn-need" id="sn-need"></div><p class="sn-msg" id="sn-msg" role="status"></p></div>'+
  '<div class="sn-leg" id="sn-leg"></div>'+
  '<div class="sn-wrap" id="sn-wrap"><canvas id="sn-cv" aria-label="לוח המשחק"></canvas><div class="sn-ov" id="sn-ov"></div></div>'+
@@ -194,7 +194,7 @@ function menu(){alive=false;bgStop();
   Object.keys(MODES).map(function(k){var m=MODES[k];return '<button type="button" class="sn-mode" data-m="'+k+'"><span class="sn-me">'+m[0]+'</span><span class="sn-mt"><b>'+m[1]+'</b><small>'+m[2]+'</small></span><span class="sn-lv sn-lv-'+k+'">'+m[3]+(best(k)?'<br>שיא '+best(k):'')+'</span></button>'}).join('')+'</div>';
  o.querySelectorAll('.sn-mode').forEach(function(b){b.onclick=function(){mode=b.dataset.m;setup()}})}
 function toGame(){var hd=document.querySelector('header'),tb=root.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:70)-6;if(Math.abs(scrollY-tb)>8)scrollTo({top:tb,behavior:'smooth'})}
-function setup(){
+function setup(){alive=false;bgStop();
  var o=$('sn-ov'),m=MODES[mode];
  var opt=function(v,t,cur){return '<option value="'+v+'"'+(v===cur?' selected':'')+'>'+t+'</option>'};
  o.innerHTML='<div class="sn-modes sn-setup"><h3>'+m[0]+' '+m[1]+'</h3>'+
@@ -221,9 +221,9 @@ function over(t){
  var o=$('sn-ov');o.hidden=false;
  o.innerHTML='<div class="sn-end"><h3>'+t+'</h3>'+rec+'<p>ניקוד <b>'+score+'</b>'+(chain.length?'<br><span class="sn-ch">'+chain.map(function(c){return c[1]}).join(' ')+'</span>':'')+'</p>'+
   '<p class="sn-biz">'+(mode==='c'?'בדיוק ככה אני עובד: מזהה את הבעיה בעסק ומתאים לה פתרון.':'בשיווק זה אותו דבר: מבינים מה הלקוח צריך, ומחברים לו את הפתרון הנכון.')+'</p>'+
-  '<div class="sn-btns"><button class="btn sn-again" type="button">↻ עוד פעם</button><button class="btn sn-sw" type="button">☰ סוג אחר</button></div>'+
+  '<div class="sn-btns"><button class="btn sn-again" type="button">🔁 שוב</button><button class="btn sn-set" type="button">⚙️ שינוי הגדרות</button><button class="btn sn-sw" type="button">☰ סוג אחר</button></div>'+
   '<div class="sn-btns"><a class="btn sn-wa" href="'+WA+'" target="_blank" rel="noopener">💬 יש לי בעיה בעסק</a><a class="btn sn-cat" href="#pg-brand">🎨 קטלוג המיתוג</a></div></div>';
- o.querySelector('.sn-again').onclick=start;o.querySelector('.sn-sw').onclick=menu;$('sn-best').textContent=Math.max(b,score)}
+ o.querySelector('.sn-again').onclick=start;o.querySelector('.sn-set').onclick=setup;o.querySelector('.sn-sw').onclick=menu;$('sn-best').textContent=Math.max(b,score)}
 function burst(x,y,good,txt){
  var c=W/N,px=x*c+c/2,py=y*c+c/2;
  for(var i=0;i<(good?16:8);i++){var a=Math.random()*6.28,v=(good?2.2:1.4)+Math.random()*2.2;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:good?rnd(['#FFC846','#FFECA0','#58D68D','#fff']):'#ff8a80',r:(Math.random()*2.5+1.5)*W/560})}
@@ -287,7 +287,8 @@ function frame(now){
  if(alive&&now-last>=speed){last=now;step()}
  if(!hid)draw(now);requestAnimationFrame(frame)}
 function turn(n){if(!alive)return;var a=D[n],b=D[dir];if(a[0]===-b[0]&&a[1]===-b[1])return;nextDir=n}
-function pause(){if(!alive)return;alive=false;bgStop();var o=$('sn-ov');o.hidden=false;o.innerHTML='<div class="sn-end"><h3>הפסקה</h3><div class="sn-btns"><button class="btn sn-again" type="button">▶ ממשיכים</button></div></div>';
+function pause(){if(!alive)return;alive=false;bgStop();var o=$('sn-ov');o.hidden=false;o.innerHTML='<div class="sn-end"><h3>הפסקה</h3><div class="sn-btns"><button class="btn sn-again" type="button">▶ ממשיכים</button><button class="btn sn-rs2" type="button">🔁 שוב</button><button class="btn sn-set" type="button">⚙️ הגדרות</button></div></div>';
+ o.querySelector('.sn-rs2').onclick=start;o.querySelector('.sn-set').onclick=setup;
  o.querySelector('.sn-again').onclick=function(){o.hidden=true;alive=true;last=performance.now();bgStart()}}
 addEventListener('keydown',function(e){
  if(root.closest('.pg').hidden)return;
@@ -298,7 +299,7 @@ var t0=null;
 cv.addEventListener('touchstart',function(e){var t=e.touches[0];t0=[t.clientX,t.clientY]},{passive:true});
 cv.addEventListener('touchmove',function(e){if(alive)e.preventDefault()},{passive:false});
 cv.addEventListener('touchend',function(e){if(!t0)return;var t=e.changedTouches[0],dx=t.clientX-t0[0],dy=t.clientY-t0[1];t0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
-$('sn-menu').onclick=menu;sndBtn();
+$('sn-menu').onclick=menu;$('sn-rs').onclick=function(){if(snake)start();else menu()};$('sn-set').onclick=function(){if(snake)setup();else menu()};sndBtn();
 $('sn-snd').onclick=function(){AU.on=!AU.on;try{localStorage.setItem('sn-snd',AU.on?'1':'0')}catch(e){}sndBtn();if(AU.c)AU.m.gain.value=AU.on?.85:0;if(AU.on&&alive)bgStart();else bgStop()};
 document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
 addEventListener('resize',function(){if(!alive)size()});

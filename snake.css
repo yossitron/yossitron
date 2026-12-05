@@ -69,4 +69,6 @@
 @media (pointer:coarse){.sn-lbl{margin:6px 0 3px}.sn-sp button{padding:5px 2px;font-size:13px}.sn-sp button span{font-size:20px}.sn-setup select{padding:6px 10px;font-size:14px}}
 @media (pointer:coarse){.sn-mname{display:none}}
 .sn-btns{flex-wrap:nowrap}.sn-btns .btn{width:auto!important;flex:1 1 0;justify-content:center}
-.sn-tb{display:flex;gap:6px;flex:none}#sn-snd{padding:6px 10px}
+.sn-tb{display:flex;gap:6px;flex:none}#sn-snd,#sn-rs,#sn-set{padding:6px 10px}
+@media (max-width:760px){.sn-mtx{display:none}#sn-menu{padding:6px 10px}}
+@media (max-width:760px){.sn-end .sn-btns{flex-wrap:wrap}.sn-end .sn-btns .btn{flex:1 1 30%}}

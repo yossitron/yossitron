@@ -1,6 +1,8 @@
 /* משחק: התאם בעיה לפתרון. הכול בדפדפן. */
 (function(){
 'use strict';
+/* טיימרים ישנים מתבטלים כשמתחילים מחדש או חוזרים להגדרות */
+var GEN=0;function later(f,ms){var g=GEN;return setTimeout(function(){if(g===GEN)f()},ms)}
 var root=document.getElementById('gm');if(!root)return;
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var CL1=[
@@ -135,7 +137,7 @@ function chooser(n,title,sub,items,cur,onPick){
  var g=d.querySelector('.gpick');
  items.forEach(function(x,k){var b=el('button','gpk'+(k===cur?' on':''),x);b.type='button';b.addEventListener('click',function(){onPick(k)});g.appendChild(b)});
  var bk=d.querySelector('.gback');if(bk)bk.addEventListener('click',function(){STEP=n-1;menu()})}
-function menu(){stopQ();
+function menu(){GEN++;stopQ();
  if(STEP===0)chooser(0,'באיזה תחום נשחק?','בחרו את התחום שהכי מעניין אתכם.',DOMS.map(function(x){return '<b>'+x[1]+'</b><span>'+x[2]+'</span>'}),DOMS.map(function(x){return x[0]}).indexOf(DOM),function(k){DOM=DOMS[k][0];STEP=1;menu()});
  else if(STEP===1)chooser(1,'באיזו רמה?','ברמות הגבוהות אין תשובה ברורה מאליה, וצריך לחשוב כמו יועץ.',LVINFO.map(function(x,i){return '<span class="glk">'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span>'}),LEVEL,function(k){LEVEL=k;seenP={};lastC=-1;STEP=2;menu()});
  else if(STEP===2)chooser(2,'כמה שאלות?','אפשר להתחיל בקצר ולהגדיל אחר כך.',LENS.map(function(x){return '<b>'+x[1]+'</b><span>'+x[3]+'</span>'}),LENS.map(function(x){return x[2]}).indexOf(LENQ),function(k){LENQ=LENS[k][2];STEP=3;menu()});
@@ -144,7 +146,7 @@ function menu(){stopQ();
 /* ===== שאלה: שלושה מסכים. שאלה ותשובות, ציטי כותב, מסקנה ותובנה ===== */
 var qi=0,ORDER=[],busyQ=false,qT=null,qEnd=0;
 function stopQ(){if(qT){clearInterval(qT);qT=null}}
-function start(){
+function start(){GEN++;stopQ();
  draw();
  st={ok:0,miss:0,hard:{}};qi=0;busyQ=false;ORDER=shuf(PAIRS.map(function(p,i){return i}));
  question()}
@@ -154,8 +156,8 @@ function opts(idx){
  var more=[];LV[LEVEL].cl.forEach(function(c){c.p.forEach(function(p){if(p[1]!==right&&pool.indexOf(p[1])<0)more.push(p[1])})});
  var wrong=shuf(pool).slice(0,3);if(wrong.length<3)wrong=wrong.concat(shuf(more).slice(0,3-wrong.length));
  return shuf([{t:right,ok:true}].concat(wrong.map(function(t){return {t:t,ok:false}})))}
-function head(){return '<div class="gtop"><p class="gstat" role="status">שאלה <b>'+(qi+1)+'</b> מתוך '+PAIRS.length+' · נכונות: <b>'+st.ok+'</b></p><span class="glvl">'+LV[LEVEL].n+' · '+PAIRS.topic+'</span><button type="button" class="btn gch">⚙ הגדרות</button></div><div class="gq-prog" aria-hidden="true"><i style="width:'+(qi/PAIRS.length*100)+'%"></i></div>'}
-function bindHead(d){d.querySelector('.gch').addEventListener('click',function(){STEP=0;menu()})}
+function head(){return '<div class="gtop"><p class="gstat" role="status">שאלה <b>'+(qi+1)+'</b> מתוך '+PAIRS.length+' · נכונות: <b>'+st.ok+'</b></p><span class="glvl">'+LV[LEVEL].n+' · '+PAIRS.topic+'</span><span class="gtb"><button type="button" class="btn grs" aria-label="משחק חוזר, אותן הגדרות">🔁 שוב</button><button type="button" class="btn gch">⚙️ הגדרות</button></span></div><div class="gq-prog" aria-hidden="true"><i style="width:'+(qi/PAIRS.length*100)+'%"></i></div>'}
+function bindHead(d){d.querySelector('.gch').addEventListener('click',function(){STEP=0;menu()});d.querySelector('.grs').addEventListener('click',start)}
 function question(){
  stopQ();var idx=ORDER[qi],P=PAIRS[idx],O=opts(idx),L='אבגד';busyQ=false;
  var d=screen(head()+'<div class="gq-card"><span class="gq-lbl">הבעיה של בעל העסק</span><h2 class="gq-p serif" tabindex="-1">'+esc(P[0])+'</h2><span class="gq-ask">מה הכי נכון לעשות?</span></div>'+
@@ -172,7 +174,7 @@ function choose(b,o,idx){
  if(busyQ)return;busyQ=true;stopQ();
  [].forEach.call(root.querySelectorAll('.gq-o'),function(x){x.disabled=true;if(x!==b)x.classList.add('fade')});b.classList.add('chosen');
  if(o.ok)st.ok++;else{st.miss++;st.hard[idx]=1}
- setTimeout(function(){write(o,idx)},rm?0:350)}
+ later(function(){write(o,idx)},rm?0:350)}
 /* מסך 2: ציטי כותב את התשובה שנבחרה */
 function write(o,idx){
  var d=screen(head()+'<p class="gw-q">'+esc(PAIRS[idx][0])+'</p><div class="gpaper"><span class="gp-h">ציטי כותב את התשובה שבחרתם:</span><p class="gp-t"><span class="gp-w"></span><span class="gp-c"></span></p><img class="gp-pen" src="img/citi-write.webp" alt="" width="261" height="413"><img class="gp-react" alt="" width="269" height="420"></div><button type="button" class="gskip">דלגו ←</button>');
@@ -186,14 +188,14 @@ function write(o,idx){
   paper.classList.add('end',o.ok?'lit':'dim');
   var rc=paper.querySelector('.gp-react');rc.src='img/'+(o.ok?'citi-yay':'citi-oops')+'.webp';rc.alt=o.ok?'ציטי שמח':'ציטי עצוב';
   if(o.ok)spark(paper);
-  setTimeout(next,rm?600:1700)}
+  later(next,rm?600:1700)}
  if(rm){w.textContent=txt;place();done();return}
  paper.classList.add('writing');
- setTimeout(function tick(){
+ later(function tick(){
   if(!paper.isConnected||gone)return;
   n=Math.min(txt.length,n+1);w.textContent=txt.slice(0,n);place();
   pen.style.setProperty('--wob',(n%2?-3:3)+'deg');
-  if(n<txt.length)setTimeout(tick,step);else{paper.classList.remove('writing');setTimeout(done,250)}},450)}
+  if(n<txt.length)later(tick,step);else{paper.classList.remove('writing');later(done,250)}},450)}
 /* מסך 3: המסקנה והתובנה */
 function insight(o,idx){
  var P=PAIRS[idx],last=qi===PAIRS.length-1,ok=o&&o.ok,late=!o;
@@ -206,7 +208,7 @@ function insight(o,idx){
  d.classList.add('gs-i');bindHead(d);
  d.querySelector('.gq-next').addEventListener('click',function(){if(last)win();else{qi++;question()}})}
 function spark(box){if(rm)return;var cs=['#FFD24A','#FFF3CF','#F0A532','#B7E4A8'];
- for(var k=0;k<18;k++){var s=document.createElement('i');s.className='gp-sp';s.style.setProperty('--x',(Math.random()*2-1)*160+'px');s.style.setProperty('--y',-(30+Math.random()*120)+'px');s.style.background=cs[k%4];s.style.animationDelay=(Math.random()*.15)+'s';box.appendChild(s);(function(s){setTimeout(function(){s.remove()},1300)})(s)}}
+ for(var k=0;k<18;k++){var s=document.createElement('i');s.className='gp-sp';s.style.setProperty('--x',(Math.random()*2-1)*160+'px');s.style.setProperty('--y',-(30+Math.random()*120)+'px');s.style.background=cs[k%4];s.style.animationDelay=(Math.random()*.15)+'s';box.appendChild(s);(function(s){later(function(){s.remove()},1300)})(s)}}
 function win(){stopQ();
  var score=Math.round(st.ok/PAIRS.length*100);
  var T=score>=90?['מצוין','אתה מבין היטב איך עסק צומח. כשמחברים את זה לביצוע, התוצאות מגיעות.']:score>=70?['טוב מאוד','יש לך אינסטינקט טוב לשיווק. כמה פתרונות כדאי לדייק.']:score>=50?['לא רע','חלק מההתאמות היו קשות, וזה טבעי: בשיווק פתרון שנראה נכון לא תמיד מתאים.']:['יש מה ללמוד','זה בדיוק מה שקורה בעסקים אמיתיים: הרבה פתרונות נראים טובים, ורק אחד מתאים.'];
@@ -215,7 +217,7 @@ function win(){stopQ();
  var h='<div class="gwin"><img src="img/citi.webp" alt="" width="120" height="170"><p class="qk">הציון שלך ב'+LV[LEVEL].n+', '+PAIRS.topic+'</p><div class="gscore"><b>'+score+'</b><span>מתוך 100</span></div><h2 class="serif" tabindex="-1">'+T[0]+'</h2><p class="qlead">'+T[1]+' טעויות במשחק: '+st.miss+'.</p>';
  if(hard.length)h+='<div class="ghard"><h3 class="serif">שווה לזכור</h3><ul>'+hard.map(function(i){var p=PAIRS[+i];return '<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'. '+esc(p[2])+'</span></li>'}).join('')+'</ul></div>';
  h+='<div class="grec"><h3 class="serif">כדאי שנדבר</h3><p>במשחק זה נראה פשוט, אבל בעסק אמיתי כל בעיה מורכבת יותר. ספר ליוסי על העסק שלך, ובשיחה קצרה תקבל כיוון מדויק: מה לתקן קודם, איפה לפרסם ומה לכתוב.</p></div>';
- h+='<div class="gbtns"><a class="btn wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, שיחקתי במשחק באתר וקיבלתי '+score+'. הייתי רוצה לדבר על העסק שלי בקשר ל')+'" rel="noopener">לדבר עם יוסי בוואטסאפ</a><a class="btn p" href="#pg-quiz">לאפיון העסק</a>'+(LEVEL<2?'<button type="button" class="btn gnext">לרמה הבאה</button>':'')+'<button type="button" class="btn gagain">עוד סיבוב</button><button type="button" class="btn gset">⚙ לשנות תחום, רמה או אורך</button></div></div>';
+ h+='<div class="gbtns"><a class="btn wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, שיחקתי במשחק באתר וקיבלתי '+score+'. הייתי רוצה לדבר על העסק שלי בקשר ל')+'" rel="noopener">לדבר עם יוסי בוואטסאפ</a><a class="btn p" href="#pg-quiz">לאפיון העסק</a>'+(LEVEL<2?'<button type="button" class="btn gnext">לרמה הבאה</button>':'')+'<button type="button" class="btn gagain">🔁 שוב, אותן הגדרות</button><button type="button" class="btn gset">⚙️ שינוי הגדרות</button></div></div>';
  root.innerHTML=h;root.querySelector('.gagain').addEventListener('click',start);root.querySelector('.gset').addEventListener('click',function(){STEP=0;menu()});var gn=root.querySelector('.gnext');if(gn)gn.addEventListener('click',function(){LEVEL++;seenP={};lastC=-1;start()});
  var hh=root.querySelector('h2');try{hh.focus({preventScroll:true})}catch(e){}}
 menu();
