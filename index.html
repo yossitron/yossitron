@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="game.css">
 <link rel="stylesheet" href="snake.css">
 <link rel="stylesheet" href="ab.css">
+<link rel="stylesheet" href="play3.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="brand.css">
 <link rel="stylesheet" href="landscape.css">
@@ -236,8 +237,10 @@
 <div class="pg" id="pg-games" data-t="משחקים | יוסי ציטרון" hidden>
 <section class="ph"><div class="wrap"><h1 class="serif">משחקים</h1><p class="sub">שיווק, בגרסת משחק.</p></div></section>
 <section><div class="wrap"><div class="gates">
-  <a class="card gate" href="#pg-snake"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></div><h3>נחש עסקי</h3><p>השוואה ופתרון. כל חיבור נכון, הנחש גדל.</p><span class="go">לשחק ←</span></a>
-  <a class="card gate" href="#pg-ab"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-mega"/></svg></div><h3>לאן נוסעים?</h3><p>מי מוכר יותר? ציטי נוסע, אתם בוחרים.</p><span class="go">לשחק ←</span></a>
+  <a class="card gate" href="#pg-snake"><img class="gm-ci" src="img/citi/g-snake.webp" alt="" loading="lazy"><h3>נחש עסקי</h3><p>השוואה ופתרון. כל חיבור נכון, הנחש גדל.</p><span class="go">לשחק ←</span></a>
+  <a class="card gate" href="#pg-ab"><img class="gm-ci" src="img/citi-car-mini.webp" alt="" loading="lazy"><h3>לאן נוסעים?</h3><p>מי מוכר יותר? ציטי נוסע, אתם בוחרים.</p><span class="go">לשחק ←</span></a>
+  <a class="card gate" href="#pg-mem"><img class="gm-ci" src="img/citi/g-mem.webp" alt="" loading="lazy"><h3>משחק זיכרון</h3><p>בעיה ופתרון. מוצאים את הזוגות.</p><span class="go">לשחק ←</span></a>
+  <a class="card gate" href="#pg-bld"><img class="gm-ci" src="img/bld/a1.webp" alt="" loading="lazy"><h3>בונים עסק</h3><p>מה קונים, עם מי מדברים, איפה מפרסמים.</p><span class="go">לשחק ←</span></a>
 </div></div></section></div>
 <div class="pg" id="pg-game" data-t="חידון התאמה: בעיה ופתרון | יוסי ציטרון" hidden>
 <section class="ph"><div class="wrap"><h1 class="serif">חידון התאמה: בעיה ופתרון</h1><p class="sub">בעיה אחת. איזה פתרון עובד?</p></div></section>
@@ -248,6 +251,15 @@
 <div class="pg" id="pg-ab" data-t="משחקים: לאן נוסעים? | יוסי ציטרון" hidden>
 <section class="ph"><div class="wrap"><h1 class="serif">לאן נוסעים?</h1><p class="sub">מי מוכר יותר? שתי מודעות, אחת מוכרת.</p></div></section>
 <section class="ab"><div class="wrap"><div id="ab"></div></div></section></div>
+<div class="pg" id="pg-mem" data-t="משחקים: משחק זיכרון | יוסי ציטרון" hidden>
+<section class="ph"><div class="wrap"><h1 class="serif">משחק זיכרון</h1><p class="sub">כל בעיה עסקית והפתרון שלה.</p></div></section>
+<section class="p3s"><div class="wrap"><div id="mem"></div></div></section></div>
+<div class="pg" id="pg-dif" data-t="משחקים: מצא את ההבדלים | יוסי ציטרון" hidden>
+<section class="ph"><div class="wrap"><h1 class="serif">מצא את ההבדלים</h1><p class="sub">אותו עסק, שתי גרסאות. מה עושה את ההבדל?</p></div></section>
+<section class="p3s"><div class="wrap"><div id="dif"></div></div></section></div>
+<div class="pg" id="pg-bld" data-t="משחקים: בונים עסק | יוסי ציטרון" hidden>
+<section class="ph"><div class="wrap"><h1 class="serif">בונים עסק</h1><p class="sub">מה צריך כדי לפתוח עסק? בונים אותו שלב אחרי שלב.</p></div></section>
+<section class="p3s"><div class="wrap"><div id="bld"></div></div></section></div>
 <div class="pg" id="pg-quiz" data-t="אבחון העסק | יוסי ציטרון" hidden>
 <section class="ph"><div class="wrap"><h1 class="serif">אבחון העסק</h1><p class="sub">כמה העסק שלך נראה? ציון, סלוגנים ותוכנית פרסום.</p></div></section>
 <section class="qz"><div class="wrap"><div class="qbox" id="qz"></div></div></section>
@@ -293,6 +305,7 @@
 <script type="module" src="brand3d.js"></script>
 <script src="ab.js"></script>
 <script src="snake.js"></script>
+<script src="play3.js"></script>
 <script src="mobile.js"></script>
 </body>
 </html>

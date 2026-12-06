@@ -52,8 +52,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sh.hidden)
 function mark(){
  var cur=null;[].forEach.call(document.querySelectorAll('.pg'),function(p){if(!p.hidden)cur=p.id});
  [].forEach.call(document.querySelectorAll('.tabbar a,.ms-grid a'),function(a){if(a.dataset.pg===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(cur==='pg-snake'||cur==='pg-ab'){var gt=bar.querySelector('[data-pg="pg-games"]');if(gt)gt.setAttribute('aria-current','page')}
- var inTabs=TABS.some(function(t){return t[0]===cur})||cur==='pg-snake'||cur==='pg-ab';more.classList.toggle('cur',!inTabs&&cur!=='pg-404')}
+ if(/^pg-(snake|ab|mem|dif|bld)$/.test(cur)){var gt=bar.querySelector('[data-pg="pg-games"]');if(gt)gt.setAttribute('aria-current','page')}
+ var inTabs=TABS.some(function(t){return t[0]===cur})||/^pg-(snake|ab|mem|dif|bld)$/.test(cur);more.classList.toggle('cur',!inTabs&&cur!=='pg-404')}
 var mo=new MutationObserver(mark);
 [].forEach.call(document.querySelectorAll('.pg'),function(p){mo.observe(p,{attributes:true,attributeFilter:['hidden']})});
 mark();

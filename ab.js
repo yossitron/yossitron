@@ -337,16 +337,18 @@ var Snd=(function(){
 function sndBtn(){return '<button type="button" class="ab-snd" aria-pressed="'+Snd.isOn()+'" aria-label="'+(Snd.isOn()?'השתקת צלילים':'הפעלת צלילים')+'">'+(Snd.isOn()?'🔊':'🔇')+'</button>'}
 root.addEventListener('click',function(e){var b=e.target.closest('.ab-snd');if(!b)return;if(b.classList.contains('ab-rs')){stopT();closeD();start();return}if(b.classList.contains('ab-cf')){stopT();closeD();intro();root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'});return}var o=Snd.toggle();b.textContent=o?'🔊':'🔇';b.setAttribute('aria-pressed',o);b.setAttribute('aria-label',o?'השתקת צלילים':'הפעלת צלילים')});
 
+var CI={tp:{all:'citi/t-all',sales:'citi/t-sales',mkt:'bld/s-ad',brand:'bld/s-br',ads:'citi/t-ads',svc:'citi/t-svc'},lv:{beg:'citi/l-beg',adv:'citi-car-mini',pro:'bld/a3',custom:'bld/think'},sec:{all:'citi/s-all',food:'bld/bk',elec:'citi/s-elec',fashion:'citi/s-fashion',home:'citi/s-home',service:'bld/s-eq'}};
+function ci(p,f){return p?'<img class="ab-ci" src="img/'+p+'.webp" alt="" loading="lazy">':f+' '}
 function intro(){GEN++;preload();
  root.innerHTML='<div class="ab-intro">'+road('intro')+
  '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="'+CAR+'" alt="" width="220" height="335"></div>'+'<div class="ab-intro-t">'+
  '<p class="ab-kick">לילה אחד בירושלים</p><h2 class="serif" tabindex="-1">העיר איבדה את הקול</h2>'+
  '<p>ציטי יוצא לדרך. בכל צומת: לאן נוסעים? מה מוכר יותר?</p>'+trio(null)+
  '<div class="ab-wzn"><button type="button" class="ab-wzb" id="ab-back">→ חזרה</button><span class="ab-wzs"></span></div><div class="ab-cfg wz">'+grp('ctl','צורה',CTLS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'},function(k){return k!=='tilt'||CAN_TILT})+
- grp('tp','נושא',TOPICS,function(k,o){return o.ic+' '+o.n})+
- grp('lv','רמה',LEVELS,function(k,o){return o.ic+' '+o.n+'<small>'+o.s+'</small>'})+
+ grp('tp','נושא',TOPICS,function(k,o){return ci(CI.tp[k],o.ic)+o.n})+
+ grp('lv','רמה',LEVELS,function(k,o){return ci(CI.lv[k],o.ic)+o.n+'<small>'+o.s+'</small>'})+
  '<fieldset class="ab-grp ab-cus"><legend>בחירה ידנית</legend>'+mini('len','אורך',LN)+mini('cd','קושי השאלות',CD)+mini('ct','זמן לכל צומת',CT)+mini('cl','כמה טעויות מותר',CL)+'<button type="button" class="btn p big" id="ab-cus-ok">המשך ←</button></fieldset>'+
- grp('sec','תחום העסק',SECS,function(k,o){return o.ic+' '+o.n})+'</div>'+
+ grp('sec','תחום העסק',SECS,function(k,o){return ci(CI.sec[k],o.ic)+o.n})+'</div>'+
  '<p class="ab-sum" aria-live="polite"></p>'+
  '<div class="ab-modes one"><button class="btn p big" type="button" id="ab-go">🔑 מתניעים</button></div></div></div>';
  function mini(key,label,set){return '<p class="ab-ml">'+label+'</p><div class="ab-chips ab-mini">'+Object.keys(set).map(function(k){return '<label class="ab-chip"><input type="radio" name="ab-'+key+'" value="'+k+'"'+(String(CFG[key])===k?' checked':'')+'><span>'+set[k]+'</span></label>'}).join('')+'</div>'}
