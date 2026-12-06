@@ -1,0 +1,129 @@
+Attached: 2 reference images. Match their style exactly: soft glossy 3D, like an animated movie. Warm palette: glossy black, gold, lemon yellow #FFC846, deep navy #17123F. Soft light from the top left.
+
+TASK: icon sheets for a game. There are 7 sheets, listed below. Generate SHEET 1 now. Each time I write "next", generate the next sheet. Do not ask questions and do not explain; only generate the image.
+
+RULES FOR EVERY SHEET:
+- Square image, high resolution.
+- Solid flat pure green background #00FF00 everywhere. No green inside the icons.
+- Grid of 4 rows x 4 columns (sheet 7: 2 rows x 3 columns), equal cells, one icon centered in each cell, filling about two thirds of the cell.
+- Order: right to left, top to bottom (row 1 = items 1-4).
+- No text, letters or numbers inside the icons. No borders, grid lines or background shadows.
+- Each icon is one clear object, easy to recognize even at 40 px.
+- At most 3 icons per sheet include Citi (the fountain pen character with glasses from the reference image) holding or pointing at the object. The rest show only the object.
+- The item names below are in Hebrew. Draw what each name means, as a business object.
+
+SHEET 1:
+1. קופה רושמת
+2. חשבונית
+3. מסוף אשראי
+4. הנהלת חשבונות
+5. תקציב חודשי
+6. דוח רווח והפסד
+7. קישור לתשלום
+8. הלוואה לעסק
+9. יומן פגישות
+10. מדפסת
+11. תיק מסמכים
+12. חוזה
+13. מחשב נייד
+14. טלפון של העסק
+15. לוגו
+16. צבעי מותג
+
+SHEET 2:
+1. כרטיס ביקור
+2. שלט לחנות
+3. אריזה ממותגת
+4. סלוגן
+5. חולצות לצוות
+6. אתר
+7. דף נחיתה
+8. ניוזלטר
+9. קידום בגוגל
+10. עמוד באינסטגרם
+11. וואטסאפ עסקי
+12. פלאייר
+13. מבצע
+14. מודעה
+15. סרטון קצר
+16. שיתוף פעולה
+
+SHEET 3:
+1. הצעת מחיר
+2. חבילה משתלמת
+3. מוצר משלים
+4. שיחת מכירה
+5. מועדון לקוחות
+6. ביקורות בגוגל
+7. סקר שביעות רצון
+8. מתנה ללקוח
+9. מענה מהיר
+10. ישיבת צוות
+11. הדרכה לעובד
+12. תסריט שיחה
+13. סידור משמרות
+14. בונוס לעובד
+15. יומן עם תזכורות
+16. עמוד שאלות נפוצות
+
+SHEET 4:
+1. תיק עבודות
+2. מענה אוטומטי
+3. פרופיל עסק בגוגל
+4. ספירת מלאי
+5. שלט חדש
+6. טופס יצירת קשר
+7. צילום מקצועי
+8. לוגו ומיתוג
+9. בידול וסיפור
+10. מתנה ממותגת
+11. חולצות ממותגות
+12. מסר אחיד
+13. שפה עיצובית אחידה
+14. מיתוג רכב
+15. כרטיס ביקור מעוצב
+16. סלוגן קליט
+
+SHEET 5:
+1. דף נחיתה ממוקד
+2. קידום אתרים
+3. פרופיל גוגל עסקי
+4. רימרקטינג
+5. מייל תזכורת
+6. מילות מפתח מדויקות
+7. אתר מותאם לנייד
+8. סרטונים קצרים
+9. שאלה לקהל
+10. תוכן שנותן ערך
+11. שיתוף פעולה עם משפיען
+12. מאחורי הקלעים
+13. לוח תוכן קבוע
+14. כותרת חזקה
+15. קריאה לפעולה ברורה
+16. כתיבה מהצד של הלקוח
+
+SHEET 6:
+1. תיאורים מגרים
+2. תיאור שמספר תועלת
+3. משפט מסר אחד
+4. שלט קצר וגדול
+5. תסריט שיחת מכירה
+6. שיחת מעקב
+7. מבצע עם תאריך יעד
+8. הצעת מחיר מעוצבת
+9. המלצות לקוחות
+10. אחריות או החזר כספי
+11. תגובה אדיבה ומהירה
+12. מענה בוואטסאפ
+13. חבר מביא חבר
+14. עדכון יזום
+15. סקר קצר
+16. שלט בולט
+
+SHEET 7:
+1. קמפיין פרסום
+2. אירוע פתיחה
+3. ויטרינה מעוצבת
+4. פלאייר עם הטבה
+5. מבצע עונתי
+6. הודעה ללקוחות קיימים
