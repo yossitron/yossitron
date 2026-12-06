@@ -1,34 +1,15 @@
-# Instructions for ChatGPT: illustrations for the business snake game
+# ChatGPT prompts: snake game icons
 
-Total: 102 icons in 7 sheets. Each sheet has 16 icons (4 rows x 4 columns); the last sheet has 6.
-Send everything in ONE ChatGPT chat so the style stays the same.
-In the first message, attach a picture of Citi (site/img/citi.webp) and one picture from the business builder game (for example site/img/bld/s-br.webp).
+How to use: open one ChatGPT chat. Attach site/img/citi.webp and site/img/bld/s-br.webp, then paste prompt 1. After that, paste each next prompt in the same chat (attach the images again if the style drifts). Save each result as sheet1.png, sheet2.png and so on, and send them to Claude.
 
-## First message (paste once, with the 2 images attached)
+## Prompt 1 of 7
 ```
-You are illustrating icons for my website. The style must match the attached images exactly:
-soft, glossy 3D, like an animated movie character. Warm palette: glossy black, gold, lemon yellow (#FFC846) and deep navy (#17123F).
-Soft light from the top left.
-
-I need sheets of small icons for a game. Rules for every sheet:
-- Solid, flat, pure green background #00FF00 across the whole image. No green at all inside the icons.
-- A grid of 4 rows and 4 columns: 16 equal cells, one icon centered in each cell.
-- Square image (1:1), high resolution.
-- No text, no letters, no numbers anywhere in the icons.
-- No borders, no grid lines, no shadows on the background, no gaps in another color.
-- Each icon is one clear object that is easy to recognize at a glance, even when very small (40 px).
-- Each icon fills about two thirds of its cell.
-- At most 3 icons per sheet include Citi (the fountain pen character with glasses from the attached image), holding or pointing at the object.
-  All other icons show only the object, in the same style.
-I will now send the list for the first sheet.
-```
-
-## Message for each sheet
-Order: left to right, top to bottom (row 1 = cells 1-4, row 2 = cells 5-8, and so on).
-
-### Sheet 1
-```
-Sheet 1. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, top to bottom:
+Create ONE square image (1:1, high resolution): a sheet of game icons.
+STYLE: exactly like the attached reference images (Citi, the fountain pen character with glasses). Soft glossy 3D, like an animated movie. Warm palette: glossy black, gold, lemon yellow #FFC846, deep navy #17123F. Soft light from the top left.
+BACKGROUND: solid flat pure green #00FF00 across the whole image. No green inside the icons. No borders, no grid lines, no shadows on the background.
+LAYOUT: 4 rows x 4 columns (16 cells), equal cells, one icon centered in each cell, filling about two thirds of the cell.
+RULES: no text, letters or numbers anywhere. Each icon is one clear object, easy to recognize even at 40 px. At most 3 icons include Citi holding or pointing at the object; all others show only the object, in the same style.
+ICONS, left to right, top to bottom:
 1. Cash register
 2. Invoice
 3. Credit card terminal
@@ -47,9 +28,14 @@ Sheet 1. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, t
 16. Brand colors (color swatches)
 ```
 
-### Sheet 2
+## Prompt 2 of 7
 ```
-Sheet 2. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, top to bottom:
+Create ONE square image (1:1, high resolution): a sheet of game icons.
+STYLE: exactly like the attached reference images (Citi, the fountain pen character with glasses). Soft glossy 3D, like an animated movie. Warm palette: glossy black, gold, lemon yellow #FFC846, deep navy #17123F. Soft light from the top left.
+BACKGROUND: solid flat pure green #00FF00 across the whole image. No green inside the icons. No borders, no grid lines, no shadows on the background.
+LAYOUT: 4 rows x 4 columns (16 cells), equal cells, one icon centered in each cell, filling about two thirds of the cell.
+RULES: no text, letters or numbers anywhere. Each icon is one clear object, easy to recognize even at 40 px. At most 3 icons include Citi holding or pointing at the object; all others show only the object, in the same style.
+ICONS, left to right, top to bottom:
 1. Business card
 2. Shop sign
 3. Branded package box
@@ -68,9 +54,14 @@ Sheet 2. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, t
 16. Partnership (handshake)
 ```
 
-### Sheet 3
+## Prompt 3 of 7
 ```
-Sheet 3. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, top to bottom:
+Create ONE square image (1:1, high resolution): a sheet of game icons.
+STYLE: exactly like the attached reference images (Citi, the fountain pen character with glasses). Soft glossy 3D, like an animated movie. Warm palette: glossy black, gold, lemon yellow #FFC846, deep navy #17123F. Soft light from the top left.
+BACKGROUND: solid flat pure green #00FF00 across the whole image. No green inside the icons. No borders, no grid lines, no shadows on the background.
+LAYOUT: 4 rows x 4 columns (16 cells), equal cells, one icon centered in each cell, filling about two thirds of the cell.
+RULES: no text, letters or numbers anywhere. Each icon is one clear object, easy to recognize even at 40 px. At most 3 icons include Citi holding or pointing at the object; all others show only the object, in the same style.
+ICONS, left to right, top to bottom:
 1. Price quote (document with coin)
 2. Value bundle (basket of products)
 3. Add-on product (plus sign on a box)
@@ -89,9 +80,14 @@ Sheet 3. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, t
 16. FAQ page (question mark on a page)
 ```
 
-### Sheet 4
+## Prompt 4 of 7
 ```
-Sheet 4. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, top to bottom:
+Create ONE square image (1:1, high resolution): a sheet of game icons.
+STYLE: exactly like the attached reference images (Citi, the fountain pen character with glasses). Soft glossy 3D, like an animated movie. Warm palette: glossy black, gold, lemon yellow #FFC846, deep navy #17123F. Soft light from the top left.
+BACKGROUND: solid flat pure green #00FF00 across the whole image. No green inside the icons. No borders, no grid lines, no shadows on the background.
+LAYOUT: 4 rows x 4 columns (16 cells), equal cells, one icon centered in each cell, filling about two thirds of the cell.
+RULES: no text, letters or numbers anywhere. Each icon is one clear object, easy to recognize even at 40 px. At most 3 icons include Citi holding or pointing at the object; all others show only the object, in the same style.
+ICONS, left to right, top to bottom:
 1. Portfolio (open folder with pictures)
 2. Auto-reply (small friendly robot)
 3. Google business profile (map pin)
@@ -110,9 +106,14 @@ Sheet 4. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, t
 16. Catchy slogan (sparkles)
 ```
 
-### Sheet 5
+## Prompt 5 of 7
 ```
-Sheet 5. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, top to bottom:
+Create ONE square image (1:1, high resolution): a sheet of game icons.
+STYLE: exactly like the attached reference images (Citi, the fountain pen character with glasses). Soft glossy 3D, like an animated movie. Warm palette: glossy black, gold, lemon yellow #FFC846, deep navy #17123F. Soft light from the top left.
+BACKGROUND: solid flat pure green #00FF00 across the whole image. No green inside the icons. No borders, no grid lines, no shadows on the background.
+LAYOUT: 4 rows x 4 columns (16 cells), equal cells, one icon centered in each cell, filling about two thirds of the cell.
+RULES: no text, letters or numbers anywhere. Each icon is one clear object, easy to recognize even at 40 px. At most 3 icons include Citi holding or pointing at the object; all others show only the object, in the same style.
+ICONS, left to right, top to bottom:
 1. Focused landing page (arrow on screen)
 2. SEO (rising arrow on magnifier)
 3. Google business page (storefront pin)
@@ -131,9 +132,14 @@ Sheet 5. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, t
 16. Customer-first writing (heart with pen)
 ```
 
-### Sheet 6
+## Prompt 6 of 7
 ```
-Sheet 6. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, top to bottom:
+Create ONE square image (1:1, high resolution): a sheet of game icons.
+STYLE: exactly like the attached reference images (Citi, the fountain pen character with glasses). Soft glossy 3D, like an animated movie. Warm palette: glossy black, gold, lemon yellow #FFC846, deep navy #17123F. Soft light from the top left.
+BACKGROUND: solid flat pure green #00FF00 across the whole image. No green inside the icons. No borders, no grid lines, no shadows on the background.
+LAYOUT: 4 rows x 4 columns (16 cells), equal cells, one icon centered in each cell, filling about two thirds of the cell.
+RULES: no text, letters or numbers anywhere. Each icon is one clear object, easy to recognize even at 40 px. At most 3 icons include Citi holding or pointing at the object; all others show only the object, in the same style.
+ICONS, left to right, top to bottom:
 1. Tempting descriptions (steaming plate)
 2. Benefit-focused description (tag with a plus)
 3. One-line message (single speech bubble)
@@ -152,9 +158,14 @@ Sheet 6. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, t
 16. Eye-catching sign (glowing sign)
 ```
 
-### Sheet 7
+## Prompt 7 of 7
 ```
-Sheet 7. Same style and rules. Grid: 2 rows x 3 columns. Order: left to right, top to bottom:
+Create ONE square image (1:1, high resolution): a sheet of game icons.
+STYLE: exactly like the attached reference images (Citi, the fountain pen character with glasses). Soft glossy 3D, like an animated movie. Warm palette: glossy black, gold, lemon yellow #FFC846, deep navy #17123F. Soft light from the top left.
+BACKGROUND: solid flat pure green #00FF00 across the whole image. No green inside the icons. No borders, no grid lines, no shadows on the background.
+LAYOUT: 2 rows x 3 columns (6 cells), equal cells, one icon centered in each cell, filling about two thirds of the cell.
+RULES: no text, letters or numbers anywhere. Each icon is one clear object, easy to recognize even at 40 px. At most 3 icons include Citi holding or pointing at the object; all others show only the object, in the same style.
+ICONS, left to right, top to bottom:
 1. Ad campaign (megaphone with charts)
 2. Opening event (ribbon and scissors)
 3. Designed shop window
@@ -163,7 +174,4 @@ Sheet 7. Same style and rules. Grid: 2 rows x 3 columns. Order: left to right, t
 6. Message to existing customers (phone with heart)
 ```
 
-## When the images are ready
-- Save each sheet as sheet1.png, sheet2.png, and so on, and send them to Claude.
-- Claude will cut them, remove the green background and put the icons into the game instead of the emojis.
-- If one cell is unclear, ask to redo only that one: "Regenerate only cell 7 of sheet 3, keep everything else the same."
+To redo one icon: "Regenerate only cell 7 of this sheet, keep everything else exactly the same."
