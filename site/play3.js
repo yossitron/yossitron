@@ -302,7 +302,7 @@ function end(){G.next();var B=BIZ[cfg.b],A=AGES[+cfg.a],p=st.max?st.pts/st.max:0
  var plan=STG.map(function(S,i){return '<li><b>'+im(S[0],'bld-pi')+lab(S)+'</b><ul>'+st.plan.filter(function(x){return x[0]===i}).map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ul></li>'}).join('');
  var txt=STG.map(function(S,i){return lab(S)+': '+st.plan.filter(function(x){return x[0]===i}).map(function(x){return x[1]}).join(', ')}).join('\n');
  var head=cfg.a==='0'?(s===3?'העסק מוכן לפתיחה!':s===2?'בדרך הנכונה':'כדאי להתייעץ לפני שפותחים'):(s===3?'אתה יודע איך לחזק את העסק!':s===2?'בדרך הנכונה':'יש מה לחזק');
- root.innerHTML='<div class="p3-card p3-end bld-end"><div class="bld-hero">'+(cfg.a==='0'?(s>1?im('open','bld-shop'):''):im('a'+cfg.a,'bld-me'))+im(cfg.b,'bld-me')+'</div><h3>'+head+'</h3>'+stars(s)+'<p>ניקוד <b>'+pc+'%</b> · '+(rec?'שיא חדש!':'השיא שלך: '+b+'%')+'</p>'+
+ root.innerHTML='<div class="p3-card p3-end bld-end"><div class="bld-hero">'+(cfg.a==='0'&&s>1?im('open','bld-shop'):'')+im(cfg.b,'bld-me')+'</div><h3>'+head+'</h3>'+stars(s)+'<p>ניקוד <b>'+pc+'%</b> · '+(rec?'שיא חדש!':'השיא שלך: '+b+'%')+'</p>'+
   '<h4>רשימת הצעדים שלך: '+esc(B.n)+', '+A[1]+'</h4><ol class="bld-plan">'+plan+'</ol><p class="bld-note">רשימה כללית ללמידה. לפני החלטות על מס ורישום, כדאי לבדוק עם רואה חשבון.</p>'+
   '<p class="p3-biz">המיתוג והפרסום? כאן יוסי נכנס לתמונה.</p>'+endBtns('שלום יוסי, שיחקתי ב"בונים עסק" באתר. יש לי עסק ('+B.n+', '+A[1]+') ואשמח לעזרה במיתוג ובפרסום.\n\n'+txt)+'</div>';
  wire(root,start,setup)}

@@ -151,3 +151,8 @@
 .p3-opt:hover .bld-ai,.p3-opt.on .bld-ai{transform:translateY(-3px) scale(1.06)}
 .bld-qc{height:130px;top:-48px}
 @media (max-width:560px){.bld-qc{height:96px;top:-36px}.bld-wave{height:96px}.bld-ai{height:62px}}
+/* ציטי בפינת השאלה: בתוך הכרטיס, לא על הפס */
+.bld-qc{top:12px;height:104px}
+.bld-q h3,.bld-q .p3-lead{padding-inline-end:96px}
+.bld-q h3{min-height:58px}
+@media (max-width:560px){.bld-qc{top:10px;height:84px;inset-inline-end:10px}.bld-q h3,.bld-q .p3-lead{padding-inline-end:70px}}
