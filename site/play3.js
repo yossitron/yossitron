@@ -350,7 +350,7 @@ function stage(){var S=STG[st.s],d=st.decks[st.s],need=d.filter(function(o){retu
   '<div class="bld-ops">'+d.map(function(o,i){return '<button type="button" class="bld-o" data-i="'+i+'" aria-pressed="false"><span class="bld-ck"></span><b>'+esc(o[0])+'</b><small class="bld-why"></small></button>'}).join('')+'</div>'+
   '<div class="bld-act"><button class="btn p3-go bld-chk" type="button" disabled>בודקים ✓</button>'+(R.h?'<button class="btn bld-hint" type="button">💡 רמז</button>':'')+'<span class="bld-cnt" id="bld-cnt"></span></div></div>';
  wire(root,start,setup);
- var ops=$('.bld-ops',root),chk=$('.bld-chk',root),checked=false;
+ var ops=$('.bld-ops',root),chk=$('.bld-chk',root),checked=false;if(ops.children.length>6)ops.classList.add('bld-many');
  function cnt(){var k=ops.querySelectorAll('.on').length;chk.disabled=!k;$('#bld-cnt').textContent=k?'נבחרו '+k+(easy?' מתוך '+need:''):''}
  var hb=$('.bld-hint',root);if(hb)hb.onclick=function(){if(checked)return;var c=[].filter.call(ops.children,function(b){return d[+b.dataset.i][1]&&!b.classList.contains('on')})[0];if(!c){c=[].filter.call(ops.children,function(b){return !d[+b.dataset.i][1]&&b.classList.contains('on')})[0];if(c){c.classList.remove('on');c.setAttribute('aria-pressed','false');c.classList.add('hinted');cnt();$('#bld-cnt').textContent='💡 זו לא נכונה, הורדתי אותה'}}else{c.classList.add('on','hinted');c.setAttribute('aria-pressed','true');cnt()}hb.disabled=true}
  ops.onclick=function(e){if(checked)return;var b=e.target.closest('.bld-o');if(!b)return;b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));cnt()};

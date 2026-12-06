@@ -327,3 +327,4 @@
 #bld .bld-ops:not(.bld-done) .bld-o b{font-size:clamp(16px,2.5vh,19px);line-height:1.35;font-weight:600;letter-spacing:.1px}
 @media (max-width:560px){#bld .bld-ops:not(.bld-done) .bld-o{padding:8px 12px;min-height:44px}#bld .bld-ops:not(.bld-done) .bld-o b{font-size:16.5px}}
 @media (max-height:700px){#bld .bld-ops:not(.bld-done) .bld-o b{font-size:15.5px}#bld .bld-ops:not(.bld-done) .bld-o{padding-block:6px}}
+@media (max-width:560px){#bld .bld-ops.bld-many:not(.bld-done) .bld-o{min-height:38px;padding-block:5px}#bld .bld-ops.bld-many:not(.bld-done) .bld-o b{font-size:15.5px;line-height:1.3}}
