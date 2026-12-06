@@ -893,3 +893,5 @@ html.chat-full{overflow:hidden}
 @keyframes gLn{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
 @keyframes gSw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes gTk{0%,100%{transform:scale(1)}20%{transform:scale(1.07) rotate(-2deg)}40%{transform:scale(.98)}60%{transform:scale(1.05) rotate(2deg)}}
+.gate .gci{width:64px;height:52px;overflow:visible;align-items:flex-end}.gate .gci img{height:78px;max-height:none;width:auto;max-width:none;margin-top:-26px}
+@media (max-width:700px){.gate .gci{width:56px;height:52px}.gate .gci img{height:70px;margin-top:-18px}}
