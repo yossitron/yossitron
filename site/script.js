@@ -122,7 +122,7 @@ function renderSl(list){
   var w=document.createElement('div'),s=document.createElement('span'),m=document.createElement('span'),b=document.createElement('button');
   s.className='t';s.textContent=o.s;m.className='m';m.textContent=TN[o.t];
   b.className='mini';b.type='button';b.textContent='העתק';b.onclick=function(){cp(o.s)};
-  var pr=document.createElement('button');pr.className='mini sl-prod';pr.type='button';pr.textContent='על המוצרים';pr.title='ראו את הסלוגן על מוצרי מיתוג';
+  var pr=document.createElement('button');pr.className='mini sl-prod';pr.type='button';pr.textContent='👀 על המוצרים';pr.title='ראו את הסלוגן על מוצרי מיתוג';
   pr.onclick=function(){var nm=$('#biz').value.trim(),sel=$('#cat').value,ck=sel==='auto'?detect(nm):sel;if(window.BrandKit)BrandKit.fromSlogan(nm,ck,o.s,o.t);var a=document.createElement('a');a.href='#brandcat';document.body.appendChild(a);a.click();a.remove()};
   var bx=document.createElement('div');bx.className='sl-btns';bx.appendChild(b);bx.appendChild(pr);
   w.appendChild(s);w.appendChild(m);d.appendChild(w);d.appendChild(bx);box.appendChild(d)})}
@@ -313,7 +313,7 @@ $('#chatreset').onclick=resetChat;
   if(tts)tts.cancel();
   rec=new SR();rec.lang='he-IL';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;heard='';
   rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;heard=t;inp.value=t};
-  rec.onerror=function(e){ui(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')bub('bot','כדי לשאול בקול צריך לאשר גישה למיקרופון בדפדפן');else if(e.error==='no-speech')bub('bot','לא שמעתי כלום. נסו שוב')};
+  rec.onerror=function(e){ui(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')bub('bot','כדי לשאול בקול צריך לאשר גישה למיקרופון בדפדפן 🎙️');else if(e.error==='no-speech')bub('bot','לא שמעתי כלום. נסו שוב 🙂')};
   rec.onend=function(){ui(false);var t=(heard||'').trim();if(t){inp.value='';voice=true;ask(t.slice(0,200))}};
   try{rec.start();ui(true)}catch(e){ui(false)}
  };

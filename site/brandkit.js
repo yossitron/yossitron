@@ -81,7 +81,7 @@ box.innerHTML='<div class="bk-form"><h2 class="serif">מחולל מיתוג וס
  '<span class="bk-l"><i>3</i>סגנון עיצובי <small>לוגו, צבעים וגופן</small></span><div class="bk-sty" role="radiogroup" aria-label="סגנון">'+STYLES.map(function(s,k){return '<button type="button" role="radio" class="bk-s" data-k="'+k+'" style="font-family:'+s[2].replace(/"/g,"'")+'">'+s[1]+'</button>'}).join('')+'</div>'+
  '<span class="bk-l"><i>4</i>טון הסלוגן</span><div class="bk-tones" role="radiogroup" aria-label="טון הסלוגן">'+TONES.map(function(t){return '<button type="button" role="radio" class="bk-t" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'+
  '<label class="bk-tint"><input type="checkbox" id="bk-tint"> לצבוע את המוצרים בצבע המותג</label>'+
- '<div class="bk-go"><button type="button" class="btn p bk-make">צרו לי מיתוג וסלוגן</button><button type="button" class="btn bk-yossi">המיתוג של יוסי</button></div></div>'+
+ '<div class="bk-go"><button type="button" class="btn p bk-make">✨ צרו לי מיתוג וסלוגן</button><button type="button" class="btn bk-yossi">המיתוג של יוסי</button></div></div>'+
  '<div class="bk-card" aria-live="polite"></div>';
 var nameIn=box.querySelector('#bk-name'),tintIn=box.querySelector('#bk-tint'),card=box.querySelector('.bk-card');
 nameIn.value=S.name;tintIn.checked=S.tint;
@@ -97,17 +97,17 @@ function prodHTML(){var h=window.BrandCat.hero&&window.BrandCat.hero();
  return (h?'<img src="'+h+'" alt="המוצרים עם המיתוג החדש" width="1376" height="768">':'<span class="bp-wait">מדפיס את המיתוג על המוצרים…</span>')}
 function showKit(k){
  var p=k.pal,fnt=k.st[2].replace(/"/g,"'");
- card.innerHTML='<span class="bk-tag">ההמלצה שלנו ל'+esc(k.name)+'</span>'+
+ card.innerHTML='<span class="bk-tag">⭐ ההמלצה שלנו ל'+esc(k.name)+'</span>'+
   '<div class="bk-logo" style="--bg:'+p.bg+';--fg:'+p.p+'"><span class="bk-em">'+emblem(k.c,k.st,p,1)+'</span><div><b style="font-family:'+fnt+';font-weight:'+k.st[3]+'">'+esc(k.name)+'</b><small style="color:'+p.p+'">'+esc(k.slog)+'</small></div></div>'+
-  '<div class="bk-sh"><span class="bk-l">צבעים וגופן</span><button type="button" class="bk-more">לעיצוב חדש</button></div>'+
+  '<div class="bk-sh"><span class="bk-l">צבעים וגופן</span><button type="button" class="bk-more">🎨 לעיצוב חדש</button></div>'+
   '<div class="bk-pal">'+[[p.p,'צבע ראשי'],[p.a,'צבע משני'],[p.bg,'רקע']].map(function(x){return '<span><i style="background:'+x[0]+'"></i><b>'+x[1]+'</b><small>'+x[0]+'</small></span>'}).join('')+
   '<span class="bk-font"><i style="font-family:'+fnt+';font-weight:'+k.st[3]+'">אב</i><b>גופן</b><small>'+k.st[2].split(',')[0].replace(/"/g,'')+'</small></span></div>'+
   '<figure class="bk-prod">'+prodHTML()+'<figcaption><button type="button" class="bk-tocat">לכל המוצרים והמחירים ↓</button></figcaption></figure>'+
-  '<div class="bk-sh"><span class="bk-l">'+(S.own?'הסלוגן שלכם':'הסלוגן המומלץ')+'</span><button type="button" class="bk-togl" aria-expanded="'+!!S.more+'">'+(S.more?'הסתרת הסלוגנים':'סלוגנים נוספים')+'</button></div>'+
+  '<div class="bk-sh"><span class="bk-l">'+(S.own?'הסלוגן שלכם':'הסלוגן המומלץ')+'</span><button type="button" class="bk-togl" aria-expanded="'+!!S.more+'">'+(S.more?'▲ הסתרת הסלוגנים':'💬 סלוגנים נוספים')+'</button></div>'+
   (S.more?'':'<div class="bk-rec"><b>'+esc(k.slog)+'</b><button type="button" class="bk-cp" data-t="'+esc(k.slog)+'" aria-label="העתקת הסלוגן">העתק</button></div>')+
   (S.more?'<div class="bk-moreS"><ul class="bk-slist">'+S.pool.map(function(t,j){var on=!S.own&&t===S.txt;return '<li class="'+(on?'on':'')+'"><button type="button" class="bk-sl" data-j="'+j+'" aria-pressed="'+on+'"><span class="bk-rad" aria-hidden="true"></span>'+esc(t)+'</button><button type="button" class="bk-cp" data-t="'+esc(t)+'" aria-label="העתקת הסלוגן">העתק</button></li>'}).join('')+'</ul>'+
-   '<button type="button" class="bk-smore">החליפו לסלוגנים אחרים</button>'+
-   '<label class="bk-own"><span>או כתבו סלוגן משלכם</span><input id="bk-own" class="bk-oin" type="text" maxlength="48" placeholder="הסלוגן שלכם" value="'+(S.own?esc(S.txt):'')+'"></label></div>':'')+
+   '<button type="button" class="bk-smore">🎲 החליפו לסלוגנים אחרים</button>'+
+   '<label class="bk-own"><span>✍️ או כתבו סלוגן משלכם</span><input id="bk-own" class="bk-oin" type="text" maxlength="48" placeholder="הסלוגן שלכם" value="'+(S.own?esc(S.txt):'')+'"></label></div>':'')+
   '<label class="bk-tint bk-pr"><input type="checkbox" id="bk-print"'+(S.print?' checked':'')+'> להדפיס את הסלוגן על המוצרים</label>'+
   '<div class="bk-act"><a class="btn wa" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('שלום יוסי, יצרתי באתר הצעת מיתוג ואשמח שתעצב לי מיתוג אמיתי:\n'+k.brand.desc)+'">רוצים מיתוג אמיתי? דברו עם יוסי</a></div>'+
   '<p class="bk-note">זו הדמיה ראשונית שנוצרה אוטומטית. מיתוג מקצועי כולל לוגו מקורי, שפה גרפית מלאה וקבצים לדפוס.</p>'}
