@@ -48,37 +48,60 @@ var PAIRS=[
  ['אף אחד לא צופה בסרטונים','פתיחה חזקה ב־3 השניות הראשונות','אם הפתיחה משעממת, גוללים הלאה.'],
  ['פניות בלי מענה, בלילה ובעומס','מענה אוטומטי AI','בוט חכם עונה מיד בוואטסאפ, גם בלילה, ואתה מטפל רק במה שחשוב.']
 ];
-var LV=[['e','מתחילים','6 זוגות, הצצה ו־5 רמזים'],['m','בינוני','8 זוגות, 3 רמזים'],['h','מתקדמים','10 זוגות, רמז אחד']],NP={e:6,m:8,h:10},NH={e:5,m:3,h:1};
-var cfg=ld('mem-cfg',{lv:'e'}),G=Gen(),st;
+var LV=[['e','מתחילים','6 זוגות, הצצה בהתחלה. בלי הגבלות'],['m','בינוני','8 זוגות, 3 טעויות, 3 רמזים'],['h','מתקדמים','10 זוגות, 3 טעויות, 3 רמזים, 2 דקות'],['c','בחירה ידנית','בוחרים הכול לבד']];
+/* p זוגות, l טעויות (0 = בלי הגבלה), h רמזים (-1 = בלי הגבלה), t שניות (0 = בלי שעון), v הצצה */
+var PR={e:{p:6,l:0,h:-1,t:0,v:1},m:{p:8,l:3,h:3,t:0,v:0},h:{p:10,l:3,h:3,t:120,v:0}};
+var CP=[['6','6 זוגות'],['8','8 זוגות'],['10','10 זוגות']],CL=[['0','בלי הגבלה'],['5','5 טעויות'],['3','3 טעויות'],['1','טעות אחת']],
+ CH=[['-1','בלי הגבלה'],['3','3 רמזים'],['1','רמז אחד'],['0','בלי רמזים']],CT=[['0','בלי שעון'],['180','3 דקות'],['120','2 דקות'],['60','דקה']];
+var cfg=ld('mem-cfg',{});if(!/^[emhc]$/.test(cfg.lv))cfg.lv='e';['cp','cl','ch','ct'].forEach(function(k,i){if(cfg[k]==null)cfg[k]=['8','3','3','0'][i]});
+var G=Gen(),st;
+function rules(){return cfg.lv==='c'?{p:+cfg.cp,l:+cfg.cl,h:+cfg.ch,t:+cfg.ct,v:0}:PR[cfg.lv]}
 function setup(){G.next();
- root.innerHTML='<div class="p3-card p3-setup"><h3>משחק זיכרון: בעיה ופתרון</h3><p class="p3-lead">הופכים שני קלפים. בעיה והפתרון שלה הם זוג.</p>'+opts('lv',LV,cfg.lv)+'<button class="btn p3-go" type="button">מתחילים ←</button></div>';
- pickable(root,cfg);$('.p3-go',root).onclick=function(){sv('mem-cfg',cfg);start()}}
+ root.innerHTML='<div class="p3-card p3-setup"><img class="p3-hero mem-hero" src="img/citi/g-mem.webp" alt=""><h3>משחק זיכרון: בעיה ופתרון</h3><p class="p3-lead">הופכים שני קלפים. בעיה והפתרון שלה הם זוג.</p>'+opts('lv',LV,cfg.lv)+'<p class="mem-rule">טעות = לפספס קלף שכבר ראיתם.</p><button class="btn p3-go" type="button">'+(cfg.lv==='c'?'הבא ←':'מתחילים ←')+'</button></div>';
+ pickable(root,cfg);var go=$('.p3-go',root);$('.p3-opts',root).addEventListener('click',function(){go.textContent=cfg.lv==='c'?'הבא ←':'מתחילים ←'});
+ go.onclick=function(){sv('mem-cfg',cfg);if(cfg.lv==='c')custom();else start()}}
+function custom(){G.next();
+ root.innerHTML='<div class="p3-card p3-setup mem-cus"><h3>בחירה ידנית</h3><h4>כמה זוגות?</h4>'+opts('cp',CP,cfg.cp)+'<h4>טעויות</h4>'+opts('cl',CL,cfg.cl)+'<h4>רמזים</h4>'+opts('ch',CH,cfg.ch)+'<h4>זמן</h4>'+opts('ct',CT,cfg.ct)+
+  '<div class="bld-wn"><button class="btn bld-bk" type="button">→ חזרה</button><button class="btn p3-go" type="button">מתחילים ←</button></div></div>';
+ pickable(root,cfg);$('.bld-bk',root).onclick=setup;$('.p3-go',root).onclick=function(){sv('mem-cfg',cfg);start()}}
+function hearts(){var R=st.R;return R.l?'<b id="mem-lv" class="mem-lv">'+'❤'.repeat(Math.max(0,R.l-st.miss))+'<i>'+'❤'.repeat(Math.min(R.l,st.miss))+'</i></b>':''}
 function start(){G.next();
- var n=NP[cfg.lv],ps=shuf(PAIRS.map(function(p,i){return i})).slice(0,n),cards=[];
+ var R=rules(),n=R.p,ps=shuf(PAIRS.map(function(p,i){return i})).slice(0,n),cards=[];
  ps.forEach(function(i){cards.push({i:i,k:'p'},{i:i,k:'s'})});cards=shuf(cards);
- st={cards:cards,open:[],done:0,moves:0,t:0,lock:false,n:n,h:NH[cfg.lv]};
- root.innerHTML=bar('מהלכים <b id="mem-mv">0</b> · זוגות <b id="mem-dn">0</b>/'+n+' · <b id="mem-t">0:00</b>')+
-  '<div class="mem-grid mem-'+cfg.lv+'">'+cards.map(function(c,j){var p=PAIRS[c.i];
+ st={cards:cards,open:[],done:0,moves:0,t:0,lock:false,n:n,R:R,h:R.h,miss:0,seen:{},over:false};
+ root.innerHTML=bar('זוגות <b id="mem-dn">0</b>/'+n+(R.l?' · '+hearts():' · מהלכים <b id="mem-mv">0</b>')+' · <b id="mem-t">'+mmss(R.t||0)+'</b>')+
+  '<div class="mem-grid mem-'+(n>8?'h':n>6?'m':'e')+'">'+cards.map(function(c,j){var p=PAIRS[c.i];
    return '<button type="button" class="mem-c" data-j="'+j+'" aria-label="קלף סגור"><span class="mem-in"><span class="mem-f mem-back"><img src="img/citi-badge-hq.webp" alt="" loading="lazy"></span><span class="mem-f mem-face '+(c.k==='p'?'mem-p':'mem-s')+'"><small>'+(c.k==='p'?'בעיה':'פתרון')+'</small>'+esc(c.k==='p'?p[0]:p[1])+'</span></span></button>'}).join('')+
-  '</div><div class="mem-act"><button class="btn mem-hint" type="button" title="כל הקלפים נהפכים לרגע">💡 רמז <b id="mem-h">'+st.h+'</b></button></div><p class="mem-tip" id="mem-tip" aria-live="polite">&nbsp;</p>';
+  '</div><div class="mem-act">'+(R.h?'<button class="btn mem-hint" type="button" title="כל הקלפים נהפכים לרגע">💡 רמז <b id="mem-h">'+(R.h<0?'∞':R.h)+'</b></button>':'')+'</div><p class="mem-tip" id="mem-tip" aria-live="polite">&nbsp;</p>';
  wire(root,start,setup);
- var grid=$('.mem-grid',root);grid.onclick=function(e){var b=e.target.closest('.mem-c');if(b)flip(b)};$('.mem-hint',root).onclick=hint;
- if(cfg.lv==='e'){st.lock=true;[].forEach.call(grid.children,function(b){b.classList.add('up')});G.later(function(){[].forEach.call(grid.children,function(b){b.classList.remove('up')});st.lock=false},1800)}
- G.every(function(){st.t++;var t=$('#mem-t');if(t)t.textContent=mmss(st.t)},1000)}
-function hint(){var hb=$('.mem-hint',root);if(st.lock||st.h<=0||st.done===st.n)return;st.h--;$('#mem-h').textContent=st.h;hb.disabled=true;st.lock=true;
+ var grid=$('.mem-grid',root);grid.onclick=function(e){var b=e.target.closest('.mem-c');if(b)flip(b)};var hb=$('.mem-hint',root);if(hb)hb.onclick=hint;
+ if(R.v){st.lock=true;seeAll();[].forEach.call(grid.children,function(b){b.classList.add('up')});G.later(function(){[].forEach.call(grid.children,function(b){b.classList.remove('up')});st.lock=false},1800)}
+ G.every(function(){if(st.over)return;st.t++;var t=$('#mem-t');if(!t)return;
+  if(R.t){var left=R.t-st.t;t.textContent=mmss(left);t.classList.toggle('mem-low',left<=15);if(left<=0)lose('time')}else t.textContent=mmss(st.t)},1000)}
+function seeAll(){st.cards.forEach(function(c,j){st.seen[j]=1})}
+function hint(){var hb=$('.mem-hint',root);if(st.lock||st.over||st.h===0||st.done===st.n)return;if(st.h>0)st.h--;$('#mem-h').textContent=st.h<0?'∞':st.h;hb.disabled=true;st.lock=true;
  var grid=$('.mem-grid',root),shut=[].filter.call(grid.children,function(b){return !b.classList.contains('up')});
- shut.forEach(function(b){b.classList.add('up')});
- G.later(function(){shut.forEach(function(b){b.classList.remove('up')});st.lock=false;hb.disabled=st.h<=0},1500)}
-function flip(b){if(st.lock||b.classList.contains('up'))return;var c=st.cards[+b.dataset.j];
+ shut.forEach(function(b){b.classList.add('up');st.seen[+b.dataset.j]=1});
+ G.later(function(){shut.forEach(function(b){b.classList.remove('up')});st.lock=false;hb.disabled=st.h===0},1500)}
+function partner(j){var c=st.cards[j];for(var k=0;k<st.cards.length;k++)if(k!==j&&st.cards[k].i===c.i)return k}
+function flip(b){if(st.lock||st.over||b.classList.contains('up'))return;var j=+b.dataset.j,c=st.cards[j];
  b.classList.add('up');b.setAttribute('aria-label',(c.k==='p'?'בעיה: ':'פתרון: ')+(c.k==='p'?PAIRS[c.i][0]:PAIRS[c.i][1]));st.open.push(b);
  if(st.open.length<2)return;
- st.moves++;$('#mem-mv').textContent=st.moves;var a=st.open[0],z=st.open[1],ca=st.cards[+a.dataset.j],cz=st.cards[+z.dataset.j];st.open=[];
+ st.moves++;var mv=$('#mem-mv');if(mv)mv.textContent=st.moves;var a=st.open[0],z=st.open[1],ja=+a.dataset.j,jz=+z.dataset.j,ca=st.cards[ja],cz=st.cards[jz];st.open=[];
  if(ca.i===cz.i){a.classList.add('ok');z.classList.add('ok');st.done++;$('#mem-dn').textContent=st.done;
   var tip=$('#mem-tip');tip.innerHTML='<b>✓</b> '+esc(PAIRS[ca.i][2]);tip.classList.remove('pop');void tip.offsetWidth;tip.classList.add('pop');
-  if(st.done===st.n)G.later(end,900)}
- else{st.lock=true;a.classList.add('no');z.classList.add('no');G.later(function(){a.classList.remove('up','no');z.classList.remove('up','no');a.setAttribute('aria-label','קלף סגור');z.setAttribute('aria-label','קלף סגור');st.lock=false},950)}}
-function end(){var n=st.n,m=st.moves,s=m<=n*1.5?3:m<=n*2.2?2:1,k='mem-best-'+cfg.lv,b=ld(k,0),rec=!b||m<b;if(rec)sv(k,m);G.next();
- root.innerHTML='<div class="p3-card p3-end"><img class="p3-hero" src="img/'+(s>1?'citi-yay':'citi-oops')+'.webp" alt=""><h3>כל הזוגות נמצאו!</h3>'+stars(s)+'<p><b>'+m+'</b> מהלכים · '+mmss(st.t)+'</p><p class="p3-rec">'+(rec?'שיא חדש!':'השיא שלך: '+b+' מהלכים')+'</p>'+
+  if(st.done===st.n){st.over=true;G.later(end,900)}}
+ else{var known=st.seen[partner(ja)]||st.seen[jz];st.lock=true;a.classList.add('no');z.classList.add('no');
+  if(known){st.miss++;var tp=$('#mem-tip');tp.innerHTML='<b class="mem-x">✗</b> את '+(st.seen[partner(ja)]?'הקלף המתאים':'הקלף הזה')+' כבר ראיתם.'+(st.R.l?' נשארו '+Math.max(0,st.R.l-st.miss):'');tp.classList.remove('pop');void tp.offsetWidth;tp.classList.add('pop');var lv=$('#mem-lv');if(lv)lv.outerHTML=hearts()}
+  st.seen[ja]=1;st.seen[jz]=1;
+  G.later(function(){a.classList.remove('up','no');z.classList.remove('up','no');a.setAttribute('aria-label','קלף סגור');z.setAttribute('aria-label','קלף סגור');st.lock=false;
+   if(st.R.l&&st.miss>=st.R.l)lose('miss')},950)}}
+function lose(why){if(st.over&&why!=='miss')return;st.over=true;G.next();
+ root.innerHTML='<div class="p3-card p3-end"><img class="p3-hero" src="img/citi-oops.webp" alt=""><h3>'+(why==='time'?'נגמר הזמן':'נגמרו הטעויות')+'</h3><p>נמצאו <b>'+st.done+'</b> מתוך '+st.n+' זוגות · '+mmss(st.t)+'</p><p class="p3-rec">כמעט! עוד ניסיון ואתם שם.</p>'+
+  endBtns('שלום יוסי, שיחקתי במשחק הזיכרון באתר ויש לי בעיה בעסק שצריכה פתרון')+'</div>';
+ wire(root,start,setup)}
+function end(){var n=st.n,m=st.moves,s=st.R.l?(st.miss===0?3:st.miss<st.R.l-1?2:1):(m<=n*1.5?3:m<=n*2.2?2:1),key=cfg.lv==='c'?'c'+st.R.p:cfg.lv,k='mem-best-'+key,b=ld(k,0),rec=!b||m<b;if(rec)sv(k,m);G.next();
+ root.innerHTML='<div class="p3-card p3-end"><img class="p3-hero" src="img/'+(s>1?'citi-yay':'citi-oops')+'.webp" alt=""><h3>כל הזוגות נמצאו!</h3>'+stars(s)+'<p><b>'+m+'</b> מהלכים · '+(st.R.l?st.miss+' טעויות · ':'')+mmss(st.t)+'</p><p class="p3-rec">'+(rec?'שיא חדש!':'השיא שלך: '+b+' מהלכים')+'</p>'+
   '<p class="p3-biz">מזהים בעיה כזו בעסק שלך? יוסי עוזר למצוא את הפתרון.</p>'+endBtns('שלום יוסי, שיחקתי במשחק הזיכרון באתר ויש לי בעיה בעסק שצריכה פתרון')+'</div>';
  wire(root,start,setup)}
 setup();
