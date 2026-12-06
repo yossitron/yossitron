@@ -52,7 +52,7 @@ function start(){G.next();
  st={cards:cards,open:[],done:0,moves:0,t:0,lock:false,n:n};
  root.innerHTML=bar('מהלכים <b id="mem-mv">0</b> · זוגות <b id="mem-dn">0</b>/'+n+' · <b id="mem-t">0:00</b>')+
   '<div class="mem-grid mem-'+cfg.lv+'">'+cards.map(function(c,j){var p=PAIRS[c.i];
-   return '<button type="button" class="mem-c" data-j="'+j+'" aria-label="קלף סגור"><span class="mem-in"><span class="mem-f mem-back">?</span><span class="mem-f mem-face '+(c.k==='p'?'mem-p':'mem-s')+'"><small>'+(c.k==='p'?'בעיה':'פתרון')+'</small>'+esc(c.k==='p'?p[0]:p[1])+'</span></span></button>'}).join('')+
+   return '<button type="button" class="mem-c" data-j="'+j+'" aria-label="קלף סגור"><span class="mem-in"><span class="mem-f mem-back"><img src="img/citi-badge-hq.webp" alt="" loading="lazy"></span><span class="mem-f mem-face '+(c.k==='p'?'mem-p':'mem-s')+'"><small>'+(c.k==='p'?'בעיה':'פתרון')+'</small>'+esc(c.k==='p'?p[0]:p[1])+'</span></span></button>'}).join('')+
   '</div><p class="mem-tip" id="mem-tip" aria-live="polite">&nbsp;</p>';
  wire(root,start,setup);
  var grid=$('.mem-grid',root);grid.onclick=function(e){var b=e.target.closest('.mem-c');if(b)flip(b)};
