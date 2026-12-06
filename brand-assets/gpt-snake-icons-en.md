@@ -126,7 +126,7 @@ Sheet 5. Same style and rules. Grid: 4 rows x 4 columns. Order: left to right, t
 11. Influencer collaboration (star with phone)
 12. Behind the scenes (film camera)
 13. Content calendar (calendar with posts)
-14. Strong headline (big bold 'H' shape, no letters - use a bold banner)
+14. Strong headline (bold banner on a page)
 15. Clear call to action (pointing hand on a button)
 16. Customer-first writing (heart with pen)
 ```
