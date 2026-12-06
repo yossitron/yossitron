@@ -354,7 +354,7 @@ function stage(){var S=STG[st.s],d=st.decks[st.s],need=d.filter(function(o){retu
  function cnt(){var k=ops.querySelectorAll('.on').length;chk.disabled=!k;$('#bld-cnt').textContent=k?'נבחרו '+k+(easy?' מתוך '+need:''):''}
  var hb=$('.bld-hint',root);if(hb)hb.onclick=function(){if(checked)return;var c=[].filter.call(ops.children,function(b){return d[+b.dataset.i][1]&&!b.classList.contains('on')})[0];if(!c){c=[].filter.call(ops.children,function(b){return !d[+b.dataset.i][1]&&b.classList.contains('on')})[0];if(c){c.classList.remove('on');c.setAttribute('aria-pressed','false');c.classList.add('hinted');cnt();$('#bld-cnt').textContent='💡 זו לא נכונה, הורדתי אותה'}}else{c.classList.add('on','hinted');c.setAttribute('aria-pressed','true');cnt()}hb.disabled=true}
  ops.onclick=function(e){if(checked)return;var b=e.target.closest('.bld-o');if(!b)return;b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));cnt()};
- chk.onclick=function(){if(checked)return;checked=true;var got=0;
+ chk.onclick=function(){if(checked)return;checked=true;ops.classList.add('bld-done');var got=0;
   [].forEach.call(ops.children,function(b){var o=d[+b.dataset.i],on=b.classList.contains('on'),right=on===!!o[1];if(right)got++;
    b.classList.add(o[1]?(on?'r-ok':'r-miss'):(on?'r-bad':'r-skip'));$('.bld-why',b).textContent=(o[1]?(on?'✓ ':'חסר: '):(on?'✗ ':'✓ דילגת. '))+o[2];if(o[1])st.plan.push([st.s,o[0],on?0:1]);if(!right)st.err.push([st.s,o[0],o[2],o[1]?'miss':'bad'])});
   st.pts+=got;st.max+=d.length;$('#bld-sc').textContent=st.pts;var hbb=$('.bld-hint',root);if(hbb)hbb.remove();
