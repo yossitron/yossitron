@@ -97,7 +97,7 @@ function prodHTML(){var h=window.BrandCat.hero&&window.BrandCat.hero();
  return (h?'<img src="'+h+'" alt="המוצרים עם המיתוג החדש" width="1376" height="768">':'<span class="bp-wait">מדפיס את המיתוג על המוצרים…</span>')}
 function showKit(k){
  var p=k.pal,fnt=k.st[2].replace(/"/g,"'");
- card.innerHTML='<span class="bk-tag">⭐ ההמלצה שלנו ל'+esc(k.name)+'</span>'+
+ card.innerHTML='<span class="bk-tag bk-rec"><img src="img/citi/thumb.webp" alt="" width="207" height="378">ההמלצה שלנו ל'+esc(k.name)+'</span>'+
   '<div class="bk-logo" style="--bg:'+p.bg+';--fg:'+p.p+'"><span class="bk-em">'+emblem(k.c,k.st,p,1)+'</span><div><b style="font-family:'+fnt+';font-weight:'+k.st[3]+'">'+esc(k.name)+'</b><small style="color:'+p.p+'">'+esc(k.slog)+'</small></div></div>'+
   '<div class="bk-sh"><span class="bk-l">צבעים וגופן</span><button type="button" class="bk-more">🎨 לעיצוב חדש</button></div>'+
   '<div class="bk-pal">'+[[p.p,'צבע ראשי'],[p.a,'צבע משני'],[p.bg,'רקע']].map(function(x){return '<span><i style="background:'+x[0]+'"></i><b>'+x[1]+'</b><small>'+x[0]+'</small></span>'}).join('')+
