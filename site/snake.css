@@ -87,3 +87,5 @@
 /* מקרא שקט, לא תופס את העין */
 .sn-leg{opacity:.72}.sn-leg span{background:transparent;color:rgba(255,243,207,.82);font-size:12px;padding:0 6px;line-height:1.5;font-weight:400}.sn-leg i{font-size:1em;filter:saturate(.6)}
 .sn-li{width:1.5em;height:1.5em;object-fit:contain;vertical-align:middle;display:block}
+/* השמות מוצגים על הלוח, מתחת לכל תמונה */
+.sn-leg{display:none!important}
