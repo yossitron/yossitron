@@ -1,0 +1,101 @@
+/* ===== טלפון לרוחב: מסך נמוך ורחב =====
+   סרגל ניווט צדדי במקום הסרגל התחתון, כותרת דקה, ומשחקים שמתאימים לגובה */
+@media (orientation:landscape) and (max-height:520px){
+ :root{--rail:76px;--tb:0px;--sec:clamp(32px,6vh,56px)}
+ body{padding-bottom:0!important;padding-inline-start:calc(var(--rail) + env(safe-area-inset-right,0px))}
+
+ /* כותרת עליונה דקה, בלי תפריט הדסקטופ */
+ #burger,.links{display:none!important}
+ .nav{height:48px}
+ .top .nav{min-height:48px}
+ .logo{font-size:22px}
+ .ph{padding:18px 0 12px}
+ .ph h1{font-size:clamp(26px,6vh,34px)}
+
+ /* סרגל ניווט צדדי */
+ .tabbar{display:flex;flex-direction:column;justify-content:center;gap:4px;position:fixed;z-index:70;top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;width:calc(var(--rail) + env(safe-area-inset-right,0px));height:auto;padding:8px 6px;padding-inline-start:calc(6px + env(safe-area-inset-right,0px));background:rgba(23,18,63,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:0;border-inline-end:1px solid rgba(255,236,160,.18);box-shadow:-10px 0 30px -12px rgba(0,0,0,.55)}
+ .tabbar a,.tabbar button{flex:0 0 auto;height:min(58px,17vh);display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;border:0;background:none;color:#B6B1DA;font:700 11px/1.1 "Heebo",system-ui,sans-serif;text-decoration:none;border-radius:14px;cursor:pointer;position:relative}
+ .tabbar .i{width:22px;height:22px}
+ .tabbar [aria-current="page"],.tabbar button.cur,.tabbar button[aria-expanded="true"]{color:#FFD24A;background:rgba(255,210,74,.08)}
+ .tabbar [aria-current="page"]::before,.tabbar button.cur::before{content:"";position:absolute;top:50%;inset-inline-start:-6px;width:3px;height:26px;transform:translateY(-50%);border-radius:0 4px 4px 0;background:#FFD24A;box-shadow:0 0 12px #FFD24A}
+
+ /* גיליון "עוד": רחב, עם יותר עמודות */
+ .msheet{display:block;position:fixed;inset:0;z-index:90}
+ .msheet[hidden]{display:none}
+ .ms-bg{position:absolute;inset:0;background:rgba(8,6,24,.55);opacity:0;transition:opacity .25s}
+ .ms-panel{position:absolute;inset-inline:calc(var(--rail) + 8px) 8px;bottom:0;max-height:94vh;overflow:auto;padding:8px 16px 12px;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#1B2150,#12163A);color:#FFF3CF;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+ .msheet.on .ms-bg{opacity:1}.msheet.on .ms-panel{transform:none}
+ .ms-grip{display:block;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:0 auto 8px}
+ .ms-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+ .ms-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+ .ms-grid a{padding:10px 4px 8px}
+ .ms-ic{width:36px;height:36px}
+ .ms-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+
+ /* כפתורים צפים: קטנים, בצד השני של המסך */
+ .fab{bottom:10px;inset-inline-start:auto;inset-inline-end:10px}
+ .fab #up{display:none}
+ .citi{display:none}
+ footer{padding-bottom:14px}
+
+ /* ===== מי מוכר יותר? הסצנה ממלאת את הגובה ===== */
+ body:has(#pg-ab:not([hidden])) .top,body:has(#pg-ab:not([hidden])) #bar,body:has(#pg-ab:not([hidden])) .fab,body:has(#pg-ab:not([hidden])) footer{display:none}
+ #pg-ab .ph{display:none}
+ #pg-ab .ab{padding:0}
+ #pg-ab .ab .wrap{padding-inline:10px;max-width:none}
+ #ab:has(.st2){height:100svh;min-height:0;display:flex;flex-direction:column;gap:6px;padding:6px 0;overflow:hidden}
+ .ab-top{margin:0;padding:2px 10px;min-height:0;font-size:13px}
+ .ab-top b{font-size:16px}
+ .ab-dots{display:none}
+ .ab-snd{width:30px;height:30px;font-size:15px}
+ .st2{flex:1 1 0;min-height:0;width:100%;max-width:none;aspect-ratio:auto;margin:0;border-radius:18px;container-type:size}
+ .st2-help{display:none}
+ /* המקומות נמדדים לפי גובה הסצנה, כדי שלא ייחתכו */
+ .st2[data-t] .vn{bottom:13%}
+ .st2[data-t="sign"] .vn{width:min(34%,54cqh)}
+ .st2[data-t="chat"] .vn{width:min(30%,46cqh)}
+ .st2[data-t="ad"] .vn{width:min(22%,38cqh)}
+ .st2[data-t] .vn[data-k="0"]{right:4%}.st2[data-t] .vn[data-k="1"]{left:4%}
+ .st2-car{width:min(14%,30cqh)}
+ .vn-sign{top:-24%;height:34%}
+ /* השאלה: לוח קומפקטי במרכז העליון, בין שני המקומות */
+ .st2-q{top:6px;width:min(46%,420px);grid-template-columns:34px 1fr;gap:8px;padding:6px 10px 7px;border-radius:14px}
+ .st2-host{width:34px;height:34px}
+ .st2-qt small{font-size:11px}
+ .st2-qt small span,.st2-qt .ab-ctx2{display:none}
+ .st2-qt .ab-s{font-size:13px;line-height:1.3;margin:1px 0 2px}
+ .st2-qt .ab-q{font-size:15.5px;line-height:1.25}
+ .st2-timer{bottom:8px;height:28px;width:min(30%,200px)}
+ .st2-hint{bottom:16%;font-size:13px}
+ /* ההסבר: חלונית צד במקום גיליון מלמטה */
+ #ab-why .ab-why{position:fixed;top:8px;bottom:8px;inset-inline-start:auto;inset-inline-end:8px;width:min(50%,460px);max-height:none;overflow:auto;margin:0;z-index:75;animation:abside .35s cubic-bezier(.2,.8,.2,1)}
+ #ab-why .ab-why{background:linear-gradient(170deg,#1E2558,#12163A);border:1px solid rgba(255,236,160,.3);border-radius:20px;padding:14px 16px;box-shadow:0 18px 40px -10px rgba(0,0,0,.8);display:block;color:#FFF3CF}
+ #ab-why .ab-why.good{border-color:rgba(88,214,141,.6)}#ab-why .ab-why.bad{border-color:rgba(255,138,128,.55)}
+ #ab-why .ab-why .ab-cr{width:56px;float:inline-end;margin:0 0 6px 8px;height:auto}
+ #ab-why .ab-why h3{font-size:17px;margin:6px 0}
+ #ab-why .ab-why p{font-size:14px;line-height:1.55}
+ #ab-why .ab-why .btn{width:100%;justify-content:center;min-height:44px;margin-top:8px}
+ /* פתיחה וסיום */
+ .ab-intro .ab-vid{max-height:42vh}
+ .ab-chips{grid-template-columns:repeat(4,1fr)}
+ .ab-grp .ab-chips,.ab-grp:first-child .ab-chips,.ab-grp:nth-child(3) .ab-chips,.ab-grp:nth-child(4) .ab-chips{grid-template-columns:repeat(4,1fr)}
+
+ /* ===== בעיה ופתרון ===== */
+ body:has(#pg-game:not([hidden])) .citi,body:has(#pg-game:not([hidden])) .fab{display:none}
+ #pg-game .ph{display:none}
+ #pg-game .gm{padding-top:10px}
+ .gsteps span{display:inline}
+ .gstep-h{font-size:24px}
+ .gpick{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+ .gpk{min-height:72px;padding:10px}
+ .gpk b{font-size:18px}
+ .gq-card{padding:12px 16px;margin-bottom:8px}
+ .gq-p{font-size:20px}
+ .gq-opts{grid-template-columns:1fr 1fr;gap:8px}
+ .gq-o{padding:9px 12px;font-size:14.5px}
+ .gin{grid-template-columns:100px 1fr;gap:14px;padding:14px 18px;text-align:start}
+ .gin-c{width:100%;margin:0}
+ .gs-w .gpaper{min-height:140px}
+}
+@keyframes abside{from{transform:translateX(-110%)}to{transform:none}}
+@media (orientation:landscape) and (max-height:520px) and (prefers-reduced-motion:reduce){#ab-why .ab-why{animation:none}}
