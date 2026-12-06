@@ -40,7 +40,7 @@ var PAIRS=[
  ['אף אחד לא צופה בסרטונים','3 שניות ראשונות חזקות','אם הפתיחה משעממת, גוללים הלאה.'],
  ['פניות בלי מענה, בלילה ובעומס','מענה אוטומטי AI','בוט חכם עונה מיד בוואטסאפ, גם בלילה, ואתה מטפל רק במה שחשוב.']
 ];
-var LV=[['e','קל','6 זוגות, הצצה בהתחלה'],['m','בינוני','8 זוגות'],['h','קשה','10 זוגות']],NP={e:6,m:8,h:10};
+var LV=[['e','מתחילים','6 זוגות, הצצה ו־5 רמזים'],['m','בינוני','8 זוגות, 3 רמזים'],['h','מתקדמים','10 זוגות, רמז אחד']],NP={e:6,m:8,h:10},NH={e:5,m:3,h:1};
 var cfg=ld('mem-cfg',{lv:'e'}),G=Gen(),st;
 function setup(){G.next();
  root.innerHTML='<div class="p3-card p3-setup"><h3>משחק זיכרון: בעיה ופתרון</h3><p class="p3-lead">הופכים שני קלפים. בעיה והפתרון שלה הם זוג.</p>'+opts('lv',LV,cfg.lv)+'<button class="btn p3-go" type="button">מתחילים ←</button></div>';
@@ -48,15 +48,19 @@ function setup(){G.next();
 function start(){G.next();
  var n=NP[cfg.lv],ps=shuf(PAIRS.map(function(p,i){return i})).slice(0,n),cards=[];
  ps.forEach(function(i){cards.push({i:i,k:'p'},{i:i,k:'s'})});cards=shuf(cards);
- st={cards:cards,open:[],done:0,moves:0,t:0,lock:false,n:n};
+ st={cards:cards,open:[],done:0,moves:0,t:0,lock:false,n:n,h:NH[cfg.lv]};
  root.innerHTML=bar('מהלכים <b id="mem-mv">0</b> · זוגות <b id="mem-dn">0</b>/'+n+' · <b id="mem-t">0:00</b>')+
   '<div class="mem-grid mem-'+cfg.lv+'">'+cards.map(function(c,j){var p=PAIRS[c.i];
    return '<button type="button" class="mem-c" data-j="'+j+'" aria-label="קלף סגור"><span class="mem-in"><span class="mem-f mem-back"><img src="img/citi-badge-hq.webp" alt="" loading="lazy"></span><span class="mem-f mem-face '+(c.k==='p'?'mem-p':'mem-s')+'"><small>'+(c.k==='p'?'בעיה':'פתרון')+'</small>'+esc(c.k==='p'?p[0]:p[1])+'</span></span></button>'}).join('')+
-  '</div><p class="mem-tip" id="mem-tip" aria-live="polite">&nbsp;</p>';
+  '</div><div class="mem-act"><button class="btn mem-hint" type="button" title="כל הקלפים נהפכים לרגע">💡 רמז <b id="mem-h">'+st.h+'</b></button></div><p class="mem-tip" id="mem-tip" aria-live="polite">&nbsp;</p>';
  wire(root,start,setup);
- var grid=$('.mem-grid',root);grid.onclick=function(e){var b=e.target.closest('.mem-c');if(b)flip(b)};
+ var grid=$('.mem-grid',root);grid.onclick=function(e){var b=e.target.closest('.mem-c');if(b)flip(b)};$('.mem-hint',root).onclick=hint;
  if(cfg.lv==='e'){st.lock=true;[].forEach.call(grid.children,function(b){b.classList.add('up')});G.later(function(){[].forEach.call(grid.children,function(b){b.classList.remove('up')});st.lock=false},1800)}
  G.every(function(){st.t++;var t=$('#mem-t');if(t)t.textContent=mmss(st.t)},1000)}
+function hint(){var hb=$('.mem-hint',root);if(st.lock||st.h<=0||st.done===st.n)return;st.h--;$('#mem-h').textContent=st.h;hb.disabled=true;st.lock=true;
+ var grid=$('.mem-grid',root),shut=[].filter.call(grid.children,function(b){return !b.classList.contains('up')});
+ shut.forEach(function(b){b.classList.add('up')});
+ G.later(function(){shut.forEach(function(b){b.classList.remove('up')});st.lock=false;hb.disabled=st.h<=0},1500)}
 function flip(b){if(st.lock||b.classList.contains('up'))return;var c=st.cards[+b.dataset.j];
  b.classList.add('up');b.setAttribute('aria-label',(c.k==='p'?'בעיה: ':'פתרון: ')+(c.k==='p'?PAIRS[c.i][0]:PAIRS[c.i][1]));st.open.push(b);
  if(st.open.length<2)return;
@@ -276,9 +280,15 @@ function pool(k){var a=cfg.a,B=BIZ[cfg.b],p=GEN[k].filter(function(o){return o[2
  if(k==='eq'&&a==='0')add(B.eq);if(k==='pp')add([B.pp]);if(k==='ad')add(B.ad);return p}
 function pick(list,n,t){return shuf(list).map(function(o){return [o,Math.abs(o[3]-t)+Math.random()*.9]}).sort(function(x,y){return x[1]-y[1]}).slice(0,n).map(function(x){return x[0]})}
 function deck(k){var p=pool(k),N=NN[cfg.lv];return shuf(pick(p.filter(function(o){return o[1]}),N[0],N[2]).concat(pick(p.filter(function(o){return !o[1]}),N[1],N[2])))}
-function setup(){G.next();
- root.innerHTML='<div class="p3-card p3-setup">'+im('wave','bld-wave')+'<h3>בונים עסק</h3><p class="p3-lead">5 שלבים: ציוד, אנשים, רישום, מיתוג ופרסום.</p><h4>איזה עסק?</h4>'+opts('b',BL,cfg.b).replace(/data-v="(\w+)"><b>/g,function(m,v){return m.replace('<b>',im(v,'bld-bi')+'<b>')})+'<h4>ותק העסק</h4>'+opts('a',AGES,cfg.a).replace(/data-v="(\d)"><b>/g,function(m,v){return m.replace('<b>',im('a'+v,'bld-ai')+'<b>')})+'<h4>רמה</h4>'+opts('lv',LV,cfg.lv)+'<button class="btn p3-go" type="button">מתחילים ←</button></div>';
- pickable(root,cfg);$('.p3-go',root).onclick=function(){sv('bld-cfg',cfg);start()}}
+var WZ=[['b','איזה עסק?'],['a','ותק העסק'],['lv','באיזו רמה?']];
+function setup(w){G.next();w=w|0;var W=WZ[w],o=W[0]==='b'?opts('b',BL,cfg.b).replace(/data-v="(\w+)"><b>/g,function(m,v){return m.replace('<b>',im(v,'bld-bi')+'<b>')}):W[0]==='a'?opts('a',AGES,cfg.a).replace(/data-v="(\d)"><b>/g,function(m,v){return m.replace('<b>',im('a'+v,'bld-ai')+'<b>')}):opts('lv',LV,cfg.lv);
+ root.innerHTML='<div class="p3-card p3-setup bld-wz">'+(w===0?im('wave','bld-wave')+'<h3>בונים עסק</h3><p class="p3-lead">5 שלבים: ציוד, אנשים, רישום, מיתוג ופרסום.</p>':'')+
+  '<ol class="bld-wd" aria-label="שלב '+(w+1)+' מתוך 3">'+WZ.map(function(x,k){return '<li class="'+(k<w?'dn':k===w?'cur':'')+'"></li>'}).join('')+'</ol><h4>'+W[1]+'</h4>'+o+
+  '<div class="bld-wn">'+(w?'<button class="btn bld-bk" type="button">→ חזרה</button>':'')+'<button class="btn p3-go" type="button">'+(w<2?'הבא ←':'מתחילים ←')+'</button></div></div>';
+ pickable(root,cfg);var go=function(){sv('bld-cfg',cfg);if(w<2)setup(w+1);else start()};
+ $('.p3-opts',root).addEventListener('click',function(e){if(e.target.closest('.p3-opt'))G.later(go,320)});
+ $('.p3-go',root).onclick=go;var bk=$('.bld-bk',root);if(bk)bk.onclick=function(){setup(w-1)};
+ var r=root.getBoundingClientRect();if(w&&r.top<0)root.scrollIntoView({block:'start'})}
 function lab(S){return S[0]==='rg'&&cfg.a!=='0'?'ניהול':S[2]}
 function start(){G.next();st={s:0,pts:0,max:0,plan:[],decks:STG.map(function(s){return deck(s[0])})};stage()}
 function road(){return '<ol class="bld-road">'+STG.map(function(s,i){return '<li class="'+(i<st.s?'dn':i===st.s?'cur':'')+'">'+im(s[0],'bld-ri')+'<small>'+lab(s)+'</small></li>'}).join('')+'</ol>'}
