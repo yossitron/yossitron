@@ -129,3 +129,19 @@
 .mem-back img{width:62%;aspect-ratio:1;border-radius:50%;border:2px solid #FFC846;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .dif-g .dif-cta.found,.dif-g .dif-cta.late{background:#5B3FE0;color:#fff;border-color:#2E9E5E;box-shadow:0 0 0 2px #2E9E5E}
 #bld .p3-opts[data-k="a"]{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#bld .p3-opts[data-k="a"] .p3-opt{padding:10px 6px}
+/* תמונות בונים עסק */
+#bld .p3-opts[data-k="b"] .p3-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px}
+.bld-bi{height:96px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .2s}
+.p3-opt:hover .bld-bi,.p3-opt.on .bld-bi{transform:translateY(-3px) scale(1.06)}
+.bld-ri{display:block;height:34px;width:auto;max-width:90%;margin:0 auto 2px;object-fit:contain}
+.bld-road{width:100%}.bld-road li{font-size:0;min-width:0;max-width:none;display:block;overflow:hidden}.bld-road small{font-size:12px}.bld-ri{max-width:none}
+.bld-q{position:relative}
+.bld-qc{position:absolute;inset-inline-end:14px;top:-34px;height:110px;width:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));pointer-events:none}
+.bld-q h3{display:flex;align-items:center;gap:10px;padding-inline-end:70px}
+.bld-hi{height:44px;width:auto;flex:none}
+.bld-pi{height:22px;width:auto;vertical-align:-5px;margin-inline-end:6px}
+.bld-hero{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin-bottom:6px}
+.bld-me{height:170px;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.bld-shop{height:120px;width:auto}
+@media (max-width:560px){.bld-bi{height:78px}.bld-qc{height:84px;top:-26px;inset-inline-end:8px}.bld-hi{height:36px}.bld-q h3{padding-inline-end:56px}.bld-me{height:140px}.bld-shop{height:96px}}
+.bld-plan li,.dif-list li{max-width:none}

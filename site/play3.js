@@ -265,7 +265,8 @@ var BIZ={
   pp:['ספקים בתחום',1,2,'מחירים טובים ותנאי תשלום נוחים.'],
   ad:[['פרופיל עסק בגוגל',1,1,'חינם, ומופיע למי שמחפש עכשיו.'],['רשתות חברתיות עם תוכן מהעבודה',1,1,'מראים, לא רק מספרים.'],['לבקש המלצה מכל לקוח',1,2,'פה לאוזן הוא הפרסום הכי חזק.'],['קבוצות פייסבוק ווואטסאפ מקומיות',1,2,'הלקוחות הראשונים קרובים.'],['שלט חוצות',0,1,'יקר מאוד ולא ממוקד.'],['פרסומת בטלוויזיה',0,1,'יקר מאוד לעסק קטן.']]}
 };
-var BL=[['ph','📷 צילום'],['bk','🥐 מאפייה ביתית'],['cs','💅 קוסמטיקה'],['ft','🏋️ מאמן כושר'],['sh','🛍️ חנות אונליין'],['gn','💼 עסק אחר']];
+var BL=[['ph','צילום'],['bk','מאפייה ביתית'],['cs','קוסמטיקה'],['ft','מאמן כושר'],['sh','חנות אונליין'],['gn','עסק אחר']];
+function im(n,c){return '<img class="'+c+'" src="img/bld/'+n+'.webp" alt="" loading="lazy">'}
 var LV=[['e','מתחיל','שאלות קלות, כתוב כמה לבחור'],['m','בינוני','שאלות מעורבות'],['h','מתקדם','מלכודות מתוחכמות, לא כתוב כמה']];
 var NN={e:[3,2,1],m:[4,2,2],h:[4,3,3]};/* נכונים, שגויים, קושי יעד */
 var cfg=ld('bld-cfg',{});if(!BIZ[cfg.b])cfg.b='ph';if(!NN[cfg.lv])cfg.lv='e';if(!/^[0-4]$/.test(cfg.a))cfg.a='0';
@@ -276,14 +277,14 @@ function pool(k){var a=cfg.a,B=BIZ[cfg.b],p=GEN[k].filter(function(o){return o[2
 function pick(list,n,t){return shuf(list).map(function(o){return [o,Math.abs(o[3]-t)+Math.random()*.9]}).sort(function(x,y){return x[1]-y[1]}).slice(0,n).map(function(x){return x[0]})}
 function deck(k){var p=pool(k),N=NN[cfg.lv];return shuf(pick(p.filter(function(o){return o[1]}),N[0],N[2]).concat(pick(p.filter(function(o){return !o[1]}),N[1],N[2])))}
 function setup(){G.next();
- root.innerHTML='<div class="p3-card p3-setup"><h3>בונים עסק</h3><p class="p3-lead">5 שלבים: ציוד, אנשים, רישום, מיתוג ופרסום.</p><h4>איזה עסק?</h4>'+opts('b',BL,cfg.b)+'<h4>ותק העסק</h4>'+opts('a',AGES,cfg.a)+'<h4>רמה</h4>'+opts('lv',LV,cfg.lv)+'<button class="btn p3-go" type="button">מתחילים ←</button></div>';
+ root.innerHTML='<div class="p3-card p3-setup"><h3>בונים עסק</h3><p class="p3-lead">5 שלבים: ציוד, אנשים, רישום, מיתוג ופרסום.</p><h4>איזה עסק?</h4>'+opts('b',BL,cfg.b).replace(/data-v="(\w+)"><b>/g,function(m,v){return m.replace('<b>',im(v,'bld-bi')+'<b>')})+'<h4>ותק העסק</h4>'+opts('a',AGES,cfg.a)+'<h4>רמה</h4>'+opts('lv',LV,cfg.lv)+'<button class="btn p3-go" type="button">מתחילים ←</button></div>';
  pickable(root,cfg);$('.p3-go',root).onclick=function(){sv('bld-cfg',cfg);start()}}
 function lab(S){return S[0]==='rg'&&cfg.a!=='0'?'ניהול':S[2]}
 function start(){G.next();st={s:0,pts:0,max:0,plan:[],decks:STG.map(function(s){return deck(s[0])})};stage()}
-function road(){return '<ol class="bld-road">'+STG.map(function(s,i){return '<li class="'+(i<st.s?'dn':i===st.s?'cur':'')+'"><span>'+s[1]+'</span><small>'+lab(s)+'</small></li>'}).join('')+'</ol>'}
+function road(){return '<ol class="bld-road">'+STG.map(function(s,i){return '<li class="'+(i<st.s?'dn':i===st.s?'cur':'')+'">'+im(s[0],'bld-ri')+'<small>'+lab(s)+'</small></li>'}).join('')+'</ol>'}
 function stage(){var S=STG[st.s],d=st.decks[st.s],need=d.filter(function(o){return o[1]}).length,B=BIZ[cfg.b],A=AGES[+cfg.a];
- root.innerHTML=bar(B.e+' '+B.n+' · '+A[1]+' · שלב <b>'+(st.s+1)+'</b>/5 · ניקוד <b id="bld-sc">'+st.pts+'</b>')+road()+
-  '<div class="p3-card bld-q"><h3>'+S[1]+' '+(cfg.a==='0'?S[3]:S[4])+'</h3><p class="p3-lead">'+(cfg.lv!=='h'?'בחרו '+need+' דברים נכונים.':'בחרו את כל מה שנכון לעסק בשלב הזה.')+'</p>'+
+ root.innerHTML=bar(B.n+' · '+A[1]+' · שלב <b>'+(st.s+1)+'</b>/5 · ניקוד <b id="bld-sc">'+st.pts+'</b>')+road()+
+  '<div class="p3-card bld-q">'+im(cfg.b,'bld-qc')+'<h3>'+im(S[0],'bld-hi')+(cfg.a==='0'?S[3]:S[4])+'</h3><p class="p3-lead">'+(cfg.lv!=='h'?'בחרו '+need+' דברים נכונים.':'בחרו את כל מה שנכון לעסק בשלב הזה.')+'</p>'+
   '<div class="bld-ops">'+d.map(function(o,i){return '<button type="button" class="bld-o" data-i="'+i+'" aria-pressed="false"><span class="bld-ck"></span><b>'+esc(o[0])+'</b><small class="bld-why"></small></button>'}).join('')+'</div>'+
   '<div class="bld-act"><button class="btn p3-go bld-chk" type="button" disabled>בודקים ✓</button><span class="bld-cnt" id="bld-cnt"></span></div></div>';
  wire(root,start,setup);
@@ -298,10 +299,10 @@ function stage(){var S=STG[st.s],d=st.decks[st.s],need=d.filter(function(o){retu
   $('#bld-cnt').textContent=msg+' · '+got+'/'+d.length;
   chk.textContent=st.s===STG.length-1?'לרשימת הצעדים ←':'לשלב הבא ←';chk.onclick=function(){st.s++;if(st.s<STG.length){stage();var r=document.getElementById('bld');if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:'start'})}else end()};chk.focus({preventScroll:true})}}
 function end(){G.next();var B=BIZ[cfg.b],A=AGES[+cfg.a],p=st.max?st.pts/st.max:0,s=p>=.9?3:p>=.7?2:1,k='bld-best-'+cfg.b+cfg.a+cfg.lv,b=ld(k,0),pc=Math.round(p*100),rec=pc>b;if(rec)sv(k,pc);
- var plan=STG.map(function(S,i){return '<li><b>'+S[1]+' '+lab(S)+'</b><ul>'+st.plan.filter(function(x){return x[0]===i}).map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ul></li>'}).join('');
+ var plan=STG.map(function(S,i){return '<li><b>'+im(S[0],'bld-pi')+lab(S)+'</b><ul>'+st.plan.filter(function(x){return x[0]===i}).map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ul></li>'}).join('');
  var txt=STG.map(function(S,i){return lab(S)+': '+st.plan.filter(function(x){return x[0]===i}).map(function(x){return x[1]}).join(', ')}).join('\n');
  var head=cfg.a==='0'?(s===3?'העסק מוכן לפתיחה!':s===2?'בדרך הנכונה':'כדאי להתייעץ לפני שפותחים'):(s===3?'אתה יודע איך לחזק את העסק!':s===2?'בדרך הנכונה':'יש מה לחזק');
- root.innerHTML='<div class="p3-card p3-end bld-end"><h3>'+B.e+' '+head+'</h3>'+stars(s)+'<p>ניקוד <b>'+pc+'%</b> · '+(rec?'שיא חדש!':'השיא שלך: '+b+'%')+'</p>'+
+ root.innerHTML='<div class="p3-card p3-end bld-end"><div class="bld-hero">'+(cfg.a==='0'&&s>1?im('open','bld-shop'):'')+im(cfg.b,'bld-me')+'</div><h3>'+head+'</h3>'+stars(s)+'<p>ניקוד <b>'+pc+'%</b> · '+(rec?'שיא חדש!':'השיא שלך: '+b+'%')+'</p>'+
   '<h4>רשימת הצעדים שלך: '+esc(B.n)+', '+A[1]+'</h4><ol class="bld-plan">'+plan+'</ol><p class="bld-note">רשימה כללית ללמידה. לפני החלטות על מס ורישום, כדאי לבדוק עם רואה חשבון.</p>'+
   '<p class="p3-biz">המיתוג והפרסום? כאן יוסי נכנס לתמונה.</p>'+endBtns('שלום יוסי, שיחקתי ב"בונים עסק" באתר. יש לי עסק ('+B.n+', '+A[1]+') ואשמח לעזרה במיתוג ובפרסום.\n\n'+txt)+'</div>';
  wire(root,start,setup)}
