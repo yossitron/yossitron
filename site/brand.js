@@ -152,14 +152,14 @@ function spinAll(scope){[].forEach.call(scope.querySelectorAll('.bp-ys[data-fa]'
  SPIN.forEach(function(el){if(!el._vis)return;var M=el._fa,amp=Math.min(-M[0][0],M[M.length-1][0])*.85;sway(el,amp*Math.sin(t/1700+el._off))})})(0);
 function compact(p,n){var inQ=Q.some(function(x){return x.id===p[0]});
  return '<article class="bpc'+(inQ?' in':'')+'" data-id="'+p[0]+'"><button type="button" class="bpc-btn" aria-haspopup="dialog" aria-label="'+esc(p[1])+', החל מ־'+nis(minPrice(p[0]))+' ליחידה. לחצו למחירון המלא">'+
-  '<span class="bpc-pic">'+picHTML(p)+'<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>'+(inQ?'<span class="bpc-in">✓ ברשימה</span>':'')+'</span>'+
+  '<span class="bpc-pic">'+picHTML(p)+'<span class="bp-rank">'+'#'+(n+1)+'</span>'+(inQ?'<span class="bpc-in">✓ ברשימה</span>':'')+'</span>'+
   '<span class="bpc-b"><b class="bpc-n">'+esc(p[1])+'</b><span class="bpc-p"><small>החל מ־</small><strong>'+nis(minPrice(p[0]))+'</strong><small>ליח׳</small></span><span class="bpc-go">מחירון ופרטים ←</span></span></button></article>'}
 function card(p,n){
  var inQ=Q.some(function(x){return x.id===p[0]});
- var real=BRAND.yossi,rk='<span class="bp-rank">'+(n<3?'🏆 ':'')+'#'+(n+1)+'</span>';
+ var real=BRAND.yossi,rk='<span class="bp-rank">'+'#'+(n+1)+'</span>';
  return '<article class="bp'+(inQ?' in':'')+'" data-id="'+p[0]+'">'+'<button type="button" class="bp-pic real" data-3d="'+p[0]+'" aria-label="'+esc(p[1])+': צפייה וסיבוב בתלת מימד">'+
   picHTML(p)+
-  rk+'<span class="bp-360">🔄 תלת מימד</span></button>'+
+  rk+'<span class="bp-360">תלת מימד</span></button>'+
   '<div class="bp-body"><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p>'+
   '<div class="bp-opts" role="radiogroup" aria-label="סוג">'+p[3].map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(k===0)+'" class="bp-o'+(k===0?' on':'')+'" data-p="'+nis(unitOf(p[0],o))+'">'+esc(o)+'</button>'}).join('')+'</div>'+
   '<label class="bp-q bp-selw"><span>סוג</span><select class="bp-sel" aria-label="סוג">'+p[3].map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+' · '+nis(unitOf(p[0],o))+'</option>'}).join('')+'</select></label>'+
