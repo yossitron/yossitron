@@ -298,7 +298,7 @@ function setup(w){G.next();w=w|0;var W=WZ[w],o=W[0]==='b'?opts('b',BL,cfg.b).rep
  $('.p3-go',root).onclick=go;var bk=$('.bld-bk',root);if(bk)bk.onclick=function(){setup(w-1)};
  var r=root.getBoundingClientRect();if(w&&r.top<0)root.scrollIntoView({block:'start'})}
 function lab(S){return S[0]==='rg'&&cfg.a!=='0'?'ניהול':S[2]}
-function start(){G.next();st={s:0,pts:0,max:0,plan:[],decks:STG.map(function(s){return deck(s[0])})};stage()}
+function start(){G.next();st={s:0,pts:0,max:0,plan:[],err:[],decks:STG.map(function(s){return deck(s[0])})};stage()}
 function road(){return '<ol class="bld-road">'+STG.map(function(s,i){return '<li class="'+(i<st.s?'dn':i===st.s?'cur':'')+'">'+im(s[0],'bld-ri')+'<small>'+lab(s)+'</small></li>'}).join('')+'</ol>'}
 function stage(){var S=STG[st.s],d=st.decks[st.s],need=d.filter(function(o){return o[1]}).length,B=BIZ[cfg.b],A=AGES[+cfg.a];
  root.innerHTML=bar(B.n+' · '+A[1]+' · שלב <b>'+(st.s+1)+'</b>/5 · ניקוד <b id="bld-sc">'+st.pts+'</b>')+road()+
@@ -311,7 +311,7 @@ function stage(){var S=STG[st.s],d=st.decks[st.s],need=d.filter(function(o){retu
  ops.onclick=function(e){if(checked)return;var b=e.target.closest('.bld-o');if(!b)return;b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));cnt()};
  chk.onclick=function(){if(checked)return;checked=true;var got=0;
   [].forEach.call(ops.children,function(b){var o=d[+b.dataset.i],on=b.classList.contains('on'),right=on===!!o[1];if(right)got++;
-   b.classList.add(o[1]?(on?'r-ok':'r-miss'):(on?'r-bad':'r-skip'));$('.bld-why',b).textContent=(o[1]?(on?'✓ ':'חסר: '):(on?'✗ ':'✓ דילגת. '))+o[2];if(o[1])st.plan.push([st.s,o[0]])});
+   b.classList.add(o[1]?(on?'r-ok':'r-miss'):(on?'r-bad':'r-skip'));$('.bld-why',b).textContent=(o[1]?(on?'✓ ':'חסר: '):(on?'✗ ':'✓ דילגת. '))+o[2];if(o[1])st.plan.push([st.s,o[0],on?0:1]);if(!right)st.err.push([st.s,o[0],o[2],o[1]?'miss':'bad'])});
   st.pts+=got;st.max+=d.length;$('#bld-sc').textContent=st.pts;
   var msg=got===d.length?'מושלם!':got>=d.length-1?'כמעט מושלם':got>=d.length-3?'לא רע':'יש מה ללמוד כאן';
   $('#bld-cnt').textContent=msg+' · '+got+'/'+d.length;if(got<d.length-1)$('.bld-qc',root).src='img/bld/think.webp';
@@ -320,13 +320,20 @@ function stage(){var S=STG[st.s],d=st.decks[st.s],need=d.filter(function(o){retu
    pick(ops.querySelector('.r-bad,.r-miss')||ops.firstChild);ops.onclick=function(e){var b=e.target.closest('.bld-o');if(b)pick(b)}}
   chk.textContent=st.s===STG.length-1?'לרשימת הצעדים ←':'לשלב הבא ←';chk.onclick=function(){st.s++;if(st.s<STG.length){stage();var r=document.getElementById('bld');if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:'start'})}else end()};chk.focus({preventScroll:true})}}
 function end(){G.next();var B=BIZ[cfg.b],A=AGES[+cfg.a],p=st.max?st.pts/st.max:0,s=p>=.9?3:p>=.7?2:1,k='bld-best-'+cfg.b+cfg.a+cfg.lv,b=ld(k,0),pc=Math.round(p*100),rec=pc>b;if(rec)sv(k,pc);
- var plan=STG.map(function(S,i){return '<li><b>'+im(S[0],'bld-pi')+lab(S)+'</b><ul>'+st.plan.filter(function(x){return x[0]===i}).map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ul></li>'}).join('');
+ var plan=STG.map(function(S,i){return '<li><b>'+im(S[0],'bld-pi')+lab(S)+'</b><ul>'+st.plan.filter(function(x){return x[0]===i}).map(function(x){return '<li'+(x[2]?' class="bld-mx" title="פספסת"':'')+'>'+esc(x[1])+'</li>'}).join('')+'</ul></li>'}).join('');
+ var E=st.err,ne=E.length;
  var txt=STG.map(function(S,i){return lab(S)+': '+st.plan.filter(function(x){return x[0]===i}).map(function(x){return x[1]}).join(', ')}).join('\n');
  var head=cfg.a==='0'?(s===3?'העסק מוכן לפתיחה!':s===2?'בדרך הנכונה':'כדאי להתייעץ לפני שפותחים'):(s===3?'אתה יודע איך לחזק את העסק!':s===2?'בדרך הנכונה':'יש מה לחזק');
  var wa=endBtns('שלום יוסי, שיחקתי ב"בונים עסק" באתר. יש לי עסק ('+B.n+', '+A[1]+') ואשמח לעזרה במיתוג ובפרסום.\n\n'+txt);
  function sum(){root.innerHTML='<div class="p3-card p3-end bld-end"><div class="bld-hero">'+(cfg.a==='0'&&s>1?im('open','bld-shop'):'')+im(cfg.b,'bld-me')+'</div><h3>'+head+'</h3>'+stars(s)+'<p>ניקוד <b>'+pc+'%</b> · '+(rec?'שיא חדש!':'השיא שלך: '+b+'%')+'</p>'+
-  '<button type="button" class="btn p3-go bld-sp">📋 רשימת הצעדים שלך ←</button><p class="p3-biz">המיתוג והפרסום? כאן יוסי נכנס לתמונה.</p>'+wa+'</div>';
-  wire(root,start,setup);$('.bld-sp',root).onclick=planV}
+  (ne?'<button type="button" class="btn bld-fx">🎯 במה להשתפר <b>'+ne+'</b></button>':'<p class="bld-perfect">בלי אף טעות!</p>')+'<button type="button" class="btn p3-go bld-sp">📋 רשימת הצעדים שלך ←</button><p class="p3-biz">המיתוג והפרסום? כאן יוסי נכנס לתמונה.</p>'+wa+'</div>';
+  wire(root,start,setup);$('.bld-sp',root).onclick=planV;var f=$('.bld-fx',root);if(f)f.onclick=function(){fixV()}}
+ function fixV(k){var ss=STG.map(function(S,i){return E.filter(function(x){return x[0]===i})}),has=ss.map(function(l,i){return l.length?i:-1}).filter(function(i){return i>=0});if(has.indexOf(k)<0)k=has[0];
+  root.innerHTML='<div class="p3-card p3-end bld-end bld-pv bld-fv"><h3>במה להשתפר</h3><p class="bld-pk">'+ne+' סעיפים. <span class="bld-lg m">פספסת</span> <span class="bld-lg b">בחרת בטעות</span></p>'+
+  '<div class="bld-ft" role="tablist">'+STG.map(function(S,i){var n=ss[i].length;return '<button type="button" role="tab" class="bld-tb'+(i===k?' on':'')+'" data-k="'+i+'"'+(n?'':' disabled')+' aria-selected="'+(i===k)+'">'+im(S[0],'bld-ri')+'<small>'+lab(S)+'</small>'+(n?'<i>'+n+'</i>':'<i class="z">✓</i>')+'</button>'}).join('')+'</div>'+
+  '<ul class="bld-fix">'+ss[k].map(function(x){return '<li class="'+x[3]+'"><strong>'+(x[3]==='miss'?'פספסת: ':'בחרת בטעות: ')+esc(x[1])+'</strong><span>'+esc(x[2])+'</span></li>'}).join('')+'</ul>'+
+  '<div class="p3-btns"><button type="button" class="btn bld-bk2">→ חזרה לתוצאה</button><button type="button" class="btn p3-rs">🔁 לנסות שוב</button></div></div>';
+  $('.bld-bk2',root).onclick=sum;wire(root,start,setup);$('.bld-ft',root).onclick=function(e){var b=e.target.closest('.bld-tb');if(b&&!b.disabled)fixV(+b.dataset.k)}}
  function planV(){root.innerHTML='<div class="p3-card p3-end bld-end bld-pv"><h3>רשימת הצעדים שלך</h3><p class="bld-pk">'+esc(B.n)+', '+A[1]+'</p><ol class="bld-plan">'+plan+'</ol><p class="bld-note">רשימה כללית ללמידה. לפני החלטות על מס ורישום, כדאי לבדוק עם רואה חשבון.</p>'+
   '<div class="p3-btns"><button type="button" class="btn bld-bk2">→ חזרה לתוצאה</button><a class="btn p3-wa" href="'+WA+encodeURIComponent('שלום יוסי, שיחקתי ב"בונים עסק" באתר. יש לי עסק ('+B.n+', '+A[1]+') ואשמח לעזרה במיתוג ובפרסום.\n\n'+txt)+'" rel="noopener">לשלוח ליוסי בוואטסאפ</a></div></div>';
   $('.bld-bk2',root).onclick=sum}
