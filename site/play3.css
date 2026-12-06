@@ -299,3 +299,25 @@
 .mem-cus .p3-opts[data-k="cp"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mem-cus .p3-opt{padding:7px 4px}.mem-cus .p3-opt b{font-size:14px}
 .mem-cus h4{margin:8px 0 2px}
+
+/* בונים עסק: תחומים, רמות, בחירה ידנית, רמז, מגבלת טעויות */
+#bld .bld-wz .p3-opts[data-k="b"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#bld .bld-wz .p3-opts[data-k="a"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#bld .bld-wz .p3-opts[data-k="lv"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+@media (max-width:560px){#bld .bld-wz .p3-opts[data-k="b"],#bld .bld-wz .p3-opts[data-k="a"]{grid-template-columns:repeat(2,minmax(0,1fr))}#bld .bld-wz .p3-opts[data-k="lv"]{grid-template-columns:1fr}}
+.bld-cus{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.bld-cus h5{margin:8px 0 2px;font-size:15px;color:#FFECA0}
+.bld-wz .bld-cus .p3-opts{flex:none;grid-auto-rows:auto;margin:0}
+#bld .bld-cus .p3-opts[data-k="cd"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#bld .bld-cus .p3-opts[data-k="cm"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#bld .bld-cus .p3-opts[data-k="ch"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bld-cus .p3-opt{padding:9px 4px}.bld-cus .p3-opt b{font-size:14px}
+.bld-act .bld-hint{width:auto!important;flex:0 0 auto!important;margin:0;min-height:44px;padding:6px 14px;color:#FFF3CF;border-color:rgba(255,236,160,.45);background:rgba(255,200,70,.12)}
+.bld-act .bld-hint:disabled{opacity:.45}
+.bld-o.hinted{box-shadow:0 0 0 3px rgba(255,200,70,.55)}
+.bld-warn{color:#F0476B!important}
+.bld-lost{flex:none;margin:0 0 6px;padding:6px 10px;border-radius:10px;background:rgba(240,71,107,.18);color:#FFD5DE;font-weight:800;font-size:14px;text-align:center}
+
+.bld-q .bld-act{flex-wrap:nowrap}.bld-q .bld-act .bld-chk{flex:0 1 auto!important}.bld-cnt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.p3-lead.bld-lost{margin:0 0 6px}
+@media (max-width:560px){#bld .bld-tap .bld-o{min-height:28px}}

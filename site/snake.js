@@ -36,7 +36,7 @@ var LIFE=[
  ['האוכל תפל','🍲','מלח','🧂'],['חום גבוה','🤒','מדחום','🌡️'],['שקט משעמם','😐','רדיו','📻'],
  ['צריך לחתוך נייר','📄','מספריים','✂️'],['לא רואים טוב','👀','משקפיים','👓'],['מכתב שצריך לשלוח','✉️','תיבת דואר','📮'],
  ['ממהרים לעבודה','🏃','קטנוע','🛵'],['הפרחים נבלו','🥀','השקיה','🚿'],['חם מאוד','🔥','קרח','🧊'],
- ['לא יודעים את הדרך','❓','מפה','🗺️'],['צריך לתלות תמונה','🖼️','פטיש','🔨'],['רוצים לצלם שקיעה','🌅','מצלמה','📷'],
+ ['לא יודעים את הדרך','🤷','מפה','🗺️'],['צריך לתלות תמונה','🖼️','פטיש','🔨'],['רוצים לצלם שקיעה','🌅','מצלמה','📷'],
  ['יום הולדת לחבר','🥳','מתנה','🎁'],['הכלב משועמם','🐕','כדור','🎾'],['החתול רעב','🐈','דג','🐟'],
  ['תרגיל חשבון ארוך','➗','מחשבון','🧮'],['שוכחים מה לקנות','🛒','רשימה','📝'],['נפל החשמל','⚡','נר','🕯️'],
  ['בוקר מנומנם','🥱','קפה','☕'],['רוצים לשחות','🏊','בגד ים','🩱'],['ספר ארוך','📖','סימנייה','🔖'],
@@ -93,7 +93,7 @@ var BIZ=[
  ['אין לקוחות קבועים','👥','מועדון לקוחות','🎟️','הטבה קבועה הופכת קונה ללקוח.','*','שירות לקוחות'],
  ['אף אחד לא ממליץ עלינו','🤐','חבר מביא חבר','🤝','לקוח מרוצה הוא איש המכירות הכי טוב.','*','שירות לקוחות'],
  ['לקוח כועס על עיכוב','😤','עדכון יזום','🔔','מעדכנים לפני שהלקוח שואל.','vpo','שירות לקוחות'],
- ['לא יודעים מה הלקוחות חושבים','❔','סקר קצר','📊','שואלים ומקשיבים.','*','שירות לקוחות'],
+ ['לא יודעים מה הלקוחות חושבים','💭','סקר קצר','📊','שואלים ומקשיבים.','*','שירות לקוחות'],
  ['עוברים ליד העסק ולא נכנסים','🚶','שלט בולט','🪧','שלט טוב מכניס את מי שכבר עובר ליד.','rs','פרסום'],
  ['אף אחד לא מכיר את העסק','🏪','קמפיין פרסום','📣','קודם צריך שידעו שאתם קיימים.','*','פרסום'],
  ['פותחים סניף חדש','🆕','אירוע פתיחה','🎉','פתיחה עם רעש מביאה את השכונה.','rs','פרסום'],
@@ -184,7 +184,7 @@ function hud(){
  var nd=$('sn-need');
  if(mode==='a')nd.innerHTML='<span class="sn-ne">🔗</span><span><span class="sn-nl">'+(tags?'ממשיכים בתחום':'בוחרים מוצר ראשון')+'</span><b class="sn-nt">'+(tags?tags.map(esc).join(' או '):'כל מוצר שתרצו')+'</b></span>';
  else nd.innerHTML='<span class="sn-ne">'+need[1]+'</span><span><span class="sn-nl">'+(mode==='b'?'הבעיה':'הבעיה בעסק · '+need[6])+'</span><b class="sn-nt">'+esc(need[0])+'</b></span>';
- $('sn-leg').innerHTML=items.map(function(o){return '<span>'+o.e+' '+esc(o.n)+'</span>'}).join('');
+ $('sn-leg').innerHTML=items.slice().sort(function(a,b){return a.y-b.y||b.x-a.x}).map(function(o){return '<span><i>'+o.e+'</i> '+esc(o.n)+'</span>'}).join('');var lh=$('sn-leg').offsetHeight;if(lh!==hud.lh){hud.lh=lh;size()}
  $('sn-chain').innerHTML=chain.slice(-9).map(function(c){return '<span title="'+esc(c[0])+'">'+c[1]+'</span>'}).join('<i>←</i>')}
 function pop(){var nd=$('sn-need');nd.classList.remove('pop');void nd.offsetWidth;nd.classList.add('pop')}
 var mt;function msg(t,c){var m=$('sn-msg');m.textContent=t;m.className='sn-msg on '+(c||'');clearTimeout(mt);mt=setTimeout(function(){m.classList.remove('on')},c==='bad'?1900:1500)}
@@ -262,7 +262,7 @@ function size(){
  var top=cv.getBoundingClientRect().top-root.getBoundingClientRect().top,w;
  if(matchMedia('(pointer:coarse)').matches){var hd=document.querySelector('header'),tb=document.querySelector('.tabbar');
   w=innerHeight-(hd?hd.offsetHeight:70)-(tb?tb.offsetHeight:0)-top-(root.querySelector('.sn-pad').offsetHeight||0)-24}else w=innerHeight-(document.querySelector('header')||{offsetHeight:70}).offsetHeight-top-60;
- w=Math.round(Math.max(240,Math.min(cw,w))*N/N0);var r=Math.min(devicePixelRatio||1,2);
+ w=Math.round(Math.max(200,Math.min(cw,w))*N/N0);var r=Math.min(devicePixelRatio||1,2);
  cv.style.width=cv.style.height=w+'px';cv.width=cv.height=W=Math.round(w*r)}
 function lp(a,b,t){if(Math.abs(a-b)>1)return b;return a+(b-a)*t}
 function draw(now){
