@@ -77,3 +77,6 @@
 .sn-setup h3 .sn-ei{height:64px;display:block;margin:0 auto 4px}
 .sn-sp .sn-ei{height:56px;display:block;margin:0 auto 2px}
 #sn-mn .sn-ei{height:26px}
+
+.sn-lvup h3{font-size:clamp(30px,8vw,44px)!important}.sn-lvn{font-size:26px;letter-spacing:4px}
+@media (prefers-reduced-motion:no-preference){.sn-lvup{animation:snpop .5s cubic-bezier(.2,1.4,.4,1)}}
