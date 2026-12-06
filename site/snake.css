@@ -89,3 +89,4 @@
 .sn-li{width:1.5em;height:1.5em;object-fit:contain;vertical-align:middle;display:block}
 /* השמות מוצגים על הלוח, מתחת לכל תמונה */
 .sn-leg{display:none!important}
+.sn-pi{width:64px;height:64px;object-fit:contain;display:block}@media (max-width:560px){.sn-pi{width:52px;height:52px}}
