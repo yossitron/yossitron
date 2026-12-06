@@ -127,3 +127,4 @@
 @media (max-width:560px){.p3-tx{display:none}}
 @media (max-width:760px){body:has(#pg-mem:not([hidden])) .citi,body:has(#pg-mem:not([hidden])) .fab,body:has(#pg-dif:not([hidden])) .citi,body:has(#pg-dif:not([hidden])) .fab,body:has(#pg-bld:not([hidden])) .citi,body:has(#pg-bld:not([hidden])) .fab{display:none}}
 .mem-back img{width:62%;aspect-ratio:1;border-radius:50%;border:2px solid #FFC846;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.dif-g .dif-cta.found,.dif-g .dif-cta.late{background:#5B3FE0;color:#fff;border-color:#2E9E5E;box-shadow:0 0 0 2px #2E9E5E}
