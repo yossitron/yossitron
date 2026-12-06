@@ -316,8 +316,7 @@ function draw(now){
  cx.textAlign='center';cx.textBaseline='middle';cx.direction='ltr';
  items.forEach(function(o){var s=1+.07*Math.sin(now/320+o.ph),cxp=o.x*c+c/2,cyp=o.y*c+c/2;
   var rg=cx.createRadialGradient(cxp,cyp,0,cxp,cyp,c*.62);rg.addColorStop(0,'rgba(255,236,160,.34)');rg.addColorStop(1,'rgba(255,236,160,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(cxp,cyp,c*.62,0,7);cx.fill();
-  var im=icImg(o.n);if(im){var z=c*1.25*s;cx.drawImage(im,cxp-z/2,cyp-z*(o.y?.62:.45),z,z)}else{cx.font=Math.round(c*.7*s)+'px '+EF;cx.fillStyle='#fff';cx.fillText(o.e,cxp,cyp-c*.08)}
-  lbl(o.n,cxp,o.y>=N-1?cyp-c*.95:cyp+c*.62,c)});
+  var im=icImg(o.n);if(im){var z=c*1.25*s;cx.drawImage(im,cxp-z/2,cyp-z*(o.y?.62:.45),z,z)}else{cx.font=Math.round(c*.7*s)+'px '+EF;cx.fillStyle='#fff';cx.fillText(o.e,cxp,cyp-c*.08)}});
  var P=snake.map(function(s,k){var p=prev[k]||s;return [lp(p[0],s[0],t)*c+c/2,lp(p[1],s[1],t)*c+c/2]}),n=P.length;
  for(var k=n-1;k>=0;k--){var R=c*(.43-.13*k/Math.max(1,n-1)),hue=46-16*k/Math.max(1,n-1);
   if(k<n-1){var q=P[k+1];if(Math.abs(q[0]-P[k][0])<c*1.5&&Math.abs(q[1]-P[k][1])<c*1.5){cx.fillStyle='hsl('+hue+',95%,'+(58-8*k/n)+'%)';cx.beginPath();cx.arc((q[0]+P[k][0])/2,(q[1]+P[k][1])/2,R*.96,0,7);cx.fill()}}
@@ -327,6 +326,7 @@ function draw(now){
  var d=D[dir],hx=P[0][0],hy=P[0][1];
  if(Math.sin(now/180)>.3){cx.strokeStyle='#F0476B';cx.lineWidth=c*.07;cx.lineCap='round';cx.beginPath();cx.moveTo(hx+d[0]*c*.42,hy+d[1]*c*.42);cx.lineTo(hx+d[0]*c*.66,hy+d[1]*c*.66);cx.stroke()}
  [-1,1].forEach(function(s){var ex=hx+d[0]*c*.14+d[1]*s*c*.19,ey=hy+d[1]*c*.14+d[0]*s*c*.19;cx.fillStyle='#fff';cx.beginPath();cx.arc(ex,ey,c*.12,0,7);cx.fill();cx.fillStyle='#1a1030';cx.beginPath();cx.arc(ex+d[0]*c*.04,ey+d[1]*c*.04,c*.065,0,7);cx.fill()});
+ items.forEach(function(o){lbl(o.n,o.x*c+c/2,o.y>=N-1?o.y*c-c*.45:o.y*c+c*1.12,c)});cx.textAlign='center';cx.textBaseline='middle';cx.direction='ltr';
  parts=parts.filter(function(p){p.x+=p.vx*W/560*1.4;p.y+=p.vy*W/560*1.4;p.vy+=p.t?0:.08;p.l-=p.t?.018:.03;if(p.l<=0)return false;
   cx.globalAlpha=Math.min(1,p.l);cx.fillStyle=p.c;
   if(p.t){cx.font='800 '+Math.round(c*.6)+'px Heebo,'+EF;cx.fillText(p.t,p.x,p.y)}else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
