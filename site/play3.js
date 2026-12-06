@@ -66,7 +66,7 @@ function flip(b){if(st.lock||b.classList.contains('up'))return;var c=st.cards[+b
   if(st.done===st.n)G.later(end,900)}
  else{st.lock=true;a.classList.add('no');z.classList.add('no');G.later(function(){a.classList.remove('up','no');z.classList.remove('up','no');a.setAttribute('aria-label','קלף סגור');z.setAttribute('aria-label','קלף סגור');st.lock=false},950)}}
 function end(){var n=st.n,m=st.moves,s=m<=n*1.5?3:m<=n*2.2?2:1,k='mem-best-'+cfg.lv,b=ld(k,0),rec=!b||m<b;if(rec)sv(k,m);G.next();
- root.innerHTML='<div class="p3-card p3-end"><h3>כל הזוגות נמצאו!</h3>'+stars(s)+'<p><b>'+m+'</b> מהלכים · '+mmss(st.t)+'</p><p class="p3-rec">'+(rec?'שיא חדש!':'השיא שלך: '+b+' מהלכים')+'</p>'+
+ root.innerHTML='<div class="p3-card p3-end"><img class="p3-hero" src="img/'+(s>1?'citi-yay':'citi-oops')+'.webp" alt=""><h3>כל הזוגות נמצאו!</h3>'+stars(s)+'<p><b>'+m+'</b> מהלכים · '+mmss(st.t)+'</p><p class="p3-rec">'+(rec?'שיא חדש!':'השיא שלך: '+b+' מהלכים')+'</p>'+
   '<p class="p3-biz">מזהים בעיה כזו בעסק שלך? יוסי עוזר למצוא את הפתרון.</p>'+endBtns('שלום יוסי, שיחקתי במשחק הזיכרון באתר ויש לי בעיה בעסק שצריכה פתרון')+'</div>';
  wire(root,start,setup)}
 setup();

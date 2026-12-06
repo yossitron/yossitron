@@ -102,10 +102,10 @@ var BIZ=[
  ['עונה חלשה בעסק','📉','מבצע עונתי','🍂','נותנים סיבה לקנות דווקא עכשיו.','*','פרסום'],
  ['הלקוחות לא שמעו על השירות החדש','🤫','הודעה ללקוחות קיימים','📢','הכי קל למכור למי שכבר קנה.','*','פרסום']
 ];
-var MODES={a:['🔗','מוצר למוצר','שרשרת של מוצרים קשורים. מוצר עם שני תחומים פותח מעבר.','קל'],
- b:['💡','בעיה ופתרון','בן אדם צמא? מים. מד דלק ריק? דלק.','בינוני'],
- c:['🚀','בעיות של עסקים','לכל בעיה בעסק יש פתרון שיווקי. בוחרים סוג עסק ותחום.','מתקדם']};
-var SPEEDS={s:['🐢','איטי',300,175],n:['🐍','רגיל',230,125],f:['⚡','מהיר',165,90]};
+var MODES={a:['<img class="sn-ei" src="img/citi/sn-a.webp" alt="">','מוצר למוצר','שרשרת של מוצרים קשורים. מוצר עם שני תחומים פותח מעבר.','קל'],
+ b:['<img class="sn-ei" src="img/citi/sn-b.webp" alt="">','בעיה ופתרון','בן אדם צמא? מים. מד דלק ריק? דלק.','בינוני'],
+ c:['<img class="sn-ei" src="img/citi/sn-c.webp" alt="">','בעיות של עסקים','לכל בעיה בעסק יש פתרון שיווקי. בוחרים סוג עסק ותחום.','מתקדם']};
+var SPEEDS={s:['<img class="sn-ei" src="img/citi/sp-slow.webp" alt="">','איטי',300,175],n:['<img class="sn-ei" src="img/citi/g-snake.webp" alt="">','רגיל',230,125],f:['<img class="sn-ei" src="img/citi/sp-fast.webp" alt="">','מהיר',165,90]};
 var cfg={sp:'n',bt:'*',dom:'*'};try{var sc=JSON.parse(localStorage.getItem('sn-cfg'));if(sc)cfg=Object.assign(cfg,sc)}catch(e){}
 var N=14,ON_BOARD=6,WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, שיחקתי ב"נחש עסקי" באתר ויש לי בעיה בעסק שצריכה פתרון');
 var EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
@@ -303,6 +303,6 @@ $('sn-menu').onclick=menu;$('sn-rs').onclick=function(){if(snake)start();else me
 $('sn-snd').onclick=function(){AU.on=!AU.on;try{localStorage.setItem('sn-snd',AU.on?'1':'0')}catch(e){}sndBtn();if(AU.c)AU.m.gain.value=AU.on?.85:0;if(AU.on&&alive)bgStart();else bgStop()};
 document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
 addEventListener('resize',function(){if(!alive)size()});
-$('sn-mn').textContent=MODES.a[0]+' '+MODES.a[1];
+$('sn-mn').innerHTML=MODES.a[0]+'<span class="sn-mname"> '+MODES.a[1]+'</span>';
 size();menu();requestAnimationFrame(frame);
 })();

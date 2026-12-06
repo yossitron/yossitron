@@ -72,3 +72,8 @@
 .sn-tb{display:flex;gap:6px;flex:none}#sn-snd,#sn-rs,#sn-set{padding:6px 10px}
 @media (max-width:760px){.sn-mtx{display:none}#sn-menu{padding:6px 10px}}
 @media (max-width:760px){.sn-end .sn-btns{flex-wrap:wrap}.sn-end .sn-btns .btn{flex:1 1 30%}}
+.sn-ei{height:1.2em;width:auto;vertical-align:middle}
+.sn-me .sn-ei{height:64px}
+.sn-setup h3 .sn-ei{height:64px;display:block;margin:0 auto 4px}
+.sn-sp .sn-ei{height:56px;display:block;margin:0 auto 2px}
+#sn-mn .sn-ei{height:26px}
