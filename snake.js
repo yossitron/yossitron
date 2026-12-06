@@ -1,50 +1,84 @@
 /* ===== משחק: נחש הקשרים (3 סוגים) ===== */
 (function(){
 var root=document.getElementById('sn');if(!root)return;
-// סוג א: מוצר למוצר. [שם, אימוג׳י, תחומים]
+// סוג א: כלים לעסק. [שם, אימוג׳י, תחומים]
 var ITEMS=[
- ['מחשב','💻',['מחשבים']],['עכבר','🖱️',['מחשבים']],['מקלדת','⌨️',['מחשבים','משרד']],['מדפסת','🖨️',['מחשבים','משרד']],
- ['דיסק','💿',['מחשבים','מוזיקה']],['אוזניות','🎧',['מוזיקה','מחשבים']],['טלפון','📱',['מחשבים','צילום']],['ג׳ויסטיק','🕹️',['מחשבים','מסיבה']],
- ['גיטרה','🎸',['מוזיקה']],['כינור','🎻',['מוזיקה']],['חצוצרה','🎺',['מוזיקה']],['פסנתר','🎹',['מוזיקה']],['סקסופון','🎷',['מוזיקה']],
- ['תוף','🥁',['מוזיקה','ריקוד']],['מיקרופון','🎤',['מוזיקה','מסיבה']],
- ['נעלי בלט','🩰',['ריקוד']],['כדור דיסקו','🪩',['ריקוד','חתונה']],['נעל עקב','👠',['ריקוד','אופנה']],['שמלה','👗',['אופנה','ריקוד']],
- ['תיק','👜',['אופנה','תכשיטים']],['כובע','🎩',['אופנה','מסיבה']],['משקפי שמש','🕶️',['אופנה','ים']],['חולצה','👕',['אופנה','ספורט']],
- ['טבעת','💍',['חתונה','תכשיטים']],['שמלת כלה','👰',['חתונה']],['עוגה','🎂',['חתונה','אפייה']],['זר פרחים','💐',['חתונה','פרחים']],['שמפניה','🍾',['חתונה','מסיבה']],
- ['בלון','🎈',['מסיבה']],['קונפטי','🎉',['מסיבה']],['מתנה','🎁',['מסיבה','חתונה']],
- ['יהלום','💎',['תכשיטים']],['שעון','⌚',['תכשיטים']],['כתר','👑',['תכשיטים','מסיבה']],['צדף','🐚',['תכשיטים','ים']],
- ['צבעוני','🌷',['פרחים']],['ורד','🌹',['פרחים','חתונה']],['חמנייה','🌻',['פרחים','גינה']],['עציץ','🪴',['פרחים','גינה']],
- ['נבט','🌱',['גינה']],['עץ','🌳',['גינה','טיולים']],['פרפר','🦋',['גינה','טיולים']],
- ['מחבת','🍳',['מטבח']],['סכו״ם','🍴',['מטבח']],['תבשיל','🥘',['מטבח']],['מלח','🧂',['מטבח']],['קפה','☕',['משרד','מטבח']],['דג','🐟',['ים','מטבח']],
- ['עוגייה','🍪',['אפייה']],['קרואסון','🥐',['אפייה']],['לחם','🍞',['אפייה','מטבח']],
- ['שמשייה','⛱️',['ים']],['סירה','⛵',['ים','טיולים']],['דולפין','🐬',['ים','חיות']],['גלשן','🏄',['ים','ספורט']],
- ['כדורגל','⚽',['ספורט']],['כדורסל','🏀',['ספורט']],['גביע','🏆',['ספורט','מסיבה']],['אופניים','🚲',['ספורט','טיולים']],['נעלי ספורט','👟',['ספורט','אופנה']],
- ['אוהל','⛺',['טיולים']],['מפה','🗺️',['טיולים','רכב']],['מצפן','🧭',['טיולים']],['תרמיל','🎒',['טיולים','בית ספר']],
- ['עיפרון','✏️',['בית ספר','משרד']],['ספרים','📚',['בית ספר','משרד']],['סרגל','📏',['בית ספר','משרד']],['מחברת','📓',['בית ספר']],
- ['עט','🖊️',['משרד']],['מספריים','✂️',['משרד','בית ספר']],['מהדק','📎',['משרד']],
- ['מכונית','🚗',['רכב']],['דלק','⛽',['רכב']],['רמזור','🚦',['רכב']],['מפתח ברגים','🔧',['רכב']],
- ['כלב','🐕',['חיות']],['חתול','🐈',['חיות']],['עצם','🦴',['חיות']],['דג זהב','🐠',['חיות','ים']],
- ['מצלמה','📷',['צילום','טיולים']],['סרט צילום','🎞️',['צילום']],['תמונה','🖼️',['צילום']]
-];
-// סוג ב: בעיה ופתרון. [בעיה, אימוג׳י, פתרון, אימוג׳י]
+ ['קופה רושמת','🧾',['כספים','מכירות']],
+ ['חשבונית','📑',['כספים','משרד']],
+ ['מסוף אשראי','💳',['כספים','מכירות']],
+ ['הנהלת חשבונות','🧮',['כספים','משרד']],
+ ['תקציב חודשי','📊',['כספים','שיווק']],
+ ['דוח רווח והפסד','📉',['כספים']],
+ ['קישור לתשלום','📲',['כספים','דיגיטל']],
+ ['הלוואה לעסק','🏦',['כספים']],
+ ['יומן פגישות','📅',['משרד','צוות']],
+ ['מדפסת','🖨️',['משרד']],
+ ['תיק מסמכים','🗂️',['משרד']],
+ ['חוזה','📜',['משרד','מכירות']],
+ ['מחשב נייד','💻',['משרד','דיגיטל']],
+ ['טלפון של העסק','☎️',['משרד','לקוחות']],
+ ['לוגו','🎨',['מיתוג']],
+ ['צבעי מותג','🖌️',['מיתוג','דיגיטל']],
+ ['כרטיס ביקור','📇',['מיתוג','משרד']],
+ ['שלט לחנות','🪧',['מיתוג','שיווק']],
+ ['אריזה ממותגת','📦',['מיתוג','מכירות']],
+ ['סלוגן','✨',['מיתוג','שיווק']],
+ ['חולצות לצוות','👕',['מיתוג','צוות']],
+ ['אתר','🌐',['דיגיטל','שיווק']],
+ ['דף נחיתה','🎯',['דיגיטל','מכירות']],
+ ['ניוזלטר','📨',['דיגיטל','לקוחות']],
+ ['קידום בגוגל','🔍',['דיגיטל','שיווק']],
+ ['עמוד באינסטגרם','📸',['דיגיטל','שיווק']],
+ ['וואטסאפ עסקי','💬',['דיגיטל','לקוחות']],
+ ['פלאייר','📰',['שיווק']],
+ ['מבצע','🏷️',['שיווק','מכירות']],
+ ['מודעה','📣',['שיווק']],
+ ['סרטון קצר','🎬',['שיווק','דיגיטל']],
+ ['שיתוף פעולה','🤝',['שיווק','מכירות']],
+ ['הצעת מחיר','💰',['מכירות','משרד']],
+ ['חבילה משתלמת','🧺',['מכירות']],
+ ['מוצר משלים','➕',['מכירות']],
+ ['שיחת מכירה','🗣️',['מכירות','לקוחות']],
+ ['מועדון לקוחות','🎟️',['לקוחות','שיווק']],
+ ['ביקורות בגוגל','⭐',['לקוחות','דיגיטל']],
+ ['סקר שביעות רצון','📝',['לקוחות']],
+ ['מתנה ללקוח','🎁',['לקוחות','מיתוג']],
+ ['מענה מהיר','⚡',['לקוחות']],
+ ['ישיבת צוות','👥',['צוות','משרד']],
+ ['הדרכה לעובד','🧑‍🏫',['צוות']],
+ ['תסריט שיחה','📋',['צוות','מכירות']],
+ ['סידור משמרות','🕒',['צוות','משרד']],
+ ['בונוס לעובד','🏅',['צוות','כספים']]];
+// סוג ב: צורך ופתרון בעסק. [בעיה, אימוג׳י, פתרון, אימוג׳י]
 var LIFE=[
- ['בן אדם צמא','🥵','מים','💧'],['מד הדלק על אפס','🚗','דלק','⛽'],['הטלפון על 1%','🪫','מטען','🔌'],
- ['יורד גשם','🌧️','מטרייה','☂️'],['חושך בחדר','🌑','נורה','💡'],['קר בחוץ','🥶','מעיל','🧥'],
- ['שמש מסנוורת','☀️','משקפי שמש','🕶️'],['עייפות','😴','מיטה','🛏️'],['הדלת נעולה','🚪','מפתח','🔑'],
- ['שריטה בברך','🦵','פלסטר','🩹'],['רצפה מלוכלכת','🧽','מטאטא','🧹'],['תינוק רעב','👶','בקבוק','🍼'],
- ['רעש מסביב','📢','אוזניות','🎧'],['ציור בלי צבע','🖍️','צבעים','🎨'],['בטן מקרקרת','😋','כריך','🥪'],
- ['מחר יש פגישה מוקדמת','📅','שעון מעורר','⏰'],['גלגל מפונצ׳ר','🛞','מפתח ברגים','🔧'],['ידיים מלוכלכות','🤲','סבון','🧼'],
- ['האוכל תפל','🍲','מלח','🧂'],['חום גבוה','🤒','מדחום','🌡️'],['שקט משעמם','😐','רדיו','📻'],
- ['צריך לחתוך נייר','📄','מספריים','✂️'],['לא רואים טוב','👀','משקפיים','👓'],['מכתב שצריך לשלוח','✉️','תיבת דואר','📮'],
- ['ממהרים לעבודה','🏃','קטנוע','🛵'],['הפרחים נבלו','🥀','השקיה','🚿'],['חם מאוד','🔥','קרח','🧊'],
- ['לא יודעים את הדרך','❓','מפה','🗺️'],['צריך לתלות תמונה','🖼️','פטיש','🔨'],['רוצים לצלם שקיעה','🌅','מצלמה','📷'],
- ['יום הולדת לחבר','🥳','מתנה','🎁'],['הכלב משועמם','🐕','כדור','🎾'],['החתול רעב','🐈','דג','🐟'],
- ['תרגיל חשבון ארוך','➗','מחשבון','🧮'],['שוכחים מה לקנות','🛒','רשימה','📝'],['נפל החשמל','⚡','נר','🕯️'],
- ['בוקר מנומנם','🥱','קפה','☕'],['רוצים לשחות','🏊','בגד ים','🩱'],['ספר ארוך','📖','סימנייה','🔖'],
- ['חושך בשביל','🌃','פנס','🔦'],['שלג בחוץ','❄️','כפפות','🧤'],['טסים לחו״ל','🌍','מטוס','✈️'],
- ['אין איפה לשבת','🧍','כיסא','🪑'],['כואב הגרון','😷','תה חם','🍵'],['רוצים לשמוע מישהו רחוק','👂','טלפון','📱'],
- ['השיער ארוך מדי','💇','מספרה','💈'],['הבגדים מלוכלכים','👚','כביסה','🧺'],['שיניים אחרי ארוחה','🦷','מברשת שיניים','🪥'],
- ['צריך לנעול אופניים','🚲','מנעול','🔒'],['רוצים לטייל בלילה בשטח','🏕️','אוהל','⛺']
-];
+ ['צריך לגבות תשלום מרחוק','📵','קישור לתשלום','📲'],
+ ['שוכחים פגישות עם לקוחות','😵','יומן עם תזכורות','📅'],
+ ['הלקוח רוצה לדעת כמה זה עולה','🤔','הצעת מחיר','💰'],
+ ['צריך לתת קבלה','🧾','חשבונית','📑'],
+ ['לקוח שואל אותן שאלות שוב ושוב','🔁','עמוד שאלות נפוצות','❓'],
+ ['העובד החדש לא יודע מה לעשות','😕','הדרכה לעובד','🧑‍🏫'],
+ ['לא יודעים לאן הולך הכסף','💸','הנהלת חשבונות','🧮'],
+ ['אין מספיק כסף להתחיל','🪙','הלוואה לעסק','🏦'],
+ ['רוצים שידעו על פתיחת העסק','🎉','מודעה','📣'],
+ ['צריך מקום להציג את העבודות','🖼️','תיק עבודות','🗂️'],
+ ['הלקוחות פונים בלילה','🌙','מענה אוטומטי','🤖'],
+ ['רוצים לדעת אם הלקוחות מרוצים','❔','סקר שביעות רצון','📝'],
+ ['צריך לסגור עסקה בכתב','✍️','חוזה','📜'],
+ ['רוצים שימצאו את העסק במפה','🗺️','פרופיל עסק בגוגל','📍'],
+ ['מלאי נגמר בלי ששמים לב','📦','ספירת מלאי','📋'],
+ ['העובדים לא יודעים מתי הם עובדים','🤷','סידור משמרות','🕒'],
+ ['לקוח קבוע מתלבט אם לחזור','🙄','מועדון לקוחות','🎟️'],
+ ['רוצים להגיע לעסקים בעיר','🏙️','שיתוף פעולה','🤝'],
+ ['השלט ישן ודהוי','🏚️','שלט חדש','🪧'],
+ ['אין דרך להשאיר פרטים באתר','🚫','טופס יצירת קשר','✉️'],
+ ['צריך לדבר עם כל הצוות יחד','📢','ישיבת צוות','👥'],
+ ['רוצים לבדוק כמה הרווחנו','🧐','דוח רווח והפסד','📉'],
+ ['הלקוח מחכה הרבה על הקו','⏳','מענה מהיר','⚡'],
+ ['מוצר לא נמכר','🫤','מבצע','🏷️'],
+ ['רוצים לחזור ללקוחות ישנים','📭','ניוזלטר','📨'],
+ ['אין תמונות טובות של המוצרים','📷','צילום מקצועי','🎞️'],
+ ['העסק משלם יותר מדי על פרסום','💰','תקציב חודשי','📊'],
+ ['צריך לחגוג ללקוח יום הולדת','🎂','מתנה ללקוח','🎁']];
 // סוג ג: בעיות של עסקים. [בעיה, אימוג׳י, פתרון, אימוג׳י, תובנה, סוגי עסק ('*' = כולם), תחום]
 var BT={r:'מסעדות ובתי קפה',s:'חנויות',v:'נותני שירות (קליניקה, ייעוץ, עו״ד)',p:'בעלי מקצוע (שיפוצים, חשמל)',o:'עסק אונליין'};
 var DOMS=['מיתוג','שיווק דיגיטלי','רשתות חברתיות','קופירייטינג','מכירות','שירות לקוחות','פרסום'];
@@ -93,7 +127,7 @@ var BIZ=[
  ['אין לקוחות קבועים','👥','מועדון לקוחות','🎟️','הטבה קבועה הופכת קונה ללקוח.','*','שירות לקוחות'],
  ['אף אחד לא ממליץ עלינו','🤐','חבר מביא חבר','🤝','לקוח מרוצה הוא איש המכירות הכי טוב.','*','שירות לקוחות'],
  ['לקוח כועס על עיכוב','😤','עדכון יזום','🔔','מעדכנים לפני שהלקוח שואל.','vpo','שירות לקוחות'],
- ['לא יודעים מה הלקוחות חושבים','❔','סקר קצר','📊','שואלים ומקשיבים.','*','שירות לקוחות'],
+ ['לא יודעים מה הלקוחות חושבים','💭','סקר קצר','📊','שואלים ומקשיבים.','*','שירות לקוחות'],
  ['עוברים ליד העסק ולא נכנסים','🚶','שלט בולט','🪧','שלט טוב מכניס את מי שכבר עובר ליד.','rs','פרסום'],
  ['אף אחד לא מכיר את העסק','🏪','קמפיין פרסום','📣','קודם צריך שידעו שאתם קיימים.','*','פרסום'],
  ['פותחים סניף חדש','🆕','אירוע פתיחה','🎉','פתיחה עם רעש מביאה את השכונה.','rs','פרסום'],
@@ -102,15 +136,23 @@ var BIZ=[
  ['עונה חלשה בעסק','📉','מבצע עונתי','🍂','נותנים סיבה לקנות דווקא עכשיו.','*','פרסום'],
  ['הלקוחות לא שמעו על השירות החדש','🤫','הודעה ללקוחות קיימים','📢','הכי קל למכור למי שכבר קנה.','*','פרסום']
 ];
-var MODES={a:['<img class="sn-ei" src="img/citi/sn-a.webp" alt="">','מוצר למוצר','שרשרת של מוצרים קשורים. מוצר עם שני תחומים פותח מעבר.','קל'],
- b:['<img class="sn-ei" src="img/citi/sn-b.webp" alt="">','בעיה ופתרון','בן אדם צמא? מים. מד דלק ריק? דלק.','בינוני'],
+var MODES={a:['<img class="sn-ei" src="img/citi/sn-a.webp" alt="">','כלים לעסק','שרשרת של כלים מאותו תחום בעסק. כלי עם שני תחומים פותח מעבר.','קל'],
+ b:['<img class="sn-ei" src="img/citi/sn-b.webp" alt="">','צורך ופתרון','צריך לגבות תשלום מרחוק? קישור לתשלום. שוכחים פגישות? יומן.','בינוני'],
  c:['<img class="sn-ei" src="img/citi/sn-c.webp" alt="">','בעיות של עסקים','לכל בעיה בעסק יש פתרון שיווקי. בוחרים סוג עסק ותחום.','מתקדם']};
 var SPEEDS={s:['<img class="sn-ei" src="img/citi/sp-slow.webp" alt="">','איטי',300,175],n:['<img class="sn-ei" src="img/citi/g-snake.webp" alt="">','רגיל',230,125],f:['<img class="sn-ei" src="img/citi/sp-fast.webp" alt="">','מהיר',165,90]};
 var cfg={sp:'n',bt:'*',dom:'*'};try{var sc=JSON.parse(localStorage.getItem('sn-cfg'));if(sc)cfg=Object.assign(cfg,sc)}catch(e){}
-var N=14,ON_BOARD=6,WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, שיחקתי ב"נחש עסקי" באתר ויש לי בעיה בעסק שצריכה פתרון');
+var N=14,N0=14,NMIN=9,LVW=5,lvl=1,wins=0,lvTok=0,ON_BOARD=6,WA='https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, שיחקתי ב"נחש עסקי" באתר ויש לי בעיה בעסק שצריכה פתרון');
+var PIC={"צריך לגבות תשלום מרחוק":"p00","שוכחים פגישות עם לקוחות":"p01","הלקוח רוצה לדעת כמה זה עולה":"k00","לקוח שואל אותן שאלות שוב ושוב":"p03","העובד החדש לא יודע מה לעשות":"k01","לא יודעים לאן הולך הכסף":"p05","רוצים שידעו על פתיחת העסק":"p06","צריך מקום להציג את העבודות":"p07","הלקוחות פונים בלילה":"p08","צריך לסגור עסקה בכתב":"p09","רוצים שימצאו את העסק במפה":"p10","רוצים לדעת אם הלקוחות מרוצים":"p11","מלאי נגמר בלי ששמים לב":"p12","העובדים לא יודעים מתי הם עובדים":"k02","הצוות מסביר כל פעם אחרת":"p14","העסק נראה חובבני":"p15","המשלוח נראה כמו של כולם":"p16","הרכב של העסק לא מזוהה":"p17","כרטיס הביקור נזרק לפח":"p18","השם של העסק לא מסביר כלום":"p19","נכנסים לאתר ויוצאים מהר":"p20","לא מוצאים אותנו בגוגל":"p21","מחפשים \"ליד הבית\" ולא מגיעים אלינו":"p22","נכנסו לאתר ולא חזרו":"p23","עגלות נטושות באתר":"p24","הפרסום בגוגל יקר מדי":"p25","האתר איטי ומבולגן בטלפון":"p26","אין עוקבים ברשתות":"p27","מפרסמים ואין תגובות":"p28","העוקבים התעייפו ממבצעים":"k03","לא מכירים אותנו בעיר":"p30","לא יודעים מי עומד מאחורי העסק":"p31","מפרסמים פעם בחודש":"p32","התמונות לא מגרות":"p33","אף אחד לא פותח את הניוזלטר":"p34","המודעה לא מביאה פניות":"p35","הטקסט באתר מדבר רק עלינו":"p36","התפריט משעמם":"p37","תיאורי המוצרים יבשים":"p38","לא מבינים מה העסק עושה":"k04","השלט בחוץ עמוס במילים":"p40","שואלים כמה זה עולה ונעלמים":"k05","הלקוח אמר \"אחשוב על זה\"":"k06","קונים רק את המוצר הזול":"k07","קונים דבר אחד ויוצאים":"k08","לקוחות מתלבטים יותר מדי":"k09","הצעות המחיר לא נענות":"p46","לקוחות חדשים לא סומכים":"k10","לקוחות מפחדים להתחייב":"k11","ביקורות רעות בגוגל":"p49","מחכים הרבה בטלפון":"p50","אין לקוחות קבועים":"p51","אף אחד לא ממליץ עלינו":"k12","לא יודעים מה הלקוחות חושבים":"k13","עוברים ליד העסק ולא נכנסים":"k14","אף אחד לא מכיר את העסק":"p55","פותחים סניף חדש":"p56","חלון הראווה משעמם":"p57","הפלאיירים נזרקים":"p58","עונה חלשה בעסק":"p59","לקוח כועס על עיכוב":"k15","הלקוחות לא שמעו על השירות החדש":"k16","צריך לתת קבלה":"q00","לקוח קבוע מתלבט אם לחזור":"k17","רוצים להגיע לעסקים בעיר":"q03","השלט ישן ודהוי":"q04","אין דרך להשאיר פרטים באתר":"q05","צריך לדבר עם כל הצוות יחד":"k20","רוצים לבדוק כמה הרווחנו":"q07","הלקוח מחכה הרבה על הקו":"q08","מוצר לא נמכר":"q09","רוצים לחזור ללקוחות ישנים":"q10","אין תמונות טובות של המוצרים":"q11","העסק משלם יותר מדי על פרסום":"q12","צריך לחגוג ללקוח יום הולדת":"q13","הלקוחות לא זוכרים את השם":"k18","המתחרה זול יותר":"q15","לקוח קנה פעם אחת ולא חזר":"k19","אירוע נגמר ונשכח":"q17","אין מספיק כסף להתחיל":"k21"};
+var IC={"תיאורים מגרים":"s6-00","תיאור שמספר תועלת":"s6-01","משפט מסר אחד":"s6-02","שלט קצר וגדול":"s6-03","תסריט שיחת מכירה":"s6-04","שיחת מעקב":"s6-99","מבצע עם תאריך יעד":"s6-07","הצעת מחיר מעוצבת":"s6-08","המלצות לקוחות":"s6-09","אחריות או החזר כספי":"s6-10","תגובה אדיבה ומהירה":"s6-11","מענה בוואטסאפ":"s6-12","חבר מביא חבר":"s6-13","עדכון יזום":"s6-14","סקר קצר":"s6-15","שלט בולט":"s6-16","קופה רושמת":"s1-00","חשבונית":"s1-01","מסוף אשראי":"s1-02","תקציב חודשי":"s1-03","דוח רווח והפסד":"s1-04","הנהלת חשבונות":"s1-05","יומן פגישות":"s1-06","מדפסת":"s1-07","קישור לתשלום":"s1-08","הלוואה לעסק":"s1-09","תיק מסמכים":"s1-12","חוזה":"s1-17","מחשב נייד":"s1-18","טלפון של העסק":"s1-19","לוגו":"s1-20","צבעי מותג":"s1-21","כרטיס ביקור":"s2-00","שלט לחנות":"s2-01","אריזה ממותגת":"s2-02","חולצות לצוות":"s2-03","אתר":"s2-04","סלוגן":"s2-05","דף נחיתה":"s2-06","עמוד באינסטגרם":"s2-07","ניוזלטר":"s2-08","קידום בגוגל":"s2-09","וואטסאפ עסקי":"s2-11","פלאייר":"s2-12","מבצע":"s2-13","מודעה":"s2-14","סרטון קצר":"s2-15","שיתוף פעולה":"s2-16","הצעת מחיר":"s3-00","חבילה משתלמת":"s3-01","מוצר משלים":"s3-02","שיחת מכירה":"s3-03","מועדון לקוחות":"s3-04","ביקורות בגוגל":"s3-05","סקר שביעות רצון":"s3-06","מתנה ללקוח":"s3-07","מענה מהיר":"s3-08","ישיבת צוות":"s3-09","הדרכה לעובד":"s3-10","תסריט שיחה":"s3-11","סידור משמרות":"s3-16","בונוס לעובד":"s3-17","יומן עם תזכורות":"s3-18","עמוד שאלות נפוצות":"s3-19","תיק עבודות":"s4-00","מענה אוטומטי":"s4-01","פרופיל עסק בגוגל":"s4-02","ספירת מלאי":"s4-03","שלט חדש":"s4-04","טופס יצירת קשר":"s4-05","צילום מקצועי":"s4-06","לוגו ומיתוג":"s4-07","בידול וסיפור":"s4-08","מתנה ממותגת":"s4-09","חולצות ממותגות":"s4-10","מסר אחיד":"s4-11","שפה עיצובית אחידה":"s4-16","מיתוג רכב":"s4-17","כרטיס ביקור מעוצב":"s4-22","סלוגן קליט":"s4-23","דף נחיתה ממוקד":"s5-00","קידום אתרים":"s5-01","פרופיל גוגל עסקי":"s5-02","רימרקטינג":"s5-03","מייל תזכורת":"s5-04","מילות מפתח מדויקות":"s5-05","אתר מותאם לנייד":"s5-06","סרטונים קצרים":"s5-07","שאלה לקהל":"s5-08","תוכן שנותן ערך":"s5-09","שיתוף פעולה עם משפיען":"s5-10","מאחורי הקלעים":"s5-11","לוח תוכן קבוע":"s5-12","כותרת חזקה":"s5-13","קריאה לפעולה ברורה":"s5-18","כתיבה מהצד של הלקוח":"s5-19","קמפיין פרסום":"s7-00","אירוע פתיחה":"s7-01","ויטרינה מעוצבת":"s7-02","פלאייר עם הטבה":"s7-03","מבצע עונתי":"s7-04","הודעה ללקוחות קיימים":"s7-05"},ICI={};
+function icImg(n){var k=IC[n];if(!k)return null;var i=ICI[k];if(!i){i=ICI[k]=new Image();i.src='img/sn/'+k+'.webp'}return i.complete&&i.naturalWidth?i:null}
+var SH={"דוח רווח והפסד":"דוח רווחים","טלפון של העסק":"טלפון משרדי","סקר שביעות רצון":"סקר לקוחות","יומן עם תזכורות":"יומן תזכורות","עמוד שאלות נפוצות":"שאלות נפוצות","פרופיל עסק בגוגל":"פרופיל גוגל","טופס יצירת קשר":"טופס פנייה","שפה עיצובית אחידה":"עיצוב אחיד","כרטיס ביקור מעוצב":"כרטיס מעוצב","דף נחיתה ממוקד":"נחיתה ממוקדת","פרופיל גוגל עסקי":"גוגל עסקי","מילות מפתח מדויקות":"מילות מפתח","אתר מותאם לנייד":"אתר לנייד","תוכן שנותן ערך":"תוכן ערכי","שיתוף פעולה עם משפיען":"משפיען","לוח תוכן קבוע":"לוח תוכן","קריאה לפעולה ברורה":"קריאה לפעולה","כתיבה מהצד של הלקוח":"כתיבה ללקוח","תיאור שמספר תועלת":"תיאור תועלת","משפט מסר אחד":"מסר אחד","שלט קצר וגדול":"שלט קצר","תסריט שיחת מכירה":"תסריט מכירה","מבצע עם תאריך יעד":"מבצע מוגבל","הצעת מחיר מעוצבת":"הצעה מעוצבת","אחריות או החזר כספי":"החזר כספי","תגובה אדיבה ומהירה":"תגובה אדיבה","חבר מביא חבר":"חבר מביא","פלאייר עם הטבה":"פלאייר הטבה","הודעה ללקוחות קיימים":"הודעה ללקוחות"};
+function lbl(t,x,y,c){t=SH[t]||t;var r=W/(parseFloat(cv.style.width)||W),f=Math.round(Math.max(8.5*r,c*.3));cx.save();cx.font='600 '+f+'px Heebo,Arial,sans-serif';cx.direction='rtl';cx.textAlign='center';
+ var w=cx.measureText(t).width+f*.6,h=f*1.25;x=Math.max(w/2+2,Math.min(W-w/2-2,x));cx.fillStyle='rgba(8,12,36,.62)';cx.beginPath();if(cx.roundRect)cx.roundRect(x-w/2,y-h/2,w,h,h/2);else cx.rect(x-w/2,y-h/2,w,h);cx.fill();
+ cx.fillStyle='#FFF3CF';cx.fillText(t,x,y+f*.05);cx.restore()}
+function icH(o){return IC[o.n]?'<img class="sn-li" src="img/sn/'+IC[o.n]+'.webp" alt="">':o.e}
 var EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 root.innerHTML=
- '<div class="sn-top"><p class="sn-st"><span id="sn-mn"></span> · ניקוד <b id="sn-sc">0</b> · שיא <b id="sn-best">0</b></p>'+
+ '<div class="sn-top"><p class="sn-st"><span id="sn-mn"></span> · שלב <b id="sn-lvl">1</b> · ניקוד <b id="sn-sc">0</b> · שיא <b id="sn-best">0</b></p>'+
  '<span class="sn-tb"><button class="btn" id="sn-snd" type="button">🔊</button><button class="btn" id="sn-rs" type="button" aria-label="משחק חוזר" title="משחק חוזר, אותן הגדרות">🔁</button><button class="btn" id="sn-set" type="button" aria-label="שינוי הגדרות" title="שינוי הגדרות">⚙️</button><button class="btn" id="sn-menu" type="button" aria-label="סוג משחק">☰<span class="sn-mtx"> סוג משחק</span></button></span></div>'+
  '<div class="sn-nw"><div class="sn-need" id="sn-need"></div><p class="sn-msg" id="sn-msg" role="status"></p></div>'+
  '<div class="sn-leg" id="sn-leg"></div>'+
@@ -160,7 +202,8 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function okA(it){return !tags||it[2].some(function(t){return tags.indexOf(t)>-1})}
 function busy(x,y){return snake.some(function(s){return s[0]===x&&s[1]===y})||items.some(function(o){return o.x===x&&o.y===y})}
 function place(o){var h=snake[0],x,y,k=0;
- do{x=Math.floor(Math.random()*N);y=Math.floor(Math.random()*N);k++}while(k<500&&(busy(x,y)||Math.abs(x-h[0])+Math.abs(y-h[1])<3));
+ function near(x,y){return items.some(function(q){return Math.abs(q.y-y)<=1&&Math.abs(q.x-x)<=3})}
+ do{x=Math.floor(Math.random()*N);y=Math.floor(Math.random()*N);k++}while(k<500&&(busy(x,y)||Math.abs(x-h[0])+Math.abs(y-h[1])<3||(k<350&&near(x,y))));
  o.x=x;o.y=y;o.ph=Math.random()*6;items.push(o)}
 function fill(){
  if(mode==='a'){
@@ -182,9 +225,9 @@ function hud(){
  if(!snake)return;
  $('sn-sc').textContent=score;$('sn-best').textContent=Math.max(best(),score);$('sn-mn').innerHTML=MODES[mode][0]+'<span class="sn-mname"> '+MODES[mode][1]+'</span> '+SPEEDS[cfg.sp][0];
  var nd=$('sn-need');
- if(mode==='a')nd.innerHTML='<span class="sn-ne">🔗</span><span><span class="sn-nl">'+(tags?'ממשיכים בתחום':'בוחרים מוצר ראשון')+'</span><b class="sn-nt">'+(tags?tags.map(esc).join(' או '):'כל מוצר שתרצו')+'</b></span>';
- else nd.innerHTML='<span class="sn-ne">'+need[1]+'</span><span><span class="sn-nl">'+(mode==='b'?'הבעיה':'הבעיה בעסק · '+need[6])+'</span><b class="sn-nt">'+esc(need[0])+'</b></span>';
- $('sn-leg').innerHTML=items.map(function(o){return '<span>'+o.e+' '+esc(o.n)+'</span>'}).join('');
+ if(mode==='a')nd.innerHTML='<span class="sn-ne">🔗</span><span><span class="sn-nl">'+(tags?'ממשיכים בתחום':'בוחרים כלי ראשון')+'</span><b class="sn-nt">'+(tags?tags.map(esc).join(' או '):'כל כלי שתרצו')+'</b></span>';
+ else nd.innerHTML='<span class="sn-ne">'+(PIC[need[0]]?'<img class="sn-pi" src="img/sn/'+PIC[need[0]]+'.webp" alt="">':need[1])+'</span><span><span class="sn-nl">'+(mode==='b'?'הצורך בעסק':'הבעיה בעסק · '+need[6])+'</span><b class="sn-nt">'+esc(need[0])+'</b></span>';
+ $('sn-leg').innerHTML=items.slice().sort(function(a,b){return a.y-b.y||b.x-a.x}).map(function(o){return '<span><i>'+icH(o)+'</i> '+esc(o.n)+'</span>'}).join('');var lh=$('sn-leg').offsetHeight;if(lh!==hud.lh){hud.lh=lh;size()}
  $('sn-chain').innerHTML=chain.slice(-9).map(function(c){return '<span title="'+esc(c[0])+'">'+c[1]+'</span>'}).join('<i>←</i>')}
 function pop(){var nd=$('sn-need');nd.classList.remove('pop');void nd.offsetWidth;nd.classList.add('pop')}
 var mt;function msg(t,c){var m=$('sn-msg');m.textContent=t;m.className='sn-msg on '+(c||'');clearTimeout(mt);mt=setTimeout(function(){m.classList.remove('on')},c==='bad'?1900:1500)}
@@ -202,15 +245,15 @@ function setup(){alive=false;bgStop();
   (mode==='c'?'<label class="sn-lbl" for="sn-bt">סוג העסק</label><select id="sn-bt">'+opt('*','כל העסקים',cfg.bt)+Object.keys(BT).map(function(k){return opt(k,BT[k],cfg.bt)}).join('')+'</select>'+
    '<label class="sn-lbl" for="sn-dom">מה רוצים ללמוד</label><select id="sn-dom">'+opt('*','הכול',cfg.dom)+DOMS.map(function(d){return opt(d,d,cfg.dom)}).join('')+'</select>':'')+
   '<p class="sn-cnt" id="sn-cnt"></p><div class="sn-btns"><button class="btn sn-again" type="button">▶ התחלה</button><button class="btn sn-sw" type="button">→ חזרה</button></div></div>';
- function cnt(){var n=mode==='a'?ITEMS.length:pool().length;$('sn-cnt').textContent=(mode==='a'?n+' מוצרים':n+' בעיות')+' במשחק הזה'}
+ function cnt(){var n=mode==='a'?ITEMS.length:pool().length;$('sn-cnt').textContent=(mode==='a'?n+' כלים':n+' בעיות')+' במשחק הזה'}
  o.querySelectorAll('.sn-sp button').forEach(function(b){b.onclick=function(){cfg.sp=b.dataset.s;o.querySelectorAll('.sn-sp button').forEach(function(x){x.classList.toggle('on',x===b)})}});
  if(mode==='c'){$('sn-bt').onchange=function(){cfg.bt=this.value;cnt()};$('sn-dom').onchange=function(){cfg.dom=this.value;cnt()}}
  cnt();
  o.querySelector('.sn-again').onclick=function(){try{localStorage.setItem('sn-cfg',JSON.stringify(cfg))}catch(e){}start()};
  o.querySelector('.sn-sw').onclick=menu;toGame()}
 function start(){
- var c=Math.floor(N/2);snake=[[c,c],[c,c+1],[c,c+2]];prev=snake.map(function(s){return s.slice()});dir=nextDir='u';
- items=[];tags=null;need=null;used=[];score=0;streak=0;chain=[];parts=[];speed=SPEEDS[cfg.sp][2]+(mode==='c'?30:0);
+ N=N0;lvl=1;wins=0;lvTok++;var c=Math.floor(N/2);snake=[[c,c],[c,c+1],[c,c+2]];prev=snake.map(function(s){return s.slice()});dir=nextDir='u';
+ items=[];tags=null;need=null;used=[];score=0;streak=0;chain=[];parts=[];speed=SPEEDS[cfg.sp][2]+(mode==='c'?30:0);$('sn-lvl').textContent=1;
  if(mode!=='a')newNeed();
  fill();hud();pop();$('sn-ov').hidden=true;$('sn-msg').className='sn-msg';size();
  toGame();
@@ -219,11 +262,18 @@ function over(t){
  alive=false;var b=best();if(score>b){try{localStorage.setItem('sn-best-'+mode+cfg.sp,score)}catch(e){}}
  bgStop();SFX.end(score>b&&score>0);var rec=score>b&&score>0?'<p class="sn-rec">🏆 שיא חדש!</p>':'';
  var o=$('sn-ov');o.hidden=false;
- o.innerHTML='<div class="sn-end"><h3>'+t+'</h3>'+rec+'<p>ניקוד <b>'+score+'</b>'+(chain.length?'<br><span class="sn-ch">'+chain.map(function(c){return c[1]}).join(' ')+'</span>':'')+'</p>'+
+ lvTok++;o.innerHTML='<div class="sn-end"><h3>'+t+'</h3>'+rec+'<p>הגעת לשלב <b>'+lvl+'</b> · ניקוד <b>'+score+'</b>'+(chain.length?'<br><span class="sn-ch">'+chain.map(function(c){return c[1]}).join(' ')+'</span>':'')+'</p>'+
   '<p class="sn-biz">'+(mode==='c'?'בדיוק ככה אני עובד: מזהה את הבעיה בעסק ומתאים לה פתרון.':'בשיווק זה אותו דבר: מבינים מה הלקוח צריך, ומחברים לו את הפתרון הנכון.')+'</p>'+
   '<div class="sn-btns"><button class="btn sn-again" type="button">🔁 שוב</button><button class="btn sn-set" type="button">⚙️ שינוי הגדרות</button><button class="btn sn-sw" type="button">☰ סוג אחר</button></div>'+
   '<div class="sn-btns"><a class="btn sn-wa" href="'+WA+'" target="_blank" rel="noopener">💬 יש לי בעיה בעסק</a><a class="btn sn-cat" href="#pg-brand">🎨 קטלוג המיתוג</a></div></div>';
  o.querySelector('.sn-again').onclick=start;o.querySelector('.sn-set').onclick=setup;o.querySelector('.sn-sw').onclick=menu;$('sn-best').textContent=Math.max(b,score)}
+/* מעבר שלב: כל LVW הצלחות. מהיר יותר, לוח קטן יותר, הנחש מתחיל קצר */
+function lvSpeed(){var S=SPEEDS[cfg.sp],b=S[2]+(mode==='c'?30:0);return {s:Math.max(70,b-22*(lvl-1)),m:Math.max(60,S[3]-12*(lvl-1))}}
+function levelUp(){alive=false;lvl++;var nN=Math.max(NMIN,N0-(lvl-1)),tok=++lvTok;bgStop();SFX.good(6,true);
+ var o=$('sn-ov');o.hidden=false;o.innerHTML='<div class="sn-end sn-lvup"><h3>שלב '+lvl+'!</h3><p>'+(nN<N?'הלוח קטן יותר, ':'')+'הנחש מהיר יותר.</p><p class="sn-lvn">'+'⭐'.repeat(Math.min(lvl,6))+'</p></div>';
+ $('sn-lvl').textContent=lvl;
+ setTimeout(function(){if(tok!==lvTok)return;N=nN;var c=Math.floor(N/2);snake=[[c,c],[c,c+1],[c,c+2]];prev=snake.map(function(s){return s.slice()});dir=nextDir='u';
+  items=[];parts=[];speed=lvSpeed().s;size();fill();hud();o.hidden=true;alive=true;last=performance.now();bgStart()},1700)}
 function burst(x,y,good,txt){
  var c=W/N,px=x*c+c/2,py=y*c+c/2;
  for(var i=0;i<(good?16:8);i++){var a=Math.random()*6.28,v=(good?2.2:1.4)+Math.random()*2.2;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:good?rnd(['#FFC846','#FFECA0','#58D68D','#fff']):'#ff8a80',r:(Math.random()*2.5+1.5)*W/560})}
@@ -237,12 +287,13 @@ function step(){
  if(i<0){snake.pop();prev.pop();return}
  var o=items.splice(i,1)[0];
  if(isGood(o)){
-  streak++;var pts=1+Math.floor(streak/3);score+=pts;speed=Math.max(SPEEDS[cfg.sp][3],speed-5);chain.push([o.n,o.e]);
+  streak++;var pts=1+Math.floor(streak/3);score+=pts;speed=Math.max(lvSpeed().m,speed-5);chain.push([o.n,o.e]);
   burst(x,y,true,'+'+pts+(streak>=3?' 🔥':''));SFX.good(streak,mode==='a'&&tags&&o.src[2].some(function(t){return tags.indexOf(t)<0}));
   if(mode==='a'){var pv=tags;tags=o.src[2].slice();var op=pv?tags.filter(function(t){return pv.indexOf(t)<0}):[];
    msg(o.e+' '+o.n+(op.length?' פותח מעבר ל'+op.join(' ול')+'!':' ✓')+(streak>=3?' · רצף '+streak:''),'good')}
   else{msg(need[1]+' ← '+o.e+' '+(mode==='c'?need[4]:o.n+'. נכון!')+(streak>=3?' · רצף '+streak:''),'good');newNeed()}
   items=[];fill();hud();pop();
+  wins++;if(wins%LVW===0)levelUp();
  }else{
   streak=0;snake.pop();prev.pop();snake.pop();prev.pop();shake=1;burst(x,y,false,'−1');SFX.bad();
   msg(o.e+' '+o.n+(mode==='a'?' לא שייך ל'+tags.join(' או ל'):' לא פותר את "'+need[0]+'"')+'. הנחש התקצר','bad');
@@ -254,7 +305,7 @@ function size(){
  var top=cv.getBoundingClientRect().top-root.getBoundingClientRect().top,w;
  if(matchMedia('(pointer:coarse)').matches){var hd=document.querySelector('header'),tb=document.querySelector('.tabbar');
   w=innerHeight-(hd?hd.offsetHeight:70)-(tb?tb.offsetHeight:0)-top-(root.querySelector('.sn-pad').offsetHeight||0)-24}else w=innerHeight-(document.querySelector('header')||{offsetHeight:70}).offsetHeight-top-60;
- w=Math.round(Math.max(240,Math.min(cw,w)));var r=Math.min(devicePixelRatio||1,2);
+ w=Math.round(Math.max(200,Math.min(cw,w))*N/N0);var r=Math.min(devicePixelRatio||1,2);
  cv.style.width=cv.style.height=w+'px';cv.width=cv.height=W=Math.round(w*r)}
 function lp(a,b,t){if(Math.abs(a-b)>1)return b;return a+(b-a)*t}
 function draw(now){
@@ -267,7 +318,7 @@ function draw(now){
  cx.textAlign='center';cx.textBaseline='middle';cx.direction='ltr';
  items.forEach(function(o){var s=1+.07*Math.sin(now/320+o.ph),cxp=o.x*c+c/2,cyp=o.y*c+c/2;
   var rg=cx.createRadialGradient(cxp,cyp,0,cxp,cyp,c*.62);rg.addColorStop(0,'rgba(255,236,160,.34)');rg.addColorStop(1,'rgba(255,236,160,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(cxp,cyp,c*.62,0,7);cx.fill();
-  cx.font=Math.round(c*.74*s)+'px '+EF;cx.fillStyle='#fff';cx.fillText(o.e,cxp,cyp+c*.05)});
+  var im=icImg(o.n);if(im){var z=c*1.25*s;cx.drawImage(im,cxp-z/2,cyp-z*(o.y?.62:.45),z,z)}else{cx.font=Math.round(c*.7*s)+'px '+EF;cx.fillStyle='#fff';cx.fillText(o.e,cxp,cyp-c*.08)}});
  var P=snake.map(function(s,k){var p=prev[k]||s;return [lp(p[0],s[0],t)*c+c/2,lp(p[1],s[1],t)*c+c/2]}),n=P.length;
  for(var k=n-1;k>=0;k--){var R=c*(.43-.13*k/Math.max(1,n-1)),hue=46-16*k/Math.max(1,n-1);
   if(k<n-1){var q=P[k+1];if(Math.abs(q[0]-P[k][0])<c*1.5&&Math.abs(q[1]-P[k][1])<c*1.5){cx.fillStyle='hsl('+hue+',95%,'+(58-8*k/n)+'%)';cx.beginPath();cx.arc((q[0]+P[k][0])/2,(q[1]+P[k][1])/2,R*.96,0,7);cx.fill()}}
@@ -277,6 +328,7 @@ function draw(now){
  var d=D[dir],hx=P[0][0],hy=P[0][1];
  if(Math.sin(now/180)>.3){cx.strokeStyle='#F0476B';cx.lineWidth=c*.07;cx.lineCap='round';cx.beginPath();cx.moveTo(hx+d[0]*c*.42,hy+d[1]*c*.42);cx.lineTo(hx+d[0]*c*.66,hy+d[1]*c*.66);cx.stroke()}
  [-1,1].forEach(function(s){var ex=hx+d[0]*c*.14+d[1]*s*c*.19,ey=hy+d[1]*c*.14+d[0]*s*c*.19;cx.fillStyle='#fff';cx.beginPath();cx.arc(ex,ey,c*.12,0,7);cx.fill();cx.fillStyle='#1a1030';cx.beginPath();cx.arc(ex+d[0]*c*.04,ey+d[1]*c*.04,c*.065,0,7);cx.fill()});
+ items.forEach(function(o){lbl(o.n,o.x*c+c/2,o.y>=N-1?o.y*c-c*.3:o.y*c+c*.98,c)});cx.textAlign='center';cx.textBaseline='middle';cx.direction='ltr';
  parts=parts.filter(function(p){p.x+=p.vx*W/560*1.4;p.y+=p.vy*W/560*1.4;p.vy+=p.t?0:.08;p.l-=p.t?.018:.03;if(p.l<=0)return false;
   cx.globalAlpha=Math.min(1,p.l);cx.fillStyle=p.c;
   if(p.t){cx.font='800 '+Math.round(c*.6)+'px Heebo,'+EF;cx.fillText(p.t,p.x,p.y)}else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
@@ -296,9 +348,10 @@ addEventListener('keydown',function(e){
  if(m&&alive){e.preventDefault();turn(m)}});
 root.querySelectorAll('.sn-pad button').forEach(function(b){b.addEventListener('pointerdown',function(e){e.preventDefault();turn(b.dataset.d)})});
 var t0=null;
-cv.addEventListener('touchstart',function(e){var t=e.touches[0];t0=[t.clientX,t.clientY]},{passive:true});
-cv.addEventListener('touchmove',function(e){if(alive)e.preventDefault()},{passive:false});
-cv.addEventListener('touchend',function(e){if(!t0)return;var t=e.changedTouches[0],dx=t.clientX-t0[0],dy=t.clientY-t0[1];t0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
+var swEl=cv.parentNode||cv;function swDir(x,y){if(!t0)return;var dx=x-t0[0],dy=y-t0[1],m=Math.max(Math.abs(dx),Math.abs(dy));if(m<14)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));t0=[x,y]}
+swEl.addEventListener('touchstart',function(e){var t=e.touches[0];t0=[t.clientX,t.clientY]},{passive:true});
+swEl.addEventListener('touchmove',function(e){if(alive)e.preventDefault();var t=e.touches[0];swDir(t.clientX,t.clientY)},{passive:false});
+swEl.addEventListener('touchend',function(e){var t=e.changedTouches[0];swDir(t.clientX,t.clientY);t0=null});
 $('sn-menu').onclick=menu;$('sn-rs').onclick=function(){if(snake)start();else menu()};$('sn-set').onclick=function(){if(snake)setup();else menu()};sndBtn();
 $('sn-snd').onclick=function(){AU.on=!AU.on;try{localStorage.setItem('sn-snd',AU.on?'1':'0')}catch(e){}sndBtn();if(AU.c)AU.m.gain.value=AU.on?.85:0;if(AU.on&&alive)bgStart();else bgStop()};
 document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});

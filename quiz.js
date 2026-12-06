@@ -259,7 +259,7 @@ function result(){
  var M=metrics(),sc=Math.round(M.reduce(function(a,b){return a+b.v},0)/M.length),ti=tier(sc),sl=slogans(),hd=headlines(),ch=channels(),sp=split(ch),miss=missing(),pl=plan(ch,miss);
  var d=el('div','qres'),circ=2*Math.PI*52;
  var h='<div class="qcard qscore"><div class="qring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="qr0"/><circle cx="60" cy="60" r="52" class="qr1" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+circ.toFixed(1)+'" data-v="'+(circ*(1-sc/100)).toFixed(1)+'"/></svg><b class="qnum">0</b></div>'+
- '<div><p class="qk">הציון של '+esc(nm())+'</p><h2 class="serif" data-focus>'+esc(ti[0])+'</h2><p class="qlead">'+esc(ti[1])+'</p></div></div>';
+ '<div><p class="qk">הציון של '+esc(nm())+'</p><h2 class="serif" data-focus>'+esc(ti[0])+'</h2><p class="qlead">'+esc(ti[1])+'</p></div>'+(sc>=60?'<img class="qciti" src="img/citi-yay.webp" alt="ציטי קופץ משמחה" width="269" height="420">':'<img class="qciti" src="img/citi-oops.webp" alt="ציטי טופח על המצח" width="182" height="420">')+'</div>';
  h+='<div class="qcard"><h3 class="serif">ארבעת המדדים</h3><ul class="qmet">'+M.map(function(m){return '<li><div><b>'+esc(m.t)+'</b><span>'+esc(m.why)+'</span></div><i style="--w:'+m.v+'%"></i><em>'+m.v+'</em></li>'}).join('')+'</ul><p class="qnote">הציון הוא הערכה לפי התשובות שלך, ולא מדידה אמיתית של העסק.</p></div>';
  var pn=PAIN[A.pain];
  if(pn)h+='<div class="qcard qpain"><p class="qk">מה הכי מעכב אותך</p><h3 class="serif">'+esc(pn[0])+'</h3><p class="qlead">'+esc(pn[1])+'</p></div>';
