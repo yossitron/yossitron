@@ -16,6 +16,14 @@ function endBtns(msg){return '<div class="p3-btns"><button class="btn p3-again p
 function wire(root,again,setup){[].forEach.call(root.querySelectorAll('.p3-rs'),function(b){b.onclick=again});[].forEach.call(root.querySelectorAll('.p3-set'),function(b){b.onclick=setup})}
 function opts(name,list,cur){return '<div class="p3-opts" data-k="'+name+'">'+list.map(function(o){return '<button type="button" class="p3-opt'+(o[0]===cur?' on':'')+'" data-v="'+o[0]+'"><b>'+o[1]+'</b>'+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>'}).join('')+'</div>'}
 function pickable(root,cfg){[].forEach.call(root.querySelectorAll('.p3-opts'),function(g){g.addEventListener('click',function(e){var b=e.target.closest('.p3-opt');if(!b)return;[].forEach.call(g.children,function(x){x.classList.toggle('on',x===b)});cfg[g.dataset.k]=b.dataset.v})})}
+/* כל מסך משחק בגובה המסך הנראה, בלי גלילה: --p3h = חלון פחות הסרגל העליון והתחתון */
+function fitH(){var h=document.querySelector('header.top'),t=document.querySelector('.tabbar'),tb=t&&getComputedStyle(t).display!=='none'?t.offsetHeight:0;
+ document.documentElement.style.setProperty('--p3h',Math.max(400,innerHeight-(h?h.offsetHeight:0)-tb-14)+'px')}
+fitH();addEventListener('resize',fitH);
+function toTop(r){if(!r.offsetParent)return;var h=document.querySelector('header.top'),y=r.getBoundingClientRect().top+scrollY-(h?h.offsetHeight:0)-6;if(Math.abs(scrollY-y)>4)scrollTo(0,Math.max(0,y))}
+['mem','bld','dif'].forEach(function(id){var r=document.getElementById(id);if(r&&window.MutationObserver)new MutationObserver(function(){fitH();toTop(r)}).observe(r,{childList:true})});
+function topAll(){fitH();['mem','bld','dif'].forEach(function(id){var r=document.getElementById(id);if(r)toTop(r)})}
+addEventListener('hashchange',function(){setTimeout(topAll,80)});addEventListener('load',function(){setTimeout(topAll,120)});
 function stars(n){return '<span class="p3-stars">'+'★★★'.slice(0,n)+'<i>'+'★★★'.slice(n)+'</i></span>'}
 
 /* ================= 1. משחק זיכרון: בעיה ופתרון ================= */
@@ -66,7 +74,7 @@ function flip(b){if(st.lock||b.classList.contains('up'))return;var c=st.cards[+b
  if(st.open.length<2)return;
  st.moves++;$('#mem-mv').textContent=st.moves;var a=st.open[0],z=st.open[1],ca=st.cards[+a.dataset.j],cz=st.cards[+z.dataset.j];st.open=[];
  if(ca.i===cz.i){a.classList.add('ok');z.classList.add('ok');st.done++;$('#mem-dn').textContent=st.done;
-  var tip=$('#mem-tip');tip.innerHTML='<b>'+esc(PAIRS[ca.i][0])+' ← '+esc(PAIRS[ca.i][1])+'.</b> '+esc(PAIRS[ca.i][2]);tip.classList.remove('pop');void tip.offsetWidth;tip.classList.add('pop');
+  var tip=$('#mem-tip');tip.innerHTML='<b>✓</b> '+esc(PAIRS[ca.i][2]);tip.classList.remove('pop');void tip.offsetWidth;tip.classList.add('pop');
   if(st.done===st.n)G.later(end,900)}
  else{st.lock=true;a.classList.add('no');z.classList.add('no');G.later(function(){a.classList.remove('up','no');z.classList.remove('up','no');a.setAttribute('aria-label','קלף סגור');z.setAttribute('aria-label','קלף סגור');st.lock=false},950)}}
 function end(){var n=st.n,m=st.moves,s=m<=n*1.5?3:m<=n*2.2?2:1,k='mem-best-'+cfg.lv,b=ld(k,0),rec=!b||m<b;if(rec)sv(k,m);G.next();
@@ -307,15 +315,22 @@ function stage(){var S=STG[st.s],d=st.decks[st.s],need=d.filter(function(o){retu
   st.pts+=got;st.max+=d.length;$('#bld-sc').textContent=st.pts;
   var msg=got===d.length?'מושלם!':got>=d.length-1?'כמעט מושלם':got>=d.length-3?'לא רע':'יש מה ללמוד כאן';
   $('#bld-cnt').textContent=msg+' · '+got+'/'+d.length;if(got<d.length-1)$('.bld-qc',root).src='img/bld/think.webp';
+  if(ops.scrollHeight>ops.clientHeight+2){var cd=$('.bld-q',root),ex=document.createElement('p');ex.className='bld-exp';ex.setAttribute('aria-live','polite');cd.classList.add('bld-tap');$('.p3-lead',cd).textContent=got+'/'+d.length+' · '+msg+'. לחצו על תשובה להסבר';ops.parentNode.insertBefore(ex,ops.nextSibling);
+   var pick=function(b){[].forEach.call(ops.children,function(x){x.classList.toggle('sel',x===b)});ex.textContent=$('.bld-why',b).textContent};
+   pick(ops.querySelector('.r-bad,.r-miss')||ops.firstChild);ops.onclick=function(e){var b=e.target.closest('.bld-o');if(b)pick(b)}}
   chk.textContent=st.s===STG.length-1?'לרשימת הצעדים ←':'לשלב הבא ←';chk.onclick=function(){st.s++;if(st.s<STG.length){stage();var r=document.getElementById('bld');if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:'start'})}else end()};chk.focus({preventScroll:true})}}
 function end(){G.next();var B=BIZ[cfg.b],A=AGES[+cfg.a],p=st.max?st.pts/st.max:0,s=p>=.9?3:p>=.7?2:1,k='bld-best-'+cfg.b+cfg.a+cfg.lv,b=ld(k,0),pc=Math.round(p*100),rec=pc>b;if(rec)sv(k,pc);
  var plan=STG.map(function(S,i){return '<li><b>'+im(S[0],'bld-pi')+lab(S)+'</b><ul>'+st.plan.filter(function(x){return x[0]===i}).map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ul></li>'}).join('');
  var txt=STG.map(function(S,i){return lab(S)+': '+st.plan.filter(function(x){return x[0]===i}).map(function(x){return x[1]}).join(', ')}).join('\n');
  var head=cfg.a==='0'?(s===3?'העסק מוכן לפתיחה!':s===2?'בדרך הנכונה':'כדאי להתייעץ לפני שפותחים'):(s===3?'אתה יודע איך לחזק את העסק!':s===2?'בדרך הנכונה':'יש מה לחזק');
- root.innerHTML='<div class="p3-card p3-end bld-end"><div class="bld-hero">'+(cfg.a==='0'&&s>1?im('open','bld-shop'):'')+im(cfg.b,'bld-me')+'</div><h3>'+head+'</h3>'+stars(s)+'<p>ניקוד <b>'+pc+'%</b> · '+(rec?'שיא חדש!':'השיא שלך: '+b+'%')+'</p>'+
-  '<h4>רשימת הצעדים שלך: '+esc(B.n)+', '+A[1]+'</h4><ol class="bld-plan">'+plan+'</ol><p class="bld-note">רשימה כללית ללמידה. לפני החלטות על מס ורישום, כדאי לבדוק עם רואה חשבון.</p>'+
-  '<p class="p3-biz">המיתוג והפרסום? כאן יוסי נכנס לתמונה.</p>'+endBtns('שלום יוסי, שיחקתי ב"בונים עסק" באתר. יש לי עסק ('+B.n+', '+A[1]+') ואשמח לעזרה במיתוג ובפרסום.\n\n'+txt)+'</div>';
- wire(root,start,setup)}
+ var wa=endBtns('שלום יוסי, שיחקתי ב"בונים עסק" באתר. יש לי עסק ('+B.n+', '+A[1]+') ואשמח לעזרה במיתוג ובפרסום.\n\n'+txt);
+ function sum(){root.innerHTML='<div class="p3-card p3-end bld-end"><div class="bld-hero">'+(cfg.a==='0'&&s>1?im('open','bld-shop'):'')+im(cfg.b,'bld-me')+'</div><h3>'+head+'</h3>'+stars(s)+'<p>ניקוד <b>'+pc+'%</b> · '+(rec?'שיא חדש!':'השיא שלך: '+b+'%')+'</p>'+
+  '<button type="button" class="btn p3-go bld-sp">📋 רשימת הצעדים שלך ←</button><p class="p3-biz">המיתוג והפרסום? כאן יוסי נכנס לתמונה.</p>'+wa+'</div>';
+  wire(root,start,setup);$('.bld-sp',root).onclick=planV}
+ function planV(){root.innerHTML='<div class="p3-card p3-end bld-end bld-pv"><h3>רשימת הצעדים שלך</h3><p class="bld-pk">'+esc(B.n)+', '+A[1]+'</p><ol class="bld-plan">'+plan+'</ol><p class="bld-note">רשימה כללית ללמידה. לפני החלטות על מס ורישום, כדאי לבדוק עם רואה חשבון.</p>'+
+  '<div class="p3-btns"><button type="button" class="btn bld-bk2">→ חזרה לתוצאה</button><a class="btn p3-wa" href="'+WA+encodeURIComponent('שלום יוסי, שיחקתי ב"בונים עסק" באתר. יש לי עסק ('+B.n+', '+A[1]+') ואשמח לעזרה במיתוג ובפרסום.\n\n'+txt)+'" rel="noopener">לשלוח ליוסי בוואטסאפ</a></div></div>';
+  $('.bld-bk2',root).onclick=sum}
+ sum()}
 setup();
 })();
 })();
