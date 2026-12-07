@@ -25,9 +25,44 @@ function limited(ip) {
   if (HITS.size > 5000) HITS.clear();
   return false;
 }
+/* פונה ל־Gemini. אם שם המודל לא קיים, מנסה את הבא ברשימה. אם המפתח נדחה בכותרת, מנסה אותו בכתובת */
+async function gemini(env, msgs) {
+  const models = (env.MODEL ? [env.MODEL] : []).concat(['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-lite-latest']);
+  const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
+  const body = JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents, generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 2000, temperature: 0.8 } });
+  let last = { ok: false, status: 0, msg: 'no try' };
+  for (const m of [...new Set(models)]) {
+    for (const viaUrl of [false, true]) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent' + (viaUrl ? '?key=' + encodeURIComponent(env.GEMINI_API_KEY) : '');
+      const headers = { 'Content-Type': 'application/json' };
+      if (!viaUrl) headers['x-goog-api-key'] = env.GEMINI_API_KEY;
+      let r;
+      try { r = await fetch(url, { method: 'POST', headers, body }); } catch (e) { last = { ok: false, status: 0, msg: 'network', model: m }; continue; }
+      if (r.ok) {
+        const d = await r.json();
+        const parts = (((d.candidates || [])[0] || {}).content || {}).parts || [];
+        return { ok: true, status: 200, model: m, text: parts.map(x => x.text || '').join('').trim() };
+      }
+      let msg = '';
+      try { msg = ((await r.json()).error || {}).message || ''; } catch (e) {}
+      last = { ok: false, status: r.status, msg: msg.slice(0, 300), model: m };
+      if (r.status === 429) return last;
+      if (r.status === 404) break; // המודל לא קיים, עוברים לבא
+      if (r.status !== 400 && r.status !== 401 && r.status !== 403) return last;
+    }
+  }
+  return last;
+}
 export default {
   async fetch(req, env) {
     const o = req.headers.get('Origin') || '';
+    // בדיקה עצמית: פותחים בדפדפן את כתובת השרת עם ?test בסוף
+    if (req.method === 'GET' && new URL(req.url).searchParams.has('test')) {
+      if (!env.GEMINI_API_KEY) return out({ test: 'אין GEMINI_API_KEY' }, 200, '');
+      if (limited(req.headers.get('CF-Connecting-IP') || 'x')) return out({ test: 'rate' }, 429, '');
+      const g = await gemini(env, [{ role: 'user', content: 'מה שלומך?' }]);
+      return out({ test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, status: g.status, error: g.msg, sample: (g.text || '').slice(0, 200) }, 200, '');
+    }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
     if (!allowed(o, env)) return out({ error: 'origin' }, 403, '');
@@ -50,19 +85,9 @@ export default {
     msgs.push({ role: 'user', content: q });
     // חינמי: אם יש GEMINI_API_KEY, עונה Gemini (שכבה חינמית של Google). אחרת Claude בתשלום.
     if (env.GEMINI_API_KEY) {
-      const gm = env.MODEL || 'gemini-flash-latest';
-      const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
-      let g;
-      try {
-        g = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(gm) + ':generateContent', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents, generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 2000, temperature: 0.8 } })
-        });
-      } catch (e) { return out({ error: 'upstream' }, 502, o); }
+      const g = await gemini(env, msgs);
       if (!g.ok) return out({ error: 'upstream', status: g.status }, g.status === 429 ? 429 : 502, o);
-      const gd = await g.json();
-      const parts = (((gd.candidates || [])[0] || {}).content || {}).parts || [];
-      return out({ text: parts.map(x => x.text || '').join('').trim() }, 200, o);
+      return out({ text: g.text }, 200, o);
     }
     if (!env.ANTHROPIC_API_KEY) return out({ error: 'config' }, 500, o);
     const model = env.MODEL || 'claude-opus-5-5';
