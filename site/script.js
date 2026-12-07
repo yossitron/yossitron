@@ -320,7 +320,7 @@ function localReply(raw){
   if(IN[i].re.test(q)){var it=IN[i];if(it.f)return it.f(raw,q);return say(it.m,it.c)}}
  creative(raw,q)}
 /* ===== ציטי החכם: שאלות חופשיות עוברות לשרת של ציטי (worker/citi-worker.js), ואם אין חיבור הבוט המקומי עונה ===== */
-var CITI_API='';/* כתובת השרת אחרי ההתקנה, למשל https://citi.xxx.workers.dev */
+var CITI_API='https://square-dew-9161.a0503819577.workers.dev';/* כתובת השרת אחרי ההתקנה, למשל https://citi.xxx.workers.dev */
 var AI=!!CITI_API,HIST=[];
 var KEEP=/סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן|(תן|תכתוב|תכין|תציע).{0,20}סלוגן|על מוצרים|מעבדת|מחולל|טופס/;
 function askAI(raw){var g=cg;
