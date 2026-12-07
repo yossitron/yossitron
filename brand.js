@@ -98,7 +98,7 @@ function recolor(hex){
 var tok=0;
 /* תמונות התלת מימד של המיתוג הנוכחי (נוצרות במנוע brand3d.js) */
 var T3={thumbs:null,hero:null},YD={"power":[353,662,8],"keys":[401,709,8],"cap":[674,514,8],"pen":[131,1183,8],"tote":[244,314,8],"bag":[241,311,8],"mug":[321,299,8],"thermo":[300,637,8],"cards":[319,242,8],"tshirt":[544,594,8]};
-function when3d(){return window.Brand3D?Promise.resolve():new Promise(function(r){document.addEventListener('brand3d-ready',r,{once:true})})}
+function when3d(){if(window.Brand3D)return Promise.resolve();if(!document.getElementById('b3d-js')){var sc=document.createElement('script');sc.type='module';sc.src='brand3d.js';sc.id='b3d-js';document.head.appendChild(sc)}return new Promise(function(r){document.addEventListener('brand3d-ready',r,{once:true})})}
 function fire(){document.dispatchEvent(new CustomEvent('brandcat-hero'))}
 window.BrandCat={set:function(kit){
  var was=!BRAND.yossi;BRAND=kit||YOSSI;var my=++tok;if(BRAND.yossi||!was)T3={thumbs:null,hero:null};render();
@@ -172,7 +172,7 @@ var SCENE=['scene','','',[],0,1376,768,{}],SQ=[
  {q:[[43.8,54],[50.6,54],[50.6,64.4],[43.8,64.4]],c:1},
  {q:[[64.2,50.4],[71.4,47.8],[72.2,55.6],[64.9,58.8]],c:1}];
 function scene(){
- if(BRAND.yossi)return '<div class="bc-gal"><figure class="g-main"><img src="img/brand/all.webp" alt="כל מוצרי המיתוג של יוסי ציטרון" width="1376" height="768"><figcaption>כל המוצרים, עם המיתוג של יוסי ציטרון וציטי</figcaption></figure>'+
+ if(BRAND.yossi)return '<div class="bc-gal" tabindex="0" role="region" aria-label="גלריית מוצרי המיתוג"><figure class="g-main"><img src="img/brand/all.webp" alt="כל מוצרי המיתוג של יוסי ציטרון" width="1376" height="768"><figcaption>כל המוצרים, עם המיתוג של יוסי ציטרון וציטי</figcaption></figure>'+
   [['cafe','בבית הקפה: ספל וכוס תרמית'],['street','ברחובות ירושלים: שקיות שמסתובבות בעיר'],['shop','בחנות: חולצה וכובע לצוות']].map(function(x){return '<figure><img src="img/brand/'+x[0]+'.webp" alt="'+x[1]+'" width="1376" height="768" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>'}).join('')+'</div>';
  return '<figure class="bc-hero3">'+(T3.hero?'<img src="'+T3.hero+'" alt="כל המוצרים עם המיתוג של '+esc(BRAND.name)+'" width="1376" height="768">':'<span class="bp-wait">יוצר הדמיה של כל המוצרים…</span>')+'<figcaption>כל המוצרים עם המיתוג של '+esc(BRAND.name)+'. לחצו על מוצר כדי לסובב אותו</figcaption></figure>';
  var f='';SQ.forEach(function(d){f+=label(SCENE,d)});

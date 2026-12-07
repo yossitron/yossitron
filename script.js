@@ -144,8 +144,9 @@ addEventListener('pointerup',function(){dg=false;au=true});addEventListener('poi
 addEventListener('pointermove',function(e){if(!dg)return;ry+=(e.clientX-lx)*.6;rx-=(e.clientY-ly)*.6;lx=e.clientX;ly=e.clientY;sc()});
 (function sp(){if(au&&!rm){ry+=.4;sc()}requestAnimationFrame(sp)})();
 var bc=$('#bc');function fl(){bc.classList.toggle('flip')}
-bc.onclick=function(e){if(!e.target.closest('a'))fl()};bc.onkeydown=function(e){if(e.target.closest('a'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();fl()}};
-var DEF=['מי זה יוסי?','מה הוא עושה?','איפה הוא עבד?','כישורים','סלוגן לעסק שלי','יצירת קשר'];
+bc.onclick=function(e){if(!e.target.closest('a'))fl()};$('.bc-fb').onclick=fl;
+$('.skip').onclick=function(){var pg=[].filter.call(document.querySelectorAll('.pg'),function(p){return !p.hidden})[0],h=pg&&pg.querySelector('h1,h2');if(!h)return;if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus();h.scrollIntoView({block:'start'})};
+var DEF=['מי זה יוסי?','מה הוא עושה?','איך מקדמים עסק?','איך מתמחרים?','סלוגן לעסק שלי','יצירת קשר'];
 var clog=$('#chatlog'),cqs=$('#chatq'),lastSl='',lastName='',st=null,chain=Promise.resolve(),cg=0;
 var LINKS=[{l:'שלח הודעה בוואטסאפ',h:'https://wa.me/972585671970?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C'},{l:'חיוג: 058-5671970',h:'tel:0585671970'},{l:'שלח מייל',h:'mailto:y0504590062@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8&body=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%0A%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%9B%D7%AA%D7%99%D7%91%D7%94%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%9F.%0A%D7%A9%D7%9E%D7%99%3A%20%0A%D7%94%D7%A2%D7%A1%D7%A7%3A%20%0A%D7%91%D7%9E%D7%94%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%96%D7%95%D7%A8%3A%20%0A'}];
 function norm(s){return s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳'.,!?;:()\-]/g,' ').replace(/\s+/g,' ').trim()}
@@ -154,7 +155,7 @@ function bub(who,msg){
  var d=document.createElement('div'),t=document.createElement('div');
  d.className='cbub '+who;t.className='ctx';t.textContent=typeof msg==='string'?msg:msg.t;d.appendChild(t);
  if(msg.links){var l=document.createElement('div');l.className='clinks';
-  msg.links.forEach(function(k){var a=document.createElement('a');a.className='clink';a.href=k.h;a.textContent=k.l;if(/^https/.test(k.h)){a.rel='noopener'}l.appendChild(a)});d.appendChild(l)}
+  msg.links.forEach(function(k){var a=document.createElement('a');a.className='clink';a.href=k.h;a.textContent=k.l;if(/^https/.test(k.h)){a.rel='noopener'}else if(k.h.charAt(0)==='#'){a.className+=' cpg';a.addEventListener('click',function(){setTimeout(function(){window.closeChat&&window.closeChat()},60)})}l.appendChild(a)});d.appendChild(l)}
  if(who==='bot'&&window.speechSynthesis){var sp=document.createElement('button');sp.type='button';sp.className='cspk';sp.setAttribute('aria-label','הקרא את התשובה');sp.title='הקרא';sp.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z M16 9a4 4 0 010 6 M18.5 6.5a8 8 0 010 11"/></svg>';sp.onclick=function(){if(window.__citiRead)window.__citiRead(t.textContent,sp)};d.appendChild(sp)}
  clog.appendChild(d);clog.scrollTop=clog.scrollHeight;if(who==='bot'&&window.__citiSpeak)window.__citiSpeak(t.textContent)}
 function typing(on){
@@ -240,6 +241,44 @@ var KB=[
 {k:/עברית|לשון|ניסוח|דקדוק|פיסוק/,a:'בכתיבה בעברית הקפידו על משפטים קצרים, סדר מילים טבעי ופסיקים במקום שנושמים. הימנעו משפת משרד מנופחת ("לאור העובדה ש") ובחרו מילה פשוטה. מילה מדויקת אחת עדיפה על שלוש מקשטות.'},
 {k:/ללמוד קופירייטינג|להפוך לקופירייטר|קורס קופירייטינג|איך (ל)?התחיל/,a:'כדי להתקדם בקופירייטינג: קראו הרבה מודעות טובות, העתיקו אותן ביד כדי להרגיש את הקצב, כתבו כל יום כותרות לעסקים מדומיינים, ובקשו משוב ממי שמבין. תיק עבודות של 5–6 דוגמאות חזקות עדיף על קורס ארוך.'}
 ];
+var PG={'pg-business':'מה יוסי עושה','pg-store':'ליווי עסקי ומחירים','pg-brand':'קטלוג מוצרי מיתוג','pg-quiz':'אבחון העסק בחינם','pg-contact':'צור קשר','pg-about':'עליי','pg-games':'משחקים עסקיים','pg-bld':'משחק: בונים עסק','pg-game':'חידון: בעיה ופתרון'};
+KB.forEach(function(k){if(!k.p)k.p=/מיתוג|מותג|לוגו/.test(k.k.source)?['pg-brand','pg-store']:/להקים|לפתוח|סטארטאפ/.test(k.k.source)?['pg-bld','pg-store']:['pg-store','pg-quiz']});
+KB=KB.concat([
+{k:/יזמות|יזם|רעיון לעסק|רעיון עסקי|לבדוק רעיון|היתכנות|מוצר ראשון|mvp/,p:['pg-bld','pg-quiz'],a:'רעיון עסקי בודקים לפני שמשקיעים בו:\n• מי בדיוק הלקוח, ואיזה כאב אמיתי זה פותר לו?\n• דברו עם 10 לקוחות פוטנציאליים, ושאלו מה הם עושים היום במקום\n• מכרו גרסה קטנה ופשוטה לפני שבונים את הגדולה\n• מחוץ לקופסה: נסו "למכור" את הרעיון במודעה קטנה לפני שהוא קיים, ותראו כמה פונים.'},
+{k:/תוכנית עסקית|תכנית עסקית|תוכנית עבודה|יעדים|אסטרטגיה|חזון/,p:['pg-store','pg-quiz'],a:'תוכנית עסקית טובה נכנסת בעמוד אחד:\n• הבעיה והלקוח\n• הפתרון ומה מבדל אותו\n• איך מגיעים ללקוחות ומה זה עולה\n• כמה צריך למכור כדי להרוויח\n• שלושה יעדים לשלושת החודשים הקרובים, עם מספרים\nאת התוכנית מעדכנים כל רבעון, לא מניחים במגירה.'},
+{k:/תזרים|רווח|הפסד|הכנסות|הוצאות|כסף|מימון|הלוואה|משקיע|גיוס הון|חובות|רווחיות/,p:['pg-store','pg-bld'],a:'בכסף של עסק קטן שלושה דברים חשובים:\n• תזרים: לדעת כל שבוע כמה נכנס וכמה יוצא, ולהחזיק כרית לשלושה חודשים\n• רווחיות לכל מוצר: לפעמים המוצר הנמכר ביותר הוא הכי פחות רווחי\n• גבייה: לגבות מקדמה ולקצר ימי אשראי\nבשאלות מס, הלוואות או השקעות נדרש רואה חשבון או יועץ פיננסי.'},
+{k:/מכירות|למכור|לסגור|שיחת מכירה|התנגדויות|יקר לי|לקוחות חדשים|להביא לקוחות|לידים|פניות/,p:['pg-store','pg-game'],a:'מכירה טובה היא שיחה, לא נאום:\n• שואלים קודם, מציעים אחר כך: "מה הכי מציק לך היום?"\n• מחברים כל תכונה לתועלת אחת שהלקוח אמר בעצמו\n• על "יקר לי" עונים בערך, לא בהנחה\n• תמיד מסיימים בצעד הבא ברור, עם תאריך\nמחוץ לקופסה: בקשו מכל לקוח מרוצה שם של חבר אחד שיכול להיעזר בכם.'},
+{k:/שירות לקוחות|לקוח כועס|כעס|כועס|עצבני|מתלונן|ביקורת רעה|ביקורת שלילית|תלונה|תלונות|חוויית לקוח|שימור לקוחות|לקוחות חוזרים/,p:['pg-store','pg-game'],a:'לקוח שמתלונן הוא הזדמנות:\n• מקשיבים עד הסוף, בלי להתגונן\n• מודים ומתנצלים על החוויה גם אם לא אשמתכם\n• נותנים פתרון ותאריך, ועומדים בו\n• חוזרים אליו אחרי כמה ימים\nלקוח שהתלונה שלו טופלה היטב חוזר יותר מלקוח שלא התלונן בכלל.'},
+{k:/ניהול עובדים|עובדים|עובד|צוות|לגייס|מגייס|גיוס|מנהל|ניהול|להאציל|האצלה|מוטיבציה/,p:['pg-store','pg-bld'],a:'ניהול צוות קטן מתחיל בבהירות:\n• לכל אחד תפקיד אחד ברור ומה נחשב הצלחה\n• פגישה קצרה קבועה בשבוע\n• מאצילים תוצאה, לא רק משימה\n• מחמיאים בפומבי ומעירים ביחידות\nמחוץ לקופסה: תנו לעובד לנסח בעצמו את היעד שלו לחודש הבא, ותראו כמה הוא מחויב אליו.'},
+{k:/שיווק|לשווק|משווק|משוק|שיוק|לשוק|פרסום|לפרסם|קידום|לקדם|מקדמים|חשיפה|מודעות/,p:['pg-quiz','pg-store'],a:'שיווק לעסק קטן בשלושה צעדים:\n• מסר אחד: מה אתם פותרים, במשפט אחד\n• קהל אחד: מי הלקוח הכי משתלם\n• ערוץ אחד: איפה הוא נמצא באמת (וואטסאפ, גוגל, רשתות, עיתון מקומי, רדיו)\nמודדים פניות ומכירות, לא לייקים.\nמחוץ לקופסה: שיתוף פעולה עם עסק שכן שמשרת את אותו לקוח, בלי להתחרות בו.'},
+{k:/אתר|אתר לעסק|בניית אתר|דף עסקי|נוכחות דיגיטלית/,p:['pg-business','pg-store'],a:'אתר לעסק צריך להביא פניות, לא רק להיות יפה:\n• בשורה הראשונה: מה אתם עושים ולמי\n• כפתור וואטסאפ וטלפון בולטים\n• המלצות ותמונות עבודות אמיתיות\n• טעינה מהירה בטלפון\nיוסי בונה אתרים כאלה, כמו האתר הזה.'},
+{k:/סרטון|סרטונים|וידאו|תדמית|אנימציה|רילס/,p:['pg-business','pg-store'],a:'סרטון תדמית טוב קצר, בין 15 ל־40 שניות, ומתחיל ברגע שתופס את העין. רעיון אחד, דמות או סיפור קטן, ובסוף מה עושים עכשיו. יוסי יוצר סרטוני תדמית ואנימציה, ואפשר לראות דוגמאות בדף העסק.'},
+{k:/מתחרים|תחרות|מתחרה|ניתוח שוק|מחקר שוק|שוק היעד/,p:['pg-quiz','pg-store'],a:'כדי להבין את המתחרים:\n• בחרו שלושה קרובים, וכתבו מה כל אחד מבטיח\n• קראו את הביקורות שלהם: על מה לקוחות מתלוננים?\n• שם בדיוק נמצא המקום שלכם\nלא מעתיקים מתחרה, מצטיינים במה שהוא מזניח.'},
+{k:/צמיחה|להתרחב|להגדיל|סניף|זכיינות|לגדול|תקוע|לא מתקדם|ירידה|משבר/,p:['pg-quiz','pg-store'],a:'כשעסק תקוע, קודם בודקים איפה הצוואר: מעט פניות, מעט סגירות, או לקוחות שלא חוזרים. כל בעיה צריכה פתרון אחר. כדאי להתחיל מהאבחון באתר, שנותן ציון ותוכנית ראשונית.\nמחוץ לקופסה: לפעמים צומחים דווקא מלהוריד מוצר או שירות, ולהתמקד במה שהכי רווחי.'},
+{k:/וואטסאפ עסקי|ביקורות בגוגל|גוגל מפות|גוגל עסק|google business/,p:['pg-store'],a:'שני כלים חינמיים שכל עסק קטן צריך:\n• פרופיל עסק בגוגל עם תמונות, שעות וביקורות (ולענות לכל ביקורת)\n• וואטסאפ עסקי עם הודעת פתיחה וקטלוג\nבקשו ביקורת מכל לקוח מרוצה, עם קישור ישיר.'},
+{k:/מוצרי מיתוג|מוצרים ממותגים|מתנות לעובדים|מתנות ללקוחות|כוסות|חולצות|עטים|מגנטים/,p:['pg-brand'],a:'מוצרי מיתוג טובים הם כאלה שמשתמשים בהם כל יום: כוס, עט, תיק, מחזיק מפתחות. הלוגו קטן ונקי, והמוצר איכותי, כי הוא מייצג אתכם. בקטלוג המיתוג באתר אפשר לראות את הלוגו שלכם על כל מוצר.'},
+{k:/רישיון|רישוי|חוק|משפטי|חוזה|עורך דין|מס|מע"מ|מעמ|עוסק פטור|עוסק מורשה|חשבונית|רואה חשבון/,p:['pg-contact'],a:'בשאלות של מס, רישוי, חוזים או משפט אני יכול לתת רק כיוון כללי: לפני שפותחים עסק בודקים רישוי עסק ברשות המקומית, בוחרים עם רואה חשבון סוג עוסק, ומעגנים כל עסקה גדולה בחוזה. כאן חייבים איש מקצוע מוסמך.'}
+]);
+var BIZ=/ניסוח|טקסט|עריכ|כתוב|לכתוב|seo|בינה מלאכותית|(^| )ai( |$)|רדיו|עיתון|פרינט|דפוס|זמינ|קשר|טלפון|וואטסאפ|עסק|לקוח|שיווק|פרסום|מיתוג|מותג|לוגו|מכיר|מחיר|תמחור|כסף|רווח|הכנס|ניהול|מנהל|עובד|צוות|יזמ|סטארט|קמפיין|תוכן|כתיב|סלוגן|כותר|קופי|מודע|אתר|סרטון|רשת|פוסט|גוגל|קידום|שוק ה|ניתוח שוק|מחקר שוק|מתחר|מוצר|שירות|שרות|חנות|מסעד|קליני|משרד|עצמאי|פרילנס|תזרים|הלוואה|השקע|משקיע|יעד|אסטרטגי|תוכנית|תכנית|מותג|בידול|קהל|ליד|פניות|מכירות|יוסי|ציטרון|ציטי/;
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var d=[],i,j;for(i=0;i<=a.length;i++)d[i]=[i];for(j=0;j<=b.length;j++)d[0][j]=j;
+ for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+var SOF={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};function unsof(w){return w.replace(/[ךםןףץ]/g,function(c){return SOF[c]})}
+var VOC=null;
+function voc(){if(VOC)return VOC;VOC={};var src=[BIZ.source];IN.concat(KB,GREET).forEach(function(x){src.push((x.re||x.k).source)});DEF.forEach(function(d){src.push(d)});
+ src.join(' ').replace(/[^\u05d0-\u05eaa-z]+/g,' ').split(' ').forEach(function(w){if(w.length>=3)VOC[unsof(w)]=w});return VOC}
+/* מתקן שגיאות הקלדה: כל מילה שלא מוכרת מוחלפת במילה המוכרת הקרובה ביותר (גם אחרי אותיות שימוש כמו ה, ו, ל, ב) */
+function fixq(q){var V=voc();return q.split(' ').map(function(w){
+ if(w.length<4||V[unsof(w)])return w;var pre='',core=unsof(w);
+ for(var k=0;k<2&&core.length>4&&/^[והבלמשכ]/.test(core);k++){if(V[core.slice(1)])return w;pre+=w.charAt(k);core=core.slice(1)}
+ var best=null,bd=9,lim;core=unsof(w);var cands=[[ '',core]];if(/^[והבלמשכ]/.test(core)&&core.length>4)cands.push([w.charAt(0),core.slice(1)]);
+ cands.forEach(function(c){lim=c[1].length>=7?2:1;for(var v in V){var dd=lev(c[1],v);if(dd<=lim&&dd<bd){bd=dd;best=c[0]+V[v]}}});
+ return best||w}).join(' ')}
+var told=false;
+/* סיום לכל תשובה עניינית: דפים רלוונטיים באתר, הפניה ליוסי, ותזכורת שזה לא ייעוץ */
+function tail(pages){var l=(pages||[]).filter(function(x){return PG[x]}).slice(0,2).map(function(x){return {l:'← '+PG[x],h:'#'+x}});
+ l.push({l:'וואטסאפ ליוסי',h:LINKS[0].h});
+ var t=told?'לתשובה מדויקת שמותאמת לעסק שלכם, כדאי לדבר עם יוסי.':'זה מידע כללי, ולא תחליף לייעוץ מקצועי. לתשובה מדויקת שמותאמת לעסק שלכם, כדאי לדבר עם יוסי.';told=true;
+ return {t:t,links:l}}
 var GREET=[
 {re:/^(שלום|היי|הי|הלו|בוקר טוב|ערב טוב|צהריים טובים|מה נשמע|מה קורה|מה המצב)/,m:['שלום, שמח שהגעתם. אפשר לשאול על יוסי, או סתם על כתיבה ושיווק: כותרות, סלוגנים, רדיו, תמחור, ואפילו איך מקימים עסק.'],c:DEF},
 {re:/תודה|אחלה|מעולה|יפה מאוד|כל הכבוד/,m:['בשמחה. אם יש עוד שאלה, אני כאן. ולכל רעיון שרוצים להפוך למשהו אמיתי, ליוסי אפשר לפנות ישירות.',{t:'יצירת קשר:',links:LINKS}],c:DEF},
@@ -260,18 +299,18 @@ function general(raw,q){
  var i,g;
  for(i=0;i<GREET.length;i++){g=GREET[i];if(g.re.test(q)){if(g.f)g.f();else say(g.m,g.c);return true}}
  if(/יוסי|ציטרון|שלו|עליו|הוא |אתה|שלך|ניסיון|עבד|קורות/.test(q+' '))return false;
+ if(!BIZ.test(q))return false;
  var best=null,bs=0;
  for(i=0;i<KB.length;i++){var m=q.match(new RegExp(KB[i].k.source,'g'));var sc=m?m.length:0;if(sc>bs){bs=sc;best=KB[i]}}
- if(best&&!/^(תן|תכתוב|תכין)/.test(q)){say([best.a],['סלוגן לעסק שלי','איך כותבים כותרת?','איך מתמחרים?','יצירת קשר']);return true}
+ if(best&&!/^(תן|תכתוב|תכין)/.test(q)){say([best.a,tail(best.p)],['סלוגן לעסק שלי','איך מקדמים עסק?','איך מתמחרים?','יצירת קשר']);return true}
  return false}
 function creative(raw,q){
  var t=topicOf(q);
- if(!t||t.length<3){return say(['לא הצלחתי לתפוס את הנושא. אפשר לנסח שוב במשפט אחד? למשל "איך כותבים כותרת", "איך מתמחרים", או "סלוגן לחנות פרחים".'],DEF)}
- var a=ANG.slice().sort(function(){return Math.random()-.5}).slice(0,3).map(function(f){return f(t)});
- say(['זו שאלה שיוצאת מעט מתחום המומחיות שלי, ולכן לא אמציא עובדות. אבל אפשר להסתכל על "'+t+'" כמו קופירייטר, ולמצוא זווית חדשה:',a.join('\n'),'רוצים שנהפוך את זה לסלוגן או לכותרת? כתבו "סלוגן ל'+t+'".'],['סלוגן ל'+t,'איך כותבים כותרת?','מה הוא עושה?','יצירת קשר'])}
-
-function reply(raw){
- var q=norm(raw);
+ if(t&&t.length>=3&&!BIZ.test(q))return say(['אני ציטי, העוזר של יוסי ציטרון, ואני מתמקד בעסקים: יזמות, ניהול, שיווק, מיתוג, מכירות וכתיבה. על "'+t+'" אין לי תשובה טובה, אבל אשמח לעזור בכל שאלה שקשורה לעסק שלכם.'],DEF);
+ if(!t||t.length<3)return say(['לא הצלחתי לתפוס את הנושא. אפשר לנסח שוב במשפט אחד? למשל "איך מקדמים עסק", "איך מתמחרים" או "סלוגן לחנות פרחים".'],DEF);
+ say(['שאלה טובה. אין לי עליה תשובה מדויקת מוכנה, ולכן לא אמציא. אפשר לנסח אותה אחרת, או לבחור נושא קרוב מהכפתורים למטה.',tail(['pg-quiz','pg-store'])],['איך מקדמים עסק?','איך מוכרים יותר?','איך מתמחרים?','איך בודקים רעיון?','יצירת קשר'])}
+function localReply(raw){
+ var q=norm(raw);if(BIZ.test(q))q=fixq(q);
  if(st==='slogan'&&NOTNAME.indexOf(raw.trim())>=0&&raw.trim()!=='סלוגן לעסק שלי')st=null;
  if(st==='slogan'){st=null;
   if(/^(לא|ביטול|עזוב)/.test(q))return say(['בסדר. אפשר לשאול אותי כל דבר אחר על יוסי.'],DEF);
@@ -280,9 +319,31 @@ function reply(raw){
  for(var i=0;i<IN.length;i++){
   if(IN[i].re.test(q)){var it=IN[i];if(it.f)return it.f(raw,q);return say(it.m,it.c)}}
  creative(raw,q)}
+/* ===== ציטי החכם: שאלות חופשיות עוברות לשרת של ציטי (worker/citi-worker.js), ואם אין חיבור הבוט המקומי עונה ===== */
+var CITI_API='https://square-dew-9161.a0503819577.workers.dev';/* כתובת השרת אחרי ההתקנה, למשל https://citi.xxx.workers.dev */
+var AI=!!CITI_API,HIST=[];
+var KEEP=/סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן|(תן|תכתוב|תכין|תציע).{0,20}סלוגן|על מוצרים|מעבדת|מחולל|טופס/;
+function askAI(raw){var g=cg;
+ chain=chain.then(function(){if(g!==cg)return;setQ([]);typing(true);
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},30000);
+  return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:raw,hist:HIST.slice(-8)}),signal:ctl&&ctl.signal})
+   .then(function(res){clearTimeout(tm);if(res.status===429||res.status===403)AI=false;if(!res.ok)throw {code:'http'};return res.json()}).then(function(r){
+   if(g!==cg)return;typing(false);var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);
+   try{o=m&&JSON.parse(m[0])}catch(e){}
+   if(!o||typeof o.answer!=='string'||!o.answer.trim())o={answer:txt.replace(/[{}]/g,'').trim(),pages:[],chips:[]};
+   if(!o.answer){throw {code:'empty'}}
+   var ans=o.answer.replace(/\*\*|__|^#+\s*/gm,'').trim().slice(0,1600);
+   HIST.push({r:'u',t:raw});HIST.push({r:'a',t:ans});
+   bub('bot',ans);bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
+   var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
+   setQ(ch.length?ch.concat(['יצירת קשר']):DEF)
+  }).catch(function(e){typing(false);if(g!==cg)return;localReply(raw)})})}
+function reply(raw){var q=norm(raw);
+ if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
+ localReply(raw)}
 function resetChat(){
- cg++;chain=Promise.resolve();st=null;lastName='';clog.innerHTML='';typing(false);setQ([]);
- say(['שלום. אני העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי מי הוא, מה הוא עושה, איפה עבד ואיך יוצרים איתו קשר.','בחרו שאלה למטה או כתבו משלכם.'],DEF)}
+ cg++;chain=Promise.resolve();st=null;lastName='';HIST=[];told=false;clog.innerHTML='';typing(false);setQ([]);
+ say(['שלום, אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.'],DEF)}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
 $('#chatreset').onclick=resetChat;
 /* צ׳אט: מסך מלא ושאלה קולית (זיהוי דיבור בעברית, ותשובה בקול אחרי שאלה קולית) */
