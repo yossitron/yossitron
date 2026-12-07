@@ -172,7 +172,7 @@ var SCENE=['scene','','',[],0,1376,768,{}],SQ=[
  {q:[[43.8,54],[50.6,54],[50.6,64.4],[43.8,64.4]],c:1},
  {q:[[64.2,50.4],[71.4,47.8],[72.2,55.6],[64.9,58.8]],c:1}];
 function scene(){
- if(BRAND.yossi)return '<div class="bc-gal"><figure class="g-main"><img src="img/brand/all.webp" alt="כל מוצרי המיתוג של יוסי ציטרון" width="1376" height="768"><figcaption>כל המוצרים, עם המיתוג של יוסי ציטרון וציטי</figcaption></figure>'+
+ if(BRAND.yossi)return '<div class="bc-gal" tabindex="0" role="region" aria-label="גלריית מוצרי המיתוג"><figure class="g-main"><img src="img/brand/all.webp" alt="כל מוצרי המיתוג של יוסי ציטרון" width="1376" height="768"><figcaption>כל המוצרים, עם המיתוג של יוסי ציטרון וציטי</figcaption></figure>'+
   [['cafe','בבית הקפה: ספל וכוס תרמית'],['street','ברחובות ירושלים: שקיות שמסתובבות בעיר'],['shop','בחנות: חולצה וכובע לצוות']].map(function(x){return '<figure><img src="img/brand/'+x[0]+'.webp" alt="'+x[1]+'" width="1376" height="768" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>'}).join('')+'</div>';
  return '<figure class="bc-hero3">'+(T3.hero?'<img src="'+T3.hero+'" alt="כל המוצרים עם המיתוג של '+esc(BRAND.name)+'" width="1376" height="768">':'<span class="bp-wait">יוצר הדמיה של כל המוצרים…</span>')+'<figcaption>כל המוצרים עם המיתוג של '+esc(BRAND.name)+'. לחצו על מוצר כדי לסובב אותו</figcaption></figure>';
  var f='';SQ.forEach(function(d){f+=label(SCENE,d)});

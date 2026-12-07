@@ -895,3 +895,7 @@ html.chat-full{overflow:hidden}
 @keyframes gTk{0%,100%{transform:scale(1)}20%{transform:scale(1.07) rotate(-2deg)}40%{transform:scale(.98)}60%{transform:scale(1.05) rotate(2deg)}}
 .gate .gci{width:64px;height:52px;overflow:visible;align-items:flex-end}.gate .gci img{height:78px;max-height:none;width:auto;max-width:none;margin-top:-26px}
 @media (max-width:700px){.gate .gci{width:56px;height:52px}.gate .gci img{height:70px;margin-top:-18px}}
+
+/* נגישות: מוסתר עד שמגיעים אליו במקלדת */
+.sr-f{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sr-f:focus{position:fixed;top:10px;right:10px;width:auto;height:auto;clip-path:none;z-index:9999;padding:10px 16px;border-radius:10px;background:#FFC846;color:#17123F;font:700 16px Heebo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
