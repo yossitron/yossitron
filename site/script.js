@@ -319,26 +319,15 @@ function localReply(raw){
  for(var i=0;i<IN.length;i++){
   if(IN[i].re.test(q)){var it=IN[i];if(it.f)return it.f(raw,q);return say(it.m,it.c)}}
  creative(raw,q)}
-/* ===== ציטי + Claude: כשהאתר פתוח בתוך Claude, שאלות חופשיות נענות על ידי Claude, ואם אין חיבור חוזרים למאגר המקומי ===== */
-var AI=null,HIST=[];
-try{if(window.claude&&window.claude.use)window.claude.use('sample').then(function(x){AI=x||null}).catch(function(){})}catch(e){}
+/* ===== ציטי החכם: שאלות חופשיות עוברות לשרת של ציטי (worker/citi-worker.js), ואם אין חיבור הבוט המקומי עונה ===== */
+var CITI_API='';/* כתובת השרת אחרי ההתקנה, למשל https://citi.xxx.workers.dev */
+var AI=!!CITI_API,HIST=[];
 var KEEP=/סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן|(תן|תכתוב|תכין|תציע).{0,20}סלוגן|על מוצרים|מעבדת|מחולל|טופס/;
-function profile(){var o=[];IN.forEach(function(x){if(x.m&&/ניסיון|כישור|מה \(הוא|מי \(הוא|קול חי|לוח מבט|yostart|עסקי ברזל|דפוס/.test(x.re.source))x.m.forEach(function(m){o.push(typeof m==='string'?m:m.t)})});return o.join('\n')}
-function sysText(){return ['אתה "ציטי", העוזר הדיגיטלי באתר של יוסי ציטרון: קופירייטר, יוצר תוכן ויועץ עסקי מירושלים. ציטי הוא עט נובע חמוד עם משקפיים.',
- 'תחום: עסקים בלבד. יזמות, הקמת עסק, ניהול עסקי, שיווק, פרסום, מיתוג, מכירות, שירות לקוחות, תמחור, כתיבה שיווקית ותוכן, וכל מה שנוגע ליוסי ולשירותים שלו. על שאלה מחוץ לתחום ענה במשפט אחד מנומס שאתה מתמקד בעסקים, והצע לעזור בשאלה עסקית.',
- 'הבנה: המשתמש עלול לכתוב עם שגיאות הקלדה, בלי פיסוק, בסלנג או בניסוח לא רגיל. הבן למה הוא מתכוון וענה על הכוונה. אם השאלה עמומה באמת, שאל שאלת הבהרה אחת קצרה.',
- 'סגנון: עברית פשוטה וחמה, גוף שני רבים. תשובה ממוקדת עד כ־120 מילים, בלי כותרות ובלי סימוני markdown, אפשר רשימה עם •. תן ערך מעשי מיד, ולפחות רעיון אחד יצירתי "מחוץ לקופסה" שמתחיל ב"מחוץ לקופסה:".',
- 'אמת: על יוסי אמור רק מה שמופיע בפרופיל למטה, ואל תמציא לקוחות, מחירים, זמינות או הישגים. המחירים באתר הם לדוגמה, והצעת מחיר אמיתית מקבלים מיוסי. בשאלות מס, משפט, רישוי או השקעות תן כיוון כללי בלבד והמלץ על איש מקצוע מוסמך. אתה לא מחליף ייעוץ מקצועי.',
- 'אל תכתוב פרטי קשר ואל תוסיף הפניה ליוסי בסוף, האתר מוסיף אותה לבד.',
- 'דפים באתר (מזהה: מה יש בו): '+Object.keys(PG).map(function(k){return k+': '+PG[k]}).join('; ')+'. בחר עד שני דפים שבאמת עוזרים לשאלה.',
- 'פרופיל יוסי:\n'+profile()+'\nטלפון 058-5671970. שירותים: כתיבה שיווקית (סלוגנים, מודעות, דפי נחיתה), מיתוג עסקי (שם, לוגו, מסר), מוצרי מיתוג, ייעוץ מכירות, ייעוץ עסקי, סרטוני תדמית ואנימציה, בניית אתרים, רדיו ועיתונות. תהליך: שיחה קצרה, הצעה, כתיבה, תיקונים וסיום.',
- 'פורמט: החזר JSON בלבד, בלי טקסט לפניו או אחריו: {"answer":"...","pages":["pg-..."],"chips":["עד 3 שאלות המשך קצרות, עד 4 מילים כל אחת"]}'].join('\n\n')}
 function askAI(raw){var g=cg;
  chain=chain.then(function(){if(g!==cg)return;setQ([]);typing(true);
-  var conv=HIST.slice(-8).map(function(h){return (h.r==='u'?'משתמש: ':'ציטי: ')+h.t}).join('\n');
-  var prompt=sysText()+'\n\n'+(conv?'השיחה עד עכשיו:\n'+conv+'\n\n':'')+'ההודעה החדשה של המשתמש: '+raw;
-  var to=new Promise(function(_,rej){setTimeout(function(){rej({code:'timeout'})},30000)});
-  return Promise.race([AI(prompt,{modelTier:'default',cache:false}),to]).then(function(r){
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},30000);
+  return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:raw,hist:HIST.slice(-8)}),signal:ctl&&ctl.signal})
+   .then(function(res){clearTimeout(tm);if(res.status===429||res.status===403)AI=false;if(!res.ok)throw {code:'http'};return res.json()}).then(function(r){
    if(g!==cg)return;typing(false);var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);
    try{o=m&&JSON.parse(m[0])}catch(e){}
    if(!o||typeof o.answer!=='string'||!o.answer.trim())o={answer:txt.replace(/[{}]/g,'').trim(),pages:[],chips:[]};
@@ -348,7 +337,7 @@ function askAI(raw){var g=cg;
    bub('bot',ans);bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
    setQ(ch.length?ch.concat(['יצירת קשר']):DEF)
-  }).catch(function(e){typing(false);if(g!==cg)return;if(e&&(e.code==='not_granted'||e.code==='unavailable'))AI=null;localReply(raw)})})}
+  }).catch(function(e){typing(false);if(g!==cg)return;localReply(raw)})})}
 function reply(raw){var q=norm(raw);
  if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
  localReply(raw)}
