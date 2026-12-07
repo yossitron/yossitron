@@ -98,7 +98,7 @@ function recolor(hex){
 var tok=0;
 /* תמונות התלת מימד של המיתוג הנוכחי (נוצרות במנוע brand3d.js) */
 var T3={thumbs:null,hero:null},YD={"power":[353,662,8],"keys":[401,709,8],"cap":[674,514,8],"pen":[131,1183,8],"tote":[244,314,8],"bag":[241,311,8],"mug":[321,299,8],"thermo":[300,637,8],"cards":[319,242,8],"tshirt":[544,594,8]};
-function when3d(){return window.Brand3D?Promise.resolve():new Promise(function(r){document.addEventListener('brand3d-ready',r,{once:true})})}
+function when3d(){if(window.Brand3D)return Promise.resolve();if(!document.getElementById('b3d-js')){var sc=document.createElement('script');sc.type='module';sc.src='brand3d.js';sc.id='b3d-js';document.head.appendChild(sc)}return new Promise(function(r){document.addEventListener('brand3d-ready',r,{once:true})})}
 function fire(){document.dispatchEvent(new CustomEvent('brandcat-hero'))}
 window.BrandCat={set:function(kit){
  var was=!BRAND.yossi;BRAND=kit||YOSSI;var my=++tok;if(BRAND.yossi||!was)T3={thumbs:null,hero:null};render();

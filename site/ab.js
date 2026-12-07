@@ -341,7 +341,7 @@ var CI={tp:{all:'citi/t-all',sales:'citi/t-sales',mkt:'bld/s-ad',brand:'bld/s-br
 function ci(p,f){return p?'<img class="ab-ci" src="img/'+p+'.webp" alt="" loading="lazy">':f+' '}
 function intro(){GEN++;preload();
  root.innerHTML='<div class="ab-intro">'+road('intro')+
- '<div class="ab-vid" aria-hidden="true"><video '+(rm?'':'autoplay ')+'muted loop playsinline preload="metadata" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" src="'+CAR+'" alt="" width="220" height="335"></div>'+'<div class="ab-intro-t">'+
+ '<div class="ab-vid" aria-hidden="true"><video '+(rm||document.getElementById('pg-ab').hidden?'':'autoplay ')+'muted loop playsinline preload="'+(document.getElementById('pg-ab').hidden?'none':'metadata')+'" poster="videos/road-loop.jpg" src="videos/road-loop.mp4"></video><img class="ab-vid-car" loading="lazy" src="'+CAR+'" alt="" width="220" height="335"></div>'+'<div class="ab-intro-t">'+
  '<p class="ab-kick">לילה אחד בירושלים</p><h2 class="serif" tabindex="-1">העיר איבדה את הקול</h2>'+
  '<p>ציטי יוצא לדרך. בכל צומת: לאן נוסעים? מה מוכר יותר?</p>'+trio(null)+
  '<div class="ab-wzn"><button type="button" class="ab-wzb" id="ab-back">→ חזרה</button><span class="ab-wzs"></span></div><div class="ab-cfg wz">'+grp('ctl','צורה',CTLS,function(k,o){return o.ic+' '+o.n+'<small>'+o.d+'</small>'},function(k){return k!=='tilt'||CAN_TILT})+
@@ -425,7 +425,7 @@ function road(tp){
  '<svg class="rd-svg" viewBox="0 0 1376 768" preserveAspectRatio="none">'+
  '<path class="rd-trail" data-k="0" d="M688 768L736 552Q820 520 908 460L1025 383"/><path class="rd-trail" data-k="1" d="M688 768L640 552Q560 520 467 460L345 336"/>'+
  dest(0,tp,1040,368,2)+dest(1,tp,336,322,2)+'</svg>'+
- '<div class="rd-car"><img class="car" src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div>'+
+ '<div class="rd-car"><img class="car" loading="lazy" src="'+CAR+'" alt="" width="220" height="335"><i class="pf"></i><i class="pf p2"></i></div>'+
  '<span class="rd-chip">'+ASK[tp]+'</span></div>'}
 
 function drive(k,ok,done){
@@ -543,7 +543,8 @@ function ready(el){
   return new Promise(function(res){im.addEventListener('load',res,{once:true});im.addEventListener('error',res,{once:true})}).then(dec)}));
  return Promise.race([all,new Promise(function(res){setTimeout(res,3500)})])}
 var PRE=[];
-function preload(){if(PRE.length)return;
+function preload(){var pg=document.getElementById('pg-ab');if(pg&&pg.hidden){if(!pg._wt){pg._wt=1;new MutationObserver(function(){if(pg.hidden)return;preload();var v=pg.querySelector('.ab-vid video');if(v&&!rm){v.preload='auto';v.play().catch(function(){})}}).observe(pg,{attributes:true,attributeFilter:['hidden']})}return}
+ if(PRE.length)return;
  var u=['img/road-bg.webp','img/barrier.webp','img/citi-yay.webp','img/citi-oops.webp',CAR];
  ['sign','chat','ad'].forEach(function(t){['','m'].forEach(function(m){['dim','lit'].forEach(function(x){u.push('img/'+V3[t]+m+'-'+x+'.webp')})});['sad','glow'].forEach(function(x){u.push('img/'+HOST[t].img+'-'+x+'.webp')})});
  ['push','calm'].forEach(function(g){u.push('img/sales-'+g+'-happy.webp','img/sales-'+g+'-sad.webp')});
