@@ -899,3 +899,7 @@ html.chat-full{overflow:hidden}
 /* נגישות: מוסתר עד שמגיעים אליו במקלדת */
 .sr-f{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sr-f:focus{position:fixed;top:10px;right:10px;width:auto;height:auto;clip-path:none;z-index:9999;padding:10px 16px;border-radius:10px;background:#FFC846;color:#17123F;font:700 16px Heebo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* ציטי: קישורים לדפים באתר, קטנים ומשניים לכפתור הוואטסאפ */
+.clinks{gap:6px}
+.clink.cpg{background:transparent;color:inherit;border:1.5px solid var(--mark);font-size:13.5px;padding:5px 10px}
+.clink.cpg:hover,.clink.cpg:focus-visible{background:var(--mark);color:var(--on-mark)}
