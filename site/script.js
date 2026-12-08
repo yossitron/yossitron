@@ -153,7 +153,7 @@ function norm(s){return s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function bub(who,msg){
  var d=document.createElement('div'),t=document.createElement('div');
- d.className='cbub '+who;t.className='ctx';t.textContent=typeof msg==='string'?msg:msg.t;d.appendChild(t);
+ d.className='cbub '+who;t.className='ctx';if(msg&&msg.isB===1){msg.t.split(/\*\*/).forEach(function(x,i){if(!x)return;if(i%2){var b=document.createElement('strong');b.textContent=x;t.appendChild(b)}else t.appendChild(document.createTextNode(x.replace(/\*/g,'')))})}else t.textContent=typeof msg==='string'?msg:msg.t;d.appendChild(t);
  if(msg.links){var l=document.createElement('div');l.className='clinks';
   msg.links.forEach(function(k){var a=document.createElement('a');a.className='clink';a.href=k.h;a.textContent=k.l;if(/^https/.test(k.h)){a.rel='noopener';a.target='_blank'}else if(k.h.charAt(0)==='#'){a.className+=' cpg';a.addEventListener('click',function(){setTimeout(function(){window.closeChat&&window.closeChat()},60)})}l.appendChild(a)});d.appendChild(l)}
  if(who==='bot'&&window.speechSynthesis){var sp=document.createElement('button');sp.type='button';sp.className='cspk';sp.setAttribute('aria-label','הקרא את התשובה');sp.title='הקרא';sp.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z M16 9a4 4 0 010 6 M18.5 6.5a8 8 0 010 11"/></svg>';sp.onclick=function(){if(window.__citiRead)window.__citiRead(t.textContent,sp)};d.appendChild(sp)}
@@ -332,9 +332,9 @@ function askAI(raw){var g=cg;
    try{o=m&&JSON.parse(m[0])}catch(e){}
    if(!o||typeof o.answer!=='string'||!o.answer.trim())o={answer:txt.replace(/[{}]/g,'').trim(),pages:[],chips:[]};
    if(!o.answer){throw {code:'empty'}}
-   var ans=o.answer.replace(/\*\*|__|^#+\s*/gm,'').trim().slice(0,1600);
+   var ansB=o.answer.replace(/__|^#+\s*/gm,'').trim().slice(0,1600),ans=ansB.replace(/\*\*/g,'');
    HIST.push({r:'u',t:raw});HIST.push({r:'a',t:ans});
-   bub('bot',ans);var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
+   bub('bot',{t:ansB,isB:1});var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
    if(wa.length)bub('bot',{t:'לפנייה ישירה בוואטסאפ:',links:wa.map(function(x){return {l:'וואטסאפ ל'+x.n.slice(0,30),h:x.u}})});
    if(o.scope!=='out')bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
