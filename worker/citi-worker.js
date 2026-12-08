@@ -25,33 +25,39 @@ function limited(ip) {
   if (HITS.size > 5000) HITS.clear();
   return false;
 }
-/* פונה ל־Gemini. אם שם המודל לא קיים, מנסה את הבא ברשימה. אם המפתח נדחה בכותרת, מנסה אותו בכתובת */
-async function gemini(env, msgs) {
-  const models = (env.MODEL ? [env.MODEL] : []).concat(['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-lite-latest']);
+/* פונה ל־Gemini: מנסה כמה מודלים ושתי דרכים להעביר את המפתח, עם הגבלת זמן לכל ניסיון */
+async function gemini(env, msgs, all) {
+  const models = [...new Set((env.MODEL ? [env.MODEL] : []).concat(['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-flash-lite-latest']))];
   const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
-  const body = JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents, generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 2000, temperature: 0.8 } });
-  let last = { ok: false, status: 0, msg: 'no try' };
-  for (const m of [...new Set(models)]) {
+  const tries = [], t0 = Date.now();
+  for (const m of models) {
+    const gc = { responseMimeType: 'application/json', maxOutputTokens: 2000, temperature: 0.8 };
+    if (/2\.5/.test(m)) gc.thinkingConfig = { thinkingBudget: 0 };
+    const body = JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents, generationConfig: gc });
     for (const viaUrl of [false, true]) {
+      if (!all && Date.now() - t0 > 18000) return { ok: false, status: 504, msg: 'timeout', tries };
       const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent' + (viaUrl ? '?key=' + encodeURIComponent(env.GEMINI_API_KEY) : '');
       const headers = { 'Content-Type': 'application/json' };
       if (!viaUrl) headers['x-goog-api-key'] = env.GEMINI_API_KEY;
+      const t = Date.now();
       let r;
-      try { r = await fetch(url, { method: 'POST', headers, body }); } catch (e) { last = { ok: false, status: 0, msg: 'network', model: m }; continue; }
+      try { r = await fetch(url, { method: 'POST', headers, body, signal: AbortSignal.timeout(10000) }); }
+      catch (e) { tries.push({ model: m, url: viaUrl, status: 0, error: String(e && e.name || e), ms: Date.now() - t }); continue; }
       if (r.ok) {
         const d = await r.json();
         const parts = (((d.candidates || [])[0] || {}).content || {}).parts || [];
-        return { ok: true, status: 200, model: m, text: parts.map(x => x.text || '').join('').trim() };
+        tries.push({ model: m, url: viaUrl, status: 200, ms: Date.now() - t });
+        return { ok: true, status: 200, model: m, text: parts.filter(x => !x.thought).map(x => x.text || '').join('').trim(), tries };
       }
       let msg = '';
       try { msg = ((await r.json()).error || {}).message || ''; } catch (e) {}
-      last = { ok: false, status: r.status, msg: msg.slice(0, 300), model: m };
-      if (r.status === 429) return last;
+      tries.push({ model: m, url: viaUrl, status: r.status, error: msg.slice(0, 200), ms: Date.now() - t });
+      if (r.status === 429 && !all) return { ok: false, status: 429, msg, tries };
       if (r.status === 404) break; // המודל לא קיים, עוברים לבא
-      if (r.status !== 400 && r.status !== 401 && r.status !== 403) return last;
     }
   }
-  return last;
+  const last = tries[tries.length - 1] || {};
+  return { ok: false, status: last.status || 0, msg: last.error || '', tries };
 }
 export default {
   async fetch(req, env) {
@@ -60,8 +66,8 @@ export default {
     if (req.method === 'GET' && new URL(req.url).searchParams.has('test')) {
       if (!env.GEMINI_API_KEY) return out({ test: 'אין GEMINI_API_KEY' }, 200, '');
       if (limited(req.headers.get('CF-Connecting-IP') || 'x')) return out({ test: 'rate' }, 429, '');
-      const g = await gemini(env, [{ role: 'user', content: 'מה שלומך?' }]);
-      return out({ test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, status: g.status, error: g.msg, sample: (g.text || '').slice(0, 200) }, 200, '');
+      const g = await gemini(env, [{ role: 'user', content: 'מה שלומך?' }], true);
+      return out({ test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, sample: (g.text || '').slice(0, 200), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
