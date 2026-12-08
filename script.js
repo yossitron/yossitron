@@ -155,7 +155,7 @@ function bub(who,msg){
  var d=document.createElement('div'),t=document.createElement('div');
  d.className='cbub '+who;t.className='ctx';t.textContent=typeof msg==='string'?msg:msg.t;d.appendChild(t);
  if(msg.links){var l=document.createElement('div');l.className='clinks';
-  msg.links.forEach(function(k){var a=document.createElement('a');a.className='clink';a.href=k.h;a.textContent=k.l;if(/^https/.test(k.h)){a.rel='noopener'}else if(k.h.charAt(0)==='#'){a.className+=' cpg';a.addEventListener('click',function(){setTimeout(function(){window.closeChat&&window.closeChat()},60)})}l.appendChild(a)});d.appendChild(l)}
+  msg.links.forEach(function(k){var a=document.createElement('a');a.className='clink';a.href=k.h;a.textContent=k.l;if(/^https/.test(k.h)){a.rel='noopener';a.target='_blank'}else if(k.h.charAt(0)==='#'){a.className+=' cpg';a.addEventListener('click',function(){setTimeout(function(){window.closeChat&&window.closeChat()},60)})}l.appendChild(a)});d.appendChild(l)}
  if(who==='bot'&&window.speechSynthesis){var sp=document.createElement('button');sp.type='button';sp.className='cspk';sp.setAttribute('aria-label','הקרא את התשובה');sp.title='הקרא';sp.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z M16 9a4 4 0 010 6 M18.5 6.5a8 8 0 010 11"/></svg>';sp.onclick=function(){if(window.__citiRead)window.__citiRead(t.textContent,sp)};d.appendChild(sp)}
  clog.appendChild(d);clog.scrollTop=clog.scrollHeight;if(who==='bot'&&window.__citiSpeak)window.__citiSpeak(t.textContent)}
 function typing(on){
@@ -204,7 +204,7 @@ var IN=[
  {re:/דפוס|תשב/,m:['בבית הדפוס ״תשב״ץ״ (2020–2023) יוסי עסק בניהול אדמיניסטרטיבי ותפעולי: ריכוז משימות דפוס והפקה, ניהול תפעולי מלא ומעקב אחר הזמנות.'],c:['קול חי','לוח מבט','עסקי ברזל','כישורים']},
  {re:/כישור|מיומנו|יכולות|מה הוא יודע|מומחי|בינה מלאכותית|(^| )ai( |$)/,m:['הכישורים של יוסי:\n• קריאייטיב וקופירייטינג: סלוגנים, כותרות ותוכן שיווקי בגובה העיניים\n• ניהול ותפעול: ניהול פרויקטים מא׳ ועד ת׳, עבודה טובה תחת לחץ, סדר וארגון\n• מחשוב וטכנולוגיה: שליטה טובה ביישומי מחשב ובכלי AI לעבודה שוטפת'],c:['איפה הוא עבד?','סלוגן לעסק שלי','יצירת קשר']},
  {re:/ניסיון|קורות|עבד|עבודה|רקע|קריירה|תפקיד/,m:['הניסיון של יוסי, מהחדש לישן:\n• 2026: יוצר תוכן, רדיו ״קול חי״\n• 2025–2026: מנהל ועורך ראשי, עיתון ״לוח מבט״\n• 2024–2025: הובלת מיזם ושיווק, קהילת Yostart\n• 2023–2024: הקמה וניהול, מועדון ״עסקי ברזל״\n• 2020–2023: ניהול אדמיניסטרטיבי ותפעולי, בית דפוס ״תשב״ץ״','על איזה מקום תרצו לשמוע עוד?'],c:['קול חי','לוח מבט','עסקי ברזל','Yostart','כישורים']},
- {re:/מה (הוא )?(עושה|מציע|כותב)|שירותים|תחום|במה (הוא )?(עוזר|מתמחה)|פעילות|מה אפשר|התמחות/,m:['יוסי כותב ומנהל תוכן במגוון תחומים:\n• סלוגנים וכותרות\n• תוכן שיווקי\n• תוכן לרדיו ולשידור\n• כתיבה ועריכה לעיתונות\n• הקמת מועדוני הטבות ושיווק מיזמים'],c:['סלוגן לעסק שלי','איפה הוא עבד?','כישורים','יצירת קשר']},
+ {re:/מה (הוא |יוסי )?(עושה|מציע|כותב)|השירותים (שלו|של יוסי)|באיזה תחום (הוא|יוסי)|במה (הוא |יוסי )?(עוזר|מתמחה)|התמחות של/,m:['יוסי כותב ומנהל תוכן במגוון תחומים:\n• סלוגנים וכותרות\n• תוכן שיווקי\n• תוכן לרדיו ולשידור\n• כתיבה ועריכה לעיתונות\n• הקמת מועדוני הטבות ושיווק מיזמים'],c:['סלוגן לעסק שלי','איפה הוא עבד?','כישורים','יצירת קשר']},
  {re:/מי (הוא|זה)|מי יוסי|ספר לי|על יוסי|הכר|תמצית|אודות|תציג|^יוסי( ציטרון)?$/,m:['יוסי ציטרון הוא קופירייטר ואיש תוכן מירושלים. הוא אוהב לפצח מסרים פשוטים שנוגעים באנשים.','יש לו ניסיון מעשי בכתיבה לעולמות הפרינט, הדיגיטל והרדיו, והבנה חזקה של קהלי יעד. הוא יודע לקחת רעיון ולהפוך אותו לטקסט חד וקולע.'],c:['מה הוא עושה?','איפה הוא עבד?','כישורים','יצירת קשר']},
  {re:/תודה|אחלה|מעולה|יפה מאוד|סבבה/,m:['בשמחה. רוצים לשמוע עוד משהו, או ליצור קשר עם יוסי?'],c:DEF},
  {re:/להתראות|ביי|יום טוב|שבת שלום|לילה טוב/,m:['להתראות. אפשר לחזור ולשאול בכל עת.'],c:DEF},
@@ -334,7 +334,9 @@ function askAI(raw){var g=cg;
    if(!o.answer){throw {code:'empty'}}
    var ans=o.answer.replace(/\*\*|__|^#+\s*/gm,'').trim().slice(0,1600);
    HIST.push({r:'u',t:raw});HIST.push({r:'a',t:ans});
-   bub('bot',ans);bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
+   bub('bot',ans);var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
+   if(wa.length)bub('bot',{t:'לפנייה ישירה בוואטסאפ:',links:wa.map(function(x){return {l:'וואטסאפ ל'+x.n.slice(0,30),h:x.u}})});
+   if(o.scope!=='out')bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
    setQ(ch.length?ch.concat(['יצירת קשר']):DEF)
   }).catch(function(e){typing(false);if(g!==cg)return;localReply(raw)})})}
