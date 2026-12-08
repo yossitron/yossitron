@@ -346,8 +346,10 @@ function askAI(raw){var g=cg;
 function reply(raw){var q=norm(raw);
  if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
  localReply(raw)}
+var PMG=/[?&]pm(=|&|$)/.test(location.search);
 function resetChat(){
  cg++;chain=Promise.resolve();st=null;lastName='';HIST=[];told=false;clog.innerHTML='';typing(false);setQ([]);
+ if(PMG)return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של יוסי ציטרון.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם. אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.'],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?','עם מי לעשות שת"פ?','יצירת קשר']);
  say(['שלום, אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.'],DEF)}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
 $('#chatreset').onclick=resetChat;
@@ -542,6 +544,8 @@ if(ci){setTimeout(function(){ci.classList.add('hi');setTimeout(function(){ci.cla
 window.openChat=function(){var p=$('#chatpop');if(!p)return;p.hidden=false;ci.setAttribute('aria-expanded','true');ci.classList.add('open');requestAnimationFrame(function(){p.classList.add('on');var i=$('#chatin');if(i&&matchMedia('(hover:hover)').matches)try{i.focus({preventScroll:true})}catch(e){}});var cl=document.getElementById('chatlog');if(cl)cl.scrollTop=cl.scrollHeight};
 window.closeChat=function(){var p=$('#chatpop');if(!p||p.hidden)return;if(window.__chatClose)window.__chatClose();p.classList.remove('on');p.hidden=true;ci.setAttribute('aria-expanded','false');ci.classList.remove('open')};
 if($('#chatx'))$('#chatx').onclick=function(){closeChat();ci.focus()};
+/* קישור ישיר לציטי: ?citi או ?pm (קהילת פלוס מינוס) פותחים את הצ'אט מיד */
+if(/[?&](citi|pm)(=|&|$)/.test(location.search))setTimeout(function(){window.openChat&&openChat()},500);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#chatpop')&&!$('#chatpop').hidden){closeChat();ci.focus()}});
 /* ציטי ליד כותרות בעמודים הפנימיים */
 $$('.pg:not(#pg-home):not(#pg-404) .ph h1').forEach(function(h){var im=document.createElement('img');im.className='phc';im.src='img/citi.webp';im.alt='ציטי';im.width=60;im.height=60;im.loading='lazy';h.insertBefore(im,h.firstChild)});
