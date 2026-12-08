@@ -903,3 +903,8 @@ html.chat-full{overflow:hidden}
 .clinks{gap:6px}
 .clink.cpg{background:transparent;color:inherit;border:1.5px solid var(--mark);font-size:13.5px;padding:5px 10px}
 .clink.cpg:hover,.clink.cpg:focus-visible{background:var(--mark);color:var(--on-mark)}
+/* ציטי: תשובת המלצות מסודרת */
+.ctx .cp{margin:0 0 10px}.ctx .cp:last-child{margin-bottom:0}
+.ctx .cbz{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-inline-start:4px solid var(--mark);line-height:1.65}
+.ctx .cbz strong:first-child{display:block;font-size:1.05em;margin-bottom:2px}
+.ctx strong{font-weight:800}
