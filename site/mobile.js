@@ -38,7 +38,7 @@ var sh=document.createElement('div');sh.className='msheet';sh.hidden=true;sh.set
 sh.innerHTML='<div class="ms-bg" data-x></div><div class="ms-panel"><span class="ms-grip" aria-hidden="true"></span>'+
  '<div class="ms-head"><img src="img/citi.webp" alt="" width="44" height="44"><div><b>לאן הולכים?</b><small>כל הדפים באתר</small></div><button type="button" class="ms-x" data-x aria-label="סגור"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div>'+
  '<div class="ms-grid">'+SHEET.map(function(t){return '<a href="#'+t[0]+'" data-pg="'+t[0]+'"><span class="ms-ic">'+ic(t[2])+'</span><b>'+t[1]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div>'+
- '<div class="ms-cta"><a class="btn wa" href="'+WA+'" rel="noopener">'+ic('chat')+' וואטסאפ</a><a class="btn" href="tel:0585671970">'+ic('phone')+' <span dir="ltr">058-5671970</span></a><a class="btn" href="mailto:y0504590062@gmail.com?subject='+encodeURIComponent('פנייה מהאתר')+'">'+ic('mail')+' מייל</a></div></div>';
+ '<div class="ms-cta"><a class="btn wa" href="'+WA+'" rel="noopener">'+ic('chat')+' וואטסאפ</a><a class="btn" href="tel:0585671970">'+ic('phone')+' <span dir="ltr">058-5671970</span></a><a class="btn" href="mailto:yossitron@gmail.com?subject='+encodeURIComponent('פנייה מהאתר')+'">'+ic('mail')+' מייל</a></div></div>';
 document.body.appendChild(sh);
 
 var more=document.getElementById('tb-more'),last=null;
