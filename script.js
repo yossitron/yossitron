@@ -135,7 +135,7 @@ function runLab(){
 if($('#go'))$('#go').onclick=runLab;
 if($('#biz'))$('#biz').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();runLab()}};
 if($('#cpa'))$('#cpa').onclick=function(){if(lastList.length)cp(lastList.map(function(o){return o.s}).join('\n'));else toast('קודם צרו רעיונות')};
-if($('#cpm'))$('#cpm').onclick=function(){cp('y0504590062@gmail.com')};
+if($('#cpm'))$('#cpm').onclick=function(){cp('yossitron@gmail.com')};
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var cube=$('#cube'),rx=-20,ry=30,dg=false,lx=0,ly=0,au=true;
 function sc(){cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}sc();
@@ -148,7 +148,7 @@ bc.onclick=function(e){if(!e.target.closest('a'))fl()};$('.bc-fb').onclick=fl;
 $('.skip').onclick=function(){var pg=[].filter.call(document.querySelectorAll('.pg'),function(p){return !p.hidden})[0],h=pg&&pg.querySelector('h1,h2');if(!h)return;if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus();h.scrollIntoView({block:'start'})};
 var DEF=['מי זה יוסי?','מה הוא עושה?','איך מקדמים עסק?','איך מתמחרים?','סלוגן לעסק שלי','יצירת קשר'];
 var clog=$('#chatlog'),cqs=$('#chatq'),lastSl='',lastName='',st=null,chain=Promise.resolve(),cg=0;
-var LINKS=[{l:'שלח הודעה בוואטסאפ',h:'https://wa.me/972585671970?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C'},{l:'חיוג: 058-5671970',h:'tel:0585671970'},{l:'שלח מייל',h:'mailto:y0504590062@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8&body=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%0A%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%9B%D7%AA%D7%99%D7%91%D7%94%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%9F.%0A%D7%A9%D7%9E%D7%99%3A%20%0A%D7%94%D7%A2%D7%A1%D7%A7%3A%20%0A%D7%91%D7%9E%D7%94%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%96%D7%95%D7%A8%3A%20%0A'}];
+var LINKS=[{l:'שלח הודעה בוואטסאפ',h:'https://wa.me/972585671970?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C'},{l:'חיוג: 058-5671970',h:'tel:0585671970'},{l:'שלח מייל',h:'mailto:yossitron@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8&body=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%0A%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%9B%D7%AA%D7%99%D7%91%D7%94%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%9F.%0A%D7%A9%D7%9E%D7%99%3A%20%0A%D7%94%D7%A2%D7%A1%D7%A7%3A%20%0A%D7%91%D7%9E%D7%94%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%96%D7%95%D7%A8%3A%20%0A'}];
 function norm(s){return s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳'.,!?;:()\-]/g,' ').replace(/\s+/g,' ').trim()}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function bub(who,msg){
@@ -191,7 +191,7 @@ var IN=[
  {re:/טופס/,f:function(){
   say(['מעביר אתכם לטופס יצירת הקשר. ההודעה שתמלאו תיפתח בוואטסאפ או במייל, מוכנה לשליחה.'],DEF);
   chain=chain.then(function(){goTo('contact');window.closeChat&&window.closeChat()})}},
- {re:/קשר|טלפון|טלפן|התקשר|מייל|אימייל|דוא|וואטסאפ|ווטסאפ|וואצאפ|פרטי|לפנות/,m:[{t:'אפשר ליצור קשר עם יוסי כך:\n• טלפון: 058-5671970\n• מייל: y0504590062@gmail.com',links:LINKS}],c:['לטופס יצירת קשר','מה הוא עושה?','איפה הוא עבד?']},
+ {re:/קשר|טלפון|טלפן|התקשר|מייל|אימייל|דוא|וואטסאפ|ווטסאפ|וואצאפ|פרטי|לפנות/,m:[{t:'אפשר ליצור קשר עם יוסי כך:\n• טלפון: 058-5671970\n• מייל: yossitron@gmail.com',links:LINKS}],c:['לטופס יצירת קשר','מה הוא עושה?','איפה הוא עבד?']},
  {re:/מחיר|עולה|עלות|תמחור|תשלום|הצעת מחיר/,m:['המחירים בחנות באתר הם לדוגמה בלבד. להצעת מחיר אמיתית כדאי לפנות ליוסי ישירות.',{t:'דרכי יצירת קשר:',links:LINKS}],c:['מה הוא עושה?','סלוגן לעסק שלי']},
  {re:/זמינות|זמין|פנוי|לוח זמנים|דדליין|מתי (אפשר|יוכל|יכול|מתפנה)/,m:['אין לי מידע על הזמינות הנוכחית של יוסי. הדרך המהירה לברר היא הודעה בוואטסאפ.',{t:'יצירת קשר:',links:LINKS}],c:DEF},
  {re:/איפה (הוא )?(גר|נמצא|יושב)|מיקום|באיזה (עיר|אזור)|ירושלים|כתובת/,m:['יוסי ציטרון מירושלים. בשאלה אם הוא עובד גם באזורים אחרים, כדאי לשאול אותו ישירות.',{t:'יצירת קשר:',links:LINKS}],c:['מה הוא עושה?','איפה הוא עבד?']},
@@ -432,7 +432,7 @@ function rs(){var h=cv.parentElement;cv.width=h.clientWidth;cv.height=h.clientHe
 rs();addEventListener('resize',rs);
 (function dr(){cx.clearRect(0,0,cv.width,cv.height);cx.font='18px sans-serif';P.forEach(function(p){cx.fillStyle=p.g?'rgba(255,210,110,.75)':'rgba(255,225,160,.32)';cx.fillText(p.t,p.x,p.y);if(!rm){p.y-=p.v;if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width}}});if(!rm)requestAnimationFrame(dr)})();
 function msgText(){return 'שלום יוסי, אני '+$('#n').value+'. אני מתעניין ב: '+$('#t').value+'.\n'+$('#m').value}
-function updMsg(){var t=msgText();$('#wa').href='https://wa.me/972585671970?text='+encodeURIComponent(t);$('#ml').href='mailto:y0504590062@gmail.com?subject='+encodeURIComponent('פנייה מהאתר: '+$('#t').value)+'&body='+encodeURIComponent(t)}
+function updMsg(){var t=msgText();$('#wa').href='https://wa.me/972585671970?text='+encodeURIComponent(t);$('#ml').href='mailto:yossitron@gmail.com?subject='+encodeURIComponent('פנייה מהאתר: '+$('#t').value)+'&body='+encodeURIComponent(t)}
 ['#n','#t','#m'].forEach(function(q){$(q).addEventListener('input',updMsg);$(q).addEventListener('change',updMsg)});
 updMsg();
 $('#cpmsg').onclick=function(){cp(msgText())};
