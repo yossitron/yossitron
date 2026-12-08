@@ -325,7 +325,7 @@ var AI=!!CITI_API,HIST=[];
 var KEEP=/סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן|(תן|תכתוב|תכין|תציע).{0,20}סלוגן|על מוצרים|מעבדת|מחולל|טופס/;
 function askAI(raw){var g=cg;
  chain=chain.then(function(){if(g!==cg)return;setQ([]);typing(true);
-  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},30000);
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},18000);
   return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:raw,hist:HIST.slice(-8)}),signal:ctl&&ctl.signal})
    .then(function(res){clearTimeout(tm);if(res.status===429||res.status===403)AI=false;if(!res.ok)throw {code:'http'};return res.json()}).then(function(r){
    if(g!==cg)return;typing(false);var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);
