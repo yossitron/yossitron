@@ -41,23 +41,24 @@ const BAD = new Map();
 /* פונה ל־Gemini: מנסה כמה מודלים ושתי דרכים להעביר את המפתח, עם הגבלת זמן לכל ניסיון */
 async function gemini(env, msgs, all) {
   let models = [...new Set((env.MODEL ? [env.MODEL] : []).concat(['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash']))];
-  // זיכרון: המודל שעבד לאחרונה ראשון, ומודל שנכשל מדולג ל־15 דקות
+  // זיכרון: המודל שעבד לאחרונה ראשון, ומודל שנכשל מדולג לזמן קצר
   if (!all) { const now = Date.now(); models = models.filter(m => !(BAD.get(m) > now)); if (GOOD && models.includes(GOOD)) models = [GOOD].concat(models.filter(m => m !== GOOD)); if (!models.length) models = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest']; }
   const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
   const tries = [], t0 = Date.now();
   for (const m of models) {
     const gc = { responseMimeType: 'application/json', maxOutputTokens: 2000, temperature: 0.8 };
     if (/2\.5/.test(m)) gc.thinkingConfig = { thinkingBudget: 0 };
-    const body = JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents, generationConfig: gc });
-    for (const viaUrl of [false, true]) {
-      if (!all && Date.now() - t0 > 18000) return { ok: false, status: 504, msg: 'timeout', tries };
+    else if (/-3/.test(m)) gc.thinkingConfig = { thinkingLevel: 'minimal' }; // בלי "חשיבה" ארוכה: תשובה מהירה
+    let body = JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents, generationConfig: gc });
+    for (const viaUrl of [false, true, true]) {
+      if (!all && Date.now() - t0 > 26000) return { ok: false, status: 504, msg: 'timeout', tries };
       const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent' + (viaUrl ? '?key=' + encodeURIComponent(env.GEMINI_API_KEY) : '');
       const headers = { 'Content-Type': 'application/json' };
       if (!viaUrl) headers['x-goog-api-key'] = env.GEMINI_API_KEY;
       const t = Date.now();
       let r;
-      try { r = await fetch(url, { method: 'POST', headers, body, signal: AbortSignal.timeout(all ? 10000 : 8000) }); }
-      catch (e) { tries.push({ model: m, url: viaUrl, status: 0, error: String(e && e.name || e), ms: Date.now() - t }); BAD.set(m, Date.now() + 900000); if (GOOD === m) GOOD = ''; break; }
+      try { r = await fetch(url, { method: 'POST', headers, body, signal: AbortSignal.timeout(20000) }); }
+      catch (e) { tries.push({ model: m, url: viaUrl, status: 0, error: String(e && e.name || e), ms: Date.now() - t }); BAD.set(m, Date.now() + 60000); if (GOOD === m) GOOD = ''; break; }
       if (r.ok) {
         const d = await r.json();
         const parts = (((d.candidates || [])[0] || {}).content || {}).parts || [];
@@ -68,6 +69,7 @@ async function gemini(env, msgs, all) {
       let msg = '';
       try { msg = ((await r.json()).error || {}).message || ''; } catch (e) {}
       tries.push({ model: m, url: viaUrl, status: r.status, error: msg.slice(0, 200), ms: Date.now() - t });
+      if (r.status === 400 && gc.thinkingConfig) { delete gc.thinkingConfig; body = JSON.stringify({ systemInstruction: { parts: [{ text: SYS }] }, contents, generationConfig: gc }); continue; } // המודל לא מכיר את הגדרת החשיבה: מנסים בלעדיה
       if (r.status === 429 && !all) return { ok: false, status: 429, msg, tries };
       if (r.status === 404 || r.status >= 500) { BAD.set(m, Date.now() + (r.status === 404 ? 3600000 : 60000)); if (GOOD === m) GOOD = ''; break; } // המודל לא קיים או תקוע, עוברים לבא
     }
@@ -82,7 +84,7 @@ export default {
     if (req.method === 'GET' && new URL(req.url).searchParams.has('test')) {
       if (!env.GEMINI_API_KEY) return out({ test: 'אין GEMINI_API_KEY' }, 200, '');
       if (limited(req.headers.get('CF-Connecting-IP') || 'x')) return out({ test: 'rate' }, 429, '');
-      const g = await gemini(env, [{ role: 'user', content: 'מה שלומך?' }], true);
+      const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: אני מחפש צלם לכנס' }], true);
       return out({ test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, sample: (g.text || '').slice(0, 200), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
