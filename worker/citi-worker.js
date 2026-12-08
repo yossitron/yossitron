@@ -84,8 +84,8 @@ async function gemini(env, msgs, all) {
       let msg = '';
       try { msg = ((await r.json()).error || {}).message || ''; } catch (e) {}
       tries.push({ model: m, url: viaUrl, status: r.status, error: msg.slice(0, 200), ms: Date.now() - t });
-      if (r.status === 400 && gc.thinkingConfig) { delete gc.thinkingConfig; continue; } // המודל לא מכיר את הגדרת החשיבה: מנסים בלעדיה
-      if (r.status === 429) { rate = { ok: false, status: 429, msg }; BAD.set(m, Date.now() + 60000); throw 'x'; }
+      if (r.status === 400 && gc.thinkingConfig) { if (gc.thinkingConfig.thinkingLevel === 'minimal') gc.thinkingConfig = { thinkingLevel: 'low' }; else delete gc.thinkingConfig; continue; } // המודל לא מכיר את הגדרת החשיבה: מנסים בלעדיה
+      if (r.status === 429) { rate = { ok: false, status: 429, msg }; BAD.set(m, Date.now() + 900000); throw 'x'; }
       if (r.status === 404 || r.status >= 500) { BAD.set(m, Date.now() + (r.status === 404 ? 3600000 : 600000)); throw 'x'; }
     }
     throw 'x';
@@ -145,7 +145,7 @@ export default {
       if (!env.GEMINI_API_KEY) return out({ test: 'אין GEMINI_API_KEY' }, 200, '');
       if (limited(req.headers.get('CF-Connecting-IP') || 'x')) return out({ test: 'rate' }, 429, '');
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + bizList('אני מחפש צלם לכנס') + '\n\nשאלת המשתמש: אני מחפש צלם לכנס' }], true);
-      return out({ test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, sample: (g.text || '').slice(0, 900), tries: g.tries }, 200, '');
+      return out({ ver: 'גרסה 8', test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, sample: (g.text || '').slice(0, 900), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
