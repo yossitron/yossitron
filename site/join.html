@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצטרפות למאגר העסקים | קהילת פלוס מינוס</title>
+<meta name="description" content="טופס הצטרפות למאגר העסקים של קהילת פלוס מינוס. העסק שלכם יופיע במאגר ובהמלצות של ציטי.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#17123F;--navy2:#2A2366;--mark:#FFD24A;--bg:#F5F6FB;--line:#DCDFEA;--ink:#22223A;--muted:#6B6E85;--ok:#1E9E5A;--err:#C62F3A}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:44px 20px 96px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+.tag{display:inline-block;background:var(--mark);color:var(--navy);font-weight:800;font-size:13px;padding:4px 14px;border-radius:99px;letter-spacing:.3px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.2;margin:14px 0 10px;font-weight:800}
+.hero p{max-width:560px;margin:0 auto;opacity:.88;font-size:16px}
+.perks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:14px}
+.perks span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:99px}
+main{max-width:720px;margin:-64px auto 40px;padding:0 16px;position:relative;z-index:1}
+.card{background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(23,18,63,.10);padding:28px 22px}
+@media(min-width:640px){.card{padding:36px 40px}}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font-weight:800;font-size:18px;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:0}
+legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mark);font-size:14px}
+.grid{display:grid;gap:16px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.req{color:var(--err)}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:-3px;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FBFBFE;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 4px rgba(255,210,74,.45);background:#fff}
+input[type=tel]{direction:ltr;text-align:right}
+.bad{border-color:var(--err)!important}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#FFF8E1;border:1.5px solid #F3DF9B;border-radius:14px;padding:14px;font-size:14px}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--navy)}
+.consent label{font-weight:500;margin:0;font-size:14px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+button{width:100%;font:inherit;font-weight:800;font-size:18px;border:0;border-radius:14px;padding:15px;background:var(--mark);color:var(--navy);cursor:pointer;box-shadow:0 6px 0 #D9A91F;transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #D9A91F}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:14px;font-size:14px;text-align:center;min-height:1em}
+.msg.e{color:var(--err)}
+.done{text-align:center;padding:20px 0}
+.done .ic{width:72px;height:72px;border-radius:50%;background:#E6F6EE;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:38px}
+.done h2{color:var(--navy);margin:0 0 8px}
+.done a{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+footer a{color:var(--navy2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="tag">קהילת פלוס מינוס</span>
+  <h1>הצטרפות למאגר העסקים</h1>
+  <p>ממלאים פעם אחת, והעסק שלכם נכנס למאגר הקהילה ולהמלצות של ציטי, הבוט של הקהילה.</p>
+  <div class="perks"><span>✓ חשיפה לחברי הקהילה</span><span>✓ פניות ישירות לוואטסאפ</span><span>✓ רעיונות לשיתופי פעולה</span></div>
+</header>
+
+<main>
+<div class="card" id="card">
+<form id="f" novalidate>
+  <fieldset>
+    <legend><b>1</b>פרטי העסק</legend>
+    <div class="grid two">
+      <div><label for="name">שם העסק / בעל העסק <span class="req">*</span></label>
+        <input id="name" name="name" required maxlength="80" placeholder="לדוגמה: דנה לוי – צילום מוצרים" autocomplete="organization"></div>
+      <div><label for="field">תחום <span class="req">*</span></label>
+        <select id="field" name="field" required>
+          <option value="">בחרו תחום</option>
+          <option>פיננסים</option><option>ייעוץ עסקי</option><option>משפטים</option><option>שיווק</option><option>עיצוב</option>
+          <option>טכנולוגיה</option><option>דיגיטל</option><option>צילום</option><option>וידאו</option><option>אירועים</option>
+          <option>מזון</option><option>מתנות</option><option>טיפוח</option><option>בריאות</option><option>ייעוץ</option>
+          <option>חינוך</option><option>נדל"ן</option><option>בנייה</option><option>עיצוב פנים</option><option>ניקיון</option>
+          <option>אבטחה</option><option>תיירות</option><option>הובלות</option><option>תקשורת</option><option>יודאיקה</option>
+          <option>תכשיטים</option><option>אופטיקה</option><option>מכירות</option><option>עמותות</option><option>אחר</option>
+        </select></div>
+      <div><label for="phone">טלפון / וואטסאפ <span class="req">*</span></label>
+        <input id="phone" name="phone" type="tel" required maxlength="20" placeholder="050-1234567" autocomplete="tel" inputmode="tel"></div>
+      <div><label for="contact">אזור, אתר, מייל או טלפון נוסף</label>
+        <input id="contact" name="contact" maxlength="200" placeholder="ירושלים · www.example.co.il"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><b>2</b>מה אתם מציעים</legend>
+    <div class="grid">
+      <div><label for="services">שירותים <span class="req">*</span></label>
+        <span class="hint">מה בדיוק אתם עושים? כמה משפטים קצרים.</span>
+        <textarea id="services" name="services" required maxlength="600" placeholder="צילום מוצרים לחנויות אונליין, צילומי אווירה למסעדות..."></textarea></div>
+      <div class="grid two">
+        <div><label for="audience">קהל יעד</label>
+          <input id="audience" name="audience" maxlength="200" placeholder="חנויות אונליין, מסעדות"></div>
+        <div><label for="unique">מה מייחד אתכם?</label>
+          <input id="unique" name="unique" maxlength="200" placeholder="תוצאות תוך 48 שעות"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><b>3</b>שיתופי פעולה</legend>
+    <div class="grid">
+      <div><label for="collab">עם איזה עסקים הייתם שמחים לשתף פעולה?</label>
+        <input id="collab" name="collab" maxlength="200" placeholder="מעצבים גרפיים, בוני אתרים"></div>
+      <div><label for="notes">הערות</label>
+        <textarea id="notes" name="notes" maxlength="400" placeholder="כל דבר נוסף שכדאי לדעת" style="min-height:70px"></textarea></div>
+    </div>
+  </fieldset>
+
+  <div class="hp" aria-hidden="true"><label for="website">אתר</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+  <div class="consent">
+    <input type="checkbox" id="consent" name="consent" value="כן" required>
+    <label for="consent">אני מאשר/ת שפרטי העסק יופיעו במאגר העסקים של קהילת פלוס מינוס ובהמלצות של ציטי, כולל קישור לוואטסאפ במספר שמסרתי. <span class="req">*</span></label>
+  </div>
+
+  <div style="margin-top:22px"><button type="submit" id="go">שליחה והצטרפות</button></div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</form>
+</div>
+</main>
+<footer>קהילת פלוס מינוס · <a href="./?pm">לשאול את ציטי, הבוט של הקהילה</a></footer>
+
+<script>
+// כתובת אפליקציית האינטרנט של Apps Script (גיליון "עסקים")
+var SHEET_API = 'PUT_SHEET_URL_HERE';
+(function () {
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  function say(t, e) { msg.textContent = t; msg.className = 'msg' + (e ? ' e' : ''); }
+  f.addEventListener('input', function (ev) { ev.target.classList.remove('bad'); });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var bad = null;
+    ['name', 'field', 'phone', 'services'].forEach(function (k) {
+      var el = f.elements[k]; if (!el.value.trim()) { el.classList.add('bad'); bad = bad || el; }
+    });
+    var ph = f.elements.phone, digits = ph.value.replace(/\D/g, '');
+    if (ph.value.trim() && (digits.length < 9 || digits.length > 12)) { ph.classList.add('bad'); bad = bad || ph; }
+    if (bad) { say('נא למלא את השדות המסומנים', 1); bad.focus(); return; }
+    if (!f.elements.consent.checked) { say('נא לאשר את ההופעה במאגר', 1); f.elements.consent.focus(); return; }
+    if (!/^https:\/\/script\.google\.com\//.test(SHEET_API)) { say('הטופס עוד לא מחובר לגיליון. נסו שוב בקרוב.', 1); return; }
+    var data = new URLSearchParams(new FormData(f));
+    go.disabled = true; say('שולחים...');
+    fetch(SHEET_API, { method: 'POST', mode: 'no-cors', body: data })
+      .then(function () {
+        document.getElementById('card').innerHTML = '<div class="done"><div class="ic">✓</div><h2>תודה, העסק נוסף למאגר!</h2>' +
+          '<p>תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.</p><a href="./?pm">לנסות את ציטי</a></div>';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(function () { go.disabled = false; say('השליחה נכשלה. בדקו את החיבור ונסו שוב.', 1); });
+  });
+})();
+</script>
+</body>
+</html>
