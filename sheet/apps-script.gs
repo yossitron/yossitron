@@ -25,7 +25,8 @@ function doPost(e) {
     if (row) {
       const cur = sh.getRange(row, 1, 1, 12).getValues()[0];
       const set = (col, v) => { if (String(v || '').trim()) cur[col - 1] = c(v); };
-      if (!String(cur[1]).trim()) set(2, p.field);
+      if (p.field !== 'אחר' || !String(cur[1]).trim()) set(2, p.field);
+      set(3, p.name);
       set(5, p.services); set(6, p.audience); set(7, p.contact); set(8, p.notes); set(9, p.unique); set(10, p.collab);
       cur[10] = new Date(); cur[11] = 'עודכן בטופס';
       cur[3] = "'" + phones[row - 3][0];
