@@ -156,7 +156,7 @@ function dirAnswer(text) {
 }
 
 // עסקים חדשים מהגיליון (טופס ההצטרפות) מצטרפים אוטומטית למאגר. מתעדכן כל 10 דקות.
-const SHEET_URL = 'PUT_SHEET_URL_HERE'; // כתובת אפליקציית האינטרנט של Apps Script
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7kHEDs-NbWbSCZtBbRpa7hyDhAyUzjRkIUfgRaw-Mlpsa/exec'; // כתובת אפליקציית האינטרנט של Apps Script
 const SHEET_KEY = 'PUT_KEY_HERE';
 const KNOWN = new Set(BIZ.split('\n').map(l => (l.split(' | ')[1] || '').trim()));
 const SY = { at: 0, added: 0, err: '', run: null };
