@@ -545,7 +545,7 @@ window.openChat=function(){var p=$('#chatpop');if(!p)return;p.hidden=false;ci.se
 window.closeChat=function(){var p=$('#chatpop');if(!p||p.hidden)return;if(window.__chatClose)window.__chatClose();p.classList.remove('on');p.hidden=true;ci.setAttribute('aria-expanded','false');ci.classList.remove('open')};
 if($('#chatx'))$('#chatx').onclick=function(){closeChat();ci.focus()};
 /* קישור ישיר לציטי: ?citi או ?pm (קהילת פלוס מינוס) פותחים את הצ'אט מיד */
-if(/[?&](citi|pm)(=|&|$)/.test(location.search))setTimeout(function(){window.openChat&&openChat()},500);
+if(/[?&](citi|pm)(=|&|$)/.test(location.search))setTimeout(function(){window.openChat&&openChat();var p=document.getElementById('chatpop'),f=document.getElementById('chatfs'),h=document.querySelector('.chath b');if(/[?&]pm(=|&|$)/.test(location.search)&&h)h.textContent='ציטי, העוזר של עסקי פלוס מינוס';if(/[?&]pm(=|&|$)/.test(location.search)&&p&&f&&!p.classList.contains('full'))f.click()},500);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#chatpop')&&!$('#chatpop').hidden){closeChat();ci.focus()}});
 /* ציטי ליד כותרות בעמודים הפנימיים */
 $$('.pg:not(#pg-home):not(#pg-404) .ph h1').forEach(function(h){var im=document.createElement('img');im.className='phc';im.src='img/citi.webp';im.alt='ציטי';im.width=60;im.height=60;im.loading='lazy';h.insertBefore(im,h.firstChild)});
