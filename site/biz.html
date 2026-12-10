@@ -194,13 +194,20 @@ function chips(){
   $('chips').innerHTML=h;$('sC').textContent=list.length;$('sN').textContent=all.length;
 }
 
+var FILL=/^(אני|אנחנו|מחפש|מחפשת|מחפשים|צריך|צריכה|צריכים|רוצה|רוצים|לעשות|מישהו|מישהי|מי|יש|עם|של|את|על|בשביל|עבור|לי|לנו|טוב|טובה|הכי|ממליץ|ממליצים|המלצה|דחוף|איזה|איזו|אפשר|למצוא|לקנות|שעושה|שיודע|בבקשה|תודה|או|גם|כמו|כל)$/;
+function vars(w){var v=[w];var x=w.replace(/^(ו|ה|ל|ב|מ|ש|וה|של|לה|בה|מה)(?=[א-ת]{3})/,'');if(x!==w)v.push(x);v.slice().forEach(function(y){var z=y.replace(/(ים|ות|ה|ית)$/,'');if(z.length>=2&&z!==y)v.push(z);});return v;}
 function render(){
-  var words=norm(q).split(' ').filter(Boolean);
+  var raw=norm(q).replace(/[?!.,״"׳']/g,' ').split(' ').filter(Boolean);
+  var words=raw.filter(function(w){return !FILL.test(w);});if(!words.length&&raw.length)words=raw;
   var res=lastRes=all.filter(function(b){
     if(cur!=='all'&&b.g[0]!==cur)return false;
-    return words.every(function(w){return b.hay.indexOf(w)>-1;});
+    return words.every(function(w){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});});
   });
-  if(words.length){res.sort(function(a,b){return score(b,words)-score(a,words);});}
+  if(!res.length&&words.length>1){
+    var hit=function(b){return words.filter(function(w){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});}).length;};
+    res=lastRes=all.filter(function(b){return (cur==='all'||b.g[0]===cur)&&hit(b)>0;}).sort(function(a,b){return hit(b)-hit(a);});
+  }
+  if(words.length&&res.length&&res.length===lastRes.length&&words.every(function(w){return res.every(function(b){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});});})){res.sort(function(a,b){return score(b,words)-score(a,words);});}
   var h='';
   if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם <img class="cb s" src="img/citi-badge.webp" alt=""></a><br>או <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+q)+'" target="_blank" rel="noopener">כתבו ליוסי בוואטסאפ</a>, והוא יעזור עם רעיון או חיבור לאיש מקצוע.</div>';}
   else if(cur==='all'&&!words.length){
@@ -233,6 +240,12 @@ window.addEventListener('scroll',function(){$('up').classList.toggle('show',scro
 $('up').addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
 
 
+function pullAns(t){
+  var i=t.indexOf('"answer"');if(i<0)return t.replace(/[{}]/g,'');
+  var st=t.indexOf('"',t.indexOf(':',i)+1)+1,en=t.length,k=['"pages"','"chips"','"scope"'].map(function(x){return t.indexOf(x,st);}).filter(function(x){return x>0;});
+  if(k.length)en=Math.min.apply(null,k);var s=t.slice(st,en).replace(/"\s*,?\s*$/,'');
+  return s.replace(/\\n/g,'\n').replace(/\\"/g,'"').replace(/\\\\/g,'\\');
+}
 var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0;
 function citi(){
   var t=q.trim();if(!t){$('q').focus();$('q').placeholder='כתבו מה אתם מחפשים, וציטי ימליץ 👇';return;}
@@ -252,7 +265,7 @@ function citi(){
   go(1).then(function(r){
     if(my!==cseq)return;
     var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);try{o=m&&JSON.parse(m[0]);}catch(e){}
-    var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:txt.replace(/[{}]/g,'');a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
+    var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:pullAns(txt);a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
     if(!a)throw 'empty';
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
     var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).filter(function(x,i,a){return a.findIndex(function(y){return y.u.split('?')[0]===x.u.split('?')[0];})===i;}).slice(0,4);
