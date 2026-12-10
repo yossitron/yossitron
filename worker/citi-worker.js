@@ -36,7 +36,8 @@ const OK_SUFFIX = ['.claude.ai', '.claudeusercontent.com'];
 const HITS = new Map(); // הגבלת קצב פשוטה לכל כתובת IP
 function allowed(o, env) {
   if (!o) return false;
-  const extra = (env.ALLOW || '').split(',').map(s => s.trim()).filter(Boolean);
+  let extra = [];
+  try { const a = env && env.ALLOW; extra = (Array.isArray(a) ? a : String(a || '').split(',')).map(s => String(s).trim()).filter(Boolean); } catch (e) {}
   if (ORIGINS.concat(extra).includes(o)) return true;
   try { const h = new URL(o).hostname; return h === 'claude.ai' || OK_SUFFIX.some(s => h.endsWith(s)) || h === 'localhost'; } catch (e) { return false; }
 }
@@ -215,7 +216,7 @@ export default {
     // כל תקלה בשרת חוזרת כהודעה מסודרת, כדי שהדפדפן יראה את הסיבה ולא "net"
     const o = req.headers.get('Origin') || '';
     try { return await handle(req, env, ctx, o); }
-    catch (e) { return out({ error: 'crash', msg: String(e && e.message || e).slice(0, 200) }, 500, allowed(o, env) ? o : ''); }
+    catch (e) { let ok = false; try { ok = allowed(o, env); } catch (x) {} return out({ error: 'crash', msg: String(e && e.message || e).slice(0, 200) }, 500, ok ? o : ''); }
   }
 };
 async function handle(req, env, ctx, o) {
@@ -229,7 +230,7 @@ async function handle(req, env, ctx, o) {
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: ' + tq }], false, SYS_DIR, true);
       let ans = g.text || '';
       try { ans = JSON.parse((ans.match(/\{[\s\S]*\}/) || [''])[0]).answer; } catch (e) {}
-      return out({ ver: 'גרסה 16', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
+      return out({ ver: 'גרסה 17', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
