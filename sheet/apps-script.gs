@@ -33,7 +33,13 @@ function doPost(e) {
       sh.getRange(row, 1, 1, 12).setValues([cur]);
     } else {
       const n = (Number(sh.getRange(last, 1).getValue()) || last - 2) + 1;
-      sh.appendRow([n, c(p.field), c(p.name), "'" + c(p.phone), c(p.services), c(p.audience), c(p.contact), c(p.notes), c(p.unique), c(p.collab), new Date(), 'טופס הצטרפות']);
+      // עסק חדש נכנס מעל "עסקים שנדרש עדכון פרטים" (אם יש כזו שורה), ולא בתחתית
+      const bc = sh.getRange(1, 2, last, 2).getDisplayValues();
+      let sep = 0;
+      for (let i = 0; i < bc.length; i++) if (/^⬇️/.test(bc[i][0]) || /^⬇️/.test(bc[i][1])) { sep = i + 1; break; }
+      const vals = [n, c(p.field), c(p.name), "'" + c(p.phone), c(p.services), c(p.audience), c(p.contact), c(p.notes), c(p.unique), c(p.collab), new Date(), 'טופס הצטרפות'];
+      if (sep) { sh.insertRowBefore(sep); sh.getRange(sep, 1, 1, 12).setValues([vals]); sh.getRange(sep, 4).setNumberFormat('@'); }
+      else sh.appendRow(vals);
     }
     try {
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(), (updated ? 'עסק עדכן פרטים: ' : 'עסק חדש הצטרף: ') + p.name,
@@ -47,6 +53,20 @@ function doPost(e) {
 
 // ציטי קורא מכאן את כל העסקים (רק עם המפתח)
 function doGet(e) {
+  // מאגר העסקים באתר (biz.html): רק הפרטים הציבוריים, בלי הערות פנימיות
+  if (e && e.parameter && e.parameter.list) {
+    const cache = CacheService.getScriptCache();
+    const hit = cache.get('list');
+    if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+    const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+    const last = sh.getLastRow();
+    const rows = last < 3 ? [] : sh.getRange(3, 1, last - 2, 10).getDisplayValues()
+      .filter(r => r[2] && r[3] && !/^לא ידוע/.test(r[2]))
+      .map(r => ({ field: r[1], name: r[2], phone: r[3], services: r[4], audience: r[5], contact: r[6], unique: r[8], collab: r[9] }));
+    const txt = JSON.stringify({ ok: true, rows });
+    try { cache.put('list', txt, 300); } catch (err) {}
+    return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.JSON);
+  }
   if (!e || !e.parameter || e.parameter.k !== KEY) return out({ ok: false });
   const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
   const last = sh.getLastRow();
