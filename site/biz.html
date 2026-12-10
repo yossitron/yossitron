@@ -32,7 +32,10 @@ h1 em{font-style:normal;color:var(--mark)}
 .search .ic{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:19px;opacity:.6;pointer-events:none}
 .search .clr{position:absolute;left:94px;top:50%;transform:translateY(-50%);border:0;background:#EEF0F7;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:none;color:var(--muted)}
 .search.has .clr{display:block}
-.ai{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:var(--navy);color:var(--mark);font:inherit;font-weight:800;font-size:14.5px;padding:9px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.ai{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:var(--navy);color:var(--mark);font:inherit;font-weight:800;font-size:14.5px;padding:5px 12px 5px 10px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.cb{border-radius:50%;vertical-align:middle;display:inline-block}.cb.s{width:26px;height:26px;margin-inline-end:6px}.cb.l{width:42px;height:42px;flex:none}
+.cta a{display:inline-flex;align-items:center}
+.ai{display:inline-flex;align-items:center}
 .ai:active{transform:translateY(-50%) scale(.96)}
 .citi{background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(23,18,63,.10);border:2px solid var(--mark);padding:16px 18px;margin:14px 0 0;animation:up .3s ease both}
 .citi[hidden]{display:none}
@@ -109,7 +112,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
       <span class="ic">🔍</span>
       <input id="q" type="search" placeholder="מה מחפשים? למשל: משכנתא, צלם" autocomplete="off" enterkeyhint="search" aria-label="חיפוש עסק">
       <button class="clr" id="clr" aria-label="ניקוי החיפוש">✕</button>
-      <button class="ai" id="ai" type="button">🤖 ציטי</button>
+      <button class="ai" id="ai" type="button"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128">ציטי</button>
     </div>
     <div class="chips" id="chips" role="tablist" aria-label="תחומים"></div>
     <div class="meta"><span id="cnt"></span></div>
@@ -117,14 +120,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 </div>
 
 <main class="wrap">
-  <div class="citi" id="citi" hidden><div class="hd"><span>🤖</span>ציטי, הבוט של הקהילה<button id="cx" aria-label="סגירה">✕</button></div><div class="tx" id="ctx"></div><div class="was" id="cwa"></div><a class="more" id="cmore" href="index.html?pm">💬 להמשך שיחה עם ציטי ‹</a></div>
+  <div class="citi" id="citi" hidden><div class="hd"><img class="cb l" src="img/citi-badge.webp" alt="" width="128" height="128">ציטי, הבוט של הקהילה<button id="cx" aria-label="סגירה">✕</button></div><div class="tx" id="ctx"></div><div class="was" id="cwa"></div><a class="more" id="cmore" href="index.html?pm">💬 להמשך שיחה עם ציטי ‹</a></div>
   <div class="grid" id="grid">
     <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
   </div>
   <section class="cta">
     <h2>יש לכם עסק? הצטרפו למאגר</h2>
     <p>ממלאים פעם אחת, והעסק מופיע כאן ובהמלצות של ציטי, הבוט של הקהילה.</p>
-    <div class="go"><a href="join.html">➕ הוספת העסק שלי</a><a class="alt" href="index.html?pm">🤖 לשאול את ציטי</a></div>
+    <div class="go"><a href="join.html">➕ הוספת העסק שלי</a><a class="alt" href="index.html?pm"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128">לשאול את ציטי</a></div>
   </section>
 </main>
 <footer>המידע נמסר על ידי בעלי העסקים. מומלץ לבדוק התאמה לפני התקשרות.</footer>
@@ -197,7 +200,7 @@ function render(){
   });
   if(words.length){res.sort(function(a,b){return score(b,words)-score(a,words);});}
   var h='';
-  if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם 🤖</a></div>';}
+  if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם <img class="cb s" src="img/citi-badge.webp" alt=""></a></div>';}
   else if(cur==='all'&&!words.length){
     var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<div class="sec">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span></div>';}h+=card(b,i);});
   } else res.forEach(function(b,i){h+=card(b,i);});
