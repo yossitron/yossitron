@@ -248,17 +248,18 @@ function citi(){
   else ask='אני מחפש בקהילת פלוס מינוס עסק שעוסק ב: '+t+'. אם אין עסק כזה במאגר, תגיד זאת בכנות ואל תמליץ על עסק לא קשור.';
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},20000);
   fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[],mode:'dir'}),signal:ctl&&ctl.signal})
-  .then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json();}).then(function(r){
+  .then(function(r){clearTimeout(tm);if(!r.ok)throw 'http '+r.status;return r.json();}).then(function(r){
     if(my!==cseq)return;
     var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);try{o=m&&JSON.parse(m[0]);}catch(e){}
     var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:txt.replace(/[{}]/g,'');a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
-    if(!a)throw 0;
+    if(!a)throw 'empty';
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
     var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).filter(function(x,i,a){return a.findIndex(function(y){return y.u.split('?')[0]===x.u.split('?')[0];})===i;}).slice(0,4);
     $('cwa').innerHTML=wa.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">💬 '+esc(x.n.slice(0,30))+'</a>';}).join('');
-  }).catch(function(){
+  }).catch(function(e){
     if(my!==cseq)return;
-    $('ctx').innerHTML='ציטי לא הצליח לענות כרגע. בינתיים, הנה העסקים שמתאימים לחיפוש למטה 👇';
+    var why=typeof e==='string'?e:(e&&e.name==='AbortError'?'timeout':(e===0?'empty':'net'));
+    $('ctx').innerHTML='ציטי לא הצליח לענות כרגע. בינתיים, הנה העסקים שמתאימים לחיפוש למטה 👇<br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
   });
 }
 $('ai').addEventListener('click',citi);
