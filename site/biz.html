@@ -27,11 +27,25 @@ h1 em{font-style:normal;color:var(--mark)}
 .bar{position:sticky;top:0;z-index:5;background:rgba(244,245,250,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);padding:10px 0 6px;margin-top:-44px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .search{position:relative}
-.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 48px 14px 44px;box-shadow:0 8px 30px rgba(23,18,63,.08);transition:border-color .15s,box-shadow .15s}
+.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 46px 14px 132px;box-shadow:0 8px 30px rgba(23,18,63,.08);transition:border-color .15s,box-shadow .15s}
 .search input:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 4px rgba(255,210,74,.5)}
 .search .ic{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:19px;opacity:.6;pointer-events:none}
-.search .clr{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:#EEF0F7;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:none;color:var(--muted)}
+.search .clr{position:absolute;left:94px;top:50%;transform:translateY(-50%);border:0;background:#EEF0F7;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:none;color:var(--muted)}
 .search.has .clr{display:block}
+.ai{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:var(--navy);color:var(--mark);font:inherit;font-weight:800;font-size:14.5px;padding:9px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.ai:active{transform:translateY(-50%) scale(.96)}
+.citi{background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(23,18,63,.10);border:2px solid var(--mark);padding:16px 18px;margin:14px 0 0;animation:up .3s ease both}
+.citi[hidden]{display:none}
+.citi .hd{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--navy);margin-bottom:8px}
+.citi .hd span{width:36px;height:36px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:19px}
+.citi .hd button{margin-inline-start:auto;border:0;background:#EEF0F7;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--muted)}
+.citi .tx{font-size:15.5px;white-space:normal}
+.citi .tx b{color:var(--navy)}
+.citi .was{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.citi .was a{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:12px}
+.citi .more{display:inline-block;margin-top:12px;font-weight:700;color:var(--navy2);font-size:14px}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-inline-start:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--navy2);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:transform .12s,background .15s,border-color .15s}
@@ -93,8 +107,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
   <div class="wrap">
     <div class="search" id="sb">
       <span class="ic">🔍</span>
-      <input id="q" type="search" placeholder="מה מחפשים? למשל: משכנתא, צלם, עורך דין" autocomplete="off" enterkeyhint="search" aria-label="חיפוש עסק">
+      <input id="q" type="search" placeholder="מה מחפשים? למשל: משכנתא, צלם" autocomplete="off" enterkeyhint="search" aria-label="חיפוש עסק">
       <button class="clr" id="clr" aria-label="ניקוי החיפוש">✕</button>
+      <button class="ai" id="ai" type="button">🤖 ציטי</button>
     </div>
     <div class="chips" id="chips" role="tablist" aria-label="תחומים"></div>
     <div class="meta"><span id="cnt"></span></div>
@@ -102,13 +117,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 </div>
 
 <main class="wrap">
+  <div class="citi" id="citi" hidden><div class="hd"><span>🤖</span>ציטי, הבוט של הקהילה<button id="cx" aria-label="סגירה">✕</button></div><div class="tx" id="ctx"></div><div class="was" id="cwa"></div><a class="more" id="cmore" href="index.html?pm">💬 להמשך שיחה עם ציטי ‹</a></div>
   <div class="grid" id="grid">
     <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
   </div>
   <section class="cta">
     <h2>יש לכם עסק? הצטרפו למאגר</h2>
     <p>ממלאים פעם אחת, והעסק מופיע כאן ובהמלצות של ציטי, הבוט של הקהילה.</p>
-    <div class="go"><a href="join.html">➕ הוספת העסק שלי</a><a class="alt" href="index.html">🤖 לשאול את ציטי</a></div>
+    <div class="go"><a href="join.html">➕ הוספת העסק שלי</a><a class="alt" href="index.html?pm">🤖 לשאול את ציטי</a></div>
   </section>
 </main>
 <footer>המידע נמסר על ידי בעלי העסקים. מומלץ לבדוק התאמה לפני התקשרות.</footer>
@@ -181,7 +197,7 @@ function render(){
   });
   if(words.length){res.sort(function(a,b){return score(b,words)-score(a,words);});}
   var h='';
-  if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, בחרו "הכול", או <a href="index.html">שאלו את ציטי</a>.</div>';}
+  if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם 🤖</a></div>';}
   else if(cur==='all'&&!words.length){
     var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<div class="sec">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span></div>';}h+=card(b,i);});
   } else res.forEach(function(b,i){h+=card(b,i);});
@@ -201,7 +217,7 @@ function load(rows){
 }
 function fail(){
   if(all.length)return;
-  $('grid').innerHTML='<div class="empty"><b>לא הצלחנו לטעון את המאגר כרגע</b>נסו לרענן בעוד רגע, או <a href="index.html">שאלו את ציטי</a> על העסק שאתם מחפשים.</div>';
+  $('grid').innerHTML='<div class="empty"><b>לא הצלחנו לטעון את המאגר כרגע</b>נסו לרענן בעוד רגע, או <a href="index.html?pm">שאלו את ציטי</a> על העסק שאתם מחפשים.</div>';
 }
 
 $('chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;cur=c.getAttribute('data-k');chips();render();c=document.querySelector('.chip.on');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});window.scrollTo({top:$('grid').offsetTop-170,behavior:'smooth'});});
@@ -210,6 +226,34 @@ $('clr').addEventListener('click',function(){$('q').value='';q='';$('sb').classL
 window.addEventListener('scroll',function(){$('up').classList.toggle('show',scrollY>700);},{passive:true});
 $('up').addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
 
+
+var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0;
+function citi(){
+  var t=q.trim();if(!t){$('q').focus();$('q').placeholder='כתבו מה אתם מחפשים, וציטי ימליץ 👇';return;}
+  var my=++cseq,box=$('citi');box.hidden=false;$('cwa').innerHTML='';
+  $('ctx').innerHTML='ציטי מחפש בשבילכם את העסק המתאים<span class="dots"><i></i><i></i><i></i></span>';
+  $('cmore').href='index.html?pm';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var ask=t.split(/\s+/).length<=4?'אני מחפש עסק מהקהילה בתחום: '+t+'. את מי ממליצים?':t;
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},20000);
+  fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[]}),signal:ctl&&ctl.signal})
+  .then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json();}).then(function(r){
+    if(my!==cseq)return;
+    var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);try{o=m&&JSON.parse(m[0]);}catch(e){}
+    var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:txt.replace(/[{}]/g,'');a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
+    if(!a)throw 0;
+    $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+    var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).slice(0,4);
+    $('cwa').innerHTML=wa.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">💬 '+esc(x.n.slice(0,30))+'</a>';}).join('');
+  }).catch(function(){
+    if(my!==cseq)return;
+    $('ctx').innerHTML='ציטי לא הצליח לענות כרגע. בינתיים, הנה העסקים שמתאימים לחיפוש למטה 👇';
+  });
+}
+$('ai').addEventListener('click',citi);
+$('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();citi();}});
+$('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
 try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length)load(c.rows);}catch(e){}
 fetch(API).then(function(r){return r.json();}).then(function(d){
