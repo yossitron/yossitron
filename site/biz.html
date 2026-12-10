@@ -99,15 +99,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 .up.show{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sec.more{justify-content:center;text-align:center;font-size:17px;color:#5a5470;margin:18px 0 2px;padding:10px 0;border-top:2px dashed #e4dcc6}
-.tog{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;font-weight:700;color:var(--navy);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-.tog input{position:absolute;opacity:0;pointer-events:none}
-.tog .sw{position:relative;width:46px;height:26px;border-radius:99px;background:#cfc9d8;transition:background .2s;flex:none}
-.tog .sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
-.tog input:checked+.sw{background:#1E8E3E}
-.tog input:checked+.sw::after{transform:translateX(-20px)}
-.tog input:focus-visible+.sw{outline:2px solid var(--mark);outline-offset:2px}
-.tog .cb.s{width:24px;height:24px}
-.tog b{color:#9a9cb0}.tog.on b{color:#1E8E3E}
+.ai .al{display:flex;flex-direction:column;line-height:1.05;align-items:center}
+.ai .al small{font-size:10.5px;font-weight:800;color:#b9b4cc;margin-top:2px;display:flex;align-items:center;gap:3px}
+.ai .al small::before{content:"";width:7px;height:7px;border-radius:50%;background:#8d88a3}
+.ai.on{background:linear-gradient(135deg,#1E8E3E,#15702f);color:#fff;box-shadow:0 0 0 3px rgba(30,142,62,.22)}
+.ai.on .al small{color:#d9ffe4}.ai.on .al small::before{background:#7CFF9E;box-shadow:0 0 6px #7CFF9E}
+.tip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:12px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.tip.show{opacity:1}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 </style>
 </head>
 <body>
@@ -124,9 +123,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
       <span class="ic">🔍</span>
       <input id="q" type="search" placeholder="מה מחפשים? למשל: משכנתא, צלם" autocomplete="off" enterkeyhint="search" aria-label="חיפוש עסק">
       <button class="clr" id="clr" aria-label="ניקוי החיפוש">✕</button>
-      <button class="ai" id="ai" type="button"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128">ציטי</button>
+      <button class="ai" id="ai" type="button" role="switch" aria-checked="false" aria-label="סיוע ציטי בחיפוש"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128"><span class="al">ציטי<small id="togTxt">כבוי</small></span></button>
     </div>
-    <label class="tog" for="citiOn"><input type="checkbox" id="citiOn"><span class="sw" aria-hidden="true"></span><img class="cb s" src="img/citi-badge.webp" alt="">סיוע ציטי בחיפוש: <b id="togTxt">כבוי</b></label>
     <div class="chips" id="chips" role="tablist" aria-label="תחומים"></div>
     <div class="meta"><span id="cnt"></span><button class="ask2" id="ask2" type="button" hidden><img class="cb s" src="img/citi-badge.webp" alt="">מה ציטי ממליץ?</button></div>
   </div>
@@ -308,11 +306,11 @@ function citi(){
     } else $('ctx').innerHTML='ציטי עמוס כרגע. אפשר לנסות שוב בעוד רגע, או לכתוב ליוסי ציטרון לרעיון, עזרה או חיבור לעסק מתאים: <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+t)+'" target="_blank" rel="noopener">💬 לוואטסאפ של יוסי</a><br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
   });
 }
-$('ai').addEventListener('click',citi);
 var citiOn=false,lastAsk='',at;try{citiOn=localStorage.getItem('pm-citi-on')==='1';}catch(e){}
-function setTog(){$('citiOn').checked=citiOn;$('togTxt').textContent=citiOn?'דולק':'כבוי';$('citiOn').parentNode.classList.toggle('on',citiOn);$('ask2').hidden=!norm(q)||citiOn;}
+function setTog(){var b=$('ai');b.classList.toggle('on',citiOn);b.setAttribute('aria-checked',citiOn?'true':'false');$('togTxt').textContent=citiOn?'דולק':'כבוי';$('ask2').hidden=!norm(q)||citiOn;}
+var tipT;function tip(t){var d=$('tip');if(!d){d=document.createElement('div');d.id='tip';d.className='tip';document.body.appendChild(d);}d.textContent=t;d.classList.add('show');clearTimeout(tipT);tipT=setTimeout(function(){d.classList.remove('show');},2600);}
 function autoCiti(){if(citiOn&&q.trim().length>=2&&q.trim()!==lastAsk){lastAsk=q.trim();citi();}}
-$('citiOn').addEventListener('change',function(){citiOn=this.checked;try{localStorage.setItem('pm-citi-on',citiOn?'1':'0');}catch(e){}setTog();if(citiOn){lastAsk='';autoCiti();}else{cseq++;$('citi').hidden=true;}});
+$('ai').addEventListener('click',function(){citiOn=!citiOn;tip(citiOn?'ציטי דולק: יענה לבד על כל חיפוש':'ציטי כבוי: חיפוש רגיל');try{localStorage.setItem('pm-citi-on',citiOn?'1':'0');}catch(e){}setTog();if(citiOn){lastAsk='';autoCiti();}else{cseq++;$('citi').hidden=true;}});
 $('q').addEventListener('input',function(){clearTimeout(at);if(citiOn)at=setTimeout(autoCiti,1600);});
 setTog();
 $('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
