@@ -215,3 +215,4 @@
 - 10.12: biz.html פורסם (gh-pages e67f31c, artifact 1796902965-52f3). יוסי הדביק ופרס את Apps Script גרסה 2.
 - 10.12: פורסמו biz.html (כפתור ציטי בחיפוש, תג ציטי, קישורים ל-?pm) ופס 'מאגר העסקים' בדף הבית. gh-pages e2e2e6b, artifact 1796903775-ad78.
 - 10.12: worker v13: mode 'dir' (biz.html ומצב PM באתר) עם SYS_DIR, המלצות ושת"פ בלבד, ובלי עסק מתאים ממליץ לפנות ליוסי. מצב 'site' בלי המלצות על עסקים, ועם RECO מחזיר biz:true וקישור למאגר. ארטיפקט 'הקוד של ציטי' גרסה 13. script.js?v=c2. ממתין: הדבקה ב-Cloudflare ו'מאשר' לפרסום האתר.
+- 10.12: פורסם: gh-pages 4e4d3f6, artifact 1796904527-e6fc (biz.html, index.html, script.js?v=c2). worker v13 מותקן ונבדק (?test: 190 עסקים, עובד).
