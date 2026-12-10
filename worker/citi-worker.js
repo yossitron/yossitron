@@ -154,8 +154,11 @@ function dirAnswer(text) {
   const sub = bizList(text), full = sub === BIZ;
   if (/שת"?פ|שיתוף פעולה|שותפ/.test(text)) {
     const fin = x => x.replace(/[ךםןףץ]/g, ch => 'כמנפצ'['ךםןףץ'.indexOf(ch)]);
-    const ws = text.replace(/[^א-תA-Za-z0-9 ]/g, ' ').split(/\s+/).map(stem).filter(w => w.length >= 3 && !STOP.has(w) && !/^(שת|שיתוף|פעולה|מחפש|לעשות|ומחפש)/.test(w)).map(w => fin(w).slice(0, Math.max(3, w.length - 1)));
-    const hits = BIZ.split('\n').map(l => { const o = l.split(' | '), f = fin(l).split(' | '), c = ((f[4] || '').match(/מחפש שת"פ ע[םמ] ([^;]*)/) || [])[1] || '', core = f.slice(0, 3).join(' '); return { f: o, n: ws.filter(w => c.includes(w)).length, same: ws.some(w => core.includes(w)) }; }).filter(x => x.n && !x.same).sort((a, b) => b.n - a.n).slice(0, 4);
+    const me = (text.match(/העסק שלי:\s*([^.\n]+)/) || text.match(/אני\s+([^.,\n]+?)\s+(ו?מחפש|ו?רוצה|ו?מעוניין)/) || [])[1] || text;
+    const ws = me.replace(/[^א-תA-Za-z0-9 ]/g, ' ').split(/\s+/).map(stem).filter(w => w.length >= 3 && !STOP.has(w) && !/^(שת|שיתוף|פעולה|מחפש|לעשות|ומחפש)/.test(w)).map(w => fin(w).slice(0, Math.max(3, w.length - 1)));
+    let hits = BIZ.split('\n').map(l => { const o = l.split(' | '), f = fin(l).split(' | '), c = ((f[4] || '').match(/מחפש שת"פ ע[םמ] ([^;]*)/) || [])[1] || '', core = f.slice(0, 3).join(' '); return { f: o, n: ws.filter(w => c.includes(w)).length + (ws[0] && c.includes(ws[0]) ? 5 : 0), same: !!ws[0] && (fin(o[0]) + ' ' + f[2]).includes(ws[0]) }; }).filter(x => x.n && !x.same).sort((a, b) => b.n - a.n);
+    while (hits.length && hits[0].n >= 5 && hits[hits.length - 1].n < 5) hits.pop();
+    hits.splice(4);
     if (hits.length) return JSON.stringify({ answer: 'עסקים מהקהילה שכתבו שהם מחפשים שיתוף פעולה עם התחום שלכם:\n' + hits.map(x => '• **' + x.f[0] + '**: ' + x.f[2] + '.').join('\n') + '\nכדאי לפנות אליהם בוואטסאפ, להציג את העסק שלכם ולהציע הפניות הדדיות או חבילה משותפת.', pages: [], chips: ['עוד רעיונות לשת"פ'], scope: 'in' });
   }
   const words = text.replace(/[^א-תA-Za-z0-9 ]/g, ' ').split(/\s+/).map(stem).filter(w => w.length >= 3 && !STOP.has(w));
@@ -240,7 +243,7 @@ async function handle(req, env, ctx, o) {
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: ' + tq }], false, SYS_DIR, true);
       let ans = g.text || '';
       try { ans = JSON.parse((ans.match(/\{[\s\S]*\}/) || [''])[0]).answer; } catch (e) {}
-      return out({ ver: 'גרסה 20', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
+      return out({ ver: 'גרסה 21', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
@@ -276,7 +279,7 @@ async function handle(req, env, ctx, o) {
     // חינמי: אם יש GEMINI_API_KEY, עונה Gemini (שכבה חינמית של Google). אחרת Claude בתשלום.
     if (env.GEMINI_API_KEY) {
       // בשאלה על עסקים לא מחכים יותר מ־11 שניות: אם Google איטית, עונים מהמאגר
-      const g = await (wantBiz ? Promise.race([gemini(env, msgs, false, sysP, DIR), new Promise(r => setTimeout(() => r({ ok: false, status: 504 }), 14000))]) : gemini(env, msgs, false, sysP));
+      const g = await (wantBiz ? Promise.race([gemini(env, msgs, false, sysP, DIR), new Promise(r => setTimeout(() => r({ ok: false, status: 504 }), 17000))]) : gemini(env, msgs, false, sysP));
       if (!g.ok) {
         const d = wantBiz ? dirAnswer(lastU) : null;
         if (d) return out({ text: d, wa: waFor(JSON.parse(d).answer, COLL), via: 'dir' }, 200, o);
