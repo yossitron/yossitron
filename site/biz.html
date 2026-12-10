@@ -58,6 +58,8 @@ h1 em{font-style:normal;color:var(--mark)}
 .chip.on small{color:var(--mark)}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);padding:4px 2px 0}
 .meta b{color:var(--ink)}
+.ask2{display:inline-flex;align-items:center;border:1.5px solid var(--mark);background:#FFF8E1;color:var(--navy);font:inherit;font-weight:800;font-size:14px;padding:3px 12px 3px 8px;border-radius:99px;cursor:pointer}
+.ask2[hidden]{display:none}.ask2 .cb.s{width:24px;height:24px}
 .grid{display:grid;gap:16px;padding:14px 0 30px}
 @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1020px){.grid{grid-template-columns:1fr 1fr 1fr}}
@@ -115,7 +117,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
       <button class="ai" id="ai" type="button"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128">ציטי</button>
     </div>
     <div class="chips" id="chips" role="tablist" aria-label="תחומים"></div>
-    <div class="meta"><span id="cnt"></span></div>
+    <div class="meta"><span id="cnt"></span><button class="ask2" id="ask2" type="button" hidden><img class="cb s" src="img/citi-badge.webp" alt="">מה ציטי ממליץ?</button></div>
   </div>
 </div>
 
@@ -205,6 +207,7 @@ function render(){
     var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<div class="sec">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span></div>';}h+=card(b,i);});
   } else res.forEach(function(b,i){h+=card(b,i);});
   $('grid').innerHTML=h;
+  $('ask2').hidden=!words.length;
   $('cnt').innerHTML=res.length?'מוצגים <b>'+res.length+'</b> עסקים'+(words.length?' עבור "'+esc(q)+'"':''):'';
   var u=new URLSearchParams();if(cur!=='all')u.set('c',cur);if(q)u.set('q',q);
   history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
@@ -255,7 +258,8 @@ function citi(){
 }
 $('ai').addEventListener('click',citi);
 $('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
-$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();citi();}});
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();}});
+$('ask2').addEventListener('click',citi);
 $('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
 try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length)load(c.rows);}catch(e){}
