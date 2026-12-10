@@ -212,3 +212,4 @@
 - 10.12: sheet sorted by category; header row per category (B=name, C='▸ N עסקים') with collapsed row groups; 22 incomplete rows grouped under 'עסקים שנדרש עדכון פרטים'. Form appendRow still adds new rows at the very bottom (outside groups) — consider insert-before-separator in apps-script.gs.
 - 10.12: נוספו לשייץ לשונית '🏠 תחומים' (כפתורים) ו-12 לשוניות תחום עם FILTER אוטומטי מטווח BIZ.
 - 10.12: נבנה site/biz.html (מאגר עסקים: חיפוש, תחומים, וואטסאפ/חיוג). נטען חי מ-Apps Script ‎?list=1 (מצב ציבורי חדש ב-apps-script.gs, עם מטמון 5 דק'). עסק חדש מהטופס נכנס מעל שורת '⬇️'. הקוד עם המפתח בארטיפקט 446d0ae5 גרסה 2. ממתין: יוסי מדביק ופורס גרסה חדשה, ו'מאשר' לפרסום biz.html.
+- 10.12: biz.html פורסם (gh-pages e67f31c, artifact 1796902965-52f3). יוסי הדביק ופרס את Apps Script גרסה 2.
