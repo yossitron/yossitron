@@ -202,7 +202,7 @@ function render(){
   });
   if(words.length){res.sort(function(a,b){return score(b,words)-score(a,words);});}
   var h='';
-  if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם <img class="cb s" src="img/citi-badge.webp" alt=""></a></div>';}
+  if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם <img class="cb s" src="img/citi-badge.webp" alt=""></a><br>או <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+q)+'" target="_blank" rel="noopener">כתבו ליוסי בוואטסאפ</a>, והוא יעזור עם רעיון או חיבור לאיש מקצוע.</div>';}
   else if(cur==='all'&&!words.length){
     var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<div class="sec">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span></div>';}h+=card(b,i);});
   } else res.forEach(function(b,i){h+=card(b,i);});
@@ -247,7 +247,7 @@ function citi(){
   else if(gen)ask=t;
   else ask='אני מחפש בקהילת פלוס מינוס עסק שעוסק ב: '+t+'. אם אין עסק כזה במאגר, תגיד זאת בכנות ואל תמליץ על עסק לא קשור.';
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},20000);
-  fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[]}),signal:ctl&&ctl.signal})
+  fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[],mode:'dir'}),signal:ctl&&ctl.signal})
   .then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json();}).then(function(r){
     if(my!==cseq)return;
     var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);try{o=m&&JSON.parse(m[0]);}catch(e){}
