@@ -328,7 +328,7 @@ var KEEP=/סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן|(תן
 function askAI(raw){var g=cg;
  chain=chain.then(function(){if(g!==cg)return;setQ([]);typing(true);
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},18000);
-  return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:raw,hist:HIST.slice(-8)}),signal:ctl&&ctl.signal})
+  return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:raw,hist:HIST.slice(-8),mode:PMG?'dir':'site'}),signal:ctl&&ctl.signal})
    .then(function(res){clearTimeout(tm);if(res.status===429||res.status===403)AI=false;if(!res.ok)throw {code:'http'};return res.json()}).then(function(r){
    if(g!==cg)return;typing(false);var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);
    try{o=m&&JSON.parse(m[0])}catch(e){}
@@ -341,6 +341,7 @@ function askAI(raw){var g=cg;
    var used=[];bub('bot',{t:ansB,isB:1,wa:wa,used:used});
    var rest=wa.filter(function(x){return used.indexOf(x)<0});
    if(rest.length)bub('bot',{t:'לפנייה ישירה בוואטסאפ:',links:rest.map(function(x){return {l:'וואטסאפ ל'+x.n.slice(0,30),h:x.u}})});
+   if(r.biz)bub('bot',{t:'בעלי מקצוע מהקהילה ושיתופי פעולה:',links:[{l:'📒 למאגר העסקים',h:'biz.html'}]});
    if(o.scope!=='out')bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
    setQ(ch.length?ch.concat(['יצירת קשר']):DEF)
