@@ -210,3 +210,4 @@
 - 2026-12-09: פורסם (gh-pages 0e59015, artifact 1796828980-9d5f): ?pm פותח את ציטי במסך מלא עם הכותרת 'ציטי, העוזר של עסקי פלוס מינוס'. script.js?v=b8. קוד הגיליון שמעדכן גם שם ותחום לפי טלפון מוכן בארטיפקט 446d0ae5 אבל יוסי עוד לא הדביק.
 - 10.12: published Citi answer-from-start + community switch (gh-pages 32e5dd6, artifact 1796900404-2b3d). Sheet: E/F/I condensed (backup tab), 22 incomplete rows moved under 'עסקים שנדרש עדכון פרטים' (rows ~186+), Ruchama duplicate removed.
 - 10.12: sheet sorted by category; header row per category (B=name, C='▸ N עסקים') with collapsed row groups; 22 incomplete rows grouped under 'עסקים שנדרש עדכון פרטים'. Form appendRow still adds new rows at the very bottom (outside groups) — consider insert-before-separator in apps-script.gs.
+- 10.12: נוספו לשייץ לשונית '🏠 תחומים' (כפתורים) ו-12 לשוניות תחום עם FILTER אוטומטי מטווח BIZ.
