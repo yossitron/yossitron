@@ -911,3 +911,6 @@ html.chat-full{overflow:hidden}
 .ctx .cwa{color:inherit;text-decoration:underline;text-decoration-color:#25D366;text-decoration-thickness:2px;text-underline-offset:4px}
 .ctx .cwa:hover{color:#0B7A3E}
 .ctx .cwa-t{display:inline-block;margin-inline-start:8px;padding:1px 9px;border-radius:999px;background:#25D366;color:#073B1E;font-size:.78em;font-weight:700;text-decoration:none;vertical-align:2px}
+
+/* כותרת ארוכה (מצב קהילה): עוברת לשתי שורות במקום להיחתך */
+.chatpop .chath b{white-space:normal;overflow:visible;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
