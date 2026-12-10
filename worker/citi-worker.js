@@ -70,6 +70,7 @@ async function gemini(env, msgs, all, sys, smart) {
     const gc = { responseMimeType: 'application/json', maxOutputTokens: 900, temperature: 0.7 };
     if (/2\.5/.test(m)) gc.thinkingConfig = { thinkingBudget: 0 };
     else if (/-3/.test(m)) gc.thinkingConfig = { thinkingLevel: 'minimal' }; // בלי "חשיבה" ארוכה: תשובה מהירה
+    let r503 = 0;
     for (const viaUrl of [false, true, true]) {
       const body = JSON.stringify({ systemInstruction: { parts: [{ text: sys || SYS }] }, contents, generationConfig: gc });
       const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent' + (viaUrl ? '?key=' + encodeURIComponent(env.GEMINI_API_KEY) : '');
@@ -92,7 +93,8 @@ async function gemini(env, msgs, all, sys, smart) {
       tries.push({ model: m, url: viaUrl, status: r.status, error: msg.slice(0, 200), ms: Date.now() - t });
       if (r.status === 400 && gc.thinkingConfig) { if (gc.thinkingConfig.thinkingLevel === 'minimal') gc.thinkingConfig = { thinkingLevel: 'low' }; else delete gc.thinkingConfig; continue; } // המודל לא מכיר את הגדרת החשיבה: מנסים בלעדיה
       if (r.status === 429) { rate = { ok: false, status: 429, msg }; BAD.set(m, Date.now() + 900000); throw 'x'; }
-      if (r.status === 404 || r.status >= 500) { BAD.set(m, Date.now() + (r.status === 404 ? 3600000 : 600000)); throw 'x'; }
+      if (r.status === 503 && !r503) { r503 = 1; await new Promise(z => setTimeout(z, 900)); continue; } // עומס רגעי: מנסים שוב פעם אחת
+      if (r.status === 404 || r.status >= 500) { BAD.set(m, Date.now() + (r.status === 404 ? 3600000 : 60000)); throw 'x'; }
     }
     throw 'x';
   }
@@ -148,14 +150,16 @@ function bizList(text) {
 }
 // גיבוי בלי AI: כש־Google לא עונה, ממליצים מהמאגר לפי מילות מפתח
 function dirAnswer(text) {
+  const qm = text.match(/הלקוח כתב: "([^"]+)"/); if (qm) text = qm[1];
   const sub = bizList(text), full = sub === BIZ;
   const words = text.replace(/[^א-תA-Za-z0-9 ]/g, ' ').split(/\s+/).map(stem).filter(w => w.length >= 3 && !STOP.has(w));
   const first = FIELDS.find(([re]) => re.test(text)), top = new Set(first ? first[1].split('|').map(nzName) : []);
-  const score = l => words.reduce((n, w) => n + (l.includes(w.slice(0, Math.max(3, w.length - 1))) ? 1 : 0), 0) + (top.has(nzName(l.split(' | ')[1])) ? 2 : 0);
+  const score = l => { const f = l.split(' | '), core = [f[0], f[1], f[2], f[3]].join(' '), rest = (f[4] || '').replace(/מחפש שת"פ עם [^;]*/g, ''); return words.reduce((n, w) => { const k = w.slice(0, Math.max(3, w.length - 1)); return n + (core.includes(k) ? 2 : rest.includes(k) ? 1 : 0); }, 0) + (top.has(nzName(f[1])) ? 2 : 0); };
   let lines = sub.split('\n').map(l => ({ l, s: score(l) }));
   if (full) lines = lines.filter(x => x.s > 0);
   if (!lines.length) return null;
   lines.sort((a, b) => b.s - a.s);
+  if (lines[0] && lines[0].s > 0) { const best = lines[0].s; lines = lines.filter(x => x.s >= best * 0.6); }
   const pick = lines.slice(0, 3).map(x => x.l.split('|').map(v => v.trim()));
   const body = pick.map(([n, , sv, au, ex]) => '• **' + n + '**: ' + sv + (au ? '. מתאים ל' + au.replace(/^ל/, '') : '') + (ex ? '. **' + ex + '**' : '') + '.').join('\n');
   return JSON.stringify({ answer: 'הנה עסקים מהקהילה שיכולים להתאים לכם:\n' + body + '\nאפשר לפנות לכל עסק ישירות בוואטסאפ בלחיצה על שם העסק.', pages: [], chips: ['עוד המלצות', 'יצירת קשר'], scope: 'in' });
@@ -230,7 +234,7 @@ async function handle(req, env, ctx, o) {
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: ' + tq }], false, SYS_DIR, true);
       let ans = g.text || '';
       try { ans = JSON.parse((ans.match(/\{[\s\S]*\}/) || [''])[0]).answer; } catch (e) {}
-      return out({ ver: 'גרסה 18', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
+      return out({ ver: 'גרסה 19', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
