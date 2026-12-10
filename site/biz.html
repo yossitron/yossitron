@@ -242,12 +242,9 @@ function citi(){
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
   var gen=/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי)(\s|$)|\?/.test(t);
   var top=(norm(t)&&lastRes.length&&lastRes.length<all.length)?lastRes.slice(0,8):[];
-  var ask;
-  if(top.length&&!gen)ask='אני מחפש בקהילת פלוס מינוס: '+t+'.\nאלה העסקים מהמאגר שמתאימים לחיפוש:\n'+top.map(function(b){return '- '+b.name+' ('+b.g[2]+'): '+(b.services||'').slice(0,120);}).join('\n')+'\nמי מהם הכי מתאים לי ולמה? המלץ רק מתוך הרשימה הזו, ואם אף אחד לא מתאים תגיד זאת בכנות.';
-  else if(gen)ask=t;
-  else ask='אני מחפש בקהילת פלוס מינוס עסק שעוסק ב: '+t+'. אם אין עסק כזה במאגר, תגיד זאת בכנות ואל תמליץ על עסק לא קשור.';
+  var ask=gen?t:'הלקוח כתב: "'+t+'". הבן מה הוא באמת צריך, וחפש בכל המאגר את העסקים שהכי מתאימים לו, גם אם המילים שונות.';
   function go(n){
-    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},20000);
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},22000);
     return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[],mode:'dir'}),signal:ctl&&ctl.signal})
     .then(function(r){clearTimeout(tm);if(!r.ok)throw 'http '+r.status;return r.json();})
     .catch(function(e){clearTimeout(tm);if(n>0&&my===cseq&&!(e&&e.name==='AbortError'))return new Promise(function(ok){setTimeout(ok,1200);}).then(function(){return go(n-1);});throw e;});
