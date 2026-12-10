@@ -272,7 +272,7 @@ function pullAns(t){
   if(k.length)en=Math.min.apply(null,k);var s=t.slice(st,en).replace(/"\s*,?\s*$/,'');
   return s.replace(/\\n/g,'\n').replace(/\\"/g,'"').replace(/\\\\/g,'\\');
 }
-var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0;
+var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0,chist=[],cwaL=[];
 function citi(){
   var t=q.trim();if(!t){$('q').focus();$('q').placeholder='כתבו מה אתם מחפשים, וציטי ימליץ 👇';return;}
   var my=++cseq,box=$('citi');box.hidden=false;$('cwa').innerHTML='';
@@ -284,7 +284,7 @@ function citi(){
   var ask=gen?t:'הלקוח כתב: "'+t+'". הבן מה הוא באמת צריך, וחפש בכל המאגר את העסקים שהכי מתאימים לו, גם אם המילים שונות.';
   function go(n){
     var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},22000);
-    return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[],mode:'dir'}),signal:ctl&&ctl.signal})
+    return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:chist.map(function(h){return {r:h.r,t:h.t};}).slice(-6),mode:'dir'}),signal:ctl&&ctl.signal})
     .then(function(r){clearTimeout(tm);if(!r.ok)throw 'http '+r.status;return r.json();})
     .catch(function(e){clearTimeout(tm);if(n>0&&my===cseq&&!(e&&e.name==='AbortError'))return new Promise(function(ok){setTimeout(ok,1200);}).then(function(){return go(n-1);});throw e;});
   }
@@ -294,8 +294,9 @@ function citi(){
     var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:pullAns(txt);a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
     if(!a)throw 'empty';
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+    chist.push({r:'u',t:t});chist.push({r:'a',t:a.replace(/\*\*/g,''),b:a});chist=chist.slice(-8);
     var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).filter(function(x,i,a){return a.findIndex(function(y){return y.u.split('?')[0]===x.u.split('?')[0];})===i;}).slice(0,4);
-    $('cwa').innerHTML=wa.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">💬 '+esc(x.n.slice(0,30))+'</a>';}).join('');
+    cwaL=wa;$('cwa').innerHTML=wa.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">💬 '+esc(x.n.slice(0,30))+'</a>';}).join('');
   }).catch(function(e){
     if(my!==cseq)return;
     var why=typeof e==='string'?e:(e&&e.name==='AbortError'?'timeout':(e===0?'empty':'net'));
@@ -316,6 +317,7 @@ setTog();
 $('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
 $('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();if(citiOn){clearTimeout(at);autoCiti();}}});
 $('ask2').addEventListener('click',citi);
+$('cmore').addEventListener('click',function(){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(e){}});
 $('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
 var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}

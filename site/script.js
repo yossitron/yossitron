@@ -353,7 +353,12 @@ var PMG=/[?&]pm(=|&|$)/.test(location.search),PMSW=false,TO_PM='🤝 עסקים 
 function setPM(on){PMG=on;PMSW=on;var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full'))ff.click();resetChat()}
 function resetChat(){
  cg++;chain=Promise.resolve();st=null;lastName='';HIST=[];told=false;clog.innerHTML='';typing(false);setQ([]);
- if(PMG)return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם. אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.'],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?','עם מי לעשות שת"פ?','יצירת קשר'].concat(PMSW?[TO_YO]:[]));
+ if(PMG){var hf=null;try{hf=JSON.parse(localStorage.getItem('pm-citi-hand')||'null');localStorage.removeItem('pm-citi-hand')}catch(e){}
+  if(hf&&Array.isArray(hf.hist)&&hf.hist.length&&Date.now()-hf.at<3600000){var g0=cg,H=hf.hist.filter(function(h){return h&&typeof h.t==='string'}).slice(-8),wa=(Array.isArray(hf.wa)?hf.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
+   HIST=H.map(function(h){return {r:h.r==='u'?'u':'a',t:h.t.slice(0,1200)}});
+   chain=chain.then(function(){if(g0!==cg)return;H.forEach(function(h,i){if(h.r==='u')bub('user',h.t);else bub('bot',{t:String(h.b||h.t).slice(0,1600),isB:1,wa:i===H.length-1?wa:[],used:[]})})});
+   return say(['ממשיכים מאיפה שעצרנו במאגר העסקים 👆 אפשר לשאול שאלת המשך, לבקש עוד המלצות או לפרט מה בדיוק אתם צריכים.'],['עוד המלצות','איך לבחור ביניהם?','יצירת קשר'].concat(PMSW?[TO_YO]:[]))}
+  return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם. אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.'],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?','עם מי לעשות שת"פ?','יצירת קשר'].concat(PMSW?[TO_YO]:[]));}
  say(['שלום, אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.','מחפשים בעל מקצוע או שיתוף פעולה? יש לי מאגר של עסקים מקהילת פלוס מינוס. לחצו על "'+TO_PM+'".'],[TO_PM].concat(DEF))}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
 $('#chatreset').onclick=resetChat;
