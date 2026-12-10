@@ -195,7 +195,21 @@ function chips(){
 }
 
 var FILL=/^(אני|אנחנו|מחפש|מחפשת|מחפשים|צריך|צריכה|צריכים|רוצה|רוצים|לעשות|מישהו|מישהי|מי|יש|עם|של|את|על|בשביל|עבור|לי|לנו|טוב|טובה|הכי|ממליץ|ממליצים|המלצה|דחוף|איזה|איזו|אפשר|למצוא|לקנות|שעושה|שיודע|בבקשה|תודה|או|גם|כמו|כל)$/;
-function vars(w){var v=[w];var x=w.replace(/^(ו|ה|ל|ב|מ|ש|וה|של|לה|בה|מה)(?=[א-ת]{3})/,'');if(x!==w)v.push(x);v.slice().forEach(function(y){var z=y.replace(/(ים|ות|ה|ית)$/,'');if(z.length>=2&&z!==y)v.push(z);});return v;}
+var SYN=[
+ [/^(זמר|זמרת|זמרים|שירה|שר|מוזיק|מוסיק|נגן|נגנים|להקה|תזמורת)/,['חזן','מוזיק','תקליט','dj','הגבר','קונצרט']],
+ [/^(צלם|צלמת|צלמים|צלמות|צילומים|מצלם)/,['צילום','צלם','וידאו']],
+ [/^(חתונה|חתונות|מתחתן|מתחתנת|חתן|כלה)/,['חתונ','כלה','כלות','חתנים','חופ','אירוע']],
+ [/^(רוח|רואה|רואת)$/,['רו״ח','רואה חשבון','רואת חשבון','חשבונאות']],
+ [/^(עוד|עורך|עורכת|עורכי)$/,['עו״ד','עורך דין','עורכת דין','משפט']],
+ [/^(אתר|אתרים)$/,['אתר','דפי נחיתה']],
+ [/^(אוכל|כיבוד|מגשים|אירוח)$/,['קייטרינג','מגש','אירוח','כיבוד']],
+ [/^(דירה|דירות|בית)$/,['נדל','דיר','תיווך','משכנת']],
+ [/^(משכנתא|משכנתה|משכנתאות)$/,['משכנת']],
+ [/^(מעצב|מעצבת|עיצוב)$/,['עיצוב','מעצב']],
+ [/^(מחשב|מחשבים|טכנאי)$/,['מחשב','מחשוב']],
+ [/^(שיפוץ|שיפוצים|שיפוצניק|הנדימן)$/,['שיפוצ','הנדימן','תיקונ']]
+];
+function vars(w){var v=[w];SYN.forEach(function(x){if(x[0].test(w))v=v.concat(x[1]);});var x=w.replace(/^(ו|ה|ל|ב|מ|ש|וה|של|לה|בה|מה)(?=[א-ת]{3})/,'');if(x!==w)v.push(x);v.slice().forEach(function(y){var z=y.replace(/(ים|ות|ה|ית)$/,'');if(z.length>=2&&z!==y)v.push(z);});return v;}
 function render(){
   var raw=norm(q).replace(/[?!.,״"׳']/g,' ').split(' ').filter(Boolean);
   var words=raw.filter(function(w){return !FILL.test(w);});if(!words.length&&raw.length)words=raw;
@@ -207,7 +221,7 @@ function render(){
     var hit=function(b){return words.filter(function(w){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});}).length;};
     res=lastRes=all.filter(function(b){return (cur==='all'||b.g[0]===cur)&&hit(b)>0;}).sort(function(a,b){return hit(b)-hit(a);});
   }
-  if(words.length&&res.length&&res.length===lastRes.length&&words.every(function(w){return res.every(function(b){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});});})){res.sort(function(a,b){return score(b,words)-score(a,words);});}
+  if(words.length&&res.length){res.sort(function(a,b){return score(b,words)-score(a,words);});}
   var h='';
   if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם <img class="cb s" src="img/citi-badge.webp" alt=""></a><br>או <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+q)+'" target="_blank" rel="noopener">כתבו ליוסי בוואטסאפ</a>, והוא יעזור עם רעיון או חיבור לאיש מקצוע.</div>';}
   else if(cur==='all'&&!words.length){
@@ -219,7 +233,7 @@ function render(){
   var u=new URLSearchParams();if(cur!=='all')u.set('c',cur);if(q)u.set('q',q);
   history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
 }
-function score(b,w){var n=norm(b.name),s=0;w.forEach(function(x){if(n.indexOf(x)>-1)s+=3;if(norm(b.services).indexOf(x)>-1)s+=2;});return s;}
+function score(b,w){var n=norm(b.name),sv=norm(b.services),s=0;w.forEach(function(x){var v=vars(x);if(v.some(function(y){return n.indexOf(y)>-1;}))s+=3;if(v.some(function(y){return sv.indexOf(y)>-1;}))s+=2;});return s;}
 
 function load(rows){
   var order={};G.forEach(function(g,i){order[g[0]]=i;});order.other=99;
