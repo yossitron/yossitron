@@ -211,14 +211,24 @@ async function getDir(ctx, force) {
 }
 export default {
   async fetch(req, env, ctx) {
+    // כל תקלה בשרת חוזרת כהודעה מסודרת, כדי שהדפדפן יראה את הסיבה ולא "net"
     const o = req.headers.get('Origin') || '';
+    try { return await handle(req, env, ctx, o); }
+    catch (e) { return out({ error: 'crash', msg: String(e && e.message || e).slice(0, 200) }, 500, allowed(o, env) ? o : ''); }
+  }
+};
+async function handle(req, env, ctx, o) {
+  {
     // בדיקה עצמית: פותחים בדפדפן את כתובת השרת עם ?test בסוף
     if (req.method === 'GET' && new URL(req.url).searchParams.has('test')) {
       if (!env.GEMINI_API_KEY) return out({ test: 'אין GEMINI_API_KEY' }, 200, '');
       await getDir(ctx, true);
       if (limited(req.headers.get('CF-Connecting-IP') || 'x')) return out({ test: 'rate' }, 429, '');
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + bizList('אני מחפש צלם לכנס') + '\n\nשאלת המשתמש: אני מחפש צלם לכנס' }], true);
-      return out({ ver: 'גרסה 13', sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, sample: (g.text || '').slice(0, 900), tries: g.tries }, 200, '');
+      let dir = null;
+      const tq = new URL(req.url).searchParams.get('q');
+      if (tq) { try { const d = dirAnswer(tq); dir = d ? JSON.parse(d).answer.slice(0, 300) : 'אין התאמה'; } catch (e) { dir = 'שגיאה: ' + String(e && e.message || e); } }
+      return out({ ver: 'גרסה 14', dir, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, sample: (g.text || '').slice(0, 900), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
@@ -228,7 +238,7 @@ export default {
     await getDir(ctx);
     let body;
     try { body = await req.json(); } catch (e) { return out({ error: 'json' }, 400, o); }
-    const q = String(body.q || '').trim().slice(0, 300);
+    const q = String(body.q || '').trim().slice(0, body.mode === 'dir' ? 1500 : 300);
     if (!q) return out({ error: 'empty' }, 400, o);
     // היסטוריה קצרה: תורות מתחלפות של משתמש וציטי, מתחילה במשתמש
     const msgs = [];
@@ -278,5 +288,4 @@ export default {
     let wa = [];
     if (DIR) try { const j = JSON.parse((text.match(/\{[\s\S]*\}/) || [''])[0]); wa = waFor(j.answer); } catch (e) {}
     return out({ text, wa, biz: askBiz }, 200, o);
-  }
-};
+  }}

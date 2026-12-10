@@ -246,9 +246,13 @@ function citi(){
   if(top.length&&!gen)ask='אני מחפש בקהילת פלוס מינוס: '+t+'.\nאלה העסקים מהמאגר שמתאימים לחיפוש:\n'+top.map(function(b){return '- '+b.name+' ('+b.g[2]+'): '+(b.services||'').slice(0,120);}).join('\n')+'\nמי מהם הכי מתאים לי ולמה? המלץ רק מתוך הרשימה הזו, ואם אף אחד לא מתאים תגיד זאת בכנות.';
   else if(gen)ask=t;
   else ask='אני מחפש בקהילת פלוס מינוס עסק שעוסק ב: '+t+'. אם אין עסק כזה במאגר, תגיד זאת בכנות ואל תמליץ על עסק לא קשור.';
-  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},20000);
-  fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[],mode:'dir'}),signal:ctl&&ctl.signal})
-  .then(function(r){clearTimeout(tm);if(!r.ok)throw 'http '+r.status;return r.json();}).then(function(r){
+  function go(n){
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},20000);
+    return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[],mode:'dir'}),signal:ctl&&ctl.signal})
+    .then(function(r){clearTimeout(tm);if(!r.ok)throw 'http '+r.status;return r.json();})
+    .catch(function(e){clearTimeout(tm);if(n>0&&my===cseq&&!(e&&e.name==='AbortError'))return new Promise(function(ok){setTimeout(ok,1200);}).then(function(){return go(n-1);});throw e;});
+  }
+  go(1).then(function(r){
     if(my!==cseq)return;
     var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);try{o=m&&JSON.parse(m[0]);}catch(e){}
     var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:txt.replace(/[{}]/g,'');a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
@@ -259,7 +263,11 @@ function citi(){
   }).catch(function(e){
     if(my!==cseq)return;
     var why=typeof e==='string'?e:(e&&e.name==='AbortError'?'timeout':(e===0?'empty':'net'));
-    $('ctx').innerHTML='ציטי לא הצליח לענות כרגע. בינתיים, הנה העסקים שמתאימים לחיפוש למטה 👇<br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
+    var pick=top.slice(0,3);
+    if(pick.length){
+      $('ctx').innerHTML='ציטי עמוס כרגע, אז בחרתי בשבילכם מהמאגר את המתאימים ביותר לחיפוש:<br>'+pick.map(function(b){return '• <b>'+esc(b.name)+'</b>: '+esc((b.services||'').slice(0,110));}).join('<br>')+'<br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
+      $('cwa').innerHTML=pick.map(function(b){var u=wa(b.phone);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">💬 '+esc(b.name.split(' – ')[0].slice(0,30))+'</a>':'';}).join('');
+    } else $('ctx').innerHTML='ציטי עמוס כרגע. אפשר לנסות שוב בעוד רגע, או לכתוב ליוסי ציטרון לרעיון, עזרה או חיבור לעסק מתאים: <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+t)+'" target="_blank" rel="noopener">💬 לוואטסאפ של יוסי</a><br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
   });
 }
 $('ai').addEventListener('click',citi);
@@ -268,12 +276,13 @@ $('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefau
 $('ask2').addEventListener('click',citi);
 $('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
-try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length)load(c.rows);}catch(e){}
+var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}
+try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length){load(c.rows);auto();}}catch(e){}
 fetch(API).then(function(r){return r.json();}).then(function(d){
   if(!d||!d.ok||!d.rows)throw 0;
   try{localStorage.setItem(CACHE,JSON.stringify({t:Date.now(),rows:d.rows}));}catch(e){}
-  load(d.rows);
-}).catch(fail);
+  load(d.rows);auto();
+}).catch(function(){fail();auto();});
 })();
 </script>
 </body>
