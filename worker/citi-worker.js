@@ -30,7 +30,7 @@ function waFor(answer) {
   res.sort((x, y) => x.at - y.at);
   return res.filter((x, i) => res.findIndex(y => y.u === x.u) === i).slice(0, 4).map(x => ({ n: x.n, u: x.u }));
 }
-const BIZ_RULES = 'מאגר עסקים מהקהילה מצורף להודעה (שם | תחום | שירותים | קהל | אזור וייחוד). אם הוא רלוונטי לצורך של המשתמש: המלץ על 2 עד 4 עסקים מתאימים מהמאגר בלבד, בשם המדויק. קודם הבן את הצורך האמיתי שמאחורי השאלה, ובחר מתוך כל המאגר את העסקים שהכי עונים עליו, גם אם המילים שונות. אם הצורך דורש כמה סוגי בעלי מקצוע, אפשר להמליץ על עסק אחד מכל סוג. מבנה: שורת פתיחה קצרה אחת שמסכמת במילים שלך מה הבנת שהלקוח צריך. אחריה כל עסק בשורה נפרדת שמתחילה ב־• , עם ירידת שורה (\\n) בין עסק לעסק. אחרי הרשימה, בשורה נפרדת, משפט הבחירה, ובשורה נפרדת המשפט על כפתורי הוואטסאפ. לכל עסק כתוב שורה עם • ושם העסק, ואחריו משפט טבעי וזורם (בלי הסימן | ובלי להעתיק את המאגר כמו שהוא): מה הוא נותן, למי הוא מתאים, ומה מייחד אותו לעומת האחרים (התמחות, אזור, סגנון, היקף שירות, ניסיון). הדגשה: בתשובה הזו בלבד מותר להדגיש עם כוכביות כפולות. הדגש את שם העסק כך: **שם העסק**, ובאותה שורה הדגש גם את היתרון הבולט שלו על פני האחרים, בכמה מילים: **היתרון**. אל תדגיש שום דבר אחר. אחרי הרשימה כתוב משפט אחד שעוזר לבחור ביניהם, למשל: אם חשוב לכם X, לכו על א׳, ואם Y, על ב׳. רק אם המשתמש כתב שיש לו עסק, הצע גם רעיון קונקרטי לשיתוף פעולה עם עסק מהמאגר (הפניות הדדיות, חבילה משותפת, אירוע משותף). בתשובה כזו מותר עד כ־150 מילים, ואין צורך ב"מחוץ לקופסה". השתמש רק במידע שבמאגר ואל תוסיף פרטים שלא כתובים בו. לעולם אל תמציא עסק ואל תכתוב טלפון. סיים במשפט שאפשר לפנות לכל עסק ישירות בוואטסאפ בלחיצה על שם העסק. אם אין במאגר עסק מתאים, אמור זאת ותן עצה כללית.';
+const BIZ_RULES = 'מאגר עסקים מהקהילה מצורף להודעה (שם | תחום | שירותים | קהל | אזור וייחוד). אם הוא רלוונטי לצורך של המשתמש: המלץ על 2 עד 4 עסקים מתאימים מהמאגר בלבד, בשם המדויק. קודם הבן את הצורך האמיתי שמאחורי השאלה, ובחר מתוך כל המאגר את העסקים שהכי עונים עליו, גם אם המילים שונות. אם הצורך דורש כמה סוגי בעלי מקצוע, אפשר להמליץ על עסק אחד מכל סוג. דיוק לפני כמות: המלץ רק על עסק שהשירותים שלו באמת פותרים את הצורך. עדיף שניים מדויקים מארבעה בערך. לכל עסק הסבר במשפט אחד למה הוא מתאים דווקא לבקשה הזו. מבנה: שורת פתיחה קצרה אחת שמסכמת במילים שלך מה הבנת שהלקוח צריך. אחריה כל עסק בשורה נפרדת שמתחילה ב־• , עם ירידת שורה (\\n) בין עסק לעסק. אחרי הרשימה, בשורה נפרדת, משפט הבחירה, ובשורה נפרדת המשפט על כפתורי הוואטסאפ. לכל עסק כתוב שורה עם • ושם העסק, ואחריו משפט טבעי וזורם (בלי הסימן | ובלי להעתיק את המאגר כמו שהוא): מה הוא נותן, למי הוא מתאים, ומה מייחד אותו לעומת האחרים (התמחות, אזור, סגנון, היקף שירות, ניסיון). הדגשה: בתשובה הזו בלבד מותר להדגיש עם כוכביות כפולות. הדגש את שם העסק כך: **שם העסק**, ובאותה שורה הדגש גם את היתרון הבולט שלו על פני האחרים, בכמה מילים: **היתרון**. אל תדגיש שום דבר אחר. אחרי הרשימה כתוב משפט אחד שעוזר לבחור ביניהם, למשל: אם חשוב לכם X, לכו על א׳, ואם Y, על ב׳. רק אם המשתמש כתב שיש לו עסק, הצע גם רעיון קונקרטי לשיתוף פעולה עם עסק מהמאגר (הפניות הדדיות, חבילה משותפת, אירוע משותף). בתשובה כזו מותר עד כ־150 מילים, ואין צורך ב"מחוץ לקופסה". השתמש רק במידע שבמאגר ואל תוסיף פרטים שלא כתובים בו. לעולם אל תמציא עסק ואל תכתוב טלפון. סיים במשפט שאפשר לפנות לכל עסק ישירות בוואטסאפ בלחיצה על שם העסק. אם אין במאגר עסק מתאים, אמור זאת ותן עצה כללית.';
 const ORIGINS = ['https://yossitron.github.io'];
 const OK_SUFFIX = ['.claude.ai', '.claudeusercontent.com'];
 const HITS = new Map(); // הגבלת קצב פשוטה לכל כתובת IP
@@ -57,10 +57,11 @@ function limited(ip) {
 let GOOD = '';
 const BAD = new Map();
 /* פונה ל־Gemini: מנסה כמה מודלים ושתי דרכים להעביר את המפתח, עם הגבלת זמן לכל ניסיון */
-async function gemini(env, msgs, all, sys) {
+async function gemini(env, msgs, all, sys, smart) {
   let models = [...new Set((env.MODEL ? [env.MODEL] : []).concat(['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash']))];
   // זיכרון: המודל שעבד לאחרונה ראשון, ומודל שנכשל מדולג לזמן מה
-  if (!all) { const now = Date.now(); models = models.filter(m => !(BAD.get(m) > now)); if (GOOD && models.includes(GOOD)) models = [GOOD].concat(models.filter(m => m !== GOOD)); if (models.length < 2) models = [...new Set(models.concat(['gemini-flash-lite-latest', 'gemini-3.5-flash-lite']))]; }
+  if (smart) models = [...new Set(['gemini-flash-latest', 'gemini-3.8-flash'].concat(models))]; // במאגר: מודל חכם יותר קודם, להבנת הצורך
+  if (!all) { const now = Date.now(); models = models.filter(m => !(BAD.get(m) > now)); if (!smart && GOOD && models.includes(GOOD)) models = [GOOD].concat(models.filter(m => m !== GOOD)); if (models.length < 2) models = [...new Set(models.concat(['gemini-flash-lite-latest', 'gemini-3.5-flash-lite']))]; }
   const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
   const tries = [];
   let rate = null;
@@ -100,7 +101,7 @@ async function gemini(env, msgs, all, sys) {
     try {
       const g = await Promise.any(pair.map((m, k) => one(m, ctls[k])));
       ctls.forEach(c => c.abort());
-      GOOD = g.model; BAD.delete(g.model);
+      if (!smart) GOOD = g.model; BAD.delete(g.model);
       return { ...g, tries };
     } catch (e) {}
   }
@@ -224,11 +225,11 @@ async function handle(req, env, ctx, o) {
       if (!env.GEMINI_API_KEY) return out({ test: 'אין GEMINI_API_KEY' }, 200, '');
       await getDir(ctx, true);
       if (limited(req.headers.get('CF-Connecting-IP') || 'x')) return out({ test: 'rate' }, 429, '');
-      const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + bizList('אני מחפש צלם לכנס') + '\n\nשאלת המשתמש: אני מחפש צלם לכנס' }], true);
-      let dir = null;
-      const tq = new URL(req.url).searchParams.get('q');
-      if (tq) { try { const d = dirAnswer(tq); dir = d ? JSON.parse(d).answer.slice(0, 300) : 'אין התאמה'; } catch (e) { dir = 'שגיאה: ' + String(e && e.message || e); } }
-      return out({ ver: 'גרסה 15', dir, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, sample: (g.text || '').slice(0, 900), tries: g.tries }, 200, '');
+      const tq = new URL(req.url).searchParams.get('q') || 'אני פותח מסעדה בירושלים, מה אני צריך?';
+      const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: ' + tq }], false, SYS_DIR, true);
+      let ans = g.text || '';
+      try { ans = JSON.parse((ans.match(/\{[\s\S]*\}/) || [''])[0]).answer; } catch (e) {}
+      return out({ ver: 'גרסה 16', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
@@ -263,7 +264,7 @@ async function handle(req, env, ctx, o) {
     // חינמי: אם יש GEMINI_API_KEY, עונה Gemini (שכבה חינמית של Google). אחרת Claude בתשלום.
     if (env.GEMINI_API_KEY) {
       // בשאלה על עסקים לא מחכים יותר מ־11 שניות: אם Google איטית, עונים מהמאגר
-      const g = await (wantBiz ? Promise.race([gemini(env, msgs, false, sysP), new Promise(r => setTimeout(() => r({ ok: false, status: 504 }), 14000))]) : gemini(env, msgs, false, sysP));
+      const g = await (wantBiz ? Promise.race([gemini(env, msgs, false, sysP, DIR), new Promise(r => setTimeout(() => r({ ok: false, status: 504 }), 14000))]) : gemini(env, msgs, false, sysP));
       if (!g.ok) {
         const d = wantBiz ? dirAnswer(lastU) : null;
         if (d) return out({ text: d, wa: waFor(JSON.parse(d).answer), via: 'dir' }, 200, o);
