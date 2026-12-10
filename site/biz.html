@@ -158,7 +158,7 @@ var byAlias={};G.forEach(function(g){g[4].forEach(function(a){byAlias[a.trim()]=
 function grp(f){return byAlias[String(f||'').trim()]||OTHER;}
 
 var $=function(id){return document.getElementById(id);};
-var all=[],cur='all',q='';
+var all=[],cur='all',q='',lastRes=[];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function norm(s){return String(s||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[״"׳'`]/g,'').replace(/\s+/g,' ').trim();}
 function digits(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('972')===0)d='0'+d.slice(3);return d;}
@@ -196,7 +196,7 @@ function chips(){
 
 function render(){
   var words=norm(q).split(' ').filter(Boolean);
-  var res=all.filter(function(b){
+  var res=lastRes=all.filter(function(b){
     if(cur!=='all'&&b.g[0]!==cur)return false;
     return words.every(function(w){return b.hay.indexOf(w)>-1;});
   });
@@ -240,7 +240,12 @@ function citi(){
   $('ctx').innerHTML='ציטי מחפש בשבילכם את העסק המתאים<span class="dots"><i></i><i></i><i></i></span>';
   $('cmore').href='index.html?pm';
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
-  var ask=t.split(/\s+/).length<=4?'אני מחפש עסק מהקהילה בתחום: '+t+'. את מי ממליצים?':t;
+  var gen=/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי)(\s|$)|\?/.test(t);
+  var top=(norm(t)&&lastRes.length&&lastRes.length<all.length)?lastRes.slice(0,8):[];
+  var ask;
+  if(top.length&&!gen)ask='אני מחפש בקהילת פלוס מינוס: '+t+'.\nאלה העסקים מהמאגר שמתאימים לחיפוש:\n'+top.map(function(b){return '- '+b.name+' ('+b.g[2]+'): '+(b.services||'').slice(0,120);}).join('\n')+'\nמי מהם הכי מתאים לי ולמה? המלץ רק מתוך הרשימה הזו, ואם אף אחד לא מתאים תגיד זאת בכנות.';
+  else if(gen)ask=t;
+  else ask='אני מחפש בקהילת פלוס מינוס עסק שעוסק ב: '+t+'. אם אין עסק כזה במאגר, תגיד זאת בכנות ואל תמליץ על עסק לא קשור.';
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},20000);
   fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:[]}),signal:ctl&&ctl.signal})
   .then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json();}).then(function(r){
@@ -249,7 +254,7 @@ function citi(){
     var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:txt.replace(/[{}]/g,'');a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
     if(!a)throw 0;
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
-    var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).slice(0,4);
+    var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).filter(function(x,i,a){return a.findIndex(function(y){return y.u.split('?')[0]===x.u.split('?')[0];})===i;}).slice(0,4);
     $('cwa').innerHTML=wa.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">💬 '+esc(x.n.slice(0,30))+'</a>';}).join('');
   }).catch(function(){
     if(my!==cseq)return;
