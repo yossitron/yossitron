@@ -107,6 +107,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 .tip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:12px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
 .tip.show{opacity:1}
 #q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.collab{display:block;width:100%;margin:8px 0 2px;padding:9px 12px;border:1.5px dashed #b9a7e8;border-radius:12px;background:#F5F1FF;color:var(--navy);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;text-align:center}
+.collab.on{border-style:solid;border-color:#1E8E3E;background:#EAF7EE}
 </style>
 </head>
 <body>
@@ -126,6 +128,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
       <button class="ai" id="ai" type="button" role="switch" aria-checked="false" aria-label="סיוע ציטי בחיפוש"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128"><span class="al">ציטי<small id="togTxt">כבוי</small></span></button>
     </div>
     <div class="chips" id="chips" role="tablist" aria-label="תחומים"></div>
+    <button class="collab" id="collab" type="button">🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ</button>
     <div class="meta"><span id="cnt"></span><button class="ask2" id="ask2" type="button" hidden><img class="cb s" src="img/citi-badge.webp" alt="">מה ציטי ממליץ?</button></div>
   </div>
 </div>
@@ -281,7 +284,7 @@ function citi(){
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
   var gen=/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי)(\s|$)|\?/.test(t);
   var top=(norm(t)&&lastRes.length&&lastRes.length<all.length)?lastRes.slice(0,8):[];
-  var ask=gen?t:'הלקוח כתב: "'+t+'". הבן מה הוא באמת צריך, וחפש בכל המאגר את העסקים שהכי מתאימים לו, גם אם המילים שונות.';
+  var ask=collabMode?'העסק שלי: '+t+'. אני מחפש שיתופי פעולה עם עסקים מהקהילה. עם מי כדאי לי לעשות שת"פ, למה, ומה להציע להם?':gen?t:'הלקוח כתב: "'+t+'". הבן מה הוא באמת צריך, וחפש בכל המאגר את העסקים שהכי מתאימים לו, גם אם המילים שונות.';
   function go(n){
     var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},22000);
     return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:chist.map(function(h){return {r:h.r,t:h.t};}).slice(-6),mode:'dir'}),signal:ctl&&ctl.signal})
@@ -315,8 +318,12 @@ $('ai').addEventListener('click',function(){citiOn=!citiOn;tip(citiOn?'ציטי 
 $('q').addEventListener('input',function(){clearTimeout(at);if(citiOn)at=setTimeout(autoCiti,1600);});
 setTog();
 $('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
-$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();if(citiOn){clearTimeout(at);autoCiti();}}});
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();if(collabMode&&q.trim()){clearTimeout(at);lastAsk=q.trim();citi();}else if(citiOn){clearTimeout(at);autoCiti();}}});
 $('ask2').addEventListener('click',citi);
+var collabMode=false;
+$('collab').addEventListener('click',function(){collabMode=!collabMode;this.classList.toggle('on',collabMode);
+  if(collabMode){this.textContent='🤝 כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
+  else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder='מה מחפשים? למשל: משכנתא, צלם';}});
 $('cmore').addEventListener('click',function(){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(e){}});
 $('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
