@@ -98,6 +98,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 .up{position:fixed;left:16px;bottom:18px;z-index:6;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:var(--mark);font-size:22px;box-shadow:0 8px 24px rgba(23,18,63,.3);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
 .up.show{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sec.more{justify-content:center;text-align:center;font-size:17px;color:#5a5470;margin:18px 0 2px;padding:10px 0;border-top:2px dashed #e4dcc6}
+.tog{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:15px;font-weight:700;color:var(--navy);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.tog input{position:absolute;opacity:0;pointer-events:none}
+.tog .sw{position:relative;width:46px;height:26px;border-radius:99px;background:#cfc9d8;transition:background .2s;flex:none}
+.tog .sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tog input:checked+.sw{background:#1E8E3E}
+.tog input:checked+.sw::after{transform:translateX(-20px)}
+.tog input:focus-visible+.sw{outline:2px solid var(--mark);outline-offset:2px}
+.tog .cb.s{width:24px;height:24px}
+.tog b{color:#9a9cb0}.tog.on b{color:#1E8E3E}
 </style>
 </head>
 <body>
@@ -116,6 +126,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
       <button class="clr" id="clr" aria-label="ניקוי החיפוש">✕</button>
       <button class="ai" id="ai" type="button"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128">ציטי</button>
     </div>
+    <label class="tog" for="citiOn"><input type="checkbox" id="citiOn"><span class="sw" aria-hidden="true"></span><img class="cb s" src="img/citi-badge.webp" alt="">סיוע ציטי בחיפוש: <b id="togTxt">כבוי</b></label>
     <div class="chips" id="chips" role="tablist" aria-label="תחומים"></div>
     <div class="meta"><span id="cnt"></span><button class="ask2" id="ask2" type="button" hidden><img class="cb s" src="img/citi-badge.webp" alt="">מה ציטי ממליץ?</button></div>
   </div>
@@ -226,9 +237,12 @@ function render(){
   if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה 🤔</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם <img class="cb s" src="img/citi-badge.webp" alt=""></a><br>או <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+q)+'" target="_blank" rel="noopener">כתבו ליוסי בוואטסאפ</a>, והוא יעזור עם רעיון או חיבור לאיש מקצוע.</div>';}
   else if(cur==='all'&&!words.length){
     var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<div class="sec">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span></div>';}h+=card(b,i);});
-  } else res.forEach(function(b,i){h+=card(b,i);});
+  } else {
+    var sc=words.length?res.map(function(b){return score(b,words);}):[],split=sc.length&&sc[0]>0?sc.findIndex(function(x){return x===0;}):-1;
+    res.forEach(function(b,i){if(i===split)h+='<div class="sec more">✨ עוד עסקים שיכולים להיות רלוונטיים בשבילכם</div>';h+=card(b,i);});
+  }
   $('grid').innerHTML=h;
-  $('ask2').hidden=!words.length;
+  $('ask2').hidden=!words.length||citiOn;
   $('cnt').innerHTML=res.length?'מוצגים <b>'+res.length+'</b> עסקים'+(words.length?' עבור "'+esc(q)+'"':''):'';
   var u=new URLSearchParams();if(cur!=='all')u.set('c',cur);if(q)u.set('q',q);
   history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
@@ -295,8 +309,14 @@ function citi(){
   });
 }
 $('ai').addEventListener('click',citi);
+var citiOn=false,lastAsk='',at;try{citiOn=localStorage.getItem('pm-citi-on')==='1';}catch(e){}
+function setTog(){$('citiOn').checked=citiOn;$('togTxt').textContent=citiOn?'דולק':'כבוי';$('citiOn').parentNode.classList.toggle('on',citiOn);$('ask2').hidden=!norm(q)||citiOn;}
+function autoCiti(){if(citiOn&&q.trim().length>=2&&q.trim()!==lastAsk){lastAsk=q.trim();citi();}}
+$('citiOn').addEventListener('change',function(){citiOn=this.checked;try{localStorage.setItem('pm-citi-on',citiOn?'1':'0');}catch(e){}setTog();if(citiOn){lastAsk='';autoCiti();}else{cseq++;$('citi').hidden=true;}});
+$('q').addEventListener('input',function(){clearTimeout(at);if(citiOn)at=setTimeout(autoCiti,1600);});
+setTog();
 $('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
-$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();}});
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();if(citiOn){clearTimeout(at);autoCiti();}}});
 $('ask2').addEventListener('click',citi);
 $('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
