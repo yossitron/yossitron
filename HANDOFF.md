@@ -211,3 +211,4 @@
 - 10.12: published Citi answer-from-start + community switch (gh-pages 32e5dd6, artifact 1796900404-2b3d). Sheet: E/F/I condensed (backup tab), 22 incomplete rows moved under 'עסקים שנדרש עדכון פרטים' (rows ~186+), Ruchama duplicate removed.
 - 10.12: sheet sorted by category; header row per category (B=name, C='▸ N עסקים') with collapsed row groups; 22 incomplete rows grouped under 'עסקים שנדרש עדכון פרטים'. Form appendRow still adds new rows at the very bottom (outside groups) — consider insert-before-separator in apps-script.gs.
 - 10.12: נוספו לשייץ לשונית '🏠 תחומים' (כפתורים) ו-12 לשוניות תחום עם FILTER אוטומטי מטווח BIZ.
+- 10.12: נבנה site/biz.html (מאגר עסקים: חיפוש, תחומים, וואטסאפ/חיוג). נטען חי מ-Apps Script ‎?list=1 (מצב ציבורי חדש ב-apps-script.gs, עם מטמון 5 דק'). עסק חדש מהטופס נכנס מעל שורת '⬇️'. הקוד עם המפתח בארטיפקט 446d0ae5 גרסה 2. ממתין: יוסי מדביק ופורס גרסה חדשה, ו'מאשר' לפרסום biz.html.
