@@ -186,7 +186,7 @@ function build(rows) {
   const seen = new Set(), lines = [PISHEL], tags = [new Set(['פיננסים'])], ph = {};
   for (const row of rows) {
     const [cat, name, phone, sv, au, contact, , uniq, collab] = row.map(v => String(v || '').replace(/[|\n\r]+/g, ' ').trim());
-    if (!name || !sv || /^לא ידוע/.test(name) || seen.has(nzName(name))) continue;
+    if (!name || !sv || /^לא ידוע/.test(name) || phone.replace(/\D/g, '').length < 9 || seen.has(nzName(name))) continue; // רק עסקים עם פרטים מלאים
     seen.add(nzName(name));
     const t = new Set();
     known.forEach(k => { if (nzName(cat).includes(k)) t.add(k); });
@@ -243,7 +243,7 @@ async function handle(req, env, ctx, o) {
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: ' + tq }], false, SYS_DIR, true);
       let ans = g.text || '';
       try { ans = JSON.parse((ans.match(/\{[\s\S]*\}/) || [''])[0]).answer; } catch (e) {}
-      return out({ ver: 'גרסה 21', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
+      return out({ ver: 'גרסה 22', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);

@@ -252,7 +252,7 @@ function score(b,w){var n=norm(b.name),sv=norm(b.services),s=0;w.forEach(functio
 
 function load(rows){
   var order={};G.forEach(function(g,i){order[g[0]]=i;});order.other=99;
-  all=rows.filter(function(r){return r.name&&!/^לא ידוע/.test(r.name);}).map(function(r){
+  all=rows.filter(function(r){return r.name&&!/^לא ידוע/.test(r.name)&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){
     r.g=grp(r.field);r.hay=norm([r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));return r;
   }).sort(function(a,b){return (order[a.g[0]]-order[b.g[0]])||a.name.localeCompare(b.name,'he');});
   chips();render();
