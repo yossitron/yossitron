@@ -9,41 +9,48 @@ function doPost(e) {
   try {
     const p = e.parameter || {};
     if (p.website) return out({ ok: true }); // מלכודת לבוטים
-    for (const k of ['name', 'field', 'phone', 'services', 'consent']) if (!p[k]) return out({ ok: false, error: 'missing ' + k });
+    const UPD = p.mode === 'update'; // עדכון פרטים לעסק קיים
+    for (const k of UPD ? ['name', 'phone', 'consent'] : ['name', 'field', 'phone', 'services', 'consent']) if (!p[k]) return out({ ok: false, error: 'missing ' + k });
     const c = v => String(v || '').trim().slice(0, 600).replace(/^[=+\-@]/, "'$&");
     const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
     const last = sh.getLastRow();
-    // עסק שכבר קיים (לפי מספר הטלפון): מעדכנים את השורה שלו במקום להוסיף שורה כפולה
+    // מוצאים עסק קיים: לפי הטלפון הישן, לפי הטלפון, ובעדכון גם לפי השם
     const norm = x => { let d = String(x || '').replace(/\D/g, ''); if (d.startsWith('972')) d = '0' + d.slice(3); return d; };
-    const ph = norm(p.phone);
-    let row = 0, phones = [];
-    if (ph.length >= 9 && last >= 3) {
-      phones = sh.getRange(3, 4, last - 2, 1).getDisplayValues();
-      for (let i = 0; i < phones.length; i++) if (norm(phones[i][0]) === ph) { row = i + 3; break; }
-    }
+    const nn = x => String(x || '').replace(/["'׳״`’‘“”]/g, '').replace(/[–—-]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    const all = last >= 3 ? sh.getRange(3, 1, last - 2, 12).getDisplayValues() : [];
+    const find = test => { for (let i = 0; i < all.length; i++) if (test(all[i])) return i + 3; return 0; };
+    const ph = norm(p.phone), old = norm(p.oldphone), nm = nn(p.name);
+    let row = 0;
+    if (old.length >= 9) row = find(r => norm(r[3]) === old);
+    if (!row && ph.length >= 9) row = find(r => norm(r[3]) === ph);
+    if (!row && UPD && nm.length >= 3) row = find(r => !/^▸/.test(r[2]) && nn(r[2]) === nm) || find(r => { const x = nn(r[2]); return x.length >= 4 && !/^לא ידוע/.test(x) && !/^▸/.test(r[2]) && (x.indexOf(nm) === 0 || nm.indexOf(x) === 0); });
     const updated = !!row;
+    // שורת ההפרדה "⬇️ עסקים שנדרש עדכון פרטים"
+    let sep = 0;
+    for (let i = 0; i < all.length; i++) if (/^⬇️/.test(all[i][1]) || /^⬇️/.test(all[i][2])) { sep = i + 3; break; }
     if (row) {
       const cur = sh.getRange(row, 1, 1, 12).getValues()[0];
       const set = (col, v) => { if (String(v || '').trim()) cur[col - 1] = c(v); };
-      if (p.field !== 'אחר' || !String(cur[1]).trim()) set(2, p.field);
+      if (p.field && (p.field !== 'אחר' || !String(cur[1]).trim() || /^תמונה/.test(String(cur[1])))) set(2, p.field);
       set(3, p.name);
       set(5, p.services); set(6, p.audience); set(7, p.contact); set(8, p.notes); set(9, p.unique); set(10, p.collab);
       cur[10] = new Date(); cur[11] = 'עודכן בטופס';
-      cur[3] = "'" + phones[row - 3][0];
+      cur[3] = "'" + c(p.phone);
       sh.getRange(row, 1, 1, 12).setValues([cur]);
+      sh.getRange(row, 4).setNumberFormat('@');
+      // עסק מתחת לשורת ההפרדה שהשלים פרטים: עולה מעליה, אל העסקים הפעילים
+      if (sep && row > sep && String(cur[4]).trim()) sh.moveRows(sh.getRange(row + ':' + row), sep);
     } else {
       const n = (Number(sh.getRange(last, 1).getValue()) || last - 2) + 1;
+      const vals = [n, c(p.field || 'אחר'), c(p.name), "'" + c(p.phone), c(p.services), c(p.audience), c(p.contact), c(p.notes), c(p.unique), c(p.collab), new Date(), UPD ? 'עדכון – עסק לא נמצא, נוסף כחדש' : 'טופס הצטרפות'];
       // עסק חדש נכנס מעל "עסקים שנדרש עדכון פרטים" (אם יש כזו שורה), ולא בתחתית
-      const bc = sh.getRange(1, 2, last, 2).getDisplayValues();
-      let sep = 0;
-      for (let i = 0; i < bc.length; i++) if (/^⬇️/.test(bc[i][0]) || /^⬇️/.test(bc[i][1])) { sep = i + 1; break; }
-      const vals = [n, c(p.field), c(p.name), "'" + c(p.phone), c(p.services), c(p.audience), c(p.contact), c(p.notes), c(p.unique), c(p.collab), new Date(), 'טופס הצטרפות'];
       if (sep) { sh.insertRowBefore(sep); sh.getRange(sep, 1, 1, 12).setValues([vals]); sh.getRange(sep, 4).setNumberFormat('@'); }
       else sh.appendRow(vals);
     }
+    try { CacheService.getScriptCache().remove('list'); } catch (err) {}
     try {
-      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), (updated ? 'עסק עדכן פרטים: ' : 'עסק חדש הצטרף: ') + p.name,
-        'תחום: ' + p.field + '\nטלפון: ' + p.phone + '\nשירותים: ' + p.services + '\n\n' + SpreadsheetApp.getActive().getUrl());
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), (updated ? 'עסק עדכן פרטים: ' : UPD ? 'עדכון לעסק שלא נמצא (נוסף כחדש): ' : 'עסק חדש הצטרף: ') + p.name,
+        'תחום: ' + (p.field || '') + '\nטלפון: ' + p.phone + (p.oldphone ? '\nטלפון קודם: ' + p.oldphone : '') + '\nשירותים: ' + (p.services || '') + '\n\n' + SpreadsheetApp.getActive().getUrl());
     } catch (err) {}
     return out({ ok: true });
   } finally {
