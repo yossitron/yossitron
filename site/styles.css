@@ -924,7 +924,6 @@ html.chat-full{overflow:hidden}
 .appsw button svg{width:18px;height:18px;flex:none}
 .appsw button[aria-selected=true]{background:#FFC21A;border-color:#FFC21A;color:#17123F;opacity:1}
 html.app #chatx,html.app #chatfs,html.app .chatfab{display:none!important}
-html.app .chatpop .chath{padding-top:calc(12px + env(safe-area-inset-top))}
 html.app body{overflow:hidden}
 .offbar{background:#3A1F1F;color:#FFE2E2;font-size:13.5px;text-align:center;padding:7px 12px}.offbar b{color:#fff}.offbar[hidden]{display:none}
 .offres{display:grid;gap:10px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:100%!important}
@@ -934,3 +933,6 @@ html.app body{overflow:hidden}
 .offa{display:flex;gap:8px}.offa a{flex:1;text-align:center;text-decoration:none;font-weight:800;border-radius:11px;padding:9px;font-size:15px}
 .offt{background:#17123F;color:#FFD24A}.offw{background:#25D366;color:#fff}
 .offn{font-size:12.5px;color:#6B6690;margin:2px 4px 0}
+.appbg{position:fixed;inset:0;z-index:9990;background:radial-gradient(120% 70% at 50% 0%,#2C2470 0%,#17123F 60%,#0E0B2A 100%)}
+.appbg:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff26 1px,transparent 1.4px);background-size:26px 26px}
+html.app .chatpop,html.app .chatpop:not(.full){position:fixed;inset:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px)) 12px!important;width:auto!important;height:auto!important;max-height:none!important;max-width:560px;margin:0 auto!important;border-radius:22px;z-index:9995;box-shadow:0 0 0 1.5px rgba(255,210,74,.35),0 30px 70px -20px rgba(0,0,0,.7);transform:none}
