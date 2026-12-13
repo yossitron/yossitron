@@ -68,7 +68,7 @@ const GL={},GLTF=new GLTFLoader();
 function glb(src){return GL[src]||(GL[src]=GLTF.loadAsync(src).catch(()=>null))}
 const TSF=1;
 /* קרדיט לדגמים ברישיון CC-BY */
-const CREDIT={tshirt:['דגם החולצה: Pieter Ferreira · CC BY 4.0','https://sketchfab.com/3d-models/standard-t-shirt-1815c01895bd4538bc0bd05c3394698d'],cap:['דגם הכובע: Scott VanArsdale · CC BY 4.0','https://sketchfab.com/3d-models/baseball-cap-1c1d34d73fd94e6b9e8f82b1eb7194a0']};/* כיוון החזית של דגם החולצה */
+const CREDIT={tshirt:['דגם החולצה: Pieter Ferreira · CC BY 4.0','https://sketchfab.com/3d-models/standard-t-shirt-1815c01895bd4538bc0bd05c3394698d'],cap:['דגם הכובע: Scott VanArsdale · CC BY 4.0','https://sketchfab.com/3d-models/baseball-cap-1c1d34d73fd94e6b9e8f82b1eb7194a0'],tote:['דגם השקית: MoonOctopus · CC BY 4.0','https://sketchfab.com/3d-models/tote-bag-a0e7535ca3464ff183d66e70b4cab3e4'],pen:['דגם העט: dylanheyes · CC BY 4.0','https://sketchfab.com/3d-models/luxury-pen-11c3a825d8cd4c16ab2edc3f5613fd84']};/* כיוון החזית של דגם החולצה */
 /* ---------- המודלים ---------- */
 const BUILD={
  async mug(B,base){const g=new THREE.Group(),body=M.ceramic(base),inner=M.glaze('#F4EEDF');
@@ -101,10 +101,22 @@ const BUILD={
   const sl=rounded(.2,.09,.018,.03,plas);sl.rotation.x=-Math.PI/2;sl.position.set(0,.724,.2);g.add(sl);
   const hole=new THREE.Mesh(new THREE.CircleGeometry(.03,24),new THREE.MeshStandardMaterial({color:'#222',roughness:.6}));hole.rotation.x=-Math.PI/2;hole.position.set(.13,.714,.22);g.add(hole);
   const y0=-.44,y1=.3,p=arcPrint(rAt(y1)+.002,rAt(y0)+.002,y1-y0,(y1-y0)/rAt((y0+y1)/2),printMat(await logoTex(B,B.inkL,'sq'),true));p.position.y=(y0+y1)/2;g.add(p);return g},
- async tote(B){const g=new THREE.Group(),cl=M.fabric(CREAM);
+ async toteProc(B){const g=new THREE.Group(),cl=M.fabric(CREAM);
   g.add(rounded(1.0,1.1,.04,.01,cl));
   for(const z of [.05,-.05])g.add(tube([[-.24,.52,z],[-.22,.95,z],[0,1.18,z],[.22,.95,z],[.24,.52,z]],.022,cl));
   const p=planePrint(.82,.62,printMat(await logoTex(B,B.inkD),false));p.position.set(0,-.08,.036);g.add(p);return g},
+ /* שקית בד: דגם "Tote Bag" של MoonOctopus ב־Sketchfab, CC-BY 4.0; בד קנבס בצבע שמנת והלוגו מוטבע על החזית */
+ async tote(B){const gl=await glb('models/tote.glb');if(!gl)return BUILD.toteProc(B);
+  const g=new THREE.Group(),src=gl.scene.clone(true),n=await tex('img/tex/jersey_nor.webp');
+  const cv=new THREE.MeshPhysicalMaterial({color:new THREE.Color(CREAM).multiplyScalar(.92),roughness:.95,normalMap:n,normalScale:new THREE.Vector2(.9,.9),sheen:.5,sheenRoughness:.8,sheenColor:new THREE.Color('#fff'),side:THREE.DoubleSide});
+  src.traverse(m=>{if(m.isMesh)m.material=cv});
+  const box=new THREE.Box3().setFromObject(src),sz=box.getSize(new THREE.Vector3()),k=1.6/sz.y,c=box.getCenter(new THREE.Vector3());
+  src.scale.setScalar(k);src.position.set(-c.x*k,-c.y*k,-c.z*k);g.add(src);g.updateMatrixWorld(true);
+  const ray=new THREE.Raycaster(new THREE.Vector3(0,-.25,3),new THREE.Vector3(0,0,-1)),hit=ray.intersectObject(src,true)[0];
+  if(hit){const pm=printMat(await logoTex(B,B.inkD,'sq'),false);pm.roughness=.9;pm.polygonOffsetFactor=-6;
+   const outer=new Set();for(let x=-.3;x<=.3;x+=.05)for(const y of [-.55,-.25,.05]){ray.set(new THREE.Vector3(x,y,3),new THREE.Vector3(0,0,-1));const h=ray.intersectObject(src,true)[0];if(h)outer.add(h.object)}
+   outer.forEach(m=>{const dg=new DecalGeometry(m,hit.point,new THREE.Euler(0,0,0),new THREE.Vector3(.62,.62,.2));if(dg.attributes.position.count)g.add(new THREE.Mesh(dg,pm))})}
+  return g},
  async bag(B,base){const g=new THREE.Group(),W=1.0,H=1.0,D=.36,c=new THREE.Color(base).multiplyScalar(.66);
   /* שקית נייר מלומינציה מט: פנלים עם קיפול פנימי בצדדים, שוליים מקופלים למעלה, ידיות חבל שזור וטבעות */
   const pap=new THREE.MeshPhysicalMaterial({color:c,roughness:.62,clearcoat:.2,clearcoatRoughness:.6,side:THREE.DoubleSide}),inn=new THREE.MeshStandardMaterial({color:c.clone().multiplyScalar(.55),roughness:.9,side:THREE.DoubleSide});
@@ -214,7 +226,7 @@ const BUILD={
    const pm=printMat(await logoTex(B,B.inkL),true);pm.polygonOffsetFactor=-6;
    const dg=new DecalGeometry(crown,hit.point,o.rotation,new THREE.Vector3(.54,.405,.3));g.add(new THREE.Mesh(dg,pm))}
   g.rotation.y=.3;return g},
- async pen(B,base){const g=new THREE.Group(),body=M.ceramic(base),gold=M.gold();
+ async penProc(B,base){const g=new THREE.Group(),body=M.ceramic(base),gold=M.gold();
   const bar=new THREE.Mesh(new THREE.CylinderGeometry(.06,.055,1.4,48),body);g.add(bar);
   const tip=new THREE.Mesh(new THREE.ConeGeometry(.055,.2,32),gold);tip.position.y=-.8;tip.rotation.x=Math.PI;g.add(tip);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.12,32),gold);cap.position.y=.76;g.add(cap);
@@ -223,6 +235,20 @@ const BUILD={
   const tex=await logoTex(B,B.inkL,'row');tex.center.set(.5,.5);tex.rotation=Math.PI/2;
   const p=arcPrint(.0605,.0595,.62,1.9,printMat(tex,true));p.position.y=-.32;g.add(p);
   g.rotation.z=-Math.PI/2;const w=new THREE.Group();w.add(g);w.rotation.z=.45;w.rotation.x=.3;return w},
+ /* עט: דגם "Luxury Pen" של dylanheyes ב־Sketchfab, CC-BY 4.0; גוף בלכה בצבע הלקוח, מתכת מוזהבת, והשם מוטבע לאורך הגוף */
+ async pen(B,base){const gl=await glb('models/pen.glb');if(!gl)return BUILD.penProc(B,base);
+  const g=new THREE.Group(),src=gl.scene.clone(true);let body=null;
+  const lac=new THREE.MeshPhysicalMaterial({color:new THREE.Color(base).multiplyScalar(.8),roughness:.18,clearcoat:1,clearcoatRoughness:.05}),gold=new THREE.MeshStandardMaterial({color:GOLD,roughness:.18,metalness:1});
+  src.traverse(m=>{if(!m.isMesh)return;if((m.material.name||'')==='Body'){m.material=lac;body=m}else m.material=gold});
+  /* הציר הארוך של הדגם הוא z: מסובבים אותו לרוחב, ואז ממרכזים ומקטינים */
+  const hold=new THREE.Group();hold.add(src);hold.rotation.y=Math.PI/2;hold.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(hold),sz=box.getSize(new THREE.Vector3()),k=1.5/Math.max(sz.x,sz.y,sz.z),c=box.getCenter(new THREE.Vector3());
+  hold.scale.setScalar(k);hold.position.set(-c.x*k,-c.y*k,-c.z*k);g.add(hold);g.updateMatrixWorld(true);
+  if(body){const bb=new THREE.Box3().setFromObject(body),cx=bb.min.x+(bb.max.x-bb.min.x)*.42,ray=new THREE.Raycaster(new THREE.Vector3(cx,0,3),new THREE.Vector3(0,0,-1)),hit=ray.intersectObject(body,false)[0];
+   if(hit){const tx=await logoTex(B,B.inkL,'row');tx.center.set(.5,.5);tx.rotation=Math.PI;const pm=printMat(tx,true);pm.polygonOffsetFactor=-6;const hh=(bb.max.y-bb.min.y)*.68;
+    const dg=new DecalGeometry(body,hit.point,new THREE.Euler(0,0,0),new THREE.Vector3(hh*5.33,hh,(bb.max.y-bb.min.y)*.8));g.add(new THREE.Mesh(dg,pm))}}
+  /* עומד כמעט זקוף, כמו בצילום */
+  g.rotation.z=-(Math.PI/2-.12);const w=new THREE.Group();w.add(g);w.rotation.y=.25;return w},
  async power(B,base){const g=new THREE.Group(),c=new THREE.Color(base).multiplyScalar(.7);
   /* מטען נייד בציפוי סופט־טאץ': פינות וקצוות מעוגלים, יציאות USB בתחתית, נורות קטנות */
   const soft=new THREE.MeshPhysicalMaterial({color:c,roughness:.55,clearcoat:.15,clearcoatRoughness:.5});
