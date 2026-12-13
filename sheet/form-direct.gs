@@ -7,9 +7,7 @@ function doPost(e) {
   if (p.website) return out({ ok: true }); // מלכודת לבוטים
   // בלי מנעול: בקוד שנטען מהאתר המנעול של Google נתקע. מעט הרשמות, אז אין סכנה ממשית.
   try {
-    const UPD = p.mode === 'update'; // עדכון פרטים לעסק קיים
-    for (const k of UPD ? ['name', 'phone', 'consent'] : ['name', 'field', 'phone', 'services', 'consent']) if (!p[k]) return out({ ok: false, error: 'missing ' + k });
-    const c = v => String(v || '').trim().slice(0, 600).replace(/^[=+\-@]/, "'$&");
+    const cc = v => String(v || '').trim().slice(0, 600).replace(/^[=+\-@]/, "'$&");
     // בקשת תזכורת: לקוח שציטי לא מצא לו איש מקצוע. נשמר בלשונית נפרדת, ויוסי מקבל מייל
     if (p.mode === 'remind') {
       const dg = String(p.phone || '').replace(/\D/g, '');
@@ -17,10 +15,13 @@ function doPost(e) {
       const ss = SpreadsheetApp.getActive(), T = 'ממתינים לאיש מקצוע';
       let rs = ss.getSheetByName(T);
       if (!rs) { rs = ss.insertSheet(T); rs.appendRow(['תאריך', 'מה מחפשים', 'שם', 'טלפון', 'סטטוס']); rs.setFrozenRows(1); rs.setRightToLeft(true); }
-      rs.appendRow([new Date(), c(p.need), c(p.name), c(p.phone), 'ממתין']);
+      rs.appendRow([new Date(), cc(p.need), cc(p.name), cc(p.phone), 'ממתין']);
       try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'בקשת תזכורת: ' + String(p.need).slice(0, 60), 'מישהו ביקש תזכורת כשיהיה איש מקצוע מתאים.\n\nמה מחפשים: ' + p.need + '\nשם: ' + (p.name || '') + '\nטלפון: ' + p.phone + '\n\nהרשימה בלשונית "' + T + '" בגיליון.'); } catch (e) {}
       return out({ ok: true });
     }
+    const UPD = p.mode === 'update'; // עדכון פרטים לעסק קיים
+    for (const k of UPD ? ['name', 'phone', 'consent'] : ['name', 'field', 'phone', 'services', 'consent']) if (!p[k]) return out({ ok: false, error: 'missing ' + k });
+    const c = v => String(v || '').trim().slice(0, 600).replace(/^[=+\-@]/, "'$&");
     const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_F);
     const last = sh.getLastRow();
     // מוצאים עסק קיים: לפי הטלפון הישן, לפי הטלפון, ובעדכון גם לפי השם
