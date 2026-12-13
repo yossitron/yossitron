@@ -156,6 +156,15 @@ function namesIn(text) {
   return res;
 }
 const MORE = /עוד|אחרים|אחרות|נוספים|נוספות|אותם|אותן|אותו|שוב|חוץ מ|רק אלה|רק אלו|זה הכל|זה כל|יש עוד|מישהו אחר|משהו אחר/;
+// עסקים נוספים מאותו תחום שעוד לא הומלצו (רמז למודל בשאלת המשך)
+function moreLike(text, skip) {
+  const SK = new Set(skip.map(nzName));
+  const ALT = { 'צלם': 'צילום', 'צלמת': 'צילום', 'צלמים': 'צילום', 'צלמות': 'צילום', 'חתונה': 'אירוע', 'לחתונה': 'אירוע', 'שמחה': 'אירוע', 'מצווה': 'אירוע', 'מאפרת': 'איפור', 'זמר': 'שירה' };
+  const words = text.replace(/[^א-תA-Za-z0-9 ]/g, ' ').split(/\s+/).map(stem).filter(w => w.length >= 3 && !STOP.has(w)).flatMap(w => ALT[w] ? [w, ALT[w]] : [w]);
+  const fr = (FIELDS.find(([re]) => re.test(text)) || [])[0]; // סוג המקצוע שביקשו (למשל צילום)
+  return BIZ.split('\n').map(l => { const f = l.split(' | '), core = [f[0], f[2]].join(' '); return { n: f[0], k: !fr || fr.test(core), s: words.filter(w => core.includes(w.slice(0, Math.max(3, w.length - 1)))).length }; })
+    .filter(x => x.k && (fr || x.s > 0) && !SK.has(nzName(x.n))).sort((a, b) => b.s - a.s).slice(0, 6).map(x => x.n);
+}
 // גיבוי בלי AI: כש־Google לא עונה, ממליצים מהמאגר לפי מילות מפתח
 function dirAnswer(text, skip) {
   const SK = new Set((skip || []).map(nzName));
@@ -252,7 +261,7 @@ async function handle(req, env, ctx, o) {
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: ' + tq }], false, SYS_DIR, true);
       let ans = g.text || '';
       try { ans = JSON.parse((ans.match(/\{[\s\S]*\}/) || [''])[0]).answer; } catch (e) {}
-      return out({ ver: 'גרסה 23', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
+      return out({ ver: 'גרסה 24', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
@@ -286,8 +295,9 @@ async function handle(req, env, ctx, o) {
     // שאלת המשך ("יש עוד?", "אלו אותם צלמים"): לא חוזרים על מי שכבר הומלץ
     const said = DIR && msgs.length > 1 ? namesIn(msgs.filter(m => m.role === 'assistant').map(m => m.content).join('\n')) : [];
     const skip = said.length && MORE.test(q) ? said : [];
-    const skipNote = skip.length ? '\n\nחשוב: זו שאלת המשך. כבר הומלצו בשיחה: ' + skip.map(n => n.split(' – ')[0]).join(', ') + '. אל תמליץ עליהם שוב. המלץ על עסקים אחרים מהמאגר שמתאימים לאותו צורך מההודעות הקודמות. אם אין עוד מתאימים, אמור זאת בכנות.' : '';
-    if (wantBiz) msgs[msgs.length - 1].content = BIZ_RULES + skipNote + '\n\nמאגר העסקים:\n' + (DIR ? BIZ : bizList(lastU)) + '\n\nשאלת המשתמש: ' + q;
+    const cand = skip.length ? moreLike(lastU, skip) : [];
+    const skipNote = skip.length ? '\n\nחשוב: זו שאלת המשך. כבר הומלצו בשיחה: ' + skip.map(n => n.split(' – ')[0]).join(', ') + '. אל תמליץ עליהם שוב. המלץ על עסקים אחרים מהמאגר מאותו סוג מקצוע שהמשתמש ביקש (למשל אם ביקש צלם, רק צלמים), ולא על מקצוע אחר במקומו. ' + (cand.length ? 'עסקים מהמאגר שכדאי לבדוק: ' + cand.join(', ') + '. ' : '') + 'אם אין עוד מתאימים, אמור זאת בכנות.' : '';
+    if (wantBiz) msgs[msgs.length - 1].content = BIZ_RULES + skipNote + '\n\nמאגר העסקים:\n' + (skip.length ? (BIZ.split('\n').filter(l => cand.includes(l.split(' | ')[0])).join('\n') || '(אין במאגר עסקים נוספים מאותו סוג. אמור זאת בכנות, והצע לשאול שאלה אחרת.)') : DIR ? BIZ : bizList(lastU)) + '\n\nשאלת המשתמש: ' + q;
     else if (askBiz) msgs[msgs.length - 1].content = 'הערה: המשתמש מחפש המלצה על עסק, ספק או שיתוף פעולה. כאן לא ממליצים על עסקים ספציפיים. תן טיפ קצר איך לבחור נכון, וכתוב שהמלצות על בעלי מקצוע מהקהילה ושיתופי פעולה נמצאות במאגר העסקים של קהילת פלוס מינוס, בכפתור שמתחת לתשובה.\n\nשאלת המשתמש: ' + q;
     // חינמי: אם יש GEMINI_API_KEY, עונה Gemini (שכבה חינמית של Google). אחרת Claude בתשלום.
     if (env.GEMINI_API_KEY) {
@@ -299,7 +309,7 @@ async function handle(req, env, ctx, o) {
         return out({ error: 'upstream', status: g.status }, 503, o); // 503 ולא 429, כדי שהאתר לא יכבה את ציטי החכם
       }
       let wa = [];
-      if (DIR) try { const j = JSON.parse((g.text.match(/\{[\s\S]*\}/) || [''])[0]); wa = waFor(j.answer, COLL); } catch (e) {}
+      if (DIR) try { const j = JSON.parse((g.text.match(/\{[\s\S]*\}/) || [''])[0]); wa = waFor(j.answer, COLL); } catch (e) { wa = waFor(g.text, COLL); } // גם כשה־JSON של המודל שבור
       return out({ text: g.text, wa, biz: askBiz }, 200, o);
     }
     if (!env.ANTHROPIC_API_KEY) return out({ error: 'config' }, 500, o);
