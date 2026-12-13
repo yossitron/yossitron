@@ -12,6 +12,7 @@ var WA='https://wa.me/972585671970?text=';
 var ONE={sign:'שלט',chat:'שיחה',ad:'מודעה'};
 var YES=['בול!','בדיוק ככה!','עין של מקצוען!','ציטי מוריד את הכובע!','זה מוכר!'],NO=['כמעט!','פספוס קטן.','קרוב, אבל לא.','הפעם לא, אבל עכשיו תזכרו.'];
 function pickOne(a){return a[Math.floor(Math.random()*a.length)]}
+function SIDE(tp,k){var f=tp!=='sign';return ONE[tp]+' '+(k===0?(f?'הימנית':'הימני'):(f?'השמאלית':'השמאלי'))}
 var NOUN={sign:'בשלט',chat:'בשיחה',ad:'במודעה'};
 var TYPES={sign:'שלט חנות',chat:'שיחת מכירה',ad:'מודעה בעיתון'};
 function fmt(s){return esc(s).replace(/\d[\d־-]*\d/g,function(m){return /[־-]/.test(m)?'<bdi dir="ltr">'+m.replace(/־/g,'-')+'</bdi>':m})}
@@ -670,7 +671,7 @@ function venue(o,k,tp){
  '<span class="vn-box"><img class="vn-im dim" src="img/'+vimg(tp,k)+'-dim.webp" alt=""><img class="vn-im lit" src="img/'+vimg(tp,k)+'-lit.webp" alt="">'+
  (tp!=='ad'?'<span class="vn-hole"></span><span class="vn-leaf" style="background-image:url(img/'+vimg(tp,k)+'-dim.webp)"></span>':'')+prev+
  '<img class="vn-bar" src="img/barrier.webp" alt="" width="292" height="300"><span class="vn-star">★</span></span>'+
- '<button type="button" class="vn-hit" aria-label="בוחרים ב'+ONE[tp]+' '+(k+1)+'"></button>'+
+ '<button type="button" class="vn-hit" aria-label="בוחרים ב'+SIDE(tp,k)+'"></button>'+
  '<span class="vn-num" aria-hidden="true">'+(k+1)+'</span></div>'}
 
 function scene(r,d,h){
@@ -687,12 +688,12 @@ function openD(k){
  var d=deck[i],r=d.r,vd=document.getElementById('ab-vd');if(!vd)return;
  if(vd.hidden)vdLast=document.activeElement;
  vdK=k;vd.hidden=false;
- vd.querySelector('.vd-t').textContent=ONE[r.t]+' '+(k+1);
+ vd.querySelector('.vd-t').textContent=SIDE(r.t,k);
  var body=vd.querySelector('.vd-body');body.innerHTML='<div class="ab-opt vd-opt" data-k="'+k+'">'+fullCard(d.o[k],k,r.t)+'</div>';
  if(d.done&&r.t==='chat')[].forEach.call(body.querySelectorAll('.ph3-av img'),function(im){im.src='img/sales-'+CAST[k]+'-'+(k===d.good?'happy':'sad')+'.webp'});
  var lg=body.querySelector('.ph3-log');if(lg)playChat(lg);
  var o=vd.querySelector('.vd-other'),g=vd.querySelector('.vd-go');
- o.textContent='לקרוא את '+ONE[r.t]+' '+(2-k);g.textContent='בוחרים ב'+ONE[r.t]+' '+(k+1);g.hidden=!!d.done;
+ o.textContent='לקרוא את '+SIDE(r.t,1-k);g.textContent='בוחרים ב'+SIDE(r.t,k);g.hidden=!!d.done;
  [].forEach.call(root.querySelectorAll('.vn'),function(v){v.classList.toggle('reading',+v.dataset.k===k);if(+v.dataset.k===k)v.classList.add('seen')});
  requestAnimationFrame(function(){vd.classList.add('on');(d.done?o:g).focus({preventScroll:true})})}
 function closeD(){var vd=document.getElementById('ab-vd');if(!vd||vd.hidden)return;vd.classList.remove('on');vd.hidden=true;vdK=-1;[].forEach.call(root.querySelectorAll('.vn'),function(v){v.classList.remove('reading')});if(vdLast&&vdLast.focus)vdLast.focus({preventScroll:true})}

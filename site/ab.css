@@ -932,3 +932,5 @@
 .vn:not(:hover):not(.reading):not(.good) .vn-ad{filter:brightness(.86)}
 .st2 .vn-num{top:auto;bottom:-15px;inset-inline-start:auto;left:50%;translate:-50% 0;width:30px;height:30px;font-size:15px}
 .vn-st small,.vn-st b{white-space:normal}
+/* 13.12: בלי מספרים על המקומות. נשארים רק בהטיה, שם הם מראים כמה זמן להחזיק */
+.st2:not(.tiltmode) .vn-num{display:none}
