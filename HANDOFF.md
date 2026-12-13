@@ -241,3 +241,22 @@
 - 13.12: אחרי ההדבקה נוצרו שני קבצים ב-Apps Script (הישן 'קוד.gs' + חדש 'ללא שם') → SyntaxError KEY כפול, ה-exec נשבר. הנחיה ליוסי: למחוק את הקובץ הישן או את שורת KEY בחדש.
 - 13.12: אחרי מחיקת שורת KEY בקובץ החדש: ה-exec עובד (?list=1 → 231), אבל doPost הישן עדיין גובר (missing services). צריך למחוק את 'קוד.gs' הישן ולהחזיר את שורת KEY לקובץ החדש (כפתור נפרד בעמוד 446d0ae5, גרסה 1797149278-7246).
 - 13.12: אחרי שינוי doPost→oldPost ופריסה: GET (?list=1, ציטי) עובד, אבל כל POST נתקע (>110 שנ', גם מלכודת website=1). כנראה LockService/הרצה בתוך new Function. ביקשתי מיוסי צילום 'ביצועים' ובינתיים להחזיר את הפריסה לגרסה הקודמת.
+
+## סיכום להמשך בשיחה חדשה (13.12, 08:35)
+**קרא קודם:** יוסי לא טכני, עובד מהטלפון, עונים לו בעברית קצרה. מפרסמים לאתר (gh-pages + הארטיפקט הציבורי 7b8e92b6) רק אחרי "מאשר" מפורש. "בוצע"/"עודכן" = הדביק קוד, לא אישור פרסום. לא מדפיסים את מפתח הגיליון (scratchpad gkey.txt) ולא מכניסים אותו למאגר (PUT_KEY_HERE).
+
+**מה עובד עכשיו**
+- ציטי (Cloudflare worker square-dew-9161) גרסה 24 חי. פורס ישירות דרך Cloudflare API: סוד רשת api.cloudflare.com בסביבה, חשבון 9684a84fd52ff82c97e54d5d6c9ee79b, PUT multipart עם metadata {main_module, compatibility_date 2026-12-07, keep_bindings [secret_text, plain_text]}. מכניסים את מפתח הגיליון לקובץ זמני בלבד ומוחקים אחרי.
+- מאגר העסקים (biz.html) מסנן עסקים בלי שירותים/טלפון – פורסם.
+- GET של ה-Apps Script (?list=1 ו-k=KEY) עובד דרך הקוד ה"טוען" החדש.
+
+**תקלה פתוחה – דחוף**
+- ב-Apps Script יש שני קבצים: "קוד.gs" הישן (בו const KEY, ו-doPost/doGet ששונו ל-oldPost/oldGet) ו"ללא שם" החדש = sheet/apps-script.gs (טוען) בלי שורת KEY. הטוען מושך את sheet/form-logic.js מ-raw.githubusercontent gh-pages ומריץ ב-new Function.
+- כל POST לטופס נתקע (>110 שנ', גם website=1), כלומר הרשמות עלולות ללכת לאיבוד. ביקשתי מיוסי: (1) להחזיר את הפריסה לגרסה הקודמת (ניהול פריסות ← ✏️ ← לבחור את המספר שלפני האחרון), (2) לצלם "ביצועים" (Executions) לשגיאת doPost.
+- בדיקה מהסביבה (המארחים script.google.com, script.googleusercontent.com מותרים): `curl -s -m 30 -o /dev/null -w "%{http_code}" -d website=1 <exec>` – 302 מהר = תקין. ובדיקת גרסה: POST עם mode=update,name,field,phone בלי consent → חדש מחזיר "missing consent", ישן "missing services".
+- חשד: LockService/waitLock בתוך new Function, או הרשאה חדשה (UrlFetch) שלא אושרה ל-POST. כיוון אפשרי: לוותר על הטוען ולחזור לקוד מלא אחד (sheet/form-logic.js + שורת KEY) בעמוד הפרטי 446d0ae5.
+
+**ממתין**
+- join.html עם שני מסלולים (עסק חדש / עדכון פרטים, ?update=1) – מוכן בענף, לא פורסם. מפרסמים רק אחרי שה-POST עובד עם הלוגיקה החדשה + "מאשר".
+- דף ההודעות לעסקים (ארטיפקט פרטי 5b3bb3bb) מקשר ל-join.html?update=1 – לא לשלוח לפני שהטופס עולה.
+- עמודים פרטיים: קוד הטופס 446d0ae5 (גרסה 1797149278-7246, כולל כפתור "שורת המפתח"), קוד ציטי 4a404ed1 (גרסה 23, לא נחוץ יותר כי פורסים ב-API).
