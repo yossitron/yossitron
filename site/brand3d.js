@@ -105,16 +105,32 @@ const BUILD={
   g.add(rounded(1.0,1.1,.04,.01,cl));
   for(const z of [.05,-.05])g.add(tube([[-.24,.52,z],[-.22,.95,z],[0,1.18,z],[.22,.95,z],[.24,.52,z]],.022,cl));
   const p=planePrint(.82,.62,printMat(await logoTex(B,B.inkD),false));p.position.set(0,-.08,.036);g.add(p);return g},
- async bag(B,base){const g=new THREE.Group(),pm=M.paper(base);
-  g.add(new THREE.Mesh(new THREE.BoxGeometry(1.15,1.15,.42),pm));
-  const rope=M.fabric(dark(base,.75));
-  for(const z of [.212,-.212])g.add(tube([[-.2,.5,z],[-.21,.8,z],[0,.98,z],[.21,.8,z],[.2,.5,z]],.018,rope));
-  const p=planePrint(.9,.68,printMat(await logoTex(B,B.inkL),true));p.position.set(0,-.12,.212);g.add(p);return g},
- async cards(B,base){const g=new THREE.Group(),top=M.paper(base),edge=M.gold();
-  const box=new THREE.Mesh(new THREE.BoxGeometry(1.0,.14,.6),[edge,edge,top,top,edge,edge]);g.add(box);
-  for(let i=1;i<6;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(1.002,.003,.602),M.matte(dark(base,.6)));l.position.y=-.07+i*.0233;g.add(l)}
-  const p=planePrint(.78,.46,printMat(await logoTex(B,B.inkL),true));p.rotation.x=-Math.PI/2;p.position.y=.071;g.add(p);
-  g.rotation.x=.55;return g},
+ async bag(B,base){const g=new THREE.Group(),W=1.0,H=1.0,D=.36,c=new THREE.Color(base).multiplyScalar(.66);
+  /* שקית נייר מלומינציה מט: פנלים עם קיפול פנימי בצדדים, שוליים מקופלים למעלה, ידיות חבל שזור וטבעות */
+  const pap=new THREE.MeshPhysicalMaterial({color:c,roughness:.62,clearcoat:.2,clearcoatRoughness:.6,side:THREE.DoubleSide}),inn=new THREE.MeshStandardMaterial({color:c.clone().multiplyScalar(.55),roughness:.9,side:THREE.DoubleSide});
+  const quad=(pts,mat)=>{const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pts.flat(),3));gg.setIndex([0,1,2,0,2,3]);gg.computeVertexNormals();const m=new THREE.Mesh(gg,mat);g.add(m);return m};
+  const x=W/2,z=D/2,y0=-H/2,y1=H/2,k=.07;/* k: עומק הקיפול הפנימי */
+  quad([[-x,y0,z],[x,y0,z],[x,y1,z],[-x,y1,z]],pap);quad([[x,y0,-z],[-x,y0,-z],[-x,y1,-z],[x,y1,-z]],pap);
+  for(const sx of [-1,1]){const X=sx*x,Xi=sx*(x-k);
+   quad([[X,y0,z],[X,y0,0],[Xi,y1,0],[X,y1,z]].map(p=>sx<0?p:p),pap);quad([[X,y0,0],[X,y0,-z],[X,y1,-z],[Xi,y1,0]],pap)}
+  quad([[-x,y0,z],[-x,y0,-z],[x,y0,-z],[x,y0,z]],pap);
+  /* שוליים מקופלים פנימה */
+  const rimH=.09;quad([[-x+.002,y1-rimH,z-.004],[x-.002,y1-rimH,z-.004],[x-.002,y1,z-.004],[-x+.002,y1,z-.004]],inn);quad([[x-.002,y1-rimH,-z+.004],[-x+.002,y1-rimH,-z+.004],[-x+.002,y1,-z+.004],[x-.002,y1,-z+.004]],inn);
+  /* ידיות: חבל שזור */
+  const rope=new THREE.MeshStandardMaterial({color:c.clone().multiplyScalar(.85),roughness:.75});
+  for(const zz of [z,-z]){const pts=[[-.17,y1-.06,zz*1.01],[-.2,y1+.18,zz*1.05],[-.1,y1+.4,zz*.95],[0,y1+.44,zz*.9],[.1,y1+.4,zz*.95],[.2,y1+.18,zz*1.05],[.17,y1-.06,zz*1.01]].map(p=>new THREE.Vector3(...p));
+   const cv=new THREE.CatmullRomCurve3(pts),tg=new THREE.TubeGeometry(cv,160,.016,10,false),tp=tg.attributes.position,nr=tg.attributes.normal;
+   for(let a=0;a<tp.count;a++){const seg=Math.floor(a/11),ring=a%11,tw=.0045*Math.sin(ring/10*Math.PI*2*3+seg*.9);tp.setXYZ(a,tp.getX(a)+nr.getX(a)*tw,tp.getY(a)+nr.getY(a)*tw,tp.getZ(a)+nr.getZ(a)*tw)}tg.computeVertexNormals();
+   g.add(new THREE.Mesh(tg,rope));
+   for(const hx of [-.17,.17]){const gr=new THREE.Mesh(new THREE.TorusGeometry(.024,.006,10,28),M.gold());gr.position.set(hx,y1-.06,zz*1.005);g.add(gr)}}
+  const p=planePrint(.7,.7,printMat(await logoTex(B,B.inkL,'sq'),true));p.position.set(0,-.08,z+.002);g.add(p);return g},
+ async cards(B,base){const g=new THREE.Group(),c=new THREE.Color(base).multiplyScalar(.7);
+  /* ערימת כרטיסי ביקור עבים עם קצוות מוזהבים; כל כרטיס זז מעט כמו בערימה אמיתית */
+  const paper=new THREE.MeshPhysicalMaterial({color:c,roughness:.78,sheen:.3,sheenColor:c.clone().lerp(new THREE.Color('#fff'),.2)}),edge=new THREE.MeshStandardMaterial({color:GOLD,roughness:.25,metalness:.95});
+  const N=9,T=.016,Wc=.9,Hc=.52;
+  for(let n=0;n<N;n++){const m=rounded(Wc,Hc,T*.7,.012,[paper,edge]);m.rotation.x=-Math.PI/2;m.position.set((Math.sin(n*2.3)*.006),n*T,(Math.cos(n*1.7)*.006));m.rotation.z=Math.sin(n*3.1)*.008;g.add(m)}
+  const p=planePrint(.8,.46,printMat(await logoTex(B,B.inkL),true));p.rotation.x=-Math.PI/2;p.position.y=(N-1)*T+T*.62+.002;g.add(p);
+  const w=new THREE.Group();w.add(g);w.rotation.x=.5;return w},
  async tshirtProc(B,base){const g=new THREE.Group();
   /* חולצה על בובת תצוגה שקופה: גוף נפחי בחתך "סופר־אליפסה", כתפיים משופעות, שרוולים, צווארון ריב ובד ג'רסי אמיתי (Poly Haven, CC0) */
   const fab=await jersey(base),rib=await jersey(new THREE.Color(base).multiplyScalar(.9));
@@ -207,16 +223,28 @@ const BUILD={
   const tex=await logoTex(B,B.inkL,'row');tex.center.set(.5,.5);tex.rotation=Math.PI/2;
   const p=arcPrint(.0605,.0595,.62,1.9,printMat(tex,true));p.position.y=-.32;g.add(p);
   g.rotation.z=-Math.PI/2;const w=new THREE.Group();w.add(g);w.rotation.z=.45;w.rotation.x=.3;return w},
- async power(B,base){const g=new THREE.Group();
-  g.add(rounded(.66,1.12,.14,.1,M.matte(base)));
-  for(let i=0;i<4;i++){const d=new THREE.Mesh(new THREE.CircleGeometry(.012,12),new THREE.MeshBasicMaterial({color:'#9DE7FF'}));d.position.set(-.06+i*.04,-.47,.106);g.add(d)}
-  const port=new THREE.Mesh(new THREE.BoxGeometry(.16,.02,.05),M.steel());port.position.set(0,-.665,0);g.add(port);
-  const p=planePrint(.52,.39,printMat(await logoTex(B,B.inkL),true));p.position.set(0,.08,.106);g.add(p);return g},
- async keys(B,base){const g=new THREE.Group();
-  const disk=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.06,96),M.matte(base));disk.rotation.x=Math.PI/2;g.add(disk);
-  const tab=rounded(.16,.2,.04,.04,M.matte(base));tab.position.set(0,.48,0);g.add(tab);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.022,16,64),M.gold());ring.position.set(0,.8,0);g.add(ring);
-  const p=planePrint(.6,.45,printMat(await logoTex(B,B.inkL),true));p.position.set(0,-.02,.032);g.add(p);return g}
+ async power(B,base){const g=new THREE.Group(),c=new THREE.Color(base).multiplyScalar(.7);
+  /* מטען נייד בציפוי סופט־טאץ': פינות וקצוות מעוגלים, יציאות USB בתחתית, נורות קטנות */
+  const soft=new THREE.MeshPhysicalMaterial({color:c,roughness:.55,clearcoat:.15,clearcoatRoughness:.5});
+  const s0=new THREE.Shape(),w=.66,h=1.12,r=.11,x=-w/2,y=-h/2;s0.moveTo(x+r,y);s0.lineTo(x+w-r,y);s0.absarc(x+w-r,y+r,r,-Math.PI/2,0);s0.lineTo(x+w,y+h-r);s0.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s0.lineTo(x+r,y+h);s0.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s0.lineTo(x,y+r);s0.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);
+  const geo=new THREE.ExtrudeGeometry(s0,{depth:.06,bevelEnabled:true,bevelThickness:.05,bevelSize:.045,bevelSegments:12,curveSegments:24});geo.translate(0,0,-.03);g.add(new THREE.Mesh(geo,soft));
+  const dark=new THREE.MeshStandardMaterial({color:'#0C0C10',roughness:.5});
+  for(const px of [-.12,.12]){const port=rounded(.13,.032,.008,.012,dark);port.rotation.x=Math.PI/2;port.position.set(px,-h/2-.047,0);g.add(port)}
+  const usbc=rounded(.08,.022,.008,.011,dark);usbc.rotation.x=Math.PI/2;usbc.position.set(0,-h/2-.047,0);g.add(usbc);
+  for(let i=0;i<4;i++){const d=new THREE.Mesh(new THREE.CircleGeometry(.009,16),new THREE.MeshBasicMaterial({color:'#9DE7FF'}));d.position.set(-.045+i*.03,-.46,.081);g.add(d)}
+  const p=planePrint(.5,.5,printMat(await logoTex(B,B.inkL,'sq'),true));p.position.set(0,.06,.081);g.add(p);return g},
+ async keys(B,base){const g=new THREE.Group(),c=new THREE.Color(base).multiplyScalar(.7);
+  /* מחזיק מפתחות: דיסקית עור עם שפה מעוגלת ותפר, מחבר מוזהב, טבעת מפוצלת מבריקה */
+  const lea=new THREE.MeshPhysicalMaterial({color:c,roughness:.6,clearcoat:.3,clearcoatRoughness:.4,sheen:.3});
+  const R=.42,T=.06,P=[new THREE.Vector2(0,-T/2)];for(let i=0;i<=10;i++){const a=-Math.PI/2+i/10*Math.PI;P.push(new THREE.Vector2(R-T/2+Math.cos(a)*T/2,Math.sin(a)*T/2))}P.push(new THREE.Vector2(0,T/2));
+  const disk=new THREE.Mesh(new THREE.LatheGeometry(P,96),lea);disk.rotation.x=Math.PI/2;g.add(disk);
+  for(const zz of [T/2,-T/2]){const st=new THREE.Mesh(new THREE.TorusGeometry(R-.035,.0035,6,120),new THREE.MeshStandardMaterial({color:c.clone().multiplyScalar(1.5),roughness:.8}));st.position.z=zz*.98;g.add(st)}
+  const tab=rounded(.14,.16,.04,.04,lea);tab.position.set(0,R+.02,0);g.add(tab);
+  const bead=new THREE.Mesh(new THREE.SphereGeometry(.055,32,24),M.gold());bead.position.set(0,R+.12,0);bead.scale.set(1,.85,1);g.add(bead);
+  const jr=new THREE.Mesh(new THREE.TorusGeometry(.045,.01,12,40),M.gold());jr.position.set(0,R+.19,0);jr.rotation.y=Math.PI/2;g.add(jr);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.24,.016,20,96),new THREE.MeshStandardMaterial({color:GOLD,roughness:.12,metalness:1}));ring.position.set(0,R+.46,0);g.add(ring);
+  const ring2=ring.clone();ring2.position.z=.018;ring2.scale.setScalar(.995);g.add(ring2);
+  const p=planePrint(.62,.62,printMat(await logoTex(B,B.inkL,'sq'),true));p.position.set(0,-.01,T/2+.003);g.add(p);return g}
 };
 
 /* ---------- סצנה, אור, צל ---------- */
