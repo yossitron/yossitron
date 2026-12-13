@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>ציטי באפליקציה | קהילת פלוס מינוס</title>
+<meta name="description" content="מתקינים את ציטי, הבוט של קהילת פלוס מינוס, על מסך הבית בטלפון – ופותחים אותו בלחיצה אחת.">
+<meta name="theme-color" content="#17123F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/app/citi-192.png">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ציטי">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="ציטי באפליקציה – הבוט של קהילת פלוס מינוס">
+<meta property="og:description" content="המלצות על בעלי מקצוע מהקהילה, שיתופי פעולה וייעוץ עסקי. מתקינים בלחיצה.">
+<meta property="og:image" content="img/app/citi-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap">
+<script>
+/* נפתח מהאייקון שעל מסך הבית: ישר לצ'אט */
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('index.html?app=1');
+</script>
+<style>
+:root{--navy:#17123F;--gold:#FFC21A;--gold2:#FFD24A;--cream:#FBF5E6;--ink:#2A2550;--mute:#6B6690}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:17px/1.6 Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+.hero{background:radial-gradient(120% 90% at 50% 0%,#2C2470 0%,var(--navy) 62%);color:#fff;text-align:center;padding:calc(34px + env(safe-area-inset-top)) 20px 92px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff2e 1px,transparent 1.4px);background-size:26px 26px;opacity:.5;pointer-events:none}
+.ic{width:132px;height:132px;border-radius:30px;display:block;margin:0 auto 18px;box-shadow:0 0 0 4px var(--gold2),0 18px 40px #0008;position:relative}
+.kick{display:inline-block;font:700 13px Rubik,Heebo,sans-serif;letter-spacing:.3px;color:var(--navy);background:var(--gold2);border-radius:999px;padding:4px 12px;margin-bottom:10px;position:relative}
+h1{font:800 30px/1.2 Rubik,Heebo,sans-serif;margin:0 0 8px;position:relative}
+.hero p{margin:0 auto;max-width:420px;color:#DCD8F5;position:relative}
+main{max-width:520px;margin:-62px auto 0;padding:0 16px 40px;position:relative}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 30px #17123F1f;padding:22px 20px;margin-bottom:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:16px;font:800 20px Rubik,Heebo,sans-serif;cursor:pointer;text-decoration:none}
+.btn svg{width:24px;height:24px;flex:none}
+.pri{background:var(--gold);color:var(--navy);box-shadow:0 6px 0 #D69E00}
+.pri:active{transform:translateY(3px);box-shadow:0 3px 0 #D69E00}
+.sec{background:#F1EFFA;color:var(--navy);font-size:17px;padding:13px;margin-top:12px}
+h2{font:800 20px Rubik,Heebo,sans-serif;color:var(--navy);margin:0 0 14px}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #EEEAF7}
+ol li:first-child{border-top:0;padding-top:0}
+ol li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font:800 15px Rubik,sans-serif;margin-top:1px}
+.k{display:inline-flex;align-items:center;gap:5px;background:#F1EFFA;border:1px solid #E2DEF2;border-radius:9px;padding:1px 8px;font-weight:700;color:var(--navy);white-space:nowrap}
+.k svg{width:17px;height:17px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.ok{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--navy)}
+.ok i{flex:none;width:42px;height:42px;border-radius:12px;background:#25D366;display:grid;place-items:center;color:#fff}
+.ok i svg{width:24px;height:24px}
+.feat{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.feat li{display:flex;gap:12px;align-items:center}
+.feat i{flex:none;width:38px;height:38px;border-radius:11px;background:#FFF3CF;display:grid;place-items:center;color:var(--navy)}
+.feat i svg{width:21px;height:21px}
+.tabs{display:flex;gap:8px;margin:0 0 16px;background:#F1EFFA;border-radius:14px;padding:4px}
+.tabs button{flex:1;border:0;border-radius:11px;padding:10px;font:700 16px Heebo,sans-serif;background:none;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 2px 8px #17123F1a}
+[hidden]{display:none!important}
+footer{text-align:center;font-size:14px;color:var(--mute)}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="ic" src="img/app/citi-512.png" alt="ציטי" width="132" height="132">
+  <span class="kick">קהילת פלוס מינוס</span>
+  <h1>ציטי באפליקציה</h1>
+  <p>הבוט של הקהילה על מסך הבית, בשני צ'אטים: <b style="color:#FFD24A">המלצות ושת"פ</b> על בעלי עסקים מהקהילה, ו<b style="color:#FFD24A">ייעוץ עסקי</b> לעסק שלכם.</p>
+</header>
+
+<main>
+  <section class="card" id="installCard">
+    <div id="done" class="ok" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><span>ציטי הותקן! אפשר לפתוח אותו מהאייקון שעל מסך הבית.</span></div>
+    <button class="btn pri" id="installBtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>התקנת ציטי בטלפון</button>
+
+    <div id="manual">
+      <h2 id="manualTitle">איך מתקינים?</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tA" aria-selected="true">אנדרואיד</button>
+        <button type="button" role="tab" id="tI" aria-selected="false">אייפון</button>
+      </div>
+      <ol id="pA">
+        <li><span>פותחים את הדף הזה ב־<b>Chrome</b>.</span></li>
+        <li><span>לוחצים על התפריט <span class="k"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> למעלה.</span></li>
+        <li><span>בוחרים <span class="k">הוספה למסך הבית</span> או <span class="k">התקנת אפליקציה</span>, ומאשרים.</span></li>
+      </ol>
+      <ol id="pI" hidden>
+        <li><span>פותחים את הדף הזה ב־<b>Safari</b>.</span></li>
+        <li><span>לוחצים על כפתור השיתוף <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M8 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2"/></svg></span> בתחתית המסך.</span></li>
+        <li><span>גוללים ובוחרים <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>הוספה למסך הבית</span>, ואז <b>הוסף</b>.</span></li>
+      </ol>
+      <p class="note" id="inApp" hidden>פתחתם מתוך וואטסאפ או פייסבוק? קודם פותחים את הדף בדפדפן: בתפריט של המסך בוחרים "פתיחה בדפדפן".</p>
+    </div>
+    <a class="btn sec" href="index.html?app=1">או לפתוח את ציטי עכשיו, בלי להתקין</a>
+  </section>
+
+  <section class="card">
+    <h2>מה ציטי יודע לעשות?</h2>
+    <ul class="feat">
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></i><span><b>המלצות ושת"פ:</b> בעלי מקצוע ועסקים מהקהילה</span></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></i><span>קישור ישיר לוואטסאפ של בעל העסק</span></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><span>מציע עם מי כדאי לעשות שיתוף פעולה</span></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i><span>אין עדיין המלצה? נרשמים ומקבלים התראה</span></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></i><span><b>ייעוץ עסקי:</b> שיווק, מיתוג, מכירות, תמחור וניהול</span></li>
+    </ul>
+  </section>
+
+  <footer><a href="biz.html">למאגר העסקים</a> · <a href="join.html">הצטרפות העסק שלי</a></footer>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},ua=navigator.userAgent;
+  var iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\//.test(ua);
+  function tab(ios){$('tA').setAttribute('aria-selected',!ios);$('tI').setAttribute('aria-selected',ios);$('pA').hidden=ios;$('pI').hidden=!ios;}
+  $('tA').onclick=function(){tab(false)};$('tI').onclick=function(){tab(true)};
+  tab(iOS);if(inApp)$('inApp').hidden=false;
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+  var dp=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('installBtn').hidden=false;$('manualTitle').textContent='לא עובד? אפשר גם ידנית';});
+  $('installBtn').onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(r){if(r.outcome==='accepted'){$('installBtn').hidden=true;}dp=null;});};
+  window.addEventListener('appinstalled',function(){$('installBtn').hidden=true;$('manual').hidden=true;$('done').hidden=false;});
+})();
+</script>
+</body>
+</html>
