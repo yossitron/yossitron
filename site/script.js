@@ -398,6 +398,44 @@ function resetChat(){
  say(['שלום, אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.','מחפשים בעל מקצוע או שיתוף פעולה? יש לי מאגר של עסקים מקהילת פלוס מינוס. לחצו על "'+TO_PM+'".'],[TO_PM].concat(DEF))}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
 $('#chatreset').onclick=resetChat;
+/* היסטוריית שיחות (באפליקציה): נשמרת רק בטלפון */
+if(window.CITI_APP)(function(){
+ var HK='citi-convs',cur=null,hT;
+ function hLoad(){try{var a=JSON.parse(localStorage.getItem(HK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+ function hStore(a){for(var n=30;n>=3;n=Math.floor(n/2)){try{localStorage.setItem(HK,JSON.stringify(a.slice(0,n)));return}catch(e){}}}
+ function hSave(){var u=clog.querySelector('.cbub.user');if(!u)return;var c=clog.cloneNode(true);[].forEach.call(c.querySelectorAll('#chtyp,.cspk'),function(x){x.remove()});
+  if(!cur)cur={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+  var a=hLoad().filter(function(x){return x.id!==cur.id});
+  a.unshift({id:cur.id,m:PMG?'pm':'yo',ti:u.textContent.trim().slice(0,70),t:Date.now(),h:c.innerHTML,hi:HIST.slice(-12)});hStore(a)}
+ new MutationObserver(function(){clearTimeout(hT);hT=setTimeout(hSave,500)}).observe(clog,{childList:true,subtree:true});
+ var rc0=resetChat;resetChat=function(){clearTimeout(hT);hSave();cur=null;return rc0.apply(this,arguments)};$('#chatreset').onclick=resetChat;
+ function ttl(on){var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי'}
+ function hOpen(id){var c=hLoad().filter(function(x){return x.id===id})[0];if(!c)return;clearTimeout(hT);hSave();
+  cg++;chain=Promise.resolve();st=null;typing(false);PMG=c.m==='pm';PMSW=PMG;if(window.__appMode)window.__appMode(PMG);ttl(PMG);
+  clog.innerHTML=c.h;HIST=Array.isArray(c.hi)?c.hi:[];cur={id:c.id};setQ(PMG?['עוד המלצות','יצירת קשר']:DEF);
+  hClose();setTimeout(function(){clog.scrollTop=clog.scrollHeight},30)}
+ var IC={h:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'};
+ var hb=document.createElement('button');hb.type='button';hb.className='hbtn';hb.setAttribute('aria-label','השיחות שלי');hb.innerHTML=IC.h+'<span>היסטוריה</span>';
+ var rs=$('#chatreset');rs.parentNode.insertBefore(hb,rs);
+ var pan=document.createElement('div');pan.className='hpan';pan.hidden=true;pan.setAttribute('role','dialog');pan.setAttribute('aria-label','השיחות שלי');
+ $('#chatpop').appendChild(pan);
+ function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function when(t){var d=new Date(t),n=new Date(),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);if(d.toDateString()===n.toDateString())return 'היום, '+hm;var y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return 'אתמול, '+hm;return d.getDate()+'/'+(d.getMonth()+1)+', '+hm}
+ function hDraw(){var a=hLoad();
+  pan.innerHTML='<div class="hph"><b>השיחות שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
+   (a.length?'<ul class="hl">'+a.map(function(c){return '<li><button type="button" class="ho" data-id="'+esc(c.id)+'"><span class="hm '+(c.m==='pm'?'pm':'yo')+'">'+(c.m==='pm'?'המלצות ושת"פ':'ייעוץ עסקי')+'</span><b>'+esc(c.ti)+'</b><small>'+when(c.t)+'</small></button><button type="button" class="hd" data-id="'+esc(c.id)+'" aria-label="מחיקת השיחה">'+IC.d+'</button></li>'}).join('')+'</ul><button type="button" class="hall">מחיקת כל השיחות</button>'
+   :'<p class="he">עוד אין שיחות שמורות. כל שיחה עם ציטי תישמר כאן.</p>')+'<p class="hn">השיחות נשמרות רק בטלפון שלך.</p>'}
+ function hClose(){pan.hidden=true;hb.setAttribute('aria-expanded','false')}
+ hb.onclick=function(){clearTimeout(hT);hSave();hDraw();pan.hidden=false;hb.setAttribute('aria-expanded','true')};
+ pan.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('hx'))return hClose();
+  if(b.classList.contains('ho'))return hOpen(b.dataset.id);
+  if(b.classList.contains('hd')){hStore(hLoad().filter(function(x){return x.id!==b.dataset.id}));if(cur&&cur.id===b.dataset.id)cur=null;return hDraw()}
+  if(b.classList.contains('hall')&&confirm('למחוק את כל השיחות השמורות?')){try{localStorage.removeItem(HK)}catch(er){}cur=null;hDraw()}});
+})();
+
 /* צ׳אט: מסך מלא ושאלה קולית (זיהוי דיבור בעברית, ותשובה בקול אחרי שאלה קולית) */
 (function(){
  var pop=$('#chatpop'),fs=$('#chatfs'),mic=$('#chatmic'),inp=$('#chatin');if(!pop)return;
