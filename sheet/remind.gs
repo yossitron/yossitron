@@ -10,7 +10,7 @@ const RM_HEAD = ['תאריך', 'מה מחפשים', 'שם', 'טלפון', 'מי�
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p.mode === 'remind') return remindPost_(p);
+  if (p.mode === 'remind') return rmPost_(p);
   const res = joinPost(e);
   if (!p.website && p.mode !== 'update' && p.name && p.phone && p.consent) { try { matchNew_(p); } catch (err) {} }
   return res;
@@ -52,7 +52,7 @@ function rmSheet_() {
 
 const rmWa_ = ph => { const d = String(ph || '').replace(/\D/g, ''); return d.length >= 9 && d.length <= 12 ? 'https://wa.me/972' + d.replace(/^972/, '').replace(/^0/, '') : ''; };
 
-function remindPost_(p) {
+function rmPost_(p) {
   if (p.website) return out({ ok: true }); // מלכודת לבוטים
   const mail = String(p.email || '').trim(), WA = p.via !== 'email', wa = rmWa_(p.phone);
   if (!p.need || (WA ? !wa : !rmMailOk_(mail))) return out({ ok: false, error: 'missing need/contact' });
