@@ -250,11 +250,7 @@
 - מאגר העסקים (biz.html) מסנן עסקים בלי שירותים/טלפון – פורסם.
 - GET של ה-Apps Script (?list=1 ו-k=KEY) עובד דרך הקוד ה"טוען" החדש.
 
-**תקלה פתוחה – דחוף**
-- ב-Apps Script יש שני קבצים: "קוד.gs" הישן (בו const KEY, ו-doPost/doGet ששונו ל-oldPost/oldGet) ו"ללא שם" החדש = sheet/apps-script.gs (טוען) בלי שורת KEY. הטוען מושך את sheet/form-logic.js מ-raw.githubusercontent gh-pages ומריץ ב-new Function.
-- כל POST לטופס נתקע (>110 שנ', גם website=1), כלומר הרשמות עלולות ללכת לאיבוד. ביקשתי מיוסי: (1) להחזיר את הפריסה לגרסה הקודמת (ניהול פריסות ← ✏️ ← לבחור את המספר שלפני האחרון), (2) לצלם "ביצועים" (Executions) לשגיאת doPost.
-- בדיקה מהסביבה (המארחים script.google.com, script.googleusercontent.com מותרים): `curl -s -m 30 -o /dev/null -w "%{http_code}" -d website=1 <exec>` – 302 מהר = תקין. ובדיקת גרסה: POST עם mode=update,name,field,phone בלי consent → חדש מחזיר "missing consent", ישן "missing services".
-- חשד: LockService/waitLock בתוך new Function, או הרשאה חדשה (UrlFetch) שלא אושרה ל-POST. כיוון אפשרי: לוותר על הטוען ולחזור לקוד מלא אחד (sheet/form-logic.js + שורת KEY) בעמוד הפרטי 446d0ae5.
+**תקלה שנפתרה (13.12):** POST בטוען נתקע; עברנו לקוד ישיר בקובץ "ללא שם 2" (= sheet/form-direct.gs). עובד ונבדק.
 
 **ממתין**
 - join.html עם שני מסלולים (עסק חדש / עדכון פרטים, ?update=1) – מוכן בענף, לא פורסם. מפרסמים רק אחרי שה-POST עובד עם הלוגיקה החדשה + "מאשר".
