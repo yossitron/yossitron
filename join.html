@@ -49,6 +49,13 @@ button[disabled]{opacity:.6;cursor:wait}
 .done .ic{width:72px;height:72px;border-radius:50%;background:#E6F6EE;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:38px}
 .done h2{color:var(--navy);margin:0 0 8px}
 .done a{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.modes button{box-shadow:none;background:#EEF0F7;color:var(--navy);font-size:16px;padding:14px 8px;border:2px solid transparent;line-height:1.3}
+.modes button small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+.modes button.on{background:#FFF8E1;border-color:var(--mark)}
+.modes button:active{transform:none;box-shadow:none}
+.upd{display:none}.is-upd .upd{display:block}.is-upd .new-only{display:none}
+.upbox{background:#F1EEFF;border:1.5px solid #CFC5F5;border-radius:14px;padding:14px;margin-bottom:22px;font-size:14.5px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 footer a{color:var(--navy2)}
 </style>
@@ -63,7 +70,19 @@ footer a{color:var(--navy2)}
 
 <main>
 <div class="card" id="card">
+<div class="modes" role="tablist">
+  <button type="button" id="mNew" class="on" role="tab">➕ עסק חדש<small>הצטרפות ראשונה למאגר</small></button>
+  <button type="button" id="mUpd" role="tab">✏️ עדכון פרטים<small>העסק כבר במאגר</small></button>
+</div>
 <form id="f" novalidate>
+  <input type="hidden" name="mode" id="mode" value="">
+  <div class="upd upbox">
+    <b>עדכון פרטים לעסק שכבר במאגר</b><br>
+    נמצא את העסק לפי מספר הטלפון או לפי השם, ונעדכן רק את מה שתמלאו. שדות שתשאירו ריקים יישארו כמו שהם.
+    <div style="margin-top:12px"><label for="oldphone">מספר הטלפון שמופיע היום במאגר</label>
+      <span class="hint">אם אין מספר במאגר, או שהוא לא השתנה, אפשר להשאיר ריק.</span>
+      <input id="oldphone" name="oldphone" type="tel" maxlength="20" placeholder="050-1234567" inputmode="tel"></div>
+  </div>
   <fieldset>
     <legend><b>1</b>פרטי העסק</legend>
     <div class="grid two">
@@ -79,7 +98,7 @@ footer a{color:var(--navy2)}
           <option>אבטחה</option><option>תיירות</option><option>הובלות</option><option>תקשורת</option><option>יודאיקה</option>
           <option>תכשיטים</option><option>אופטיקה</option><option>מכירות</option><option>עמותות</option><option>אחר</option>
         </select></div>
-      <div><label for="phone">טלפון / וואטסאפ <span class="req">*</span></label>
+      <div><label for="phone">טלפון / וואטסאפ <span class="req">*</span><span class="upd hint" style="margin:2px 0 0">המספר הנכון, שאליו יפנו לקוחות</span></label>
         <input id="phone" name="phone" type="tel" required maxlength="20" placeholder="050-1234567" autocomplete="tel" inputmode="tel"></div>
       <div><label for="contact">אזור, אתר, מייל או טלפון נוסף</label>
         <input id="contact" name="contact" maxlength="200" placeholder="ירושלים · www.example.co.il"></div>
@@ -89,7 +108,7 @@ footer a{color:var(--navy2)}
   <fieldset>
     <legend><b>2</b>מה אתם מציעים</legend>
     <div class="grid">
-      <div><label for="services">שירותים <span class="req">*</span></label>
+      <div><label for="services">שירותים <span class="req new-only" style="display:inline">*</span></label>
         <span class="hint">מה בדיוק אתם עושים? כמה משפטים קצרים.</span>
         <textarea id="services" name="services" required maxlength="600" placeholder="צילום מוצרים לחנויות אונליין, צילומי אווירה למסעדות..."></textarea></div>
       <div class="grid two">
@@ -130,12 +149,24 @@ footer a{color:var(--navy2)}
 var SHEET_API = 'https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7kHEDs-NbWbSCZtBbRpa7hyDhAyUzjRkIUfgRaw-Mlpsa/exec';
 (function () {
   var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var UPD = false, mNew = document.getElementById('mNew'), mUpd = document.getElementById('mUpd');
+  function setMode(u) {
+    UPD = u; document.getElementById('card').classList.toggle('is-upd', u);
+    mNew.classList.toggle('on', !u); mUpd.classList.toggle('on', u);
+    document.getElementById('mode').value = u ? 'update' : '';
+    go.textContent = u ? 'עדכון הפרטים' : 'שליחה והצטרפות';
+    document.querySelector('h1').textContent = u ? 'עדכון פרטים במאגר העסקים' : 'הצטרפות למאגר העסקים';
+    say('');
+  }
+  mNew.onclick = function () { setMode(false); };
+  mUpd.onclick = function () { setMode(true); };
+  if (/[?&]update/.test(location.search)) setMode(true);
   function say(t, e) { msg.textContent = t; msg.className = 'msg' + (e ? ' e' : ''); }
   f.addEventListener('input', function (ev) { ev.target.classList.remove('bad'); });
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var bad = null;
-    ['name', 'field', 'phone', 'services'].forEach(function (k) {
+    (UPD ? ['name', 'field', 'phone'] : ['name', 'field', 'phone', 'services']).forEach(function (k) {
       var el = f.elements[k]; if (!el.value.trim()) { el.classList.add('bad'); bad = bad || el; }
     });
     var ph = f.elements.phone, digits = ph.value.replace(/\D/g, '');
@@ -147,8 +178,8 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7
     go.disabled = true; say('שולחים...');
     fetch(SHEET_API, { method: 'POST', mode: 'no-cors', body: data })
       .then(function () {
-        document.getElementById('card').innerHTML = '<div class="done"><div class="ic">✓</div><h2>תודה, העסק נוסף למאגר!</h2>' +
-          '<p>תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.</p><a href="./?pm">לנסות את ציטי</a></div>';
+        document.getElementById('card').innerHTML = '<div class="done"><div class="ic">✓</div><h2>' + (UPD ? 'תודה, הפרטים עודכנו!' : 'תודה, העסק נוסף למאגר!') + '</h2>' +
+          '<p>' + (UPD ? 'תוך כמה דקות הפרטים החדשים יופיעו במאגר ובהמלצות של ציטי.' : 'תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.') + '</p><a href="biz.html">למאגר העסקים</a></div>';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       })
       .catch(function () { go.disabled = false; say('השליחה נכשלה. בדקו את החיבור ונסו שוב.', 1); });
