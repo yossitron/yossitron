@@ -82,6 +82,7 @@ public class MainActivity extends Activity {
     if (p.endsWith(".png")) return "image/png";
     if (p.endsWith(".jpg") || p.endsWith(".jpeg")) return "image/jpeg";
     if (p.endsWith(".svg")) return "image/svg+xml";
+    if (p.endsWith(".woff2")) return "font/woff2";
     if (p.endsWith(".json") || p.endsWith(".webmanifest")) return "application/json";
     return "application/octet-stream";
   }
@@ -104,6 +105,9 @@ public class MainActivity extends Activity {
           return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", cors(), new ByteArrayInputStream(new byte[0]));
         }
       }
+      // גופנים: מתוך הקובץ, כדי שסינון שחוסם את גוגל לא ישאיר מסך לבן
+      if (u.startsWith("https://fonts.googleapis.com/")) return new WebResourceResponse("text/css", "utf-8", 200, "OK", cors(), getAssets().open("www/fonts.css"));
+      if (u.startsWith("https://fonts.gstatic.com/")) return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", cors(), new ByteArrayInputStream(new byte[0]));
       // רשימת העסקים: קודם מהאינטרנט, ואם אין גישה – מהעותק שבתוך הקובץ
       if (u.contains(LIST) && u.contains("list=1") && "GET".equals(method)) {
         byte[] data = null;
