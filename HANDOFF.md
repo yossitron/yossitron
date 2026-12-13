@@ -321,3 +321,4 @@
 - worker (pending deploy): Fishel first on every Plus Minus topic (mortgage, insurance, real estate, business, income, wills...), WA one-word-name fix, hive phrasing. v26 with hive is live.
 - worker: pmFirst() server-side guarantee Fishel is first bullet on PM topics (pending deploy). Wills removed from Fishel topics.
 - worker live: pmFirst for Fishel (PM topics) and Yossi (YO_TOPIC: קופי, מיתוג, סרטונים, אתרים, שיווק, תוכן) — Yossi first or second after Fishel. script.js e5: PMG filter keeps "יוסי ציטרון – יזמות" WA (not on gh-pages yet).
+- Live Apps Script project is messy (untitled files, duplicated code). New plan: fresh standalone project with sheet/all-in-one.gs (openById, no KEY; worker to read ?list=1). Yossi to send new /exec URL; then update site (join/biz/script.js) + worker SHEET_URL.
