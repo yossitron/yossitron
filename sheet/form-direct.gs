@@ -56,7 +56,7 @@ function joinPost(e) { // נקרא מ־doPost שבקובץ remind.gs
 }
 
 // ציטי קורא מכאן את כל העסקים (רק עם המפתח)
-function doGet(e) {
+function listGet(e) {
   // מאגר העסקים באתר (biz.html): רק הפרטים הציבוריים, בלי הערות פנימיות
   if (e && e.parameter && e.parameter.list) {
     const cache = CacheService.getScriptCache();
