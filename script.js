@@ -122,7 +122,7 @@ function renderSl(list){
   var w=document.createElement('div'),s=document.createElement('span'),m=document.createElement('span'),b=document.createElement('button');
   s.className='t';s.textContent=o.s;m.className='m';m.textContent=TN[o.t];
   b.className='mini';b.type='button';b.textContent='העתק';b.onclick=function(){cp(o.s)};
-  var pr=document.createElement('button');pr.className='mini sl-prod';pr.type='button';pr.textContent='👀 על המוצרים';pr.title='ראו את הסלוגן על מוצרי מיתוג';
+  var pr=document.createElement('button');pr.className='mini sl-prod';pr.type='button';pr.textContent='על המוצרים';pr.title='ראו את הסלוגן על מוצרי מיתוג';
   pr.onclick=function(){var nm=$('#biz').value.trim(),sel=$('#cat').value,ck=sel==='auto'?detect(nm):sel;if(window.BrandKit)BrandKit.fromSlogan(nm,ck,o.s,o.t);var a=document.createElement('a');a.href='#brandcat';document.body.appendChild(a);a.click();a.remove()};
   var bx=document.createElement('div');bx.className='sl-btns';bx.appendChild(b);bx.appendChild(pr);
   w.appendChild(s);w.appendChild(m);d.appendChild(w);d.appendChild(bx);box.appendChild(d)})}
@@ -338,10 +338,12 @@ function askAI(raw){var g=cg;
    HIST.push({r:'u',t:raw});HIST.push({r:'a',t:ans});
    var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
    if(wa.length)ansB=ansB.replace(/(בכפתורי|דרך כפתורי|בכפתור) ה?וואטסאפ (ש)?מתחת לתשובה/g,'בלחיצה על שם העסק');
-   var used=[];bub('bot',{t:ansB,isB:1,wa:wa,used:used});
+   var noAns=PMG&&!wa.length&&!/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי|תודה)(\s|$)|\?/.test(raw);
+   var used=[];if(!noAns)bub('bot',{t:ansB,isB:1,wa:wa,used:used});
    var rest=wa.filter(function(x){return used.indexOf(x)<0});
    if(rest.length)bub('bot',{t:'לפנייה ישירה בוואטסאפ:',links:rest.map(function(x){return {l:'וואטסאפ ל'+x.n.slice(0,30),h:x.u}})});
-   if(r.biz)bub('bot',{t:'בעלי מקצוע מהקהילה ושיתופי פעולה:',links:[{l:'📒 ציטי של מאגר העסקים',h:'biz.html?ai=1&q='+encodeURIComponent(raw.slice(0,120))}]});
+   if(noAns)bub('bot',{t:'כרגע אין לי המלצה בשבילך. אתה מוזמן לפנות ליוסי ולבדוק איתו, להצטרף לקבוצת העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.',links:[{l:'לפנות ליוסי בוואטסאפ',h:'https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מציטי של פלוס מינוס. אני מחפש: '+raw.slice(0,200))},{l:'להצטרף לקבוצת העצמאים פלוס מינוס',h:'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'},{l:'להירשם ולקבל התראה',h:'biz.html?remind=1&q='+encodeURIComponent(raw.slice(0,120))}]});
+   if(r.biz)bub('bot',{t:'בעלי מקצוע מהקהילה ושיתופי פעולה:',links:[{l:'ציטי של מאגר העסקים',h:'biz.html?ai=1&q='+encodeURIComponent(raw.slice(0,120))}]});
    if(o.scope!=='out')bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
    setQ(ch.length?ch.concat(['יצירת קשר']):DEF)
@@ -357,7 +359,7 @@ function resetChat(){
   if(hf&&Array.isArray(hf.hist)&&hf.hist.length&&Date.now()-hf.at<3600000){var g0=cg,H=hf.hist.filter(function(h){return h&&typeof h.t==='string'}).slice(-8),wa=(Array.isArray(hf.wa)?hf.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
    HIST=H.map(function(h){return {r:h.r==='u'?'u':'a',t:h.t.slice(0,1200)}});
    chain=chain.then(function(){if(g0!==cg)return;H.forEach(function(h,i){if(h.r==='u')bub('user',h.t);else bub('bot',{t:String(h.b||h.t).slice(0,1600),isB:1,wa:i===H.length-1?wa:[],used:[]})})});
-   return say(['ממשיכים מאיפה שעצרנו במאגר העסקים 👆 אפשר לשאול שאלת המשך, לבקש עוד המלצות או לפרט מה בדיוק אתם צריכים.'],['עוד המלצות','איך לבחור ביניהם?','יצירת קשר'].concat(PMSW?[TO_YO]:[]))}
+   return say(['ממשיכים מאיפה שעצרנו במאגר העסקים. אפשר לשאול שאלת המשך, לבקש עוד המלצות או לפרט מה בדיוק אתם צריכים.'],['עוד המלצות','איך לבחור ביניהם?','יצירת קשר'].concat(PMSW?[TO_YO]:[]))}
   return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם. אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.'],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?','עם מי לעשות שת"פ?','יצירת קשר'].concat(PMSW?[TO_YO]:[]));}
  say(['שלום, אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.','מחפשים בעל מקצוע או שיתוף פעולה? יש לי מאגר של עסקים מקהילת פלוס מינוס. לחצו על "'+TO_PM+'".'],[TO_PM].concat(DEF))}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
@@ -390,7 +392,7 @@ $('#chatreset').onclick=resetChat;
   if(tts)tts.cancel();
   rec=new SR();rec.lang='he-IL';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;heard='';
   rec.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;heard=t;inp.value=t};
-  rec.onerror=function(e){ui(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')bub('bot','כדי לשאול בקול צריך לאשר גישה למיקרופון בדפדפן 🎙️');else if(e.error==='no-speech')bub('bot','לא שמעתי כלום. נסו שוב 🙂')};
+  rec.onerror=function(e){ui(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')bub('bot','כדי לשאול בקול צריך לאשר גישה למיקרופון בדפדפן 🎙️');else if(e.error==='no-speech')bub('bot','לא שמעתי כלום. נסו שוב')};
   rec.onend=function(){ui(false);var t=(heard||'').trim();if(t){inp.value='';voice=true;ask(t.slice(0,200))}};
   try{rec.start();ui(true)}catch(e){ui(false)}
  };

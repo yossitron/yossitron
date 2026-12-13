@@ -214,12 +214,6 @@ const BUILD={
    else m.material=new THREE.MeshStandardMaterial({color:'#2B2B30',roughness:.6,side:THREE.DoubleSide})});
   const box=new THREE.Box3().setFromObject(src),sz=box.getSize(new THREE.Vector3()),k=1.15/Math.max(sz.x,sz.z),c=box.getCenter(new THREE.Vector3());
   src.updateMatrixWorld(true);caps.forEach(m=>{const z=new THREE.Box3().setFromObject(m).max.z;if(z>bz){bz=z;bill=m}});bill.geometry.computeBoundingBox();
-  /* פס צהוב בשפת המצחייה (כריך): עותק של המצחייה, רחב מעט ודק, שבולט רק בקצה */
-  if(bill){const tr=new THREE.Mesh(bill.geometry,new THREE.MeshStandardMaterial({color:new THREE.Color(B.inkL||GOLD).multiplyScalar(.85),roughness:.7,polygonOffset:true,polygonOffsetFactor:8,polygonOffsetUnits:8,side:THREE.DoubleSide}));
-   const bb=bill.geometry.boundingBox,cz=bb.min.z,cy=(bb.min.y+bb.max.y)/2,cx=(bb.min.x+bb.max.x)/2;tr.position.copy(bill.position);tr.quaternion.copy(bill.quaternion);
-   const S=1.022,SY=1;tr.scale.copy(bill.scale);tr.updateMatrix();
-   const m4=new THREE.Matrix4().makeTranslation(cx,cy,cz).multiply(new THREE.Matrix4().makeScale(S,SY,S)).multiply(new THREE.Matrix4().makeTranslation(-cx,-cy,-cz));
-   tr.matrix.multiply(m4);tr.matrixAutoUpdate=false;bill.parent.add(tr)}
   src.scale.setScalar(k);src.position.set(-c.x*k,-c.y*k,-c.z*k);g.add(src);g.updateMatrixWorld(true);
   const cb=new THREE.Box3().setFromObject(crown),cy=cb.min.y+(cb.max.y-cb.min.y)*.6;
   const ray=new THREE.Raycaster(new THREE.Vector3(0,cy,3),new THREE.Vector3(0,0,-1)),hit=ray.intersectObject(crown,false)[0];
@@ -255,10 +249,6 @@ const BUILD={
   const soft=new THREE.MeshPhysicalMaterial({color:c,roughness:.55,clearcoat:.15,clearcoatRoughness:.5});
   const s0=new THREE.Shape(),w=.66,h=1.12,r=.11,x=-w/2,y=-h/2;s0.moveTo(x+r,y);s0.lineTo(x+w-r,y);s0.absarc(x+w-r,y+r,r,-Math.PI/2,0);s0.lineTo(x+w,y+h-r);s0.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s0.lineTo(x+r,y+h);s0.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s0.lineTo(x,y+r);s0.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);
   const geo=new THREE.ExtrudeGeometry(s0,{depth:.06,bevelEnabled:true,bevelThickness:.05,bevelSize:.045,bevelSegments:12,curveSegments:24});geo.translate(0,0,-.03);g.add(new THREE.Mesh(geo,soft));
-  const dark=new THREE.MeshStandardMaterial({color:'#0C0C10',roughness:.5});
-  for(const px of [-.12,.12]){const port=rounded(.13,.032,.008,.012,dark);port.rotation.x=Math.PI/2;port.position.set(px,-h/2-.047,0);g.add(port)}
-  const usbc=rounded(.08,.022,.008,.011,dark);usbc.rotation.x=Math.PI/2;usbc.position.set(0,-h/2-.047,0);g.add(usbc);
-  for(let i=0;i<4;i++){const d=new THREE.Mesh(new THREE.CircleGeometry(.009,16),new THREE.MeshBasicMaterial({color:'#9DE7FF'}));d.position.set(-.045+i*.03,-.46,.081);g.add(d)}
   const p=planePrint(.5,.5,printMat(await logoTex(B,B.inkL,'sq'),true));p.position.set(0,.06,.081);g.add(p);return g},
  async keys(B,base){const g=new THREE.Group(),c=new THREE.Color(base).multiplyScalar(.7);
   /* מחזיק מפתחות: דיסקית עור עם שפה מעוגלת ותפר, מחבר מוזהב, טבעת מפוצלת מבריקה */
@@ -397,8 +387,17 @@ async function show(id,B){
   d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;{const cr=d.querySelector('.b3d-cr'),C=CREDIT[id];cr.hidden=!C;if(C){cr.href=C[1];cr.textContent=C[0]}}
  const scene=await stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
  const {size}=place(obj,scene);if(V.scene)dispose(V.scene);V.scene=scene;
- await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=need*1.2+Math.max(size.z,.3)*.6;V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=fitDist(obj,need*1.1+Math.max(size.z,.3)*.4);V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
  V.cam.position.set(V.dist*.35,V.dist*.25,V.dist*.9);V.ctl.update();d.querySelector('.b3d-load').hidden=true;if(V.pspin)V.pspin(false);V.setSpin(!rm)}
+/* מרחק מצלמה שבו המוצר ממלא את המסגרת בלי להיחתך, בכל זווית סיבוב */
+function fitDist(obj,d0){const pts=[],v=new THREE.Vector3();obj.updateMatrixWorld(true);
+ obj.traverse(m=>{if(!m.isMesh)return;const p=m.geometry.attributes.position;if(!p)return;const st=Math.max(1,Math.floor(p.count/1500));for(let i=0;i<p.count;i+=st)pts.push(v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).clone())});
+ if(!pts.length)return d0;const cam=V.cam.clone(),dir=new THREE.Vector3(.35,.25,.9).normalize(),TX=.9,TY=Math.min(.82,TX*V.cam.aspect*1.2);/* אותה מסגרת כמעט ריבועית לכל המוצרים, כדי שכולם ייראו באותו גודל יחסי */let D=d0;
+ for(const az of [0,Math.PI/2,Math.PI,-Math.PI/2]){const dd=dir.clone().applyAxisAngle(new THREE.Vector3(0,1,0),az);let d=d0;
+  for(let it=0;it<5;it++){cam.position.copy(dd).multiplyScalar(d);cam.lookAt(0,0,0);cam.updateMatrixWorld(true);let m=0;
+   for(const p of pts){const q=p.clone().project(cam);m=Math.max(m,Math.abs(q.x)/TX,Math.abs(q.y)/TY)}d*=Math.pow(m,.9)}
+  D=az===0?d:Math.max(D,d*.86)}
+ return D}
 let last=null;
 async function open(id,B){
  if(!V)viewerUI();last=document.activeElement;V.d.hidden=false;document.documentElement.classList.add('ms-open');
