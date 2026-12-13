@@ -239,3 +239,4 @@
 - 13.12: Apps Script הפך ל'טוען' (sheet/apps-script.gs) שמושך את sheet/form-logic.js מ-gh-pages דרך raw.githubusercontent (מטמון 5 דק', גיבוי ב-ScriptProperties). עמוד פרטי 446d0ae5 גרסה 4 (1797147475-c407). צריך 'מאשר' כדי להעלות form-logic.js + join.html ל-gh-pages, לפני שיוסי מדביק.
 - 13.12: form-logic.js פורסם ל-gh-pages (ac0fff8). join.html מחכה ל'בוצע'.
 - 13.12: אחרי ההדבקה נוצרו שני קבצים ב-Apps Script (הישן 'קוד.gs' + חדש 'ללא שם') → SyntaxError KEY כפול, ה-exec נשבר. הנחיה ליוסי: למחוק את הקובץ הישן או את שורת KEY בחדש.
+- 13.12: אחרי מחיקת שורת KEY בקובץ החדש: ה-exec עובד (?list=1 → 231), אבל doPost הישן עדיין גובר (missing services). צריך למחוק את 'קוד.gs' הישן ולהחזיר את שורת KEY לקובץ החדש (כפתור נפרד בעמוד 446d0ae5, גרסה 1797149278-7246).
