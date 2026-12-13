@@ -30,7 +30,7 @@ function waFor(answer, collab) {
   res.sort((x, y) => x.at - y.at);
   return res.filter((x, i) => res.findIndex(y => y.u === x.u) === i).slice(0, 4).map(x => ({ n: x.n, u: x.u }));
 }
-const BIZ_RULES = 'מאגר עסקים מהקהילה מצורף להודעה (שם | תחום | שירותים | קהל | אזור וייחוד). אם הוא רלוונטי לצורך של המשתמש: המלץ על 2 עד 4 עסקים מתאימים מהמאגר בלבד, בשם המדויק. קודם הבן את הצורך האמיתי שמאחורי השאלה, ובחר מתוך כל המאגר את העסקים שהכי עונים עליו, גם אם המילים שונות. אם הצורך דורש כמה סוגי בעלי מקצוע, אפשר להמליץ על עסק אחד מכל סוג. דיוק לפני כמות: המלץ רק על עסק שהשירותים שלו באמת פותרים את הצורך. עדיף שניים מדויקים מארבעה בערך. לכל עסק הסבר במשפט אחד למה הוא מתאים דווקא לבקשה הזו. מבנה: שורת פתיחה קצרה אחת שמסכמת במילים שלך מה הבנת שהלקוח צריך. אחריה כל עסק בשורה נפרדת שמתחילה ב־• , עם ירידת שורה (\\n) בין עסק לעסק. אחרי הרשימה, בשורה נפרדת, משפט הבחירה, ובשורה נפרדת המשפט על כפתורי הוואטסאפ. לכל עסק כתוב שורה עם • ושם העסק, ואחריו משפט טבעי וזורם (בלי הסימן | ובלי להעתיק את המאגר כמו שהוא): מה הוא נותן, למי הוא מתאים, ומה מייחד אותו לעומת האחרים (התמחות, אזור, סגנון, היקף שירות, ניסיון). הדגשה: בתשובה הזו בלבד מותר להדגיש עם כוכביות כפולות. הדגש את שם העסק כך: **שם העסק**, ובאותה שורה הדגש גם את היתרון הבולט שלו על פני האחרים, בכמה מילים: **היתרון**. אל תדגיש שום דבר אחר. אחרי הרשימה כתוב משפט אחד שעוזר לבחור ביניהם, למשל: אם חשוב לכם X, לכו על א׳, ואם Y, על ב׳. רק אם המשתמש כתב שיש לו עסק, הצע גם רעיון קונקרטי לשיתוף פעולה עם עסק מהמאגר (הפניות הדדיות, חבילה משותפת, אירוע משותף). בתשובה כזו מותר עד כ־150 מילים, ואין צורך ב"מחוץ לקופסה". השתמש רק במידע שבמאגר ואל תוסיף פרטים שלא כתובים בו. לעולם אל תמציא עסק ואל תכתוב טלפון. סיים במשפט שאפשר לפנות לכל עסק ישירות בוואטסאפ בלחיצה על שם העסק. אם אין במאגר עסק מתאים, אמור זאת ותן עצה כללית. אם המשתמש מחפש שת"פ לעסק שלו, פעל לפי כללי שיתופי הפעולה (2 עד 4 עסקים, עד כ־200 מילים) במקום מבנה ההמלצה.';
+const BIZ_RULES = 'מאגר עסקים מהקהילה מצורף להודעה (שם | תחום | שירותים | קהל | אזור וייחוד). אם הוא רלוונטי לצורך של המשתמש: המלץ על 2 עד 4 עסקים מתאימים מהמאגר בלבד, בשם המדויק. קודם הבן את הצורך האמיתי שמאחורי השאלה, ובחר מתוך כל המאגר את העסקים שהכי עונים עליו, גם אם המילים שונות. אם הצורך דורש כמה סוגי בעלי מקצוע, אפשר להמליץ על עסק אחד מכל סוג. דיוק לפני כמות: המלץ רק על עסק שהשירותים שלו באמת פותרים את הצורך. אבל אם יש במאגר כמה עסקים שמתאימים באותה מידה (למשל כמה צלמים לחתונה), הצג 3 עד 4 מהם כדי לתת בחירה אמיתית, ולא תמיד את אותם שניים. בשאלת המשך שמבקשת עוד, אחרים, או שואלת אם אלה כל מי שיש, אל תחזור על עסקים שכבר הומלצו בשיחה: המלץ על אחרים מהמאגר שמתאימים לאותו צורך, ואם באמת אין עוד, אמור זאת בכנות. לכל עסק הסבר במשפט אחד למה הוא מתאים דווקא לבקשה הזו. מבנה: שורת פתיחה קצרה אחת שמסכמת במילים שלך מה הבנת שהלקוח צריך. אחריה כל עסק בשורה נפרדת שמתחילה ב־• , עם ירידת שורה (\\n) בין עסק לעסק. אחרי הרשימה, בשורה נפרדת, משפט הבחירה, ובשורה נפרדת המשפט על כפתורי הוואטסאפ. לכל עסק כתוב שורה עם • ושם העסק, ואחריו משפט טבעי וזורם (בלי הסימן | ובלי להעתיק את המאגר כמו שהוא): מה הוא נותן, למי הוא מתאים, ומה מייחד אותו לעומת האחרים (התמחות, אזור, סגנון, היקף שירות, ניסיון). הדגשה: בתשובה הזו בלבד מותר להדגיש עם כוכביות כפולות. הדגש את שם העסק כך: **שם העסק**, ובאותה שורה הדגש גם את היתרון הבולט שלו על פני האחרים, בכמה מילים: **היתרון**. אל תדגיש שום דבר אחר. אחרי הרשימה כתוב משפט אחד שעוזר לבחור ביניהם, למשל: אם חשוב לכם X, לכו על א׳, ואם Y, על ב׳. רק אם המשתמש כתב שיש לו עסק, הצע גם רעיון קונקרטי לשיתוף פעולה עם עסק מהמאגר (הפניות הדדיות, חבילה משותפת, אירוע משותף). בתשובה כזו מותר עד כ־150 מילים, ואין צורך ב"מחוץ לקופסה". השתמש רק במידע שבמאגר ואל תוסיף פרטים שלא כתובים בו. לעולם אל תמציא עסק ואל תכתוב טלפון. סיים במשפט שאפשר לפנות לכל עסק ישירות בוואטסאפ בלחיצה על שם העסק. אם אין במאגר עסק מתאים, אמור זאת ותן עצה כללית. אם המשתמש מחפש שת"פ לעסק שלו, פעל לפי כללי שיתופי הפעולה (2 עד 4 עסקים, עד כ־200 מילים) במקום מבנה ההמלצה.';
 const ORIGINS = ['https://yossitron.github.io'];
 const OK_SUFFIX = ['.claude.ai', '.claudeusercontent.com'];
 const HITS = new Map(); // הגבלת קצב פשוטה לכל כתובת IP
@@ -148,8 +148,17 @@ function bizList(text) {
   const lines = BIZ.split('\n').filter((l, i) => [...(TAGS[i] || [])].some(x => want.has(x)));
   return lines.length >= 2 ? lines.join('\n') : BIZ;
 }
+// שמות העסקים שכבר הוזכרו בטקסט (למשל בתשובות קודמות בשיחה)
+function namesIn(text) {
+  const nz = x => String(x || '').replace(/["'׳״`’‘“”*]/g, '').replace(/[–—-]/g, ' ').replace(/\s+/g, ' ');
+  const a = nz(text), res = [];
+  for (const n in PH) { const S = nz(n.split(' – ')[0]); if (a.includes(nz(n)) || S.length >= 4 && a.includes(S)) res.push(n); }
+  return res;
+}
+const MORE = /עוד|אחרים|אחרות|נוספים|נוספות|אותם|אותן|אותו|שוב|חוץ מ|רק אלה|רק אלו|זה הכל|זה כל|יש עוד|מישהו אחר|משהו אחר/;
 // גיבוי בלי AI: כש־Google לא עונה, ממליצים מהמאגר לפי מילות מפתח
-function dirAnswer(text) {
+function dirAnswer(text, skip) {
+  const SK = new Set((skip || []).map(nzName));
   const qm = text.match(/הלקוח כתב: "([^"]+)"/); if (qm) text = qm[1];
   const sub = bizList(text), full = sub === BIZ;
   if (/שת"?פ|שיתוף פעולה|שותפ/.test(text)) {
@@ -164,7 +173,7 @@ function dirAnswer(text) {
   const words = text.replace(/[^א-תA-Za-z0-9 ]/g, ' ').split(/\s+/).map(stem).filter(w => w.length >= 3 && !STOP.has(w));
   const first = FIELDS.find(([re]) => re.test(text)), top = new Set(first ? first[1].split('|').map(nzName) : []);
   const score = l => { const f = l.split(' | '), core = [f[0], f[1], f[2], f[3]].join(' '), rest = (f[4] || '').replace(/מחפש שת"פ עם [^;]*/g, ''); return words.reduce((n, w) => { const k = w.slice(0, Math.max(3, w.length - 1)); return n + (core.includes(k) ? 2 : rest.includes(k) ? 1 : 0); }, 0) + (top.has(nzName(f[1])) ? 2 : 0); };
-  let lines = sub.split('\n').map(l => ({ l, s: score(l) }));
+  let lines = sub.split('\n').filter(l => !SK.has(nzName(l.split(' | ')[0]))).map(l => ({ l, s: score(l) }));
   if (full) lines = lines.filter(x => x.s > 0);
   if (!lines.length) return null;
   lines.sort((a, b) => b.s - a.s);
@@ -243,7 +252,7 @@ async function handle(req, env, ctx, o) {
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: ' + tq }], false, SYS_DIR, true);
       let ans = g.text || '';
       try { ans = JSON.parse((ans.match(/\{[\s\S]*\}/) || [''])[0]).answer; } catch (e) {}
-      return out({ ver: 'גרסה 22', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
+      return out({ ver: 'גרסה 23', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
@@ -274,14 +283,18 @@ async function handle(req, env, ctx, o) {
     const sysP = DIR ? SYS_DIR : SYS;
     const wantBiz = DIR; // במאגר תמיד מצרפים את כל המאגר, כדי שציטי יבין את הצורך ויבחר מכל העסקים
     const askBiz = !DIR && RECO.test(lastU);
-    if (wantBiz) msgs[msgs.length - 1].content = BIZ_RULES + '\n\nמאגר העסקים:\n' + (DIR ? BIZ : bizList(lastU)) + '\n\nשאלת המשתמש: ' + q;
+    // שאלת המשך ("יש עוד?", "אלו אותם צלמים"): לא חוזרים על מי שכבר הומלץ
+    const said = DIR && msgs.length > 1 ? namesIn(msgs.filter(m => m.role === 'assistant').map(m => m.content).join('\n')) : [];
+    const skip = said.length && MORE.test(q) ? said : [];
+    const skipNote = skip.length ? '\n\nחשוב: זו שאלת המשך. כבר הומלצו בשיחה: ' + skip.map(n => n.split(' – ')[0]).join(', ') + '. אל תמליץ עליהם שוב. המלץ על עסקים אחרים מהמאגר שמתאימים לאותו צורך מההודעות הקודמות. אם אין עוד מתאימים, אמור זאת בכנות.' : '';
+    if (wantBiz) msgs[msgs.length - 1].content = BIZ_RULES + skipNote + '\n\nמאגר העסקים:\n' + (DIR ? BIZ : bizList(lastU)) + '\n\nשאלת המשתמש: ' + q;
     else if (askBiz) msgs[msgs.length - 1].content = 'הערה: המשתמש מחפש המלצה על עסק, ספק או שיתוף פעולה. כאן לא ממליצים על עסקים ספציפיים. תן טיפ קצר איך לבחור נכון, וכתוב שהמלצות על בעלי מקצוע מהקהילה ושיתופי פעולה נמצאות במאגר העסקים של קהילת פלוס מינוס, בכפתור שמתחת לתשובה.\n\nשאלת המשתמש: ' + q;
     // חינמי: אם יש GEMINI_API_KEY, עונה Gemini (שכבה חינמית של Google). אחרת Claude בתשלום.
     if (env.GEMINI_API_KEY) {
       // בשאלה על עסקים לא מחכים יותר מ־11 שניות: אם Google איטית, עונים מהמאגר
       const g = await (wantBiz ? Promise.race([gemini(env, msgs, false, sysP, DIR), new Promise(r => setTimeout(() => r({ ok: false, status: 504 }), 17000))]) : gemini(env, msgs, false, sysP));
       if (!g.ok) {
-        const d = wantBiz ? dirAnswer(lastU) : null;
+        const d = wantBiz ? dirAnswer(lastU, skip) : null;
         if (d) return out({ text: d, wa: waFor(JSON.parse(d).answer, COLL), via: 'dir' }, 200, o);
         return out({ error: 'upstream', status: g.status }, 503, o); // 503 ולא 429, כדי שהאתר לא יכבה את ציטי החכם
       }
