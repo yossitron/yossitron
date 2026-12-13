@@ -177,7 +177,7 @@ function viewerUI(){
  document.body.appendChild(d);
  const cv=d.querySelector('canvas'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setPixelRatio(Math.min(2,devicePixelRatio));
  const cam=new THREE.PerspectiveCamera(32,1,.05,50),ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.autoRotate=!rm;ctl.autoRotateSpeed=2.2;ctl.minPolarAngle=.15;ctl.maxPolarAngle=Math.PI/2+.25;
- V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'3d'};
+ V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'photo'};
  ctl.addEventListener('start',()=>{setSpin(false);d.querySelector('.b3d-hint').classList.add('off')});
  /* מצב צילומים: 4 זוויות אמיתיות, גרירה מחליפה זווית */
  /* מצב צילומים: זווית רציפה 0–360 בגרירה, מעבר חלק בין הצילומים האמיתיים והטיה למעלה ולמטה */
@@ -238,7 +238,7 @@ function go(k){const [az,el]=VIEWS[k],c=V.ctl,cam=V.cam,start=cam.position.clone
 async function show(id,B){
  V.id=id;V.B=B;const d=V.d;d.querySelector('.b3d-t').textContent=(window.BrandCat&&BrandCat.title(id))||id;
  const canPhoto=!!(B.yossi&&YD[id]),photo=canPhoto&&V.mode==='photo',mb=d.querySelector('[data-v="mode"]');mb.hidden=true;mb.textContent=photo?'🔄 תצוגת 360°':'📷 התמונה המקורית';mb.setAttribute('aria-pressed',photo);const ph=d.querySelector('.b3d-photo');V.photo=photo;ph.hidden=!photo;d.querySelector('canvas').style.visibility=photo?'hidden':'';
- V.n12=photo&&YD[id][2]>=8;V.noTop=photo&&YD[id][2]===8;d.querySelector('[data-v="top"]').hidden=photo;d.querySelector('.b3d-hint').textContent=V.noTop?'צביטה, גלגלת או לחיצה כפולה לזום · ל־360° לחצו למטה':V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
+ V.n12=photo&&YD[id][2]>=8;V.noTop=photo&&YD[id][2]===8;d.querySelector('[data-v="top"]').hidden=photo;d.querySelector('.b3d-hint').textContent=V.noTop?'צביטה או לחיצה כפולה להגדלה':V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
  if(photo){ph.firstChild.style.aspectRatio='';ph.firstChild.innerHTML='<img class="b3d-one" src="img/yossi/hq/'+id+'.webp" alt="" draggable="false">';const oh=ph.querySelector('.b3d-hq');if(oh)oh.remove();V.hq=null;V.ang=0;V.tilt=0;V.el=0;if(V.setZoom)V.setZoom(1);const dg=ph.querySelector('.b3d-deg');if(dg)dg.hidden=true;
   d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;
  const scene=stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
