@@ -343,7 +343,8 @@ function askAI(raw){var g=cg;
    var used=[];if(!noAns)bub('bot',{t:ansB,isB:1,wa:wa,used:used});
    var rest=wa.filter(function(x){return used.indexOf(x)<0});
    if(rest.length)bub('bot',{t:'לפנייה ישירה בוואטסאפ:',links:rest.map(function(x){return {l:'וואטסאפ ל'+x.n.slice(0,30),h:x.u}})});
-   if(noAns)bub('bot',{t:'כרגע אין לי המלצה בשבילך. אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.',links:[{l:'לפנות ליוסי בוואטסאפ',h:'https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מציטי של פלוס מינוס. אני מחפש: '+raw.slice(0,200))},{l:'לבקש המלצה בקבוצת העצמאים פלוס מינוס',h:'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'},{l:'להירשם ולקבל התראה',h:'biz.html?remind=1&q='+encodeURIComponent(raw.slice(0,120))}]});
+   if(noAns)window.PM_NEED=raw.slice(0,120);
+   if(noAns)bub('bot',{t:'כרגע אין לי המלצה בשבילך. אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.',links:[{l:'לפנות ליוסי בוואטסאפ',h:'https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מציטי של פלוס מינוס. אני מחפש: '+raw.slice(0,200))},{l:'לבקש המלצה בקבוצת העצמאים פלוס מינוס (הודעה מוכנה תועתק)',h:'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'},{l:'להירשם ולקבל התראה',h:'biz.html?remind=1&q='+encodeURIComponent(raw.slice(0,120))}]});
    if(r.biz)bub('bot',{t:'בעלי מקצוע מהקהילה ושיתופי פעולה:',links:[{l:'ציטי של מאגר העסקים',h:'biz.html?ai=1&q='+encodeURIComponent(raw.slice(0,120))}]});
    if(o.scope!=='out')bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
@@ -757,3 +758,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 Array.prototype.forEach.call(document.querySelectorAll('video'),function(v){if(!v.classList.contains('hv'))io.observe(v)});
 document.addEventListener('visibilitychange',function(){if(document.hidden)Array.prototype.forEach.call(document.querySelectorAll('video'),function(v){if(!v.classList.contains('hv')&&!v.paused)v.pause()})});
 })();
+
+/* לחיצה על קישור הקבוצה בצ׳אט: מעתיקים הודעה מוכנה לבקשת המלצה */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO"]');if(!a||a.closest('.nm-box'))return;
+ var m='עסקי פלוס מינוס שלום רב,\nאשמח להמלצה על '+(window.PM_NEED||'...')+'.\nתודה מראש!';
+ try{navigator.clipboard.writeText(m).then(function(){var t=document.createElement('div');t.textContent='ההודעה הועתקה. בקבוצה: לחיצה ארוכה, הדבקה ושליחה';t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#17123F;color:#FFD24A;padding:10px 16px;border-radius:12px;font:600 14px Heebo,sans-serif;z-index:99999;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center';document.body.appendChild(t);setTimeout(function(){t.remove()},3500)})}catch(x){}});

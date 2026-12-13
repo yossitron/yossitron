@@ -301,9 +301,12 @@ function noMatch(t,lead){t=String(t||'').trim();
  return '<div class="nm-box"><span class="nm-h">'+(lead||'כרגע אין לי המלצה בשבילך')+'</span>'+
  '<p class="nm-p">אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.</p>'+
  '<div class="nm-opt"><a class="nm-o nm-wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס'+(t?'. אני מחפש: '+t:''))+'" target="_blank" rel="noopener">'+nmIc('wa')+'<span class="nm-t"><b>לפנות ליוסי</b><small>נבדוק יחד ונמצא לך איש מקצוע</small></span></a>'+
- '<a class="nm-o nm-gr" href="'+GROUP+'" target="_blank" rel="noopener">'+nmIc('gr')+'<span class="nm-t"><b>לבקש המלצה בקבוצת העצמאים פלוס מינוס</b><small>כותבים בקבוצה מה מחפשים, וחברי הקהילה ממליצים</small></span></a>'+
+ '<a class="nm-o nm-gr" href="'+GROUP+'" target="_blank" rel="noopener" data-need="'+esc(t)+'">'+nmIc('gr')+'<span class="nm-t"><b>לבקש המלצה בקבוצת העצמאים פלוס מינוס</b><small>הכנו לך הודעה מוכנה: רק להדביק בקבוצה ולשלוח</small></span></a>'+
  '<button type="button" class="nm-o nm-rm">'+nmIc('rm')+'<span class="nm-t"><b>להירשם ולקבל התראה</b><small>נעדכן אותך כשיהיה איש מקצוע מתאים</small></span></button></div>'+
  '<form class="nm-form" hidden><label>מה אתה מחפש?<input name="need" value="'+esc(t)+'" required></label><label>שם<input name="name" autocomplete="name"></label><label>טלפון לוואטסאפ<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required></label><input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button type="submit">רשמו אותי להתראה</button><div class="nm-msg" role="status"></div></form></div>';}
+function grMsg(t){return 'עסקי פלוס מינוס שלום רב,\nאשמח להמלצה על '+(t||'...')+'.\nתודה מראש!';}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nm-gr');if(!a)return;var m=grMsg(a.getAttribute('data-need'));
+ try{navigator.clipboard.writeText(m).then(function(){tip('ההודעה הועתקה. בקבוצה: לחיצה ארוכה, הדבקה ושליחה');});}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.nm-rm');if(!b)return;var f=b.closest('.nm-box').querySelector('.nm-form');f.hidden=false;b.hidden=true;(f.elements.need.value?f.elements.phone:f.elements.need).focus();});
 document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('nm-form'))return;e.preventDefault();
  var m=f.querySelector('.nm-msg'),d=f.elements.phone.value.replace(/\D/g,'');
