@@ -66,7 +66,9 @@ async function jersey(c){const n=await tex('img/tex/jersey_nor.webp'),r=await te
  return new THREE.MeshPhysicalMaterial({color:c,roughness:1,roughnessMap:r,normalMap:n,normalScale:new THREE.Vector2(.7,.7),sheen:.8,sheenRoughness:.6,sheenColor:new THREE.Color(c).lerp(new THREE.Color('#fff'),.25),side:THREE.DoubleSide})}
 const GL={},GLTF=new GLTFLoader();
 function glb(src){return GL[src]||(GL[src]=GLTF.loadAsync(src).catch(()=>null))}
-const TSF=1;/* כיוון החזית של דגם החולצה */
+const TSF=1;
+/* קרדיט לדגמים ברישיון CC-BY */
+const CREDIT={tshirt:['דגם החולצה: Pieter Ferreira · CC BY 4.0','https://sketchfab.com/3d-models/standard-t-shirt-1815c01895bd4538bc0bd05c3394698d'],cap:['דגם הכובע: Scott VanArsdale · CC BY 4.0','https://sketchfab.com/3d-models/baseball-cap-1c1d34d73fd94e6b9e8f82b1eb7194a0']};/* כיוון החזית של דגם החולצה */
 /* ---------- המודלים ---------- */
 const BUILD={
  async mug(B,base){const g=new THREE.Group(),body=M.ceramic(base),inner=M.glaze('#F4EEDF');
@@ -160,7 +162,7 @@ const BUILD={
    const outer=new Set();for(let x=-.32;x<=.32;x+=.04)for(const y of [-.03,.2,.43]){ray.set(new THREE.Vector3(x,y,3),new THREE.Vector3(0,0,-1));const h=ray.intersectObject(src,true)[0];if(h)outer.add(h.object)}
    outer.forEach(m=>{const dg=new DecalGeometry(m,hit.point,new THREE.Euler(0,0,0),new THREE.Vector3(.46,.46,.14));if(dg.attributes.position.count)g.add(new THREE.Mesh(dg,pm))})}
   return g},
- async cap(B,base){const g=new THREE.Group(),f=M.fabric(base),R=.55,SY=.8;
+ async capProc(B,base){const g=new THREE.Group(),f=M.fabric(base),R=.55,SY=.8;
   const crown=new THREE.Mesh(new THREE.SphereGeometry(R,96,48,0,Math.PI*2,0,Math.PI/2),f);crown.scale.y=SY;g.add(crown);
   const inner=new THREE.Mesh(new THREE.SphereGeometry(R*.985,64,32,0,Math.PI*2,0,Math.PI/2),M.fabric(dark(base,.55)));inner.material.side=THREE.BackSide;inner.scale.y=SY;g.add(inner);
   const band=new THREE.Mesh(new THREE.CylinderGeometry(R*1.003,R*1.003,.05,96,1,true),M.fabric(dark(base,.8)));band.position.y=.025;g.add(band);
@@ -173,6 +175,22 @@ const BUILD={
   const pg=new THREE.SphereGeometry(R+.004,64,32,Math.PI/2-.6,1.2,.36,.66);
   const p=new THREE.Mesh(pg,printMat(await logoTex(B,B.inkL),true));p.scale.y=SY;g.add(p);
   g.rotation.y=.28;g.rotation.x=.1;return g},
+ /* כובע: דגם "Baseball Cap" של Scott VanArsdale ב־Sketchfab, CC-BY 4.0; מפות התפרים והאריג שלו, בצבע הלקוח, והלוגו מוטבע על החזית */
+ async cap(B,base){const gl=await glb('models/cap.glb');if(!gl)return BUILD.capProc(B,base);
+  const g=new THREE.Group(),src=gl.scene.clone(true),col=new THREE.Color(base).multiplyScalar(.85);let crown=null,cn=0;
+  src.traverse(m=>{if(!m.isMesh)return;const o=m.material,nm=o.name||'';
+   if(nm==='baseballCap'){m.material=new THREE.MeshPhysicalMaterial({color:col,map:o.map,normalMap:o.normalMap,normalScale:o.normalScale,roughnessMap:o.roughnessMap,roughness:1,sheen:.6,sheenRoughness:.7,sheenColor:col.clone().lerp(new THREE.Color('#fff'),.2),side:THREE.DoubleSide});
+    const n=m.geometry.attributes.position.count;if(n>cn){cn=n;crown=m}}
+   else if(nm==='blinn1SG')m.material=M.steel();
+   else m.material=new THREE.MeshStandardMaterial({color:'#2B2B30',roughness:.6,side:THREE.DoubleSide})});
+  const box=new THREE.Box3().setFromObject(src),sz=box.getSize(new THREE.Vector3()),k=1.15/Math.max(sz.x,sz.z),c=box.getCenter(new THREE.Vector3());
+  src.scale.setScalar(k);src.position.set(-c.x*k,-c.y*k,-c.z*k);g.add(src);g.updateMatrixWorld(true);
+  const cb=new THREE.Box3().setFromObject(crown),cy=cb.min.y+(cb.max.y-cb.min.y)*.6;
+  const ray=new THREE.Raycaster(new THREE.Vector3(0,cy,3),new THREE.Vector3(0,0,-1)),hit=ray.intersectObject(crown,false)[0];
+  if(hit){const nrm=hit.face.normal.clone().transformDirection(crown.matrixWorld),o=new THREE.Object3D();o.position.copy(hit.point);nrm.y*=.35;nrm.normalize();o.lookAt(hit.point.clone().add(nrm));
+   const pm=printMat(await logoTex(B,B.inkL),true);pm.polygonOffsetFactor=-6;
+   const dg=new DecalGeometry(crown,hit.point,o.rotation,new THREE.Vector3(.54,.405,.3));g.add(new THREE.Mesh(dg,pm))}
+  g.rotation.y=.3;return g},
  async pen(B,base){const g=new THREE.Group(),body=M.ceramic(base),gold=M.gold();
   const bar=new THREE.Mesh(new THREE.CylinderGeometry(.06,.055,1.4,48),body);g.add(bar);
   const tip=new THREE.Mesh(new THREE.ConeGeometry(.055,.2,32),gold);tip.position.y=-.8;tip.rotation.x=Math.PI;g.add(tip);
@@ -314,7 +332,7 @@ async function show(id,B){
  const canPhoto=!!(B.yossi&&YD[id]),photo=canPhoto&&V.mode==='photo',mb=d.querySelector('[data-v="mode"]');mb.hidden=true;mb.textContent=photo?'🔄 תצוגת 360°':'📷 התמונה המקורית';mb.setAttribute('aria-pressed',photo);const ph=d.querySelector('.b3d-photo');V.photo=photo;ph.hidden=!photo;d.querySelector('canvas').style.visibility=photo?'hidden':'';
  V.n12=photo&&YD[id][2]>=8;V.noTop=photo&&YD[id][2]===8;d.querySelector('[data-v="top"]').hidden=photo;d.querySelector('.b3d-hint').textContent=V.noTop?'צביטה או לחיצה כפולה להגדלה':V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
  d.querySelector('.b3d-cr').hidden=true;if(photo){ph.firstChild.style.aspectRatio='';ph.firstChild.innerHTML='<img class="b3d-one" src="img/yossi/hq/'+id+'.webp" alt="" draggable="false">';const oh=ph.querySelector('.b3d-hq');if(oh)oh.remove();V.hq=null;V.ang=0;V.tilt=0;V.el=0;if(V.setZoom)V.setZoom(1);const dg=ph.querySelector('.b3d-deg');if(dg)dg.hidden=true;
-  d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;d.querySelector('.b3d-cr').hidden=id!=='tshirt';
+  d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;{const cr=d.querySelector('.b3d-cr'),C=CREDIT[id];cr.hidden=!C;if(C){cr.href=C[1];cr.textContent=C[0]}}
  const scene=await stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
  const {size}=place(obj,scene);if(V.scene)dispose(V.scene);V.scene=scene;
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=need*1.2+Math.max(size.z,.3)*.6;V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
