@@ -236,3 +236,4 @@
 - 11.12: biz.html (סינון פרטים חסרים) פורסם: gh-pages d36bb51, ארטיפקט 1796988308-ee24. join.html עדיין לא – מחכה שהסקריפט יודבק ויפורס.
 - 13.12: worker v23 – לא חוזר על עסקים שכבר הומלצו בשאלת המשך (namesIn+MORE, גם בגיבוי dirAnswer), 3–4 כשיש כמה מתאימים. עמוד הקוד 4a404ed1 גרסה 1797121517-8098 – ממתין להדבקה.
 - 13.12: worker v24 פרוס ישירות דרך Cloudflare API (סוד רשת api.cloudflare.com בסביבה, חשבון 9684a84fd52ff82c97e54d5d6c9ee79b, סקריפט square-dew-9161, PUT multipart עם keep_bindings, המפתח של הגיליון מוכנס רק בקובץ זמני). בשאלת המשך ('יש עוד'/'אלו אותם') – רק עסקים מאותו מקצוע שלא הומלצו (moreLike לפי FIELDS), wa גם כש-JSON שבור. נבדק: 3 צלמים חדשים.
+- 13.12: Apps Script הפך ל'טוען' (sheet/apps-script.gs) שמושך את sheet/form-logic.js מ-gh-pages דרך raw.githubusercontent (מטמון 5 דק', גיבוי ב-ScriptProperties). עמוד פרטי 446d0ae5 גרסה 4 (1797147475-c407). צריך 'מאשר' כדי להעלות form-logic.js + join.html ל-gh-pages, לפני שיוסי מדביק.
