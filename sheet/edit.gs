@@ -2,7 +2,29 @@
 // 1. מחפשים את העסק לפי טלפון או מייל ומציגים את הפרטים שכבר במאגר.
 // 2. אם יש לעסק מייל (בעמודה M "מייל לאימות", או מייל שמופיע בפרטים שלו): שולחים קוד בן 6 ספרות למייל, ורק אחרי הקוד אפשר לעדכן.
 // 3. אם אין לעסק מייל: העדכון נשמר בלשונית "עדכונים לאישור", ויוסי מקבל מייל עם כפתור "אשר עדכון".
-// הניתוב לכאן נמצא ב־doPost / doGet שבקובץ תזכורת2 (remind.gs).
+// כאן גם doPost / doGet של כל הפרויקט. בקובץ תזכורת2 השמות שלהם שונו ל־remindPostOld / remindGetOld.
+
+// הניתוב של כל הבקשות לגיליון (במקום doPost / doGet שבקובץ תזכורת2)
+function doPost(e) {
+  const p = (e && e.parameter) || {};
+  if (p.mode === 'remind') return rmPost_(p);
+  if (p.mode === 'update') return edPost_(p); // עדכון עסק קיים: רק עם קוד מהמייל, או באישור של יוסי
+  if (!p.website && edExists_(p)) return out({ ok: false, exists: true }); // הטלפון כבר במאגר: לא דורסים
+  const res = joinPost(e);
+  if (!p.website && p.name && p.phone && p.consent) {
+    try { edSetMail_(p.phone, p.email); } catch (err) {}
+    try { matchNew_(p); } catch (err) {}
+  }
+  return res;
+}
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.approve) return approve_(p);
+  if (p.edok) return edApprove_(p);
+  if (p.find != null || p.sendcode || p.verify) return edGet_(p);
+  return listGet(e);
+}
 
 const ED_TAB = 'עדכונים לאישור';
 const ED_MAILCOL = 13; // עמודה M: מייל לאימות (לא מוצג במאגר)
