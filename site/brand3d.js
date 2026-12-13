@@ -76,13 +76,19 @@ const BUILD={
   const h=new THREE.Mesh(hg,body);h.userData.side=1;g.add(h);
   const pm=printMat(await logoTex(B,B.inkL,'sq'),true);
   const p=arcPrint(R+.003,R+.003,.8,1.54,pm);p.position.y=-.01;g.add(p);return g},
- async thermo(B,base){const g=new THREE.Group(),body=M.matte(base);
-  g.add(new THREE.Mesh(new THREE.CylinderGeometry(.38,.31,1.3,96,1,true),body));
-  const b=new THREE.Mesh(new THREE.CylinderGeometry(.312,.31,.1,96),M.steel());b.position.y=-.7;g.add(b);
-  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.385,.395,.2,96),M.gold());lid.position.y=.75;g.add(lid);
-  const top=new THREE.Mesh(new THREE.CylinderGeometry(.33,.385,.06,96),M.gold());top.position.y=.88;g.add(top);
-  const sip=new THREE.Mesh(new THREE.BoxGeometry(.16,.05,.1),M.matte(dark(base,.8)));sip.position.set(0,.92,.18);g.add(sip);
-  const p=arcPrint(.3755,.338,.72,1.65,printMat(await logoTex(B,B.inkL),true));p.position.y=.0;g.add(p);return g},
+ async thermo(B,base){const g=new THREE.Group(),V2=(x,y)=>new THREE.Vector2(x,y),L=(pts,mat)=>{const m=new THREE.Mesh(new THREE.LatheGeometry(pts,128),mat);g.add(m);return m};
+  /* כוס תרמית לפי הצילום: גוף מחודד בציפוי אבקה מט, טבעת נירוסטה, מכסה ובסיס מפלסטיק מבריק בצבע ההדפס */
+  const acc=new THREE.Color(B.inkL||GOLD).lerp(new THREE.Color('#E08A00'),.5).multiplyScalar(.62),plas=new THREE.MeshPhysicalMaterial({color:acc,roughness:.4,clearcoat:.35,clearcoatRoughness:.2,specularIntensity:.5}),
+   coat=new THREE.MeshPhysicalMaterial({color:new THREE.Color(base).multiplyScalar(.8),roughness:.46,metalness:.45,clearcoat:.25,clearcoatRoughness:.5});
+  const rAt=y=>.305+(y+.8)/1.23*.05;/* רדיוס הגוף לפי הגובה */
+  const foot=[V2(0,-.9)];for(let i=0;i<=6;i++){const a=-Math.PI/2+i/6*Math.PI/2;foot.push(V2(.282+Math.cos(a)*.022,-.878+Math.sin(a)*.022))}foot.push(V2(.307,-.8));L(foot,plas);
+  L([V2(.29,-.802),V2(rAt(-.8),-.8),V2(rAt(.43),.43),V2(.34,.432)],coat);
+  L([V2(.35,.428),V2(.359,.432),V2(.362,.44),V2(.362,.495),V2(.356,.502),V2(.34,.502)],M.steel());
+  const lid=[V2(.34,.5),V2(.372,.503)];for(let i=0;i<=6;i++){const a=i/6*Math.PI/2;lid.push(V2(.352+Math.cos(a)*.02,.7+Math.sin(a)*.02))}lid.push(V2(.3,.722),V2(.29,.712),V2(0,.712));L(lid,plas);
+  const groove=new THREE.Mesh(new THREE.TorusGeometry(.373,.004,8,128),new THREE.MeshStandardMaterial({color:new THREE.Color(acc).multiplyScalar(.6),roughness:.5}));groove.rotation.x=Math.PI/2;groove.position.y=.6;g.add(groove);
+  const sl=rounded(.2,.09,.018,.03,plas);sl.rotation.x=-Math.PI/2;sl.position.set(0,.724,.2);g.add(sl);
+  const hole=new THREE.Mesh(new THREE.CircleGeometry(.03,24),new THREE.MeshStandardMaterial({color:'#222',roughness:.6}));hole.rotation.x=-Math.PI/2;hole.position.set(.13,.714,.22);g.add(hole);
+  const y0=-.44,y1=.3,p=arcPrint(rAt(y1)+.002,rAt(y0)+.002,y1-y0,(y1-y0)/rAt((y0+y1)/2),printMat(await logoTex(B,B.inkL,'sq'),true));p.position.y=(y0+y1)/2;g.add(p);return g},
  async tote(B){const g=new THREE.Group(),cl=M.fabric(CREAM);
   g.add(rounded(1.0,1.1,.04,.01,cl));
   for(const z of [.05,-.05])g.add(tube([[-.24,.52,z],[-.22,.95,z],[0,1.18,z],[.22,.95,z],[.24,.52,z]],.022,cl));
