@@ -177,13 +177,20 @@ const BUILD={
   g.rotation.y=.28;g.rotation.x=.1;return g},
  /* כובע: דגם "Baseball Cap" של Scott VanArsdale ב־Sketchfab, CC-BY 4.0; מפות התפרים והאריג שלו, בצבע הלקוח, והלוגו מוטבע על החזית */
  async cap(B,base){const gl=await glb('models/cap.glb');if(!gl)return BUILD.capProc(B,base);
-  const g=new THREE.Group(),src=gl.scene.clone(true),col=new THREE.Color(base).multiplyScalar(.85);let crown=null,cn=0;
+  const g=new THREE.Group(),src=gl.scene.clone(true),col=new THREE.Color(base).multiplyScalar(.85);let crown=null,cn=0,bill=null,bz=-1e9;const caps=[];
   src.traverse(m=>{if(!m.isMesh)return;const o=m.material,nm=o.name||'';
    if(nm==='baseballCap'){m.material=new THREE.MeshPhysicalMaterial({color:col,map:o.map,normalMap:o.normalMap,normalScale:o.normalScale,roughnessMap:o.roughnessMap,roughness:1,sheen:.6,sheenRoughness:.7,sheenColor:col.clone().lerp(new THREE.Color('#fff'),.2),side:THREE.DoubleSide});
-    const n=m.geometry.attributes.position.count;if(n>cn){cn=n;crown=m}}
+    const n=m.geometry.attributes.position.count;if(n>cn){cn=n;crown=m}caps.push(m)}
    else if(nm==='blinn1SG')m.material=M.steel();
    else m.material=new THREE.MeshStandardMaterial({color:'#2B2B30',roughness:.6,side:THREE.DoubleSide})});
   const box=new THREE.Box3().setFromObject(src),sz=box.getSize(new THREE.Vector3()),k=1.15/Math.max(sz.x,sz.z),c=box.getCenter(new THREE.Vector3());
+  src.updateMatrixWorld(true);caps.forEach(m=>{const z=new THREE.Box3().setFromObject(m).max.z;if(z>bz){bz=z;bill=m}});bill.geometry.computeBoundingBox();
+  /* פס צהוב בשפת המצחייה (כריך): עותק של המצחייה, רחב מעט ודק, שבולט רק בקצה */
+  if(bill){const tr=new THREE.Mesh(bill.geometry,new THREE.MeshStandardMaterial({color:new THREE.Color(B.inkL||GOLD).multiplyScalar(.85),roughness:.7,polygonOffset:true,polygonOffsetFactor:8,polygonOffsetUnits:8,side:THREE.DoubleSide}));
+   const bb=bill.geometry.boundingBox,cz=bb.min.z,cy=(bb.min.y+bb.max.y)/2,cx=(bb.min.x+bb.max.x)/2;tr.position.copy(bill.position);tr.quaternion.copy(bill.quaternion);
+   const S=1.022,SY=1;tr.scale.copy(bill.scale);tr.updateMatrix();
+   const m4=new THREE.Matrix4().makeTranslation(cx,cy,cz).multiply(new THREE.Matrix4().makeScale(S,SY,S)).multiply(new THREE.Matrix4().makeTranslation(-cx,-cy,-cz));
+   tr.matrix.multiply(m4);tr.matrixAutoUpdate=false;bill.parent.add(tr)}
   src.scale.setScalar(k);src.position.set(-c.x*k,-c.y*k,-c.z*k);g.add(src);g.updateMatrixWorld(true);
   const cb=new THREE.Box3().setFromObject(crown),cy=cb.min.y+(cb.max.y-cb.min.y)*.6;
   const ray=new THREE.Raycaster(new THREE.Vector3(0,cy,3),new THREE.Vector3(0,0,-1)),hit=ray.intersectObject(crown,false)[0];
