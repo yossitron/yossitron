@@ -352,7 +352,7 @@ function askAI(raw){var g=cg;
    setQ(ch.length?ch.concat(APP&&PMG?[]:['יצירת קשר']):(PMG?(COLLAB?['עוד רעיונות לשת"פ']:['עוד המלצות','איך לבחור ביניהם?']):DEF))
   }).catch(function(e){typing(false);if(g!==cg)return;if(!navigator.onLine||(e&&e.name==='TypeError'&&PMG&&offGet()))return offReply(raw);localReply(raw)})})}
 /* ===== מצב בלי אינטרנט: חיפוש ברשימת העסקים השמורה בטלפון ===== */
-var OFF_KEY='citi-biz-cache',BIZ_LIST='https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7kHEDs-NbWbSCZtBbRpa7hyDhAyUzjRkIUfgRaw-Mlpsa/exec?list=1';
+var OFF_KEY='citi-biz-cache',BIZ_LIST='https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec?list=1';
 function offGet(){try{var o=JSON.parse(localStorage.getItem(OFF_KEY)||'null');return o&&Array.isArray(o.rows)?o:null}catch(e){return null}}
 function offSave(force){if(!navigator.onLine)return;var o=offGet();if(!force&&o&&Date.now()-o.t<6*36e5)return;
  fetch(BIZ_LIST).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.rows)&&d.rows.length){try{localStorage.setItem(OFF_KEY,JSON.stringify({t:Date.now(),rows:d.rows}))}catch(e){}if(window.__offBar)window.__offBar()}}).catch(function(){})}

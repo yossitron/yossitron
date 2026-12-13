@@ -230,8 +230,7 @@ function dirAnswer(text, skip) {
 }
 
 // מאגר העסקים נטען מהגיליון (כולל עסקים חדשים מהטופס). נשמר במטמון ומתרענן כל 10 דקות.
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7kHEDs-NbWbSCZtBbRpa7hyDhAyUzjRkIUfgRaw-Mlpsa/exec';
-const SHEET_KEY = 'PUT_KEY_HERE';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec';
 const CKEY = 'https://citi-cache.local/dir-v1';
 const SY = { at: 0, n: 0, err: '', run: null, src: '' };
 let TAGS = [];
@@ -264,9 +263,10 @@ function build(rows) {
 async function pullSheet() {
   const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
   try {
-    const r = await fetch(SHEET_URL + '?k=' + encodeURIComponent(SHEET_KEY), { signal: ac.signal, redirect: 'follow' });
+    const r = await fetch(SHEET_URL + '?list=1', { signal: ac.signal, redirect: 'follow' }); // הרשימה הציבורית, בלי מפתח
     const j = await r.json();
     if (!j.ok || !Array.isArray(j.rows)) throw new Error('bad reply');
+    j.rows = j.rows.map(o => Array.isArray(o) ? o : [o.field, o.name, o.phone, o.services, o.audience, o.contact, '', o.unique, o.collab]);
     build(j.rows); SY.err = ''; SY.src = 'sheet'; SY.at = Date.now();
     try { await caches.default.put(CKEY, new Response(JSON.stringify({ at: SY.at, rows: j.rows }), { headers: { 'Cache-Control': 'max-age=604800' } })); } catch (e) {}
   } catch (e) { SY.err = String(e && e.message || e).slice(0, 80); SY.at = SY.at || 1; }
