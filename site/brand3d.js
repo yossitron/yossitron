@@ -220,7 +220,7 @@ const BUILD={
   if(hit){const nrm=hit.face.normal.clone().transformDirection(crown.matrixWorld),o=new THREE.Object3D();o.position.copy(hit.point);nrm.y*=.35;nrm.normalize();o.lookAt(hit.point.clone().add(nrm));
    const pm=printMat(await logoTex(B,B.inkL),true);pm.polygonOffsetFactor=-6;
    const dg=new DecalGeometry(crown,hit.point,o.rotation,new THREE.Vector3(.54,.405,.3));g.add(new THREE.Mesh(dg,pm))}
-  g.rotation.y=.3;g.userData.zoom=.68;return g},
+  g.rotation.y=.3;return g},
  async penProc(B,base){const g=new THREE.Group(),body=M.ceramic(base),gold=M.gold();
   const bar=new THREE.Mesh(new THREE.CylinderGeometry(.06,.055,1.4,48),body);g.add(bar);
   const tip=new THREE.Mesh(new THREE.ConeGeometry(.055,.2,32),gold);tip.position.y=-.8;tip.rotation.x=Math.PI;g.add(tip);
@@ -387,8 +387,17 @@ async function show(id,B){
   d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;{const cr=d.querySelector('.b3d-cr'),C=CREDIT[id];cr.hidden=!C;if(C){cr.href=C[1];cr.textContent=C[0]}}
  const scene=await stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
  const {size}=place(obj,scene);if(V.scene)dispose(V.scene);V.scene=scene;
- await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=(need*1.2+Math.max(size.z,.3)*.6)*(obj.userData.zoom||1);V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=fitDist(obj,need*1.1+Math.max(size.z,.3)*.4);V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
  V.cam.position.set(V.dist*.35,V.dist*.25,V.dist*.9);V.ctl.update();d.querySelector('.b3d-load').hidden=true;if(V.pspin)V.pspin(false);V.setSpin(!rm)}
+/* מרחק מצלמה שבו המוצר ממלא את המסגרת בלי להיחתך, בכל זווית סיבוב */
+function fitDist(obj,d0){const pts=[],v=new THREE.Vector3();obj.updateMatrixWorld(true);
+ obj.traverse(m=>{if(!m.isMesh)return;const p=m.geometry.attributes.position;if(!p)return;const st=Math.max(1,Math.floor(p.count/1500));for(let i=0;i<p.count;i+=st)pts.push(v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).clone())});
+ if(!pts.length)return d0;const cam=V.cam.clone(),dir=new THREE.Vector3(.35,.25,.9).normalize(),TX=.9,TY=.82;let D=d0;
+ for(const az of [0,Math.PI/2,Math.PI,-Math.PI/2]){const dd=dir.clone().applyAxisAngle(new THREE.Vector3(0,1,0),az);let d=d0;
+  for(let it=0;it<5;it++){cam.position.copy(dd).multiplyScalar(d);cam.lookAt(0,0,0);cam.updateMatrixWorld(true);let m=0;
+   for(const p of pts){const q=p.clone().project(cam);m=Math.max(m,Math.abs(q.x)/TX,Math.abs(q.y)/TY)}d*=Math.pow(m,.9)}
+  D=az===0?d:Math.max(D,d*.86)}
+ return D}
 let last=null;
 async function open(id,B){
  if(!V)viewerUI();last=document.activeElement;V.d.hidden=false;document.documentElement.classList.add('ms-open');
