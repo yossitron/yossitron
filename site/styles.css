@@ -938,7 +938,7 @@ html.app body{overflow:hidden}
 .appbg{position:fixed;inset:0;z-index:9990;background:#F4F5FA}
 .appbg:before{content:"";position:absolute;inset:0 0 auto 0;height:calc(250px + env(safe-area-inset-top,0px));background:radial-gradient(1200px 400px at 80% -10%,#3B2F8F 0%,transparent 60%),linear-gradient(135deg,#17123F 0%,#2A2366 100%)}
 .appbg:after{content:"";position:absolute;left:-10%;right:-10%;top:calc(196px + env(safe-area-inset-top,0px));height:110px;background:#F4F5FA;border-radius:50% 50% 0 0}
-html.app .chatpop,html.app .chatpop:not(.full){position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 12px calc(88px + env(safe-area-inset-bottom,0px)) 12px!important;width:auto!important;height:auto!important;max-height:none!important;max-width:620px;margin:0 auto!important;border-radius:0;z-index:9995;box-shadow:none;background:transparent;transform:none;border:0;overflow:visible}
+html.app .chatpop,html.app .chatpop:not(.full){position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 12px calc(104px + env(safe-area-inset-bottom,0px)) 12px!important;width:auto!important;height:auto!important;max-height:none!important;max-width:620px;margin:0 auto!important;border-radius:0;z-index:9995;box-shadow:none;background:transparent;transform:none;border:0;overflow:visible}
 html.app .chatpop .chatw{background:transparent!important;border:0;box-shadow:none}
 html.app .chatpop .chath{background:transparent;color:#fff;padding:6px 2px 4px}
 html.app .chatpop .chath small{color:#FFD24A;opacity:1;font-weight:700}
