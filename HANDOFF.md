@@ -305,3 +305,4 @@
 - manifest.webmanifest (start_url ./index.html?app=1), sw.js (רשת תמיד, דף "אין חיבור"), אייקונים ב-img/app (חיתוך מ-citi.webp).
 - index.html?app=1: הצ'אט במסך מלא, בלי סגירה/הקטנה, עם מתג "ייעוץ עסקי" / "המלצות ושת"פ" (נשמר ב-localStorage citi-app-mode). window.__setPM/__getPM חושפים את setPM.
 - לפרסם ל-gh-pages בלבד (בארטיפקט אין התקנה). קישור לשיתוף: https://yossitron.github.io/yossitron/app.html
+- מצב בלי אינטרנט: באפליקציה רשימת העסקים נשמרת ב-localStorage (citi-biz-cache, מתרענן כל 6 שעות). בלי חיבור: פס "אין חיבור", חיפוש מילים מקומי (offSearch) עם כרטיסים התקשרו/וואטסאפ. ייעוץ עסקי בלי חיבור = הודעה + מעבר להמלצות. sw.js שומר את קבצי האתר (קודם רשת, אחר כך מטמון), בלי וידאו/מודלים.

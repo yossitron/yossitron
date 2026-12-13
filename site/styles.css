@@ -926,3 +926,11 @@ html.chat-full{overflow:hidden}
 html.app #chatx,html.app #chatfs,html.app .chatfab{display:none!important}
 html.app .chatpop .chath{padding-top:calc(12px + env(safe-area-inset-top))}
 html.app body{overflow:hidden}
+.offbar{background:#3A1F1F;color:#FFE2E2;font-size:13.5px;text-align:center;padding:7px 12px}.offbar b{color:#fff}.offbar[hidden]{display:none}
+.offres{display:grid;gap:10px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:100%!important}
+.offc{background:#fff;border:1.5px solid #E7E2F3;border-radius:16px;padding:12px 14px;color:#17123F}
+.offc b{display:block;font-size:16px}.offc small{display:inline-block;font-size:12.5px;background:#FFF3CF;border-radius:8px;padding:1px 8px;margin:3px 0 4px}
+.offc p{margin:0 0 8px;font-size:14px;color:#4A4570;line-height:1.5}
+.offa{display:flex;gap:8px}.offa a{flex:1;text-align:center;text-decoration:none;font-weight:800;border-radius:11px;padding:9px;font-size:15px}
+.offt{background:#17123F;color:#FFD24A}.offw{background:#25D366;color:#fff}
+.offn{font-size:12.5px;color:#6B6690;margin:2px 4px 0}

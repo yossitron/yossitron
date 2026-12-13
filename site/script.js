@@ -350,8 +350,39 @@ function askAI(raw){var g=cg;
    if(o.scope!=='out')bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
    setQ(ch.length?ch.concat(['יצירת קשר']):DEF)
-  }).catch(function(e){typing(false);if(g!==cg)return;localReply(raw)})})}
+  }).catch(function(e){typing(false);if(g!==cg)return;if(!navigator.onLine||(e&&e.name==='TypeError'&&PMG&&offGet()))return offReply(raw);localReply(raw)})})}
+/* ===== מצב בלי אינטרנט: חיפוש ברשימת העסקים השמורה בטלפון ===== */
+var OFF_KEY='citi-biz-cache',BIZ_LIST='https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7kHEDs-NbWbSCZtBbRpa7hyDhAyUzjRkIUfgRaw-Mlpsa/exec?list=1';
+function offGet(){try{var o=JSON.parse(localStorage.getItem(OFF_KEY)||'null');return o&&Array.isArray(o.rows)?o:null}catch(e){return null}}
+function offSave(force){if(!navigator.onLine)return;var o=offGet();if(!force&&o&&Date.now()-o.t<6*36e5)return;
+ fetch(BIZ_LIST).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.rows)&&d.rows.length){try{localStorage.setItem(OFF_KEY,JSON.stringify({t:Date.now(),rows:d.rows}))}catch(e){}if(window.__offBar)window.__offBar()}}).catch(function(){})}
+window.__offSave=offSave;window.__offGet=offGet;
+var OFF_STOP=' אני אנחנו מחפש מחפשת מחפשים צריך צריכה צריכים רוצה רוצים אשמח מישהו מישהי משהו איש אשת אנשי בעל בעלת בעלי מקצוע מקצועי מקצועית עסק עסקים טוב טובה מומלץ מומלצת המלצה המלצות על של עם את זה זו יש לי לנו מי מה איך איפה באזור אזור בשביל עבור או גם רק כל ';
+function offWords(t){return norm(t).split(' ').filter(function(w){return w.length>1&&OFF_STOP.indexOf(' '+w+' ')<0})}
+function offStem(w){return w.length>3&&/^[הובלמשכ]/.test(w)?[w,w.slice(1)]:[w]}
+function offSearch(raw){var o=offGet(),ws=offWords(raw);
+ if(!o)return {none:1};
+ var res=o.rows.map(function(r){var name=norm(r.name||''),txt=norm([r.field,r.services,r.unique,r.audience,r.collab].join(' ')),sc=0;
+  ws.forEach(function(w){var hit=0;offStem(w).forEach(function(x){var b=x.length>4?x.slice(0,-1):x;if(name.indexOf(b)>=0)hit=Math.max(hit,3);else if(txt.indexOf(b)>=0)hit=Math.max(hit,2)});sc+=hit});
+  return {r:r,sc:sc}}).filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc});
+ if(res.length){var top=res[0].sc;res=res.filter(function(x){return x.sc>=Math.max(2,top*.5)})}
+ return {t:o.t,list:res.slice(0,6).map(function(x){return x.r})}}
+function offDate(t){var d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)}
+function offEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function offReply(raw){var g=cg;
+ chain=chain.then(function(){if(g!==cg)return;setQ([]);
+  if(!PMG){bub('bot','אין כרגע חיבור לאינטרנט, ובלי אינטרנט אני לא יכול לתת ייעוץ עסקי. אבל אפשר לחפש בעלי מקצוע ברשימה השמורה בטלפון: עברו ל"המלצות ושת"פ".');setQ([TO_PM]);return}
+  var r=offSearch(raw);
+  if(r.none){bub('bot','אין כרגע חיבור לאינטרנט, ועוד אין בטלפון רשימה שמורה של העסקים. פתחו את ציטי פעם אחת עם אינטרנט, והרשימה תישמר לשימוש גם בלי חיבור.');return}
+  if(!r.list.length){bub('bot','אין כרגע חיבור לאינטרנט. חיפשתי ברשימה השמורה ולא מצאתי עסק שמתאים ל"'+raw.slice(0,40)+'". נסו לכתוב מילה אחרת, למשל: צלם, משכנתא, שיפוצים.');setQ(['צלם','משכנתא','שיפוצים','רואה חשבון']);return}
+  bub('bot','אין כרגע חיבור לאינטרנט, אז חיפשתי ברשימה השמורה בטלפון (מעודכנת ל־'+offDate(r.t)+'). אלה העסקים שמתאימים:');
+  var d=document.createElement('div');d.className='cbub bot offres';
+  d.innerHTML=r.list.map(function(b){var ph=String(b.phone||'').replace(/\D/g,''),wa=ph.length>=9?'https://wa.me/972'+ph.replace(/^972/,'').replace(/^0/,'')+'?text='+encodeURIComponent('שלום, הגעתי אליך דרך ציטי של קהילת פלוס מינוס. '+raw.slice(0,150)):'';
+   return '<div class="offc"><b>'+offEsc(b.name)+'</b><small>'+offEsc(b.field)+'</small><p>'+offEsc(String(b.services||'').slice(0,140))+'</p><div class="offa">'+(ph.length>=9?'<a class="offt" href="tel:'+ph+'">התקשרו</a>':'')+(wa?'<a class="offw" href="'+wa+'" target="_blank" rel="noopener">וואטסאפ</a>':'')+'</div></div>'}).join('')+'<p class="offn">שיחת טלפון עובדת גם בלי אינטרנט. הודעת וואטסאפ תישלח כשיחזור החיבור.</p>';
+  clog.appendChild(d);var an=d.previousElementSibling||d;setTimeout(function(){clog.scrollTop=an.getBoundingClientRect().top-clog.getBoundingClientRect().top+clog.scrollTop-8},30);setQ(['צלם','משכנתא','שיפוצים'])})}
+window.addEventListener('online',function(){AI=!!CITI_API;offSave(true)});
 function reply(raw){var q=norm(raw);
+ if(!navigator.onLine)return offReply(raw);
  if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
  localReply(raw)}
 var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
@@ -565,7 +596,11 @@ if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');
  var hd=document.querySelector('.chath');if(hd)hd.parentNode.insertBefore(sw,hd.nextSibling);
  window.__appMode=function(on){[].forEach.call(sw.children,function(b){b.setAttribute('aria-selected',(b.dataset.m==='pm')===on)});try{localStorage.setItem('citi-app-mode',on?'pm':'yo')}catch(e){}};
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-selected')==='true')return;window.__setPM&&__setPM(b.dataset.m==='pm')});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({cache:[location.href].concat(performance.getEntriesByType('resource').map(function(x){return x.name}))})},4000)}).catch(function(){});
+ var ob=document.createElement('div');ob.className='offbar';ob.setAttribute('role','status');sw.parentNode.insertBefore(ob,sw.nextSibling);
+ window.__offBar=function(){var on=navigator.onLine,o=window.__offGet&&__offGet();ob.hidden=on;ob.innerHTML='<b>אין חיבור לאינטרנט</b> · '+(o?'חיפוש בעלי מקצוע ברשימה השמורה מ־'+(new Date(o.t).getDate()+'/'+(new Date(o.t).getMonth()+1)):'עוד אין רשימה שמורה')};
+ addEventListener('online',__offBar);addEventListener('offline',__offBar);__offBar();
+ window.__offSave&&__offSave();
  setTimeout(function(){var PMG=window.__getPM?__getPM():true;window.__appMode(PMG);window.openChat&&openChat();var p=$('#chatpop'),f=$('#chatfs');if(p&&f&&!p.classList.contains('full'))f.click();var h=document.querySelector('.chath b');if(h)h.textContent=PMG?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי'},300);
 }
 /* קישור ישיר לציטי: ?citi או ?pm (קהילת פלוס מינוס) פותחים את הצ'אט מיד */
