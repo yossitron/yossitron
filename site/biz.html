@@ -85,14 +85,22 @@ h1 em{font-style:normal;color:var(--mark)}
 .btn.tel{background:#EEF0F7;color:var(--navy);flex:.6}
 .btn svg{width:20px;height:20px}
 .empty{grid-column:1/-1;text-align:center;background:#fff;border-radius:20px;padding:36px 20px;color:var(--muted)}
-.nm-box{margin-top:14px;text-align:right;background:#FFF8E6;border:1px solid #F3DDA0;border-radius:16px;padding:14px 16px;color:#2A2366;font-size:15px;line-height:1.6}
-.nm-box>b{display:block;color:var(--navy);font-size:16px;margin-bottom:8px}
-.nm-opt{display:flex;flex-direction:column;gap:8px}
-.nm-opt a,.nm-opt button{display:block;text-align:center;border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
-.nm-wa{background:#25D366;color:#fff}.nm-gr{background:var(--navy);color:#FFD24A}.nm-rm{background:#fff;color:var(--navy);border:1.5px solid var(--navy)!important}
-.nm-form{display:grid;gap:8px;margin-top:8px}.nm-form[hidden],.nm-opt [hidden]{display:none!important}
-.nm-form input{font:inherit;padding:10px 12px;border:1.5px solid #d8d4ea;border-radius:10px;width:100%;box-sizing:border-box}
-.nm-form button{background:#FFC21A;color:#17123F}.nm-msg{font-size:14px;margin-top:4px}
+.nm-box{margin-top:4px;text-align:right;background:linear-gradient(180deg,#FFFBF0,#FFF4D6);border:1px solid #F1D98F;border-radius:20px;padding:18px 16px 16px;color:#2A2366;font-size:15px;line-height:1.65;box-shadow:0 6px 18px rgba(23,18,63,.08)}
+.nm-h{display:block;color:var(--navy);font-size:18px;font-weight:800;margin-bottom:4px}
+.nm-p{margin:0 0 14px;color:#4A4570}
+.nm-opt{display:flex;flex-direction:column;gap:10px}
+.nm-o{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:right;background:#fff;border:1px solid #E7E2F3!important;border-radius:16px;padding:12px 14px;font:inherit;color:var(--navy);text-decoration:none;cursor:pointer;box-shadow:0 2px 6px rgba(23,18,63,.05);transition:transform .15s,box-shadow .15s}
+.nm-o:hover,.nm-o:focus-visible{transform:translateY(-1px);box-shadow:0 6px 14px rgba(23,18,63,.1)}
+.nm-i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.nm-i svg{width:22px;height:22px}
+.nm-wa .nm-i{background:#25D366;color:#fff}.nm-gr .nm-i{background:var(--navy);color:#FFD24A}.nm-rm .nm-i{background:#FFC21A;color:#17123F}
+.nm-t{display:flex;flex-direction:column;line-height:1.35}.nm-t b{font-size:15.5px}.nm-t small{font-size:13px;color:#6B6790;font-weight:400;margin-top:2px}
+.nm-form{display:grid;gap:10px;margin-top:12px;background:#fff;border:1px solid #E7E2F3;border-radius:16px;padding:14px}.nm-form[hidden],.nm-opt [hidden]{display:none!important}
+.nm-form label{font-size:13px;font-weight:700;color:var(--navy);display:grid;gap:4px}
+.nm-form input{font:inherit;font-weight:400;padding:11px 12px;border:1.5px solid #DAD5EC;border-radius:12px;width:100%;box-sizing:border-box;background:#FBFAFF}
+.nm-form input:focus{outline:none;border-color:var(--navy);background:#fff}
+.nm-form button{border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;background:#FFC21A;color:#17123F;cursor:pointer}
+.nm-msg{font-size:14px}.nm-ok{display:flex;gap:10px;align-items:center}.nm-ok .nm-i{background:#25D366;color:#fff}
 .empty b{display:block;font-size:20px;color:var(--navy);margin-bottom:6px}
 .sk{height:210px;background:linear-gradient(90deg,#fff 0%,#F0F1F7 50%,#fff 100%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:20px;box-shadow:0 6px 24px rgba(23,18,63,.05)}
 @keyframes sh{to{background-position:-200% 0}}
@@ -287,21 +295,24 @@ function pullAns(t){
 }
 /* כשאין לציטי המלצה: לפנות ליוסי, להצטרף לקבוצה, או להירשם לתזכורת */
 var GROUP='https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO',FORM_API=API.split('?')[0];
+var NMI={"wa": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>", "gr": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "rm": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "ok": "<path d=\"M20 6 9 17l-5-5\"/>"};
+function nmIc(k){return '<span class="nm-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NMI[k]+'</svg></span>';}
 function noMatch(t,lead){t=String(t||'').trim();
- return '<div class="nm-box"><b>'+(lead||'כרגע אין לי המלצה בשבילך.')+'</b><p style="margin:0 0 10px">אתה מוזמן לפנות ליוסי ולבדוק איתו, להצטרף לקבוצת העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.</p>'+
- '<div class="nm-opt"><a class="nm-wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס'+(t?'. אני מחפש: '+t:''))+'" target="_blank" rel="noopener">לפנות ליוסי בוואטסאפ</a>'+
- '<a class="nm-gr" href="'+GROUP+'" target="_blank" rel="noopener">להצטרף לקבוצת העצמאים פלוס מינוס</a>'+
- '<button type="button" class="nm-rm">להירשם ולקבל התראה</button></div>'+
- '<form class="nm-form" hidden><input name="need" placeholder="מה אתה מחפש?" value="'+esc(t)+'" required><input name="name" placeholder="שם" autocomplete="name"><input name="phone" type="tel" inputmode="tel" placeholder="טלפון לוואטסאפ" autocomplete="tel" required><input name="website" tabindex="-1" autocomplete="off" style="display:none"><button type="submit">רשמו אותי</button><div class="nm-msg" role="status"></div></form></div>';}
+ return '<div class="nm-box"><span class="nm-h">'+(lead||'כרגע אין לי המלצה בשבילך')+'</span>'+
+ '<p class="nm-p">אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.</p>'+
+ '<div class="nm-opt"><a class="nm-o nm-wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס'+(t?'. אני מחפש: '+t:''))+'" target="_blank" rel="noopener">'+nmIc('wa')+'<span class="nm-t"><b>לפנות ליוסי</b><small>נבדוק יחד ונמצא לך איש מקצוע</small></span></a>'+
+ '<a class="nm-o nm-gr" href="'+GROUP+'" target="_blank" rel="noopener">'+nmIc('gr')+'<span class="nm-t"><b>לבקש המלצה בקבוצת העצמאים פלוס מינוס</b><small>כותבים בקבוצה מה מחפשים, וחברי הקהילה ממליצים</small></span></a>'+
+ '<button type="button" class="nm-o nm-rm">'+nmIc('rm')+'<span class="nm-t"><b>להירשם ולקבל התראה</b><small>נעדכן אותך כשיהיה איש מקצוע מתאים</small></span></button></div>'+
+ '<form class="nm-form" hidden><label>מה אתה מחפש?<input name="need" value="'+esc(t)+'" required></label><label>שם<input name="name" autocomplete="name"></label><label>טלפון לוואטסאפ<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required></label><input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button type="submit">רשמו אותי להתראה</button><div class="nm-msg" role="status"></div></form></div>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.nm-rm');if(!b)return;var f=b.closest('.nm-box').querySelector('.nm-form');f.hidden=false;b.hidden=true;(f.elements.need.value?f.elements.phone:f.elements.need).focus();});
 document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('nm-form'))return;e.preventDefault();
  var m=f.querySelector('.nm-msg'),d=f.elements.phone.value.replace(/\D/g,'');
  if(!f.elements.need.value.trim()){m.textContent='נא לכתוב מה אתה מחפש';f.elements.need.focus();return;}
  if(d.length<9||d.length>12){m.textContent='נא לכתוב מספר טלפון תקין';f.elements.phone.focus();return;}
  var data=new URLSearchParams(new FormData(f));data.set('mode','remind');f.querySelector('button').disabled=true;m.textContent='שולחים...';
- fetch(FORM_API,{method:'POST',mode:'no-cors',body:data}).then(function(){f.innerHTML='<div class="nm-msg"><b>נרשמת!</b> כשיהיה לנו איש מקצוע בשבילך, נשלח לך הודעה.</div>';})
+ fetch(FORM_API,{method:'POST',mode:'no-cors',body:data}).then(function(){f.innerHTML='<div class="nm-ok">'+nmIc('ok')+'<div class="nm-msg"><b>נרשמת!</b><br>כשיהיה לנו איש מקצוע בשבילך, נשלח לך הודעה.</div></div>';})
  .catch(function(){f.querySelector('button').disabled=false;m.textContent='לא הצלחנו לשלוח. נסו שוב, או כתבו ליוסי בוואטסאפ.';});});
-if(/[?&]remind=1/.test(location.search))setTimeout(function(){var g=$('grid');if(!g)return;var w=document.createElement('div');w.className='empty';w.innerHTML=noMatch(new URLSearchParams(location.search).get('q')||'','להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך');w.style.marginBottom='14px';g.parentNode.insertBefore(w,g);var r=w.querySelector('.nm-rm');r&&r.click();w.scrollIntoView({block:'center'});},900);
+if(/[?&]remind=1/.test(location.search))setTimeout(function(){var g=$('grid');if(!g)return;var w=document.createElement('div');w.className='empty';w.innerHTML=noMatch(new URLSearchParams(location.search).get('q')||'','להירשם ולקבל התראה');w.style.marginBottom='14px';g.parentNode.insertBefore(w,g);var r=w.querySelector('.nm-rm');r&&r.click();w.scrollIntoView({block:'center'});},900);
 var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0,chist=[],cwaL=[];
 function citi(){
   var t=q.trim();if(!t){$('q').focus();$('q').placeholder='כתבו מה אתם מחפשים, וציטי ימליץ';return;}

@@ -343,7 +343,7 @@ function askAI(raw){var g=cg;
    var used=[];if(!noAns)bub('bot',{t:ansB,isB:1,wa:wa,used:used});
    var rest=wa.filter(function(x){return used.indexOf(x)<0});
    if(rest.length)bub('bot',{t:'לפנייה ישירה בוואטסאפ:',links:rest.map(function(x){return {l:'וואטסאפ ל'+x.n.slice(0,30),h:x.u}})});
-   if(noAns)bub('bot',{t:'כרגע אין לי המלצה בשבילך. אתה מוזמן לפנות ליוסי ולבדוק איתו, להצטרף לקבוצת העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.',links:[{l:'לפנות ליוסי בוואטסאפ',h:'https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מציטי של פלוס מינוס. אני מחפש: '+raw.slice(0,200))},{l:'להצטרף לקבוצת העצמאים פלוס מינוס',h:'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'},{l:'להירשם ולקבל התראה',h:'biz.html?remind=1&q='+encodeURIComponent(raw.slice(0,120))}]});
+   if(noAns)bub('bot',{t:'כרגע אין לי המלצה בשבילך. אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.',links:[{l:'לפנות ליוסי בוואטסאפ',h:'https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מציטי של פלוס מינוס. אני מחפש: '+raw.slice(0,200))},{l:'לבקש המלצה בקבוצת העצמאים פלוס מינוס',h:'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'},{l:'להירשם ולקבל התראה',h:'biz.html?remind=1&q='+encodeURIComponent(raw.slice(0,120))}]});
    if(r.biz)bub('bot',{t:'בעלי מקצוע מהקהילה ושיתופי פעולה:',links:[{l:'ציטי של מאגר העסקים',h:'biz.html?ai=1&q='+encodeURIComponent(raw.slice(0,120))}]});
    if(o.scope!=='out')bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
