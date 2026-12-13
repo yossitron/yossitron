@@ -30,7 +30,27 @@ public class MainActivity extends Activity {
     super.onCreate(b);
     getWindow().setStatusBarColor(Color.parseColor("#17123F"));
     web = new WebView(this);
-    setContentView(web);
+    // אנדרואיד 15 מצייר מתחת לפס העליון ולמקלדת: שומרים מרווח לפי הגודל שלהם
+    final android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+    box.setBackgroundColor(Color.parseColor("#17123F"));
+    box.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
+    box.setOnApplyWindowInsetsListener(new android.view.View.OnApplyWindowInsetsListener() {
+      @Override public android.view.WindowInsets onApplyWindowInsets(android.view.View v, android.view.WindowInsets w) {
+        int l = w.getSystemWindowInsetLeft(), t = w.getSystemWindowInsetTop(), r = w.getSystemWindowInsetRight(), bt = w.getSystemWindowInsetBottom();
+        try {
+          if (android.os.Build.VERSION.SDK_INT >= 30) {
+            Class<?> T = Class.forName("android.view.WindowInsets$Type");
+            int mask = (Integer) T.getMethod("systemBars").invoke(null) | (Integer) T.getMethod("ime").invoke(null) | (Integer) T.getMethod("displayCutout").invoke(null);
+            Object in = android.view.WindowInsets.class.getMethod("getInsets", int.class).invoke(w, mask);
+            Class<?> I = in.getClass();
+            l = I.getField("left").getInt(in); t = I.getField("top").getInt(in); r = I.getField("right").getInt(in); bt = I.getField("bottom").getInt(in);
+          }
+        } catch (Exception e) {}
+        v.setPadding(l, t, r, bt);
+        return w;
+      }
+    });
+    setContentView(box);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
