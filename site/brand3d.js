@@ -65,7 +65,9 @@ function tex(src,srgb){return TX[src]||(TX[src]=TXL.loadAsync(src).then(t=>{t.wr
 async function jersey(c){const n=await tex('img/tex/jersey_nor.webp'),r=await tex('img/tex/jersey_arm.webp');
  return new THREE.MeshPhysicalMaterial({color:c,roughness:1,roughnessMap:r,normalMap:n,normalScale:new THREE.Vector2(.7,.7),sheen:.8,sheenRoughness:.6,sheenColor:new THREE.Color(c).lerp(new THREE.Color('#fff'),.25),side:THREE.DoubleSide})}
 const GL={},GLTF=new GLTFLoader();
-function glb(src){return GL[src]||(GL[src]=GLTF.loadAsync(src).catch(()=>null))}
+async function bin(src,magic){try{const r=await fetch(src);if(r.ok){const b=await r.arrayBuffer(),h=new TextDecoder().decode(new Uint8Array(b,0,Math.min(4,b.byteLength)));if(h.startsWith(magic))return b}}catch(e){}
+ const r=await fetch(src+'.b64.txt');if(!r.ok)throw new Error('no '+src);const t=atob((await r.text()).trim()),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer}
+function glb(src){return GL[src]||(GL[src]=bin(src,'glTF').then(b=>GLTF.parseAsync(b,'')).catch(()=>null))}
 const TSF=1;
 /* קרדיט לדגמים ברישיון CC-BY */
 const CREDIT={tshirt:['דגם החולצה: Pieter Ferreira · CC BY 4.0','https://sketchfab.com/3d-models/standard-t-shirt-1815c01895bd4538bc0bd05c3394698d'],cap:['דגם הכובע: Scott VanArsdale · CC BY 4.0','https://sketchfab.com/3d-models/baseball-cap-1c1d34d73fd94e6b9e8f82b1eb7194a0'],tote:['דגם השקית: MoonOctopus · CC BY 4.0','https://sketchfab.com/3d-models/tote-bag-a0e7535ca3464ff183d66e70b4cab3e4'],pen:['דגם העט: dylanheyes · CC BY 4.0','https://sketchfab.com/3d-models/luxury-pen-11c3a825d8cd4c16ab2edc3f5613fd84']};/* כיוון החזית של דגם החולצה */
@@ -279,7 +281,7 @@ function shadowTex(){const c=document.createElement('canvas');c.width=c.height=2
 const SHT=shadowTex();
 /* תאורת סטודיו צילום אמיתית: HDRI של Poly Haven (CC0), נטען פעם אחת לכל מנוע */
 const ENV=new WeakMap();let HDR=null;
-function hdrTex(){return HDR||(HDR=new RGBELoader().loadAsync('img/env/studio.hdr').catch(()=>null))}
+function hdrTex(){return HDR||(HDR=bin('img/env/studio.hdr','#?').then(b=>{const d=new RGBELoader().parse(b),t=new THREE.DataTexture(d.data,d.width,d.height,THREE.RGBAFormat,d.type);t.colorSpace=THREE.LinearSRGBColorSpace;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=true;t.needsUpdate=true;return t}).catch(()=>null))}
 async function envFor(renderer){if(ENV.has(renderer))return ENV.get(renderer);const pm=new THREE.PMREMGenerator(renderer),h=await hdrTex();
  const t=h?(h.mapping=THREE.EquirectangularReflectionMapping,pm.fromEquirectangular(h).texture):pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();ENV.set(renderer,t);return t}
 async function stageFor(renderer){
