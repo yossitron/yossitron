@@ -917,3 +917,12 @@ html.chat-full{overflow:hidden}
 
 /* אייקונים במקום אימוג׳י (si.js) */
 .si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}
+
+/* ===== אפליקציית ציטי (?app=1) ===== */
+.appsw{display:flex;gap:6px;padding:8px 12px 10px;background:var(--deep)}
+.appsw button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--deep-line);border-radius:12px;padding:9px 8px;background:transparent;color:var(--on-deep);font:700 15px "Heebo",sans-serif;cursor:pointer;opacity:.85}
+.appsw button svg{width:18px;height:18px;flex:none}
+.appsw button[aria-selected=true]{background:#FFC21A;border-color:#FFC21A;color:#17123F;opacity:1}
+html.app #chatx,html.app #chatfs,html.app .chatfab{display:none!important}
+html.app .chatpop .chath{padding-top:calc(12px + env(safe-area-inset-top))}
+html.app body{overflow:hidden}

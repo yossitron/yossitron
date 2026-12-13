@@ -1,3 +1,4 @@
+window.CITI_APP=/[?&]app=1/.test(location.search);
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
@@ -353,16 +354,16 @@ function askAI(raw){var g=cg;
 function reply(raw){var q=norm(raw);
  if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
  localReply(raw)}
-var PMG=/[?&]pm(=|&|$)/.test(location.search),PMSW=false,TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
-function setPM(on){PMG=on;PMSW=on;var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full'))ff.click();resetChat()}
+var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
+function setPM(on){PMG=on;PMSW=on;if(window.__appMode)window.__appMode(on);var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full'))ff.click();resetChat()}window.__setPM=setPM;window.__getPM=function(){return PMG};
 function resetChat(){
  cg++;chain=Promise.resolve();st=null;lastName='';HIST=[];told=false;clog.innerHTML='';typing(false);setQ([]);
  if(PMG){var hf=null;try{hf=JSON.parse(localStorage.getItem('pm-citi-hand')||'null');localStorage.removeItem('pm-citi-hand')}catch(e){}
   if(hf&&Array.isArray(hf.hist)&&hf.hist.length&&Date.now()-hf.at<3600000){var g0=cg,H=hf.hist.filter(function(h){return h&&typeof h.t==='string'}).slice(-8),wa=(Array.isArray(hf.wa)?hf.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
    HIST=H.map(function(h){return {r:h.r==='u'?'u':'a',t:h.t.slice(0,1200)}});
    chain=chain.then(function(){if(g0!==cg)return;H.forEach(function(h,i){if(h.r==='u')bub('user',h.t);else bub('bot',{t:String(h.b||h.t).slice(0,1600),isB:1,wa:i===H.length-1?wa:[],used:[]})})});
-   return say(['ממשיכים מאיפה שעצרנו במאגר העסקים. אפשר לשאול שאלת המשך, לבקש עוד המלצות או לפרט מה בדיוק אתם צריכים.'],['עוד המלצות','איך לבחור ביניהם?','יצירת קשר'].concat(PMSW?[TO_YO]:[]))}
-  return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם. אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.'],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?','עם מי לעשות שת"פ?','יצירת קשר'].concat(PMSW?[TO_YO]:[]));}
+   return say(['ממשיכים מאיפה שעצרנו במאגר העסקים. אפשר לשאול שאלת המשך, לבקש עוד המלצות או לפרט מה בדיוק אתם צריכים.'],['עוד המלצות','איך לבחור ביניהם?','יצירת קשר'].concat(PMSW&&!APP?[TO_YO]:[]))}
+  return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם. אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.'],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?','עם מי לעשות שת"פ?','יצירת קשר'].concat(PMSW&&!APP?[TO_YO]:[]));}
  say(['שלום, אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.','מחפשים בעל מקצוע או שיתוף פעולה? יש לי מאגר של עסקים מקהילת פלוס מינוס. לחצו על "'+TO_PM+'".'],[TO_PM].concat(DEF))}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
 $('#chatreset').onclick=resetChat;
@@ -557,8 +558,18 @@ if(ci){setTimeout(function(){ci.classList.add('hi');setTimeout(function(){ci.cla
 window.openChat=function(){var p=$('#chatpop');if(!p)return;p.hidden=false;ci.setAttribute('aria-expanded','true');ci.classList.add('open');requestAnimationFrame(function(){p.classList.add('on');var i=$('#chatin');if(i&&matchMedia('(hover:hover)').matches)try{i.focus({preventScroll:true})}catch(e){}});var cl=document.getElementById('chatlog');if(cl)cl.scrollTop=cl.scrollHeight};
 window.closeChat=function(){var p=$('#chatpop');if(!p||p.hidden)return;if(window.__chatClose)window.__chatClose();p.classList.remove('on');p.hidden=true;ci.setAttribute('aria-expanded','false');ci.classList.remove('open')};
 if($('#chatx'))$('#chatx').onclick=function(){closeChat();ci.focus()};
+/* אפליקציה (?app=1): צ'אט במסך מלא, בלי סגירה, עם בחירה בין ייעוץ עסקי להמלצות ושת"פ */
+if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');
+ var sw=document.createElement('div');sw.className='appsw';sw.setAttribute('role','tablist');sw.setAttribute('aria-label','סוג השיחה');
+ sw.innerHTML='<button type="button" role="tab" data-m="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>ייעוץ עסקי</button><button type="button" role="tab" data-m="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>המלצות ושת"פ</button>';
+ var hd=document.querySelector('.chath');if(hd)hd.parentNode.insertBefore(sw,hd.nextSibling);
+ window.__appMode=function(on){[].forEach.call(sw.children,function(b){b.setAttribute('aria-selected',(b.dataset.m==='pm')===on)});try{localStorage.setItem('citi-app-mode',on?'pm':'yo')}catch(e){}};
+ sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-selected')==='true')return;window.__setPM&&__setPM(b.dataset.m==='pm')});
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+ setTimeout(function(){var PMG=window.__getPM?__getPM():true;window.__appMode(PMG);window.openChat&&openChat();var p=$('#chatpop'),f=$('#chatfs');if(p&&f&&!p.classList.contains('full'))f.click();var h=document.querySelector('.chath b');if(h)h.textContent=PMG?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי'},300);
+}
 /* קישור ישיר לציטי: ?citi או ?pm (קהילת פלוס מינוס) פותחים את הצ'אט מיד */
-if(/[?&](citi|pm)(=|&|$)/.test(location.search))setTimeout(function(){window.openChat&&openChat();var p=document.getElementById('chatpop'),f=document.getElementById('chatfs'),h=document.querySelector('.chath b');if(/[?&]pm(=|&|$)/.test(location.search)&&h)h.textContent='ציטי, העוזר של עסקי פלוס מינוס';if(/[?&]pm(=|&|$)/.test(location.search)&&p&&f&&!p.classList.contains('full'))f.click()},500);
+if(!window.CITI_APP&&/[?&](citi|pm)(=|&|$)/.test(location.search))setTimeout(function(){window.openChat&&openChat();var p=document.getElementById('chatpop'),f=document.getElementById('chatfs'),h=document.querySelector('.chath b');if(/[?&]pm(=|&|$)/.test(location.search)&&h)h.textContent='ציטי, העוזר של עסקי פלוס מינוס';if(/[?&]pm(=|&|$)/.test(location.search)&&p&&f&&!p.classList.contains('full'))f.click()},500);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#chatpop')&&!$('#chatpop').hidden){closeChat();ci.focus()}});
 /* ציטי ליד כותרות בעמודים הפנימיים */
 $$('.pg:not(#pg-home):not(#pg-404) .ph h1').forEach(function(h){var im=document.createElement('img');im.className='phc';im.src='img/citi.webp';im.alt='ציטי';im.width=60;im.height=60;im.loading='lazy';h.insertBefore(im,h.firstChild)});

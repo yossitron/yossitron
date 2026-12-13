@@ -299,3 +299,9 @@
 - הלשונית עוברת אוטומטית ל-7 עמודות (מוסיפה מייל + עדכון ב).
 - biz.html: בחירת וואטסאפ/מייל בטופס. פורסם ל-gh-pages (eb0ef2d) ולארטיפקט (1797182973-5fb0).
 - יוסי פרס: הקובץ הישן נוטרל (doPost→remindOld), v2 בקובץ "תזכורת2". נבדק ב-curl, שורת הבדיקה נמחקה.
+
+## אפליקציית ציטי (PWA) – 13.12.2026
+- site/app.html: דף התקנה (כפתור התקנה באנדרואיד, הוראות לאייפון, הערה לדפדפן של וואטסאפ). בפתיחה מהאייקון → index.html?app=1.
+- manifest.webmanifest (start_url ./index.html?app=1), sw.js (רשת תמיד, דף "אין חיבור"), אייקונים ב-img/app (חיתוך מ-citi.webp).
+- index.html?app=1: הצ'אט במסך מלא, בלי סגירה/הקטנה, עם מתג "ייעוץ עסקי" / "המלצות ושת"פ" (נשמר ב-localStorage citi-app-mode). window.__setPM/__getPM חושפים את setPM.
+- לפרסם ל-gh-pages בלבד (בארטיפקט אין התקנה). קישור לשיתוף: https://yossitron.github.io/yossitron/app.html
