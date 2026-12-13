@@ -329,7 +329,7 @@ var KEEP=/סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן|(תן
 function askAI(raw){var g=cg;
  chain=chain.then(function(){if(g!==cg)return;setQ([]);typing(true);
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},18000);
-  return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:raw,hist:HIST.slice(-8),mode:PMG?'dir':'site'}),signal:ctl&&ctl.signal})
+  return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:COLLAB?(HIST.length?raw+' (בהקשר של שיתופי פעולה עם עסקים מהקהילה)':'העסק שלי: '+raw+'. אני מחפש שיתופי פעולה עם עסקים מהקהילה. עם מי כדאי לי לעשות שת"פ, למה, ומה להציע להם?'):raw,hist:HIST.slice(-8),mode:PMG?'dir':'site'}),signal:ctl&&ctl.signal})
    .then(function(res){clearTimeout(tm);if(res.status===429||res.status===403)AI=false;if(!res.ok)throw {code:'http'};return res.json()}).then(function(r){
    if(g!==cg)return;typing(false);var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);
    try{o=m&&JSON.parse(m[0])}catch(e){}
@@ -340,7 +340,7 @@ function askAI(raw){var g=cg;
    var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
    if(wa.length)ansB=ansB.replace(/(בכפתורי|דרך כפתורי|בכפתור) ה?וואטסאפ (ש)?מתחת לתשובה/g,'בלחיצה על שם העסק');
    if(PMG){var ra=ans.replace(/יוסי ציטרון/g,' ');wa=wa.filter(function(x){var s2=x.n.split(' – ')[0].trim();return s2.length>=2&&ra.indexOf(s2)>=0})}
-   var noAns=PMG&&!wa.length&&!/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי|תודה)(\s|$)|\?/.test(raw);
+   var noAns=PMG&&!COLLAB&&!wa.length&&!/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי|תודה)(\s|$)|\?/.test(raw);
    var used=[];if(!noAns)bub('bot',{t:ansB,isB:1,wa:wa,used:used});
    var rest=wa.filter(function(x){return used.indexOf(x)<0});
    if(rest.length)bub('bot',{t:'לפנייה ישירה בוואטסאפ:',links:rest.map(function(x){return {l:'וואטסאפ ל'+x.n.slice(0,30),h:x.u}})});
@@ -375,7 +375,7 @@ function offReply(raw){var g=cg;
   var r=offSearch(raw);
   if(r.none){bub('bot','אין כרגע חיבור לאינטרנט, ועוד אין בטלפון רשימה שמורה של העסקים. פתחו את ציטי פעם אחת עם אינטרנט, והרשימה תישמר לשימוש גם בלי חיבור.');return}
   if(!r.list.length){bub('bot','אין כרגע חיבור לאינטרנט. חיפשתי ברשימה השמורה ולא מצאתי עסק שמתאים ל"'+raw.slice(0,40)+'". נסו לכתוב מילה אחרת, למשל: צלם, משכנתא, שיפוצים.');setQ(['צלם','משכנתא','שיפוצים','רואה חשבון']);return}
-  bub('bot','אין כרגע חיבור לאינטרנט, אז חיפשתי ברשימה השמורה בטלפון (מעודכנת ל־'+offDate(r.t)+'). אלה העסקים שמתאימים:');
+  bub('bot',(COLLAB?'בלי אינטרנט אני לא יכול להציע שיתופי פעולה, רק לחפש עסקים לפי מילה. ':'')+'אין כרגע חיבור לאינטרנט, אז חיפשתי ברשימה השמורה בטלפון (מעודכנת ל־'+offDate(r.t)+'). אלה העסקים שמתאימים:');
   var d=document.createElement('div');d.className='cbub bot offres';
   d.innerHTML=r.list.map(function(b){var ph=String(b.phone||'').replace(/\D/g,''),wa=ph.length>=9?'https://wa.me/972'+ph.replace(/^972/,'').replace(/^0/,'')+'?text='+encodeURIComponent('שלום, הגעתי אליך דרך ציטי של קהילת פלוס מינוס. '+raw.slice(0,150)):'';
    return '<div class="offc"><b>'+offEsc(b.name)+'</b><small>'+offEsc(b.field)+'</small><p>'+offEsc(String(b.services||'').slice(0,140))+'</p><div class="offa">'+(ph.length>=9?'<a class="offt" href="tel:'+ph+'">התקשרו</a>':'')+(wa?'<a class="offw" href="'+wa+'" target="_blank" rel="noopener">וואטסאפ</a>':'')+'</div></div>'}).join('')+'<p class="offn">שיחת טלפון עובדת גם בלי אינטרנט. הודעת וואטסאפ תישלח כשיחזור החיבור.</p>';
@@ -385,8 +385,8 @@ function reply(raw){var q=norm(raw);
  if(!navigator.onLine)return offReply(raw);
  if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
  localReply(raw)}
-var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
-function setPM(on){PMG=on;PMSW=on;if(window.__appMode)window.__appMode(on);var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full')&&!window.CITI_APP)ff.click();resetChat()}window.__setPM=setPM;window.__getPM=function(){return PMG};
+var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,COLLAB=!!(APP&&(function(){try{return localStorage.getItem('citi-app-mode')==='co'}catch(e){return false}})()),TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
+function setPM(on){PMG=on;PMSW=on;if(window.__appMode)window.__appMode(on);var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full')&&!window.CITI_APP)ff.click();resetChat()}window.__setPM=setPM;window.__getPM=function(){return PMG};window.__getMode=function(){return PMG?(COLLAB?'co':'pm'):'yo'};window.__setMode=function(m){if(window.__histFlush)window.__histFlush();COLLAB=m==='co';setPM(m!=='yo')};
 function resetChat(){
  cg++;chain=Promise.resolve();st=null;lastName='';HIST=[];told=false;clog.innerHTML='';typing(false);setQ([]);
  if(PMG){var hf=null;try{hf=JSON.parse(localStorage.getItem('pm-citi-hand')||'null');localStorage.removeItem('pm-citi-hand')}catch(e){}
@@ -394,7 +394,8 @@ function resetChat(){
    HIST=H.map(function(h){return {r:h.r==='u'?'u':'a',t:h.t.slice(0,1200)}});
    chain=chain.then(function(){if(g0!==cg)return;H.forEach(function(h,i){if(h.r==='u')bub('user',h.t);else bub('bot',{t:String(h.b||h.t).slice(0,1600),isB:1,wa:i===H.length-1?wa:[],used:[]})})});
    return say(['ממשיכים מאיפה שעצרנו במאגר העסקים. אפשר לשאול שאלת המשך, לבקש עוד המלצות או לפרט מה בדיוק אתם צריכים.'],['עוד המלצות','איך לבחור ביניהם?','יצירת קשר'].concat(PMSW&&!APP?[TO_YO]:[]))}
-  return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם. אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.'],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?','עם מי לעשות שת"פ?','יצירת קשר'].concat(PMSW&&!APP?[TO_YO]:[]));}
+  if(COLLAB)return say(['שלום! כאן מוצאים שותפים לשיתופי פעולה והפניות הדדיות מתוך עסקי קהילת פלוס מינוס.','ספרו לי מה העסק שלכם, ואציע עם אילו עסקים מהקהילה כדאי לכם לעשות שת"פ, למה, ומה להציע להם.'],['אני צלם אירועים','יש לי חנות בגדים','אני רואה חשבון','אני מעצבת גרפית']);
+  return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם.'+(APP?'':' אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.')],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?'].concat(APP?[]:['עם מי לעשות שת"פ?']).concat(['יצירת קשר']).concat(PMSW&&!APP?[TO_YO]:[]));}
  say(['שלום, אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.','מחפשים בעל מקצוע או שיתוף פעולה? יש לי מאגר של עסקים מקהילת פלוס מינוס. לחצו על "'+TO_PM+'".'],[TO_PM].concat(DEF))}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
 $('#chatreset').onclick=resetChat;
@@ -404,15 +405,15 @@ if(window.CITI_APP)(function(){
  function hLoad(){try{var a=JSON.parse(localStorage.getItem(HK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
  function hStore(a){for(var n=30;n>=3;n=Math.floor(n/2)){try{localStorage.setItem(HK,JSON.stringify(a.slice(0,n)));return}catch(e){}}}
  function hSave(){var u=clog.querySelector('.cbub.user');if(!u)return;var c=clog.cloneNode(true);[].forEach.call(c.querySelectorAll('#chtyp,.cspk'),function(x){x.remove()});
-  if(!cur)cur={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+  if(!cur)cur={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m:PMG?(COLLAB?'co':'pm'):'yo'};
   var a=hLoad().filter(function(x){return x.id!==cur.id});
-  a.unshift({id:cur.id,m:PMG?'pm':'yo',ti:u.textContent.trim().slice(0,70),t:Date.now(),h:c.innerHTML,hi:HIST.slice(-12)});hStore(a)}
- new MutationObserver(function(){clearTimeout(hT);hT=setTimeout(hSave,500)}).observe(clog,{childList:true,subtree:true});
+  a.unshift({id:cur.id,m:cur.m,ti:u.textContent.trim().slice(0,70),t:Date.now(),h:c.innerHTML,hi:HIST.slice(-12)});hStore(a)}
+ new MutationObserver(function(){clearTimeout(hT);hT=setTimeout(hSave,500)}).observe(clog,{childList:true,subtree:true});window.__histFlush=function(){clearTimeout(hT);hSave()};
  var rc0=resetChat;resetChat=function(){clearTimeout(hT);hSave();cur=null;return rc0.apply(this,arguments)};$('#chatreset').onclick=resetChat;
  function ttl(on){var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי'}
  function hOpen(id){var c=hLoad().filter(function(x){return x.id===id})[0];if(!c)return;clearTimeout(hT);hSave();
-  cg++;chain=Promise.resolve();st=null;typing(false);PMG=c.m==='pm';PMSW=PMG;if(window.__appMode)window.__appMode(PMG);ttl(PMG);
-  clog.innerHTML=c.h;HIST=Array.isArray(c.hi)?c.hi:[];cur={id:c.id};setQ(PMG?['עוד המלצות','יצירת קשר']:DEF);
+  cg++;chain=Promise.resolve();st=null;typing(false);COLLAB=c.m==='co';PMG=c.m!=='yo';PMSW=PMG;if(window.__appMode)window.__appMode(PMG);ttl(PMG);
+  clog.innerHTML=c.h;HIST=Array.isArray(c.hi)?c.hi:[];cur={id:c.id,m:c.m||'yo'};setQ(PMG?['עוד המלצות','יצירת קשר']:DEF);
   hClose();setTimeout(function(){clog.scrollTop=clog.scrollHeight},30)}
  var IC={h:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
@@ -425,7 +426,7 @@ if(window.CITI_APP)(function(){
  function when(t){var d=new Date(t),n=new Date(),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);if(d.toDateString()===n.toDateString())return 'היום, '+hm;var y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return 'אתמול, '+hm;return d.getDate()+'/'+(d.getMonth()+1)+', '+hm}
  function hDraw(){var a=hLoad();
   pan.innerHTML='<div class="hph"><b>השיחות שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
-   (a.length?'<ul class="hl">'+a.map(function(c){return '<li><button type="button" class="ho" data-id="'+esc(c.id)+'"><span class="hm '+(c.m==='pm'?'pm':'yo')+'">'+(c.m==='pm'?'המלצות ושת"פ':'ייעוץ עסקי')+'</span><b>'+esc(c.ti)+'</b><small>'+when(c.t)+'</small></button><button type="button" class="hd" data-id="'+esc(c.id)+'" aria-label="מחיקת השיחה">'+IC.d+'</button></li>'}).join('')+'</ul><button type="button" class="hall">מחיקת כל השיחות</button>'
+   (a.length?'<ul class="hl">'+a.map(function(c){return '<li><button type="button" class="ho" data-id="'+esc(c.id)+'"><span class="hm '+(c.m||'yo')+'">'+({pm:'אנשי מקצוע',co:'שת"פ עסקי'}[c.m]||'ייעוץ עסקי')+'</span><b>'+esc(c.ti)+'</b><small>'+when(c.t)+'</small></button><button type="button" class="hd" data-id="'+esc(c.id)+'" aria-label="מחיקת השיחה">'+IC.d+'</button></li>'}).join('')+'</ul><button type="button" class="hall">מחיקת כל השיחות</button>'
    :'<p class="he">עוד אין שיחות שמורות. כל שיחה עם ציטי תישמר כאן.</p>')+'<p class="hn">השיחות נשמרות רק בטלפון שלך.</p>'}
  function hClose(){pan.hidden=true;hb.setAttribute('aria-expanded','false')}
  hb.onclick=function(){clearTimeout(hT);hSave();hDraw();pan.hidden=false;hb.setAttribute('aria-expanded','true')};
@@ -638,10 +639,10 @@ if($('#chatx'))$('#chatx').onclick=function(){closeChat();ci.focus()};
 /* אפליקציה (?app=1): צ'אט במסך מלא, בלי סגירה, עם בחירה בין ייעוץ עסקי להמלצות ושת"פ */
 if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');var bg=document.createElement('div');bg.className='appbg';document.body.appendChild(bg);var ls=document.createElement('div');ls.className='appsite';ls.innerHTML='<a class="addb" href="join.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>הוספת העסק שלי למאגר</a><a href="index.html">מעבר לאתר של יוסי ציטרון ‹</a>';document.body.appendChild(ls);
  var sw=document.createElement('div');sw.className='appsw';sw.setAttribute('role','tablist');sw.setAttribute('aria-label','סוג השיחה');
- sw.innerHTML='<button type="button" role="tab" data-m="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>ייעוץ עסקי</button><button type="button" role="tab" data-m="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>המלצות ושת"פ</button>';
+ sw.innerHTML='<button type="button" role="tab" data-m="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>ייעוץ עסקי</button><button type="button" role="tab" data-m="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>אנשי מקצוע</button><button type="button" role="tab" data-m="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>שת"פ עסקי</button>';
  var hd=document.querySelector('.chath');if(hd)hd.parentNode.insertBefore(sw,hd.nextSibling);
- window.__appMode=function(on){[].forEach.call(sw.children,function(b){b.setAttribute('aria-selected',(b.dataset.m==='pm')===on)});try{localStorage.setItem('citi-app-mode',on?'pm':'yo')}catch(e){}};
- sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-selected')==='true')return;window.__setPM&&__setPM(b.dataset.m==='pm')});
+ window.__appMode=function(){var m=window.__getMode?__getMode():'pm';[].forEach.call(sw.children,function(b){b.setAttribute('aria-selected',String(b.dataset.m===m))});try{localStorage.setItem('citi-app-mode',m)}catch(e){}};
+ sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-selected')==='true')return;window.__setMode&&__setMode(b.dataset.m)});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({cache:[location.href].concat(performance.getEntriesByType('resource').map(function(x){return x.name}))})},4000)}).catch(function(){});
  var ob=document.createElement('div');ob.className='offbar';ob.setAttribute('role','status');sw.parentNode.insertBefore(ob,sw.nextSibling);
  window.__offBar=function(){var on=navigator.onLine,o=window.__offGet&&__offGet();ob.hidden=on;ob.innerHTML='<b>אין חיבור לאינטרנט</b> · '+(o?'חיפוש בעלי מקצוע ברשימה השמורה מ־'+(new Date(o.t).getDate()+'/'+(new Date(o.t).getMonth()+1)):'עוד אין רשימה שמורה')};

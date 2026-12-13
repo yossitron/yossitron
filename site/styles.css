@@ -985,3 +985,5 @@ html.app .chatpop{position:fixed}
 html.app .chatspk{background:#fff;border:1.5px solid #E3E5EF}
 html.app .chatspk.off{background:#F4F5FA;color:#A3A6BA}
 #chatform{gap:6px}#chatform button[type=submit]{padding-inline:16px}@media (max-width:420px){.chatspk{width:40px;height:40px}.chatmic{width:42px;height:42px}}
+html.app .appsw{gap:6px}html.app .appsw button{font-size:14px;gap:5px;padding:9px 4px}html.app .appsw button svg{width:16px;height:16px}
+.hm.co{background:#DFF5E8;color:#14532D}
