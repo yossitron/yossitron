@@ -392,7 +392,7 @@ async function show(id,B){
 /* מרחק מצלמה שבו המוצר ממלא את המסגרת בלי להיחתך, בכל זווית סיבוב */
 function fitDist(obj,d0){const pts=[],v=new THREE.Vector3();obj.updateMatrixWorld(true);
  obj.traverse(m=>{if(!m.isMesh)return;const p=m.geometry.attributes.position;if(!p)return;const st=Math.max(1,Math.floor(p.count/1500));for(let i=0;i<p.count;i+=st)pts.push(v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).clone())});
- if(!pts.length)return d0;const cam=V.cam.clone(),dir=new THREE.Vector3(.35,.25,.9).normalize(),TX=.9,TY=.82;let D=d0;
+ if(!pts.length)return d0;const cam=V.cam.clone(),dir=new THREE.Vector3(.35,.25,.9).normalize(),TX=.9,TY=Math.min(.82,TX*V.cam.aspect*1.2);/* אותה מסגרת כמעט ריבועית לכל המוצרים, כדי שכולם ייראו באותו גודל יחסי */let D=d0;
  for(const az of [0,Math.PI/2,Math.PI,-Math.PI/2]){const dd=dir.clone().applyAxisAngle(new THREE.Vector3(0,1,0),az);let d=d0;
   for(let it=0;it<5;it++){cam.position.copy(dd).multiplyScalar(d);cam.lookAt(0,0,0);cam.updateMatrixWorld(true);let m=0;
    for(const p of pts){const q=p.clone().project(cam);m=Math.max(m,Math.abs(q.x)/TX,Math.abs(q.y)/TY)}d*=Math.pow(m,.9)}
