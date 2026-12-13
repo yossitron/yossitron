@@ -64,7 +64,7 @@ ol li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:5
 details#manual summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:800 20px Rubik,Heebo,sans-serif;color:var(--navy);margin:0 0 14px}
 details#manual summary::-webkit-details-marker{display:none}
 details#manual:not(.col) summary{pointer-events:none}details#manual:not(.col) .chev{display:none}
-details#manual.col{margin-top:18px;border-top:1px solid #EEEAF7;padding-top:14px}
+details#manual.col{margin-top:16px}
 details#manual.col summary{font:700 15px Heebo,sans-serif;color:var(--mute);margin:0}
 details#manual.col[open] summary{margin-bottom:14px}
 .chev{width:20px;height:20px;transition:transform .2s}details[open] .chev{transform:rotate(180deg)}
@@ -72,6 +72,8 @@ ol{display:grid;gap:8px}
 ol li{border-top:0!important;padding:12px 14px!important;background:#F8F7FD;border-radius:14px;align-items:center;line-height:1.55}
 ol li:before{margin-top:0}
 ol li b{color:var(--navy)}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0 0;color:var(--mute);font-size:14px;font-weight:700}.or:before,.or:after{content:"";flex:1;height:1px;background:#E2DEF2}
+.or+.sec{margin-top:12px}
 [hidden]{display:none!important}
 footer{text-align:center;font-size:14px;color:var(--mute)}
 footer a{color:var(--navy)}
@@ -109,7 +111,8 @@ footer a{color:var(--navy)}
       </ol>
       <p class="note" id="inApp" hidden>פתחתם מתוך וואטסאפ או פייסבוק? קודם פותחים את הדף בדפדפן: בתפריט של המסך בוחרים "פתיחה בדפדפן".</p>
     </details>
-    <a class="btn sec" href="index.html?app=1">או לפתוח את ציטי עכשיו, בלי להתקין</a>
+    <div class="or"><span>או בלי להתקין</span></div>
+    <a class="btn sec" href="index.html?app=1">לפתוח את ציטי באתר</a>
   </section>
 
   <section class="card">
