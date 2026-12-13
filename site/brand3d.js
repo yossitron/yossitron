@@ -11,7 +11,7 @@ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const M={
  ceramic:c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.22,clearcoat:.8,clearcoatRoughness:.15}),
  matte:c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.15}),
- fabric:c=>new THREE.MeshStandardMaterial({color:c,roughness:.95}),
+ fabric:c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.88,sheen:.6,sheenRoughness:.7,sheenColor:new THREE.Color(c).lerp(new THREE.Color('#ffffff'),.12)}),
  paper:c=>new THREE.MeshStandardMaterial({color:c,roughness:.75}),
  gold:()=>new THREE.MeshStandardMaterial({color:GOLD,roughness:.28,metalness:.95}),
  steel:()=>new THREE.MeshStandardMaterial({color:'#C9CDD4',roughness:.3,metalness:.95}),
@@ -31,7 +31,7 @@ async function fontReady(B){try{const fam=(B.font||'Rubik').split(',')[0];await 
 async function logoTex(B,ink,mode){
  await fontReady(B);
  const img=await loadImg(markSrc(B,ink)).catch(()=>null);
- const stack=mode!=='row',W=stack?1024:2048,H=stack?768:384,c=document.createElement('canvas');c.width=W;c.height=H;
+ const stack=mode!=='row',W=stack?2048:3072,H=stack?1536:576,c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d');x.clearRect(0,0,W,H);x.fillStyle=ink;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
  const name=B.name||'',font=s=>`${B.weight||700} ${s}px ${B.font||'Rubik,sans-serif'}`;
  const fit=(max,wmax)=>{let s=max;x.font=font(s);while(x.measureText(name).width>wmax&&s>20){s-=4;x.font=font(s)}return s};
@@ -42,7 +42,7 @@ async function logoTex(B,ink,mode){
  else{
   const es=H*.8;fit(H*.62,W-es-H*.5);const tw=x.measureText(name).width,tot=es+H*.2+tw,s0=(W-tot)/2;
   if(img)x.drawImage(img,s0+tw+H*.2,(H-es)/2,es,es);x.textAlign='left';x.direction='ltr';x.fillText(name,s0,H/2)}
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;return t}
 function printMat(tex,foil){return new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:foil?.3:.55,metalness:foil?.55:0,polygonOffset:true,polygonOffsetFactor:-4,depthWrite:false})}
 
 /* חלקי הדפס: קשת על גליל, פיסת כיפה, מישור */
@@ -52,6 +52,8 @@ function tube(points,r,mat){return new THREE.Mesh(new THREE.TubeGeometry(new THR
 function rounded(w,h,d,r,mat){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
  const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:d*.25,bevelSize:d*.25,bevelSegments:5,curveSegments:16});g.translate(0,0,-d/2);return new THREE.Mesh(g,mat)}
 
+/* כיפוף גאומטריה: z או y לפי פרבולה ב־x, לבד שנראה רך ולא קרטון */
+function bend(g,axis,k,ax2){const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i);if(axis==='z')P.setZ(i,P.getZ(i)-k*x*x);else P.setY(i,P.getY(i)-k*x*x)}P.needsUpdate=true;g.computeVertexNormals();return g}
 /* ---------- המודלים ---------- */
 const BUILD={
  async mug(B,base){const g=new THREE.Group(),body=M.ceramic(base);
@@ -84,11 +86,12 @@ const BUILD={
   const p=planePrint(.78,.46,printMat(await logoTex(B,B.inkL),true));p.rotation.x=-Math.PI/2;p.position.y=.071;g.add(p);
   g.rotation.x=.55;return g},
  async tshirt(B,base){const g=new THREE.Group(),s=new THREE.Shape();
-  s.moveTo(-.2,.62);s.quadraticCurveTo(0,.46,.2,.62);s.lineTo(.5,.55);s.lineTo(.86,.26);s.lineTo(.7,.06);s.lineTo(.5,.2);s.lineTo(.5,-.72);s.quadraticCurveTo(0,-.76,-.5,-.72);s.lineTo(-.5,.2);s.lineTo(-.7,.06);s.lineTo(-.86,.26);s.lineTo(-.5,.55);s.lineTo(-.2,.62);
-  const geo=new THREE.ExtrudeGeometry(s,{depth:.16,bevelEnabled:true,bevelThickness:.07,bevelSize:.05,bevelSegments:6,curveSegments:24});geo.translate(0,0,-.08);
-  g.add(new THREE.Mesh(geo,M.fabric(base)));
-  const col=new THREE.Mesh(new THREE.TorusGeometry(.205,.025,10,40,Math.PI),M.fabric(dark(base,.85)));col.rotation.z=Math.PI;col.position.set(0,.62,.12);col.scale.set(1,.75,1);g.add(col);
-  const p=planePrint(.62,.47,printMat(await logoTex(B,B.inkL),true));p.position.set(0,.13,.152);g.add(p);return g},
+  s.moveTo(-.2,.62);s.bezierCurveTo(-.12,.5,.12,.5,.2,.62);s.quadraticCurveTo(.36,.6,.5,.54);s.quadraticCurveTo(.72,.42,.88,.24);s.quadraticCurveTo(.8,.12,.7,.04);s.quadraticCurveTo(.6,.1,.52,.16);s.quadraticCurveTo(.5,-.28,.52,-.72);s.quadraticCurveTo(0,-.77,-.52,-.72);s.quadraticCurveTo(-.5,-.28,-.52,.16);s.quadraticCurveTo(-.6,.1,-.7,.04);s.quadraticCurveTo(-.8,.12,-.88,.24);s.quadraticCurveTo(-.72,.42,-.5,.54);s.quadraticCurveTo(-.36,.6,-.2,.62);
+  const geo=new THREE.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelThickness:.09,bevelSize:.06,bevelSegments:10,curveSegments:40,steps:1});geo.translate(0,0,-.05);
+  const fab=M.fabric(base);const body=new THREE.Mesh(bend(geo,'z',.22),fab);g.add(body);
+  const col=new THREE.Mesh(new THREE.TorusGeometry(.205,.03,14,48,Math.PI),M.fabric(dark(base,.82)));col.rotation.z=Math.PI;col.position.set(0,.62,.13);col.scale.set(1,.68,1);g.add(col);
+  const pg=bend(new THREE.PlaneGeometry(.68,.51,24,1),'z',.22);const p=new THREE.Mesh(pg,printMat(await logoTex(B,B.inkL),true));p.position.set(0,.1,.146);g.add(p);
+  g.rotation.y=-.12;return g},
  async cap(B,base){const g=new THREE.Group(),f=M.fabric(base),R=.55,SY=.8;
   const crown=new THREE.Mesh(new THREE.SphereGeometry(R,96,48,0,Math.PI*2,0,Math.PI/2),f);crown.scale.y=SY;g.add(crown);
   const inner=new THREE.Mesh(new THREE.SphereGeometry(R*.985,64,32,0,Math.PI*2,0,Math.PI/2),M.fabric(dark(base,.55)));inner.material.side=THREE.BackSide;inner.scale.y=SY;g.add(inner);
@@ -96,12 +99,12 @@ const BUILD={
   for(let i=0;i<3;i++){const seam=new THREE.Mesh(new THREE.TorusGeometry(R*1.002,.0035,6,64,Math.PI),M.fabric(dark(base,.7)));seam.rotation.y=i*Math.PI/3;seam.scale.y=SY;g.add(seam)}
   const btn=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),f);btn.position.y=R*SY;g.add(btn);
   const vs=new THREE.Shape();vs.absellipse(0,0,.52,.5,0,Math.PI,false);
-  const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(vs,{depth:.03,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:3,curveSegments:48}),f);
-  visor.rotation.x=Math.PI/2+.06;visor.position.set(0,.04,.36);g.add(visor);
-  const ve=new THREE.Mesh(new THREE.TorusGeometry(1,.012,8,96,Math.PI),M.gold());ve.scale.set(.525,.505,1);ve.rotation.x=Math.PI/2+.06;ve.position.set(0,.035,.36);g.add(ve);
-  const pg=new THREE.SphereGeometry(R+.004,64,32,Math.PI/2-.62,1.24,.62,.72);
+  const vg=new THREE.ExtrudeGeometry(vs,{depth:.03,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:3,curveSegments:64});bend(vg,'z',-.22);const visor=new THREE.Mesh(vg,f);
+  visor.rotation.x=Math.PI/2-.14;visor.position.set(0,.07,.28);visor.scale.set(1,1.15,1);g.add(visor);
+  
+  const pg=new THREE.SphereGeometry(R+.004,64,32,Math.PI/2-.6,1.2,.36,.66);
   const p=new THREE.Mesh(pg,printMat(await logoTex(B,B.inkL),true));p.scale.y=SY;g.add(p);
-  return g},
+  g.rotation.y=.28;g.rotation.x=.1;return g},
  async pen(B,base){const g=new THREE.Group(),body=M.ceramic(base),gold=M.gold();
   const bar=new THREE.Mesh(new THREE.CylinderGeometry(.06,.055,1.4,48),body);g.add(bar);
   const tip=new THREE.Mesh(new THREE.ConeGeometry(.055,.2,32),gold);tip.position.y=-.8;tip.rotation.x=Math.PI;g.add(tip);
@@ -125,13 +128,13 @@ const BUILD={
 
 /* ---------- סצנה, אור, צל ---------- */
 function shadowTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);
- gr.addColorStop(0,'rgba(23,18,63,.55)');gr.addColorStop(.6,'rgba(23,18,63,.18)');gr.addColorStop(1,'rgba(23,18,63,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+ gr.addColorStop(0,'rgba(23,18,63,.62)');gr.addColorStop(.35,'rgba(23,18,63,.3)');gr.addColorStop(.7,'rgba(23,18,63,.08)');gr.addColorStop(1,'rgba(23,18,63,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
 const SHT=shadowTex();
 function stageFor(renderer){
  const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
  const key=new THREE.DirectionalLight('#FFF1D6',1.6);key.position.set(2.5,4,3);scene.add(key);
  const rim=new THREE.DirectionalLight('#FFD58A',.9);rim.position.set(-3,2,-3);scene.add(rim);
- scene.add(new THREE.AmbientLight('#ffffff',.25));return scene}
+ const fill=new THREE.DirectionalLight('#EAF0FF',.55);fill.position.set(-2.5,1.2,4);scene.add(fill);scene.add(new THREE.HemisphereLight('#FFFFFF','#E9DFC8',.35));return scene}
 function place(obj,scene){
  const box=new THREE.Box3().setFromObject(obj),s=box.getSize(new THREE.Vector3()),cb=new THREE.Box3();obj.updateMatrixWorld(true);obj.traverse(m=>{if(m.isMesh&&!m.userData.side)cb.expandByObject(m)});const c=box.getCenter(new THREE.Vector3()),cc=cb.getCenter(new THREE.Vector3());c.x=cc.x;c.z=cc.z;/* מרכז לפי גוף המוצר, בלי ידית שבולטת לצד */
  obj.position.sub(c);const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:SHT,transparent:true,depthWrite:false}));
@@ -240,7 +243,7 @@ async function show(id,B){
   d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;
  const scene=stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
  const {size}=place(obj,scene);if(V.scene)dispose(V.scene);V.scene=scene;
- await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=need*1.55+Math.max(size.z,.3);V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=need*1.2+Math.max(size.z,.3)*.6;V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
  V.cam.position.set(V.dist*.35,V.dist*.25,V.dist*.9);V.ctl.update();d.querySelector('.b3d-load').hidden=true;if(V.pspin)V.pspin(false);V.setSpin(!rm)}
 let last=null;
 async function open(id,B){
