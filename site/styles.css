@@ -999,3 +999,8 @@ html.app .mbtn svg{width:20px;height:20px}
 .mmenu svg{width:19px;height:19px;color:#2A2366}
 html.app .cspk{display:none!important}
 html.app .chatpop #chatq{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:8px}html.app .chatpop #chatq::-webkit-scrollbar{display:none}html.app .cqr{flex:none;white-space:nowrap}
+.hpan .hg{display:flex;align-items:center;gap:8px;margin:14px 16px 8px;font:800 15px "Heebo",sans-serif;color:#17123F}
+.hpan .hg:before{content:"";width:10px;height:10px;border-radius:50%;background:#FFD24A}
+.hpan .hg.pm:before{background:#6C5CE7}.hpan .hg.co:before{background:#1FAF5A}
+.hpan .hg span{font-size:12px;font-weight:700;background:#EEF0F7;color:#5A5F7A;border-radius:99px;padding:0 8px}
+.hpan .hl{animation:none;background:none;white-space:normal}

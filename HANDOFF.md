@@ -313,3 +313,4 @@
 - 13.12: באפליקציה 3 לשוניות: ייעוץ עסקי (yo) / אנשי מקצוע (pm) / שת"פ עסקי (co, COLLAB: עוטף את השאלה כמו collabMode ב-biz.html). citi-app-mode שומר yo/pm/co, ההיסטוריה שומרת את המצב לכל שיחה (cur.m).
 
 - Citi app simplified: one ☰ menu (new chat / my chats) replaces header buttons; per-bubble speakers hidden; bottom buttons lowered; in PM mode no page-link bubble and short follow-up chips in one scrollable row (script e2, styles d5). Not yet on gh-pages.
+- History panel grouped by section (ייעוץ עסקי / אנשי מקצוע / שת"פ עסקי) with counts (script e3, styles d7).
