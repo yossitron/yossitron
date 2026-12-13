@@ -326,6 +326,7 @@ function citi(){
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
     chist.push({r:'u',t:t});chist.push({r:'a',t:a.replace(/\*\*/g,''),b:a});chist=chist.slice(-8);
     var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).filter(function(x,i,a){return a.findIndex(function(y){return y.u.split('?')[0]===x.u.split('?')[0];})===i;}).slice(0,4);
+    var ra=a.replace(/\*\*/g,'').replace(/יוסי ציטרון/g,' ');wa=wa.filter(function(x){var s=x.n.split(' – ')[0].trim();return s.length>=2&&ra.indexOf(s)>=0;});/* בלי כפתורים שנוצרו רק מהאזכור של יוסי ציטרון */
     if(!wa.length&&!gen&&!collabMode)$('ctx').innerHTML=noMatch(t);
     cwaL=wa;$('cwa').innerHTML=wa.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">💬 '+esc(x.n.slice(0,30))+'</a>';}).join('');
   }).catch(function(e){
