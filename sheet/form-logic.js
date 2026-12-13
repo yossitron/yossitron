@@ -4,11 +4,13 @@
 const SHEET = 'עסקים';
 
 function doPost(e) {
+  const p = (e && e.parameter) || {};
+  if (p.website) return out({ ok: true }); // מלכודת לבוטים
+  // מנעול קצר: מחכים עד 5 שניות, ואם לא התפנה – שומרים בכל זאת (לא נתקעים)
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  let got = false;
+  try { got = lock.tryLock(5000); } catch (err) {}
   try {
-    const p = e.parameter || {};
-    if (p.website) return out({ ok: true }); // מלכודת לבוטים
     const UPD = p.mode === 'update'; // עדכון פרטים לעסק קיים
     for (const k of UPD ? ['name', 'phone', 'consent'] : ['name', 'field', 'phone', 'services', 'consent']) if (!p[k]) return out({ ok: false, error: 'missing ' + k });
     const c = v => String(v || '').trim().slice(0, 600).replace(/^[=+\-@]/, "'$&");
@@ -54,7 +56,7 @@ function doPost(e) {
     } catch (err) {}
     return out({ ok: true });
   } finally {
-    lock.releaseLock();
+    if (got) try { lock.releaseLock(); } catch (err) {}
   }
 }
 
