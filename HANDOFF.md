@@ -315,3 +315,4 @@
 - Citi app simplified: one ☰ menu (new chat / my chats) replaces header buttons; per-bubble speakers hidden; bottom buttons lowered; in PM mode no page-link bubble and short follow-up chips in one scrollable row (script e2, styles d5). Not yet on gh-pages.
 - History panel grouped by section (ייעוץ עסקי / אנשי מקצוע / שת"פ עסקי) with counts (script e3, styles d7).
 - History groups collapsed by default (details/summary with chevron) (script e4, styles d8).
+- 13.12: worker v25 deployed (Fishel first + WA 054-800-3559, verified via curl). gh-pages 6b40ca8: Citi app with history groups, 3 tabs, ☰ menu, add-business, mute.
