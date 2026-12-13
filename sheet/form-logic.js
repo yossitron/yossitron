@@ -6,10 +6,7 @@ const SHEET = 'עסקים';
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.website) return out({ ok: true }); // מלכודת לבוטים
-  // מנעול קצר: מחכים עד 5 שניות, ואם לא התפנה – שומרים בכל זאת (לא נתקעים)
-  const lock = LockService.getScriptLock();
-  let got = false;
-  try { got = lock.tryLock(5000); } catch (err) {}
+  // בלי מנעול: בקוד שנטען מהאתר המנעול של Google נתקע. מעט הרשמות, אז אין סכנה ממשית.
   try {
     const UPD = p.mode === 'update'; // עדכון פרטים לעסק קיים
     for (const k of UPD ? ['name', 'phone', 'consent'] : ['name', 'field', 'phone', 'services', 'consent']) if (!p[k]) return out({ ok: false, error: 'missing ' + k });
@@ -55,9 +52,7 @@ function doPost(e) {
         'תחום: ' + (p.field || '') + '\nטלפון: ' + p.phone + (p.oldphone ? '\nטלפון קודם: ' + p.oldphone : '') + '\nשירותים: ' + (p.services || '') + '\n\n' + SpreadsheetApp.getActive().getUrl());
     } catch (err) {}
     return out({ ok: true });
-  } finally {
-    if (got) try { lock.releaseLock(); } catch (err) {}
-  }
+  } finally {}
 }
 
 // ציטי קורא מכאן את כל העסקים (רק עם המפתח)
