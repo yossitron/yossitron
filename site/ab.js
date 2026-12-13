@@ -185,7 +185,7 @@ var R=[
   w:'"קפה טוב" כותבים כולם. כרטיסייה נותנת סיבה פשוטה לחזור דווקא לכאן ולא לבית הקפה ממול. כל חותמת מקרבת את הלקוח למתנה, והוא לא רוצה לפספס אותה.',l:'לקוח שחוזר שווה יותר מלקוח חדש. נותנים לו סיבה לחזור.'},
  /* פרסום */
  {t:'ad',d:1,tp:'ads',sec:['*'],s:'גנן מפרסם מודעה קטנה בעלון.',p:'קל ליצור קשר',q:'אחרי איזו מודעה יתקשרו יותר?',ctx:'',
-  o:[{h:'גינון ועיצוב גינות',b:'תכנון, שתילה, השקיה, גיזום ותחזוקה שוטפת. ניסיון של 15 שנה. פנו אלינו בכל שאלה.',cta:'<small>טל׳ 02־000־0000</small>'},{h:'הגינה הזניחה אתכם?',b:'מגיעים, מסדרים, ומשאירים גינה שאפשר לשבת בה.',cta:'📞 02־000־0000 · גם בוואטסאפ'}],good:1,
+  o:[{h:'גינון ועיצוב גינות',b:'תכנון, שתילה, השקיה, גיזום ותחזוקה שוטפת. ניסיון של 15 שנה. פנו אלינו בכל שאלה.',cta:'טל׳ 02־000־0000'},{h:'הגינה הזניחה אתכם?',b:'מגיעים, מסדרים, ומשאירים גינה שאפשר לשבת בה.',cta:'📞 02־000־0000 · גם בוואטסאפ'}],good:1,
   w:'במודעה הראשונה המספר קטן ומוסתר בסוף. השנייה שמה את המספר גדול, ומוסיפה וואטסאפ למי שלא אוהב לדבר בטלפון. כל צעד מיותר בדרך ליצירת קשר מאבד לקוחות.',l:'מספר גדול, בולט וקל. ועוד דרך לפנות, למי שלא מתקשר.'},
  {t:'ad',d:2,tp:'ads',sec:['*'],s:'שטיפת רכב בשכונה מפרסמת בעלון.',p:'מבצע אחד',q:'איזו מודעה תביא יותר לקוחות?',ctx:'',
   o:[{h:'שטיפה פנימית וחיצונית ב־60 ש״ח',b:'כל הרכב, מבפנים ומבחוץ, תוך 30 דקות. שותים קפה ויוצאים עם רכב נקי.',cta:'רח׳ הרצל 4'},{h:'מבצעי החודש!',b:'שטיפה חיצונית 40 · פנימית 50 · ווקס 120 · ריפוד 200 · מנוי חודשי 150 · חבר מביא חבר 10% הנחה',cta:'רח׳ הרצל 4'}],good:0,
@@ -938,4 +938,32 @@ function end(){
  root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
 
 intro();
+
+/* ===== 13.12: טקסט שמתאים לצורת השלט ולמודעה ===== */
+/* המודעה: הלוח בתמונה מצולם בזווית. מעוותים את המודעה כך שתשב בדיוק על הלוח (TL,TR,BR,BL באחוזים מהתמונה הימנית) */
+var AQ=[[8.3,19.2],[87.6,12.4],[88.0,51.0],[9.1,50.8]],ABW=240,ABH=170;
+function fitText(el){
+ var b=el.querySelector('b'),s=el.querySelector('small,i');if(!b)return;
+ b.style.fontSize='';if(s)s.style.fontSize='';
+ var jc=el.style.justifyContent;el.style.justifyContent='flex-start';
+ var fb=parseFloat(getComputedStyle(b).fontSize),fs=s?parseFloat(getComputedStyle(s).fontSize):0,n=0;
+ while((el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)&&n<40){fb=Math.max(fb*.94,6);if(s)fs=Math.max(fs*.96,6);b.style.fontSize=fb.toFixed(1)+'px';if(s)s.style.fontSize=fs.toFixed(1)+'px';n++}
+ el.style.justifyContent=jc}
+function warpAd(box){
+ var el=box.querySelector('.vn-ad'),W=box.clientWidth,H=box.clientHeight;if(!el||!W||!H)return;
+ var q=AQ;if(box.parentNode.dataset.k==='1')q=[[100-AQ[1][0],AQ[1][1]],[100-AQ[0][0],AQ[0][1]],[100-AQ[3][0],AQ[3][1]],[100-AQ[2][0],AQ[2][1]]];
+ var P=q.map(function(p){return[p[0]*W/100,p[1]*H/100]});
+ var x0=P[0][0],y0=P[0][1],x1=P[1][0],y1=P[1][1],x2=P[2][0],y2=P[2][1],x3=P[3][0],y3=P[3][1];
+ var dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,det=dx1*dy2-dx2*dy1;
+ var g=(dx3*dy2-dx2*dy3)/det,h=(dx1*dy3-dx3*dy1)/det;
+ var a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3;
+ el.style.cssText='left:0;top:0;right:auto;bottom:auto;width:'+ABW+'px;height:'+ABH+'px;transform-origin:0 0;transform:matrix3d('+[a/ABW,d/ABW,0,g/ABW,b/ABH,e/ABH,0,h/ABH,0,0,1,0,x0,y0,0,1].map(function(v){return +v.toFixed(6)}).join(',')+')';
+ if(!el.dataset.fit){el.dataset.fit=1;fitText(el)}}
+function fitVenues(){
+ [].forEach.call(root.querySelectorAll('.vt-ad .vn-box'),warpAd);
+ [].forEach.call(root.querySelectorAll('.vn-sign .vn-st'),fitText)}
+var fitQ=0;function fitSoon(){if(fitQ)return;fitQ=requestAnimationFrame(function(){fitQ=0;fitVenues()})}
+new MutationObserver(function(ms){for(var m=0;m<ms.length;m++)if(ms[m].addedNodes.length){fitSoon();break}}).observe(root,{childList:true,subtree:true});
+addEventListener('resize',fitSoon);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSoon);
 })();
