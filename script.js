@@ -386,7 +386,7 @@ function reply(raw){var q=norm(raw);
  if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
  localReply(raw)}
 var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
-function setPM(on){PMG=on;PMSW=on;if(window.__appMode)window.__appMode(on);var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full'))ff.click();resetChat()}window.__setPM=setPM;window.__getPM=function(){return PMG};
+function setPM(on){PMG=on;PMSW=on;if(window.__appMode)window.__appMode(on);var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full')&&!window.CITI_APP)ff.click();resetChat()}window.__setPM=setPM;window.__getPM=function(){return PMG};
 function resetChat(){
  cg++;chain=Promise.resolve();st=null;lastName='';HIST=[];told=false;clog.innerHTML='';typing(false);setQ([]);
  if(PMG){var hf=null;try{hf=JSON.parse(localStorage.getItem('pm-citi-hand')||'null');localStorage.removeItem('pm-citi-hand')}catch(e){}
@@ -590,7 +590,7 @@ window.openChat=function(){var p=$('#chatpop');if(!p)return;p.hidden=false;ci.se
 window.closeChat=function(){var p=$('#chatpop');if(!p||p.hidden)return;if(window.__chatClose)window.__chatClose();p.classList.remove('on');p.hidden=true;ci.setAttribute('aria-expanded','false');ci.classList.remove('open')};
 if($('#chatx'))$('#chatx').onclick=function(){closeChat();ci.focus()};
 /* אפליקציה (?app=1): צ'אט במסך מלא, בלי סגירה, עם בחירה בין ייעוץ עסקי להמלצות ושת"פ */
-if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');
+if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');var bg=document.createElement('div');bg.className='appbg';document.body.appendChild(bg);var ls=document.createElement('div');ls.className='appsite';ls.innerHTML='<a href="index.html">מעבר לאתר של יוסי ציטרון ‹</a>';document.body.appendChild(ls);
  var sw=document.createElement('div');sw.className='appsw';sw.setAttribute('role','tablist');sw.setAttribute('aria-label','סוג השיחה');
  sw.innerHTML='<button type="button" role="tab" data-m="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>ייעוץ עסקי</button><button type="button" role="tab" data-m="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>המלצות ושת"פ</button>';
  var hd=document.querySelector('.chath');if(hd)hd.parentNode.insertBefore(sw,hd.nextSibling);
@@ -601,7 +601,7 @@ if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');
  window.__offBar=function(){var on=navigator.onLine,o=window.__offGet&&__offGet();ob.hidden=on;ob.innerHTML='<b>אין חיבור לאינטרנט</b> · '+(o?'חיפוש בעלי מקצוע ברשימה השמורה מ־'+(new Date(o.t).getDate()+'/'+(new Date(o.t).getMonth()+1)):'עוד אין רשימה שמורה')};
  addEventListener('online',__offBar);addEventListener('offline',__offBar);__offBar();
  window.__offSave&&__offSave();
- setTimeout(function(){var PMG=window.__getPM?__getPM():true;window.__appMode(PMG);window.openChat&&openChat();var p=$('#chatpop'),f=$('#chatfs');if(p&&f&&!p.classList.contains('full'))f.click();var h=document.querySelector('.chath b');if(h)h.textContent=PMG?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי'},300);
+ setTimeout(function(){var PMG=window.__getPM?__getPM():true;window.__appMode(PMG);window.openChat&&openChat();var h=document.querySelector('.chath b');if(h)h.textContent=PMG?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי'},300);
 }
 /* קישור ישיר לציטי: ?citi או ?pm (קהילת פלוס מינוס) פותחים את הצ'אט מיד */
 if(!window.CITI_APP&&/[?&](citi|pm)(=|&|$)/.test(location.search))setTimeout(function(){window.openChat&&openChat();var p=document.getElementById('chatpop'),f=document.getElementById('chatfs'),h=document.querySelector('.chath b');if(/[?&]pm(=|&|$)/.test(location.search)&&h)h.textContent='ציטי, העוזר של עסקי פלוס מינוס';if(/[?&]pm(=|&|$)/.test(location.search)&&p&&f&&!p.classList.contains('full'))f.click()},500);
