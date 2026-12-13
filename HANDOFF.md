@@ -320,3 +320,4 @@
 - worker v26 (not deployed): HIVE experts from plus-m.co.il/hive (גרינוולד, פשדמיסקי, אוסטר, פקשר) added as directory lines with WA to Fishel + custom text "אשמח לתאם פגישה עם X"; existing hive members in sheet (בר ששת, גולדנברג, גואטה) get a "חבר בכוורת" note; SYS_DIR rule for hive. Env allowlist now includes plus-m.co.il.
 - worker (pending deploy): Fishel first on every Plus Minus topic (mortgage, insurance, real estate, business, income, wills...), WA one-word-name fix, hive phrasing. v26 with hive is live.
 - worker: pmFirst() server-side guarantee Fishel is first bullet on PM topics (pending deploy). Wills removed from Fishel topics.
+- worker live: pmFirst for Fishel (PM topics) and Yossi (YO_TOPIC: קופי, מיתוג, סרטונים, אתרים, שיווק, תוכן) — Yossi first or second after Fishel. script.js e5: PMG filter keeps "יוסי ציטרון – יזמות" WA (not on gh-pages yet).
