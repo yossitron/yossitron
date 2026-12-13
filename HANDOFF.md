@@ -238,3 +238,4 @@
 - 13.12: worker v24 פרוס ישירות דרך Cloudflare API (סוד רשת api.cloudflare.com בסביבה, חשבון 9684a84fd52ff82c97e54d5d6c9ee79b, סקריפט square-dew-9161, PUT multipart עם keep_bindings, המפתח של הגיליון מוכנס רק בקובץ זמני). בשאלת המשך ('יש עוד'/'אלו אותם') – רק עסקים מאותו מקצוע שלא הומלצו (moreLike לפי FIELDS), wa גם כש-JSON שבור. נבדק: 3 צלמים חדשים.
 - 13.12: Apps Script הפך ל'טוען' (sheet/apps-script.gs) שמושך את sheet/form-logic.js מ-gh-pages דרך raw.githubusercontent (מטמון 5 דק', גיבוי ב-ScriptProperties). עמוד פרטי 446d0ae5 גרסה 4 (1797147475-c407). צריך 'מאשר' כדי להעלות form-logic.js + join.html ל-gh-pages, לפני שיוסי מדביק.
 - 13.12: form-logic.js פורסם ל-gh-pages (ac0fff8). join.html מחכה ל'בוצע'.
+- 13.12: אחרי ההדבקה נוצרו שני קבצים ב-Apps Script (הישן 'קוד.gs' + חדש 'ללא שם') → SyntaxError KEY כפול, ה-exec נשבר. הנחיה ליוסי: למחוק את הקובץ הישן או את שורת KEY בחדש.
