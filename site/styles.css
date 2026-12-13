@@ -935,4 +935,6 @@ html.app body{overflow:hidden}
 .offn{font-size:12.5px;color:#6B6690;margin:2px 4px 0}
 .appbg{position:fixed;inset:0;z-index:9990;background:radial-gradient(120% 70% at 50% 0%,#2C2470 0%,#17123F 60%,#0E0B2A 100%)}
 .appbg:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff26 1px,transparent 1.4px);background-size:26px 26px}
-html.app .chatpop,html.app .chatpop:not(.full){position:fixed;inset:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px)) 12px!important;width:auto!important;height:auto!important;max-height:none!important;max-width:560px;margin:0 auto!important;border-radius:22px;z-index:9995;box-shadow:0 0 0 1.5px rgba(255,210,74,.35),0 30px 70px -20px rgba(0,0,0,.7);transform:none}
+html.app .chatpop,html.app .chatpop:not(.full){position:fixed;inset:calc(16px + env(safe-area-inset-top,0px)) 12px calc(46px + env(safe-area-inset-bottom,0px)) 12px!important;width:auto!important;height:auto!important;max-height:none!important;max-width:560px;margin:0 auto!important;border-radius:22px;z-index:9995;box-shadow:0 0 0 1.5px rgba(255,210,74,.35),0 30px 70px -20px rgba(0,0,0,.7);transform:none}
+.appsite{position:fixed;z-index:9996;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));text-align:center;font:500 13px "Heebo",sans-serif}
+.appsite a{color:#B6B1DA;text-decoration:none;padding:4px 10px;border-radius:8px}.appsite a:hover,.appsite a:focus-visible{color:#FFD24A}
