@@ -938,7 +938,7 @@ html.app body{overflow:hidden}
 .appbg{position:fixed;inset:0;z-index:9990;background:#F4F5FA}
 .appbg:before{content:"";position:absolute;inset:0 0 auto 0;height:calc(250px + env(safe-area-inset-top,0px));background:radial-gradient(1200px 400px at 80% -10%,#3B2F8F 0%,transparent 60%),linear-gradient(135deg,#17123F 0%,#2A2366 100%)}
 .appbg:after{content:"";position:absolute;left:-10%;right:-10%;top:calc(196px + env(safe-area-inset-top,0px));height:110px;background:#F4F5FA;border-radius:50% 50% 0 0}
-html.app .chatpop,html.app .chatpop:not(.full){position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 12px calc(40px + env(safe-area-inset-bottom,0px)) 12px!important;width:auto!important;height:auto!important;max-height:none!important;max-width:620px;margin:0 auto!important;border-radius:0;z-index:9995;box-shadow:none;background:transparent;transform:none;border:0;overflow:visible}
+html.app .chatpop,html.app .chatpop:not(.full){position:fixed;inset:calc(10px + env(safe-area-inset-top,0px)) 12px calc(54px + env(safe-area-inset-bottom,0px)) 12px!important;width:auto!important;height:auto!important;max-height:none!important;max-width:620px;margin:0 auto!important;border-radius:0;z-index:9995;box-shadow:none;background:transparent;transform:none;border:0;overflow:visible}
 html.app .chatpop .chatw{background:transparent!important;border:0;box-shadow:none}
 html.app .chatpop .chath{background:transparent;color:#fff;padding:6px 2px 4px}
 html.app .chatpop .chath small{color:#FFD24A;opacity:1;font-weight:700}
@@ -956,7 +956,8 @@ html.app .cbub.user{background:#17123F;color:#fff}
 html.app .clink[href*="wa.me"]{background:#1FAF5A;color:#fff;border-radius:12px}
 html.app .cqr{background:#fff;border:1.5px solid #E3E5EF;color:#17123F;border-radius:99px}
 html.app .offres{background:none!important;border:0!important}
-.appsite{position:fixed;z-index:9996;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center;font:500 13px "Heebo",sans-serif}
+.appsite{position:fixed;z-index:9996;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:10px;font:500 13px "Heebo",sans-serif}
+.appsite a.addb{display:inline-flex;align-items:center;gap:6px;background:#17123F;color:#FFD24A;font-weight:700;border-radius:99px;padding:7px 14px;text-decoration:none}.appsite a.addb:hover,.appsite a.addb:focus-visible{color:#fff;text-decoration:none}
 .appsite a{color:#6B6E85;text-decoration:none;padding:4px 10px;border-radius:8px}.appsite a:hover,.appsite a:focus-visible{color:#17123F;text-decoration:underline}
 html.app #chatin{background:#fff;border:1.5px solid #E3E5EF;border-radius:14px}html.app #chatin:focus{outline:none;border-color:#17123F;box-shadow:0 0 0 3px rgba(255,210,74,.45)}
 /* היסטוריית שיחות באפליקציה */
@@ -979,3 +980,8 @@ html.app .hbtn svg{width:15px;height:15px}
 .he{padding:20px 18px;color:#6B6E85;text-align:center}
 .hn{margin:auto 0 0;padding:14px 18px;font-size:12.5px;color:#9A9DB2;text-align:center}
 html.app .chatpop{position:fixed}
+.chatspk{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink,#17123F);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.chatspk.off{background:#EEF0F7;color:#9A9DB2;border-color:#E3E5EF}
+html.app .chatspk{background:#fff;border:1.5px solid #E3E5EF}
+html.app .chatspk.off{background:#F4F5FA;color:#A3A6BA}
+#chatform{gap:6px}#chatform button[type=submit]{padding-inline:16px}@media (max-width:420px){.chatspk{width:40px;height:40px}.chatmic{width:42px;height:42px}}

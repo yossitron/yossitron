@@ -446,8 +446,16 @@ if(window.CITI_APP)(function(){
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,tts=window.speechSynthesis,rec=null,listening=false,voice=false,heard='',hv=null;
  function pickVoice(){if(!tts)return;var v=tts.getVoices().filter(function(x){return /^he|^iw/i.test(x.lang)});hv=v[0]||null}
  if(tts){pickVoice();try{tts.addEventListener('voiceschanged',pickVoice)}catch(e){}}
- function speak(t){if(!voice||!tts||!t)return;var u=new SpeechSynthesisUtterance(t.replace(/[•\n]+/g,'. '));u.lang='he-IL';if(hv)u.voice=hv;u.rate=1.02;tts.speak(u)}
+ var MUTE=false;try{MUTE=localStorage.getItem('citi-mute')==='1'}catch(e){}
+ function speak(t){if(!voice||MUTE||!tts||!t)return;var u=new SpeechSynthesisUtterance(t.replace(/[•\n]+/g,'. '));u.lang='he-IL';if(hv)u.voice=hv;u.rate=1.02;tts.speak(u)}
  window.__citiSpeak=speak;
+ /* כפתור רמקול: הקראה אוטומטית של התשובות פועלת/כבויה, נשמר בטלפון */
+ if(tts&&inp&&inp.form){var sk=document.createElement('button');sk.type='button';sk.className='chatspk';
+  var I_ON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',
+   I_OFF='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>';
+  function paintSk(){sk.innerHTML=MUTE?I_OFF:I_ON;sk.classList.toggle('off',MUTE);sk.setAttribute('aria-pressed',String(!MUTE));sk.setAttribute('aria-label',MUTE?'הקראת התשובות כבויה. לחיצה להפעלה':'הקראת התשובות פועלת. לחיצה להשתקה');sk.title=MUTE?'הקראה כבויה':'הקראה פועלת'}
+  sk.onclick=function(){MUTE=!MUTE;try{localStorage.setItem('citi-mute',MUTE?'1':'0')}catch(e){}if(MUTE&&tts)tts.cancel();if(MUTE)mark(null);paintSk()};
+  paintSk();var mc=$('#chatmic');inp.form.insertBefore(sk,mc||inp.nextSibling)}
  var cur=null;
  function mark(b){[].forEach.call(document.querySelectorAll('.cspk.on'),function(x){x.classList.remove('on');x.setAttribute('aria-label','הקרא את התשובה')});cur=b;if(b){b.classList.add('on');b.setAttribute('aria-label','עצור הקראה')}}
  window.__citiHush=function(){if(tts)tts.cancel();mark(null)};
@@ -628,7 +636,7 @@ window.openChat=function(){var p=$('#chatpop');if(!p)return;p.hidden=false;ci.se
 window.closeChat=function(){var p=$('#chatpop');if(!p||p.hidden)return;if(window.__chatClose)window.__chatClose();p.classList.remove('on');p.hidden=true;ci.setAttribute('aria-expanded','false');ci.classList.remove('open')};
 if($('#chatx'))$('#chatx').onclick=function(){closeChat();ci.focus()};
 /* אפליקציה (?app=1): צ'אט במסך מלא, בלי סגירה, עם בחירה בין ייעוץ עסקי להמלצות ושת"פ */
-if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');var bg=document.createElement('div');bg.className='appbg';document.body.appendChild(bg);var ls=document.createElement('div');ls.className='appsite';ls.innerHTML='<a href="index.html">מעבר לאתר של יוסי ציטרון ‹</a>';document.body.appendChild(ls);
+if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');var bg=document.createElement('div');bg.className='appbg';document.body.appendChild(bg);var ls=document.createElement('div');ls.className='appsite';ls.innerHTML='<a class="addb" href="join.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>הוספת העסק שלי למאגר</a><a href="index.html">מעבר לאתר ‹</a>';document.body.appendChild(ls);
  var sw=document.createElement('div');sw.className='appsw';sw.setAttribute('role','tablist');sw.setAttribute('aria-label','סוג השיחה');
  sw.innerHTML='<button type="button" role="tab" data-m="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>ייעוץ עסקי</button><button type="button" role="tab" data-m="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>המלצות ושת"פ</button>';
  var hd=document.querySelector('.chath');if(hd)hd.parentNode.insertBefore(sw,hd.nextSibling);
