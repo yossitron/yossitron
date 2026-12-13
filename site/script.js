@@ -761,5 +761,5 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)Array
 
 /* לחיצה על קישור הקבוצה בצ׳אט: מעתיקים הודעה מוכנה לבקשת המלצה */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO"]');if(!a||a.closest('.nm-box'))return;
- var m='עסקי פלוס מינוס שלום רב,\nאשמח להמלצה על '+(window.PM_NEED||'...')+'.\nתודה מראש!';
+ var m='עסקי פלוס מינוס שלום רב,\nאשמח להמלצה על '+(window.PM_NEED||'...')+'.\nתודה מראש 🙏';
  try{navigator.clipboard.writeText(m).then(function(){var t=document.createElement('div');t.textContent='ההודעה הועתקה. בקבוצה: לחיצה ארוכה, הדבקה ושליחה';t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#17123F;color:#FFD24A;padding:10px 16px;border-radius:12px;font:600 14px Heebo,sans-serif;z-index:99999;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center';document.body.appendChild(t);setTimeout(function(){t.remove()},3500)})}catch(x){}});
