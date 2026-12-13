@@ -311,3 +311,5 @@
 - 13.12: ציטי באפליקציה: היסטוריית שיחות (localStorage citi-convs, עד 30, כפתור 'היסטוריה' בכותרת). worker v25 (לא נפרס עדיין): פישל ראשון בנושאי כסף/כלכלה עם הדגשת מייסד ומנהל הקהילה, PISHEL_WA=972548003559 לכפתור וואטסאפ.
 - 13.12: כפתור רמקול (.chatspk) ליד המיקרופון: מכבה/מדליק הקראה אוטומטית, נשמר ב-localStorage citi-mute (גם באתר). באפליקציה: כפתור 'הוספת העסק שלי למאגר' (join.html) בתחתית.
 - 13.12: באפליקציה 3 לשוניות: ייעוץ עסקי (yo) / אנשי מקצוע (pm) / שת"פ עסקי (co, COLLAB: עוטף את השאלה כמו collabMode ב-biz.html). citi-app-mode שומר yo/pm/co, ההיסטוריה שומרת את המצב לכל שיחה (cur.m).
+
+- Citi app simplified: one ☰ menu (new chat / my chats) replaces header buttons; per-bubble speakers hidden; bottom buttons lowered; in PM mode no page-link bubble and short follow-up chips in one scrollable row (script e2, styles d5). Not yet on gh-pages.

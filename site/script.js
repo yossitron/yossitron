@@ -347,9 +347,9 @@ function askAI(raw){var g=cg;
    if(noAns)window.PM_NEED=raw.slice(0,120);
    if(noAns)bub('bot',{t:'כרגע אין לי המלצה בשבילך. אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.',links:[{l:'לפנות ליוסי בוואטסאפ',h:'https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מציטי של פלוס מינוס. אני מחפש: '+raw.slice(0,200))},{l:'לבקש המלצה בקבוצת העצמאים פלוס מינוס (הודעה מוכנה תועתק)',h:'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'},{l:'להירשם ולקבל התראה',h:'biz.html?remind=1&q='+encodeURIComponent(raw.slice(0,120))}]});
    if(r.biz)bub('bot',{t:'בעלי מקצוע מהקהילה ושיתופי פעולה:',links:[{l:'ציטי של מאגר העסקים',h:'biz.html?ai=1&q='+encodeURIComponent(raw.slice(0,120))}]});
-   if(o.scope!=='out')bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
+   if(o.scope!=='out'&&!(APP&&PMG))bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
-   setQ(ch.length?ch.concat(['יצירת קשר']):DEF)
+   setQ(ch.length?ch.concat(APP&&PMG?[]:['יצירת קשר']):(PMG?(COLLAB?['עוד רעיונות לשת"פ']:['עוד המלצות','איך לבחור ביניהם?']):DEF))
   }).catch(function(e){typing(false);if(g!==cg)return;if(!navigator.onLine||(e&&e.name==='TypeError'&&PMG&&offGet()))return offReply(raw);localReply(raw)})})}
 /* ===== מצב בלי אינטרנט: חיפוש ברשימת העסקים השמורה בטלפון ===== */
 var OFF_KEY='citi-biz-cache',BIZ_LIST='https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7kHEDs-NbWbSCZtBbRpa7hyDhAyUzjRkIUfgRaw-Mlpsa/exec?list=1';
@@ -420,6 +420,17 @@ if(window.CITI_APP)(function(){
   d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'};
  var hb=document.createElement('button');hb.type='button';hb.className='hbtn';hb.setAttribute('aria-label','השיחות שלי');hb.innerHTML=IC.h+'<span>היסטוריה</span>';
  var rs=$('#chatreset');rs.parentNode.insertBefore(hb,rs);
+ /* תפריט אחד במקום שני כפתורים */
+ var mb=document.createElement('button');mb.type='button';mb.className='mbtn';mb.setAttribute('aria-label','תפריט');mb.setAttribute('aria-haspopup','true');mb.setAttribute('aria-expanded','false');
+ mb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+ rs.parentNode.insertBefore(mb,hb);
+ var mn=document.createElement('div');mn.className='mmenu';mn.hidden=true;mn.setAttribute('role','menu');
+ mn.innerHTML='<button type="button" role="menuitem" data-a="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>שיחה חדשה</button><button type="button" role="menuitem" data-a="hist">'+IC.h+'השיחות שלי</button>';
+ $('#chatpop').appendChild(mn);
+ function mClose(){mn.hidden=true;mb.setAttribute('aria-expanded','false')}
+ mb.onclick=function(e){e.stopPropagation();var o=mn.hidden;mn.hidden=!o;mb.setAttribute('aria-expanded',String(o))};
+ mn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mClose();if(b.dataset.a==='new')resetChat();else hb.click()});
+ document.addEventListener('click',function(e){if(!mn.hidden&&!mn.contains(e.target))mClose()});
  var pan=document.createElement('div');pan.className='hpan';pan.hidden=true;pan.setAttribute('role','dialog');pan.setAttribute('aria-label','השיחות שלי');
  $('#chatpop').appendChild(pan);
  function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
