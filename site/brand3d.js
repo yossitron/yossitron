@@ -2,6 +2,7 @@
 import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
+import {RGBELoader} from './vendor/RGBELoader.js';
 
 const YD={"power":[353,662,8],"keys":[401,709,8],"cap":[674,514,8],"pen":[131,1183,8],"tote":[244,314,8],"bag":[241,311,8],"mug":[321,299,8],"thermo":[300,637,8],"cards":[319,242,8],"tshirt":[544,594,8]};
 const NAVY='#1B2563',GOLD='#D2A43A',CREAM='#EFE5CF';
@@ -9,7 +10,8 @@ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- חומרים ---------- */
 const M={
- ceramic:c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.22,clearcoat:.8,clearcoatRoughness:.15}),
+ ceramic:c=>new THREE.MeshPhysicalMaterial({color:new THREE.Color(c).multiplyScalar(.78),roughness:.32,clearcoat:1,clearcoatRoughness:.06,ior:1.5}),
+ glaze:c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.12,clearcoat:.6,clearcoatRoughness:.05}),
  matte:c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.15}),
  fabric:c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.88,sheen:.6,sheenRoughness:.7,sheenColor:new THREE.Color(c).lerp(new THREE.Color('#ffffff'),.12)}),
  paper:c=>new THREE.MeshStandardMaterial({color:c,roughness:.75}),
@@ -31,13 +33,14 @@ async function fontReady(B){try{const fam=(B.font||'Rubik').split(',')[0];await 
 async function logoTex(B,ink,mode){
  await fontReady(B);
  const img=await loadImg(markSrc(B,ink)).catch(()=>null);
- const stack=mode!=='row',W=stack?2048:3072,H=stack?1536:576,c=document.createElement('canvas');c.width=W;c.height=H;
+ const stack=mode!=='row',sq=mode==='sq',W=sq?1536:stack?2048:3072,H=stack?1536:576,c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d');x.clearRect(0,0,W,H);x.fillStyle=ink;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
  const name=B.name||'',font=s=>`${B.weight||700} ${s}px ${B.font||'Rubik,sans-serif'}`;
  const fit=(max,wmax)=>{let s=max;x.font=font(s);while(x.measureText(name).width>wmax&&s>20){s-=4;x.font=font(s)}return s};
  if(stack){
-  const es=H*.52;if(img)x.drawImage(img,(W-es)/2,H*.04,es,es);
-  if(B.slogan){fit(H*.24,W*.94);x.fillText(name,W/2,H*.72);const sl=B.slogan,sf=s=>`500 ${s}px ${B.font||'Rubik,sans-serif'}`;let ss=H*.1;x.font=sf(ss);while(x.measureText(sl).width>W*.96&&ss>14){ss-=2;x.font=sf(ss)}x.globalAlpha=.9;x.fillText(sl,W/2,H*.9);x.globalAlpha=1}
+  const es=H*(sq?.66:.52);if(img)x.drawImage(img,(W-es)/2,H*.02,es,es);
+  if(sq){fit(H*.17,W*.8);x.fillText(name,W/2,H*.82)}
+  else if(B.slogan){fit(H*.24,W*.94);x.fillText(name,W/2,H*.72);const sl=B.slogan,sf=s=>`500 ${s}px ${B.font||'Rubik,sans-serif'}`;let ss=H*.1;x.font=sf(ss);while(x.measureText(sl).width>W*.96&&ss>14){ss-=2;x.font=sf(ss)}x.globalAlpha=.9;x.fillText(sl,W/2,H*.9);x.globalAlpha=1}
   else{fit(H*.27,W*.94);x.fillText(name,W/2,H*.8)}}
  else{
   const es=H*.8;fit(H*.62,W-es-H*.5);const tw=x.measureText(name).width,tot=es+H*.2+tw,s0=(W-tot)/2;
@@ -56,14 +59,23 @@ function rounded(w,h,d,r,mat){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x
 function bend(g,axis,k,ax2){const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i);if(axis==='z')P.setZ(i,P.getZ(i)-k*x*x);else P.setY(i,P.getY(i)-k*x*x)}P.needsUpdate=true;g.computeVertexNormals();return g}
 /* ---------- המודלים ---------- */
 const BUILD={
- async mug(B,base){const g=new THREE.Group(),body=M.ceramic(base);
-  g.add(new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,1.1,96,1,true),body));
-  const inner=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,1.08,96,1,true),M.cream());inner.material.side=THREE.BackSide;g.add(inner);
-  const bot=new THREE.Mesh(new THREE.CircleGeometry(.48,64),M.cream());bot.rotation.x=-Math.PI/2;bot.position.y=-.5;g.add(bot);
-  const ob=new THREE.Mesh(new THREE.CircleGeometry(.52,64),body);ob.rotation.x=Math.PI/2;ob.position.y=-.55;g.add(ob);
-  const rim=new THREE.Mesh(new THREE.RingGeometry(.48,.52,96),M.cream());rim.rotation.x=-Math.PI/2;rim.position.y=.55;g.add(rim);
-  const h=new THREE.Mesh(new THREE.TorusGeometry(.28,.065,20,48,Math.PI),body);h.rotation.z=-Math.PI/2;h.position.set(.52,0,0);h.scale.set(1,1.05,1);h.userData.side=1;g.add(h);
-  const p=arcPrint(.523,.523,.78,1.7,printMat(await logoTex(B,B.inkL),true));p.position.y=-.02;g.add(p);return g},
+ async mug(B,base){const g=new THREE.Group(),body=M.ceramic(base),inner=M.glaze('#F4EEDF');
+  /* פרופיל אמיתי: דופן בעובי 4 מ"מ, שפה מעוגלת, תחתית עם רגלית */
+  const R=.52,H=1.1,T=.035,P=[];
+  P.push(new THREE.Vector2(0,-H/2+.012),new THREE.Vector2(R-.07,-H/2+.012),new THREE.Vector2(R-.06,-H/2),new THREE.Vector2(R-.025,-H/2+.004));
+  for(let i=0;i<=8;i++){const a=-Math.PI/2+i/8*Math.PI/2;P.push(new THREE.Vector2(R-.03+Math.cos(a)*.03,-H/2+.034+Math.sin(a)*.03))}
+  P.push(new THREE.Vector2(R,H/2-.02));
+  for(let i=0;i<=10;i++){const a=i/10*Math.PI;P.push(new THREE.Vector2(R-T/2+Math.cos(a)*T/2,H/2-.02+Math.sin(a)*T/2*1.1))}
+  const outer=new THREE.Mesh(new THREE.LatheGeometry(P,128),body);g.add(outer);
+  const Q=[new THREE.Vector2(R-T,H/2-.02),new THREE.Vector2(R-T,-H/2+.1)];for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;Q.push(new THREE.Vector2((R-T-.06)+Math.cos(a)*.06,-H/2+.1-Math.sin(a)*.06))}Q.push(new THREE.Vector2(0,-H/2+.04));
+  const inn=new THREE.Mesh(new THREE.LatheGeometry(Q.reverse(),128),inner);inn.material.side=THREE.DoubleSide;g.add(inn);
+  /* ידית: עקומת D עם חתך אליפטי שמתעבה בחיבורים */
+  const cv=new THREE.CatmullRomCurve3([[R-.03,.36,0],[R+.14,.38,0],[R+.29,.27,0],[R+.33,.04,0],[R+.28,-.2,0],[R+.13,-.3,0],[R-.03,-.28,0]].map(p=>new THREE.Vector3(...p)));
+  const hg=new THREE.TubeGeometry(cv,96,.044,24,false),hp=hg.attributes.position;
+  for(let i=0;i<hp.count;i++){hp.setZ(i,hp.getZ(i)*1.5)}hg.computeVertexNormals();
+  const h=new THREE.Mesh(hg,body);h.userData.side=1;g.add(h);
+  const pm=printMat(await logoTex(B,B.inkL,'sq'),true);
+  const p=arcPrint(R+.003,R+.003,.8,1.54,pm);p.position.y=-.01;g.add(p);return g},
  async thermo(B,base){const g=new THREE.Group(),body=M.matte(base);
   g.add(new THREE.Mesh(new THREE.CylinderGeometry(.38,.31,1.3,96,1,true),body));
   const b=new THREE.Mesh(new THREE.CylinderGeometry(.312,.31,.1,96),M.steel());b.position.y=-.7;g.add(b);
@@ -130,22 +142,28 @@ const BUILD={
 function shadowTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);
  gr.addColorStop(0,'rgba(23,18,63,.62)');gr.addColorStop(.35,'rgba(23,18,63,.3)');gr.addColorStop(.7,'rgba(23,18,63,.08)');gr.addColorStop(1,'rgba(23,18,63,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
 const SHT=shadowTex();
-function stageFor(renderer){
- const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
- const key=new THREE.DirectionalLight('#FFF1D6',1.6);key.position.set(2.5,4,3);scene.add(key);
- const rim=new THREE.DirectionalLight('#FFD58A',.9);rim.position.set(-3,2,-3);scene.add(rim);
- const fill=new THREE.DirectionalLight('#EAF0FF',.55);fill.position.set(-2.5,1.2,4);scene.add(fill);scene.add(new THREE.HemisphereLight('#FFFFFF','#E9DFC8',.35));return scene}
+/* תאורת סטודיו צילום אמיתית: HDRI של Poly Haven (CC0), נטען פעם אחת לכל מנוע */
+const ENV=new WeakMap();let HDR=null;
+function hdrTex(){return HDR||(HDR=new RGBELoader().loadAsync('img/env/studio.hdr').catch(()=>null))}
+async function envFor(renderer){if(ENV.has(renderer))return ENV.get(renderer);const pm=new THREE.PMREMGenerator(renderer),h=await hdrTex();
+ const t=h?(h.mapping=THREE.EquirectangularReflectionMapping,pm.fromEquirectangular(h).texture):pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();ENV.set(renderer,t);return t}
+async function stageFor(renderer){
+ const scene=new THREE.Scene();scene.environment=await envFor(renderer);scene.environmentIntensity=.75;
+ const key=new THREE.DirectionalLight('#FFF4E2',1.1);key.position.set(1.2,5,2.2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=16;key.shadow.blurSamples=24;key.shadow.bias=-.0004;
+ const sc=key.shadow.camera;sc.left=sc.bottom=-2;sc.right=sc.top=2;sc.near=.5;sc.far=12;scene.add(key);
+ const rim=new THREE.DirectionalLight('#FFE3B0',.45);rim.position.set(-3,2,-3);scene.add(rim);return scene}
 function place(obj,scene){
  const box=new THREE.Box3().setFromObject(obj),s=box.getSize(new THREE.Vector3()),cb=new THREE.Box3();obj.updateMatrixWorld(true);obj.traverse(m=>{if(m.isMesh&&!m.userData.side)cb.expandByObject(m)});const c=box.getCenter(new THREE.Vector3()),cc=cb.getCenter(new THREE.Vector3());c.x=cc.x;c.z=cc.z;/* מרכז לפי גוף המוצר, בלי ידית שבולטת לצד */
  obj.position.sub(c);const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:SHT,transparent:true,depthWrite:false}));
  sh.rotation.x=-Math.PI/2;sh.position.y=-s.y/2-.01;sh.scale.set(s.x*1.5+.3,s.z*1.5+.4,1);
- const w=new THREE.Group();w.add(obj);w.add(sh);scene.add(w);return {w,size:s}}
+ obj.traverse(m=>{if(m.isMesh&&!m.material.transparent)m.castShadow=true});const cat=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:.16}));cat.rotation.x=-Math.PI/2;cat.position.y=-s.y/2-.005;cat.receiveShadow=true;
+ const w=new THREE.Group();w.add(obj);w.add(sh);w.add(cat);scene.add(w);return {w,size:s}}
 function baseColor(B){return B.primary||NAVY}
 async function model(id,B){return BUILD[id](B,baseColor(B))}
 
 /* ---------- תמונות לכרטיסים ולראש העמוד ---------- */
 let R0=null;
-function snapRenderer(){if(R0)return R0;R0=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R0.outputColorSpace=THREE.SRGBColorSpace;R0.toneMapping=THREE.ACESFilmicToneMapping;R0.toneMappingExposure=1.05;R0.setPixelRatio(1);return R0}
+function snapRenderer(){if(R0)return R0;R0=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R0.outputColorSpace=THREE.SRGBColorSpace;R0.shadowMap.enabled=true;R0.shadowMap.type=THREE.VSMShadowMap;R0.toneMapping=THREE.ACESFilmicToneMapping;R0.toneMappingExposure=1.05;R0.setPixelRatio(1);return R0}
 const IDS=['mug','thermo','tote','bag','cards','tshirt','cap','pen','power','keys'];
 /* לכל מוצר: גיליון של N זוויות זה לצד זה (סיבוב מלא), כדי שהכרטיס ברשת יסתובב בלי מנוע תלת־ממד חי */
 /* תמונה חדה אחת לכל מוצר (פי 2), והתנועה ברשת נעשית ב־CSS */
@@ -154,13 +172,13 @@ async function thumbs(B,alive){
  const r=snapRenderer();r.setSize(TW,TH);const out={};
  for(const id of IDS){
   if(alive&&!alive())return null;
-  const scene=stageFor(r),{w,size}=place(await model(id,B),scene);
+  const scene=await stageFor(r),{w,size}=place(await model(id,B),scene);
   const cam=new THREE.PerspectiveCamera(30,TW/TH,.1,50),d=Math.max(size.x,size.y*1.25,size.z)*2.1+.3;cam.position.set(0,d*.3,d);cam.lookAt(0,0,0);
   w.rotation.y=-.22;r.render(scene,cam);out[id]={src:r.domElement.toDataURL('image/webp',.9),w:TW,h:TH};dispose(scene);
   await new Promise(res=>setTimeout(res,0))}
  return out}
 async function hero(B){
- const r=snapRenderer();r.setSize(1376,768);const scene=stageFor(r);
+ const r=snapRenderer();r.setSize(1376,768);const scene=await stageFor(r);
  const L={mug:[-2.6,0,.3,.5],thermo:[-1.4,0,-.7,.3],tote:[-.1,0,-1.3,0],bag:[1.5,0,-1.1,-.4],cap:[2.8,0,-.1,-.7],tshirt:[-.1,0,.6,0],cards:[-2.6,0,1.9,.25],pen:[.1,0,2.25,.2],power:[1.5,0,1.9,-.25],keys:[2.9,0,1.8,-.35]};
  for(const id of IDS){const mo=await model(id,B);if(id==='power')mo.rotation.x=-1.25;const {w}=place(mo,scene);const box=new THREE.Box3().setFromObject(w);const[x,,z,ry]=L[id];w.position.set(x,-box.min.y,z);w.rotation.y=ry}
  const cam=new THREE.PerspectiveCamera(32,1376/768,.1,60);cam.position.set(0,5.2,7.2);cam.lookAt(0,.25,.55);
@@ -175,7 +193,7 @@ function viewerUI(){
   '<div class="b3d-stage"><canvas></canvas><div class="b3d-photo" hidden><div class="b3d-ph"></div><span class="b3d-deg" aria-hidden="true">0°</span></div><span class="b3d-load">טוען מודל…</span><span class="b3d-hint">👆 גררו לסיבוב · צביטה או גלגלת לזום</span></div>'+
   '<div class="b3d-ctl"><button type="button" data-v="front">חזית</button><button type="button" data-v="side">צד</button><button type="button" data-v="back">גב</button><button type="button" data-v="top">מלמעלה</button><button type="button" data-v="spin" aria-pressed="true">⟳ סיבוב</button><button type="button" data-v="mode" hidden>📷 צילום אמיתי</button><button type="button" class="b3d-add btn p">+ להצעת מחיר</button></div></div>';
  document.body.appendChild(d);
- const cv=d.querySelector('canvas'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setPixelRatio(Math.min(2,devicePixelRatio));
+ const cv=d.querySelector('canvas'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.outputColorSpace=THREE.SRGBColorSpace;r.shadowMap.enabled=true;r.shadowMap.type=THREE.VSMShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.92;r.setPixelRatio(Math.min(2,devicePixelRatio));
  const cam=new THREE.PerspectiveCamera(32,1,.05,50),ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.autoRotate=!rm;ctl.autoRotateSpeed=2.2;ctl.minPolarAngle=.15;ctl.maxPolarAngle=Math.PI/2+.25;
  V={d,r,cam,ctl,scene:null,id:null,B:null,raf:0,dist:3,mode:'photo'};
  ctl.addEventListener('start',()=>{setSpin(false);d.querySelector('.b3d-hint').classList.add('off')});
@@ -241,7 +259,7 @@ async function show(id,B){
  V.n12=photo&&YD[id][2]>=8;V.noTop=photo&&YD[id][2]===8;d.querySelector('[data-v="top"]').hidden=photo;d.querySelector('.b3d-hint').textContent=V.noTop?'צביטה או לחיצה כפולה להגדלה':V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
  if(photo){ph.firstChild.style.aspectRatio='';ph.firstChild.innerHTML='<img class="b3d-one" src="img/yossi/hq/'+id+'.webp" alt="" draggable="false">';const oh=ph.querySelector('.b3d-hq');if(oh)oh.remove();V.hq=null;V.ang=0;V.tilt=0;V.el=0;if(V.setZoom)V.setZoom(1);const dg=ph.querySelector('.b3d-deg');if(dg)dg.hidden=true;
   d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;
- const scene=stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
+ const scene=await stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
  const {size}=place(obj,scene);if(V.scene)dispose(V.scene);V.scene=scene;
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=need*1.2+Math.max(size.z,.3)*.6;V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
  V.cam.position.set(V.dist*.35,V.dist*.25,V.dist*.9);V.ctl.update();d.querySelector('.b3d-load').hidden=true;if(V.pspin)V.pspin(false);V.setSpin(!rm)}
