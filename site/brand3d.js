@@ -57,6 +57,11 @@ function rounded(w,h,d,r,mat){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x
 
 /* כיפוף גאומטריה: z או y לפי פרבולה ב־x, לבד שנראה רך ולא קרטון */
 function bend(g,axis,k,ax2){const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i);if(axis==='z')P.setZ(i,P.getZ(i)-k*x*x);else P.setY(i,P.getY(i)-k*x*x)}P.needsUpdate=true;g.computeVertexNormals();return g}
+/* בד ג'רסי: מפת נורמל ומפת חספוס אמיתיות של סריגת כותנה (Poly Haven cotton_jersey, CC0) */
+const TXL=new THREE.TextureLoader(),TX={};
+function tex(src,srgb){return TX[src]||(TX[src]=TXL.loadAsync(src).then(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t}).catch(()=>null))}
+async function jersey(c){const n=await tex('img/tex/jersey_nor.webp'),r=await tex('img/tex/jersey_arm.webp');
+ return new THREE.MeshPhysicalMaterial({color:c,roughness:1,roughnessMap:r,normalMap:n,normalScale:new THREE.Vector2(.7,.7),sheen:.8,sheenRoughness:.6,sheenColor:new THREE.Color(c).lerp(new THREE.Color('#fff'),.25),side:THREE.DoubleSide})}
 /* ---------- המודלים ---------- */
 const BUILD={
  async mug(B,base){const g=new THREE.Group(),body=M.ceramic(base),inner=M.glaze('#F4EEDF');
@@ -103,13 +108,40 @@ const BUILD={
   for(let i=1;i<6;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(1.002,.003,.602),M.matte(dark(base,.6)));l.position.y=-.07+i*.0233;g.add(l)}
   const p=planePrint(.78,.46,printMat(await logoTex(B,B.inkL),true));p.rotation.x=-Math.PI/2;p.position.y=.071;g.add(p);
   g.rotation.x=.55;return g},
- async tshirt(B,base){const g=new THREE.Group(),s=new THREE.Shape();
-  s.moveTo(-.2,.62);s.bezierCurveTo(-.12,.5,.12,.5,.2,.62);s.quadraticCurveTo(.36,.6,.5,.54);s.quadraticCurveTo(.72,.42,.88,.24);s.quadraticCurveTo(.8,.12,.7,.04);s.quadraticCurveTo(.6,.1,.52,.16);s.quadraticCurveTo(.5,-.28,.52,-.72);s.quadraticCurveTo(0,-.77,-.52,-.72);s.quadraticCurveTo(-.5,-.28,-.52,.16);s.quadraticCurveTo(-.6,.1,-.7,.04);s.quadraticCurveTo(-.8,.12,-.88,.24);s.quadraticCurveTo(-.72,.42,-.5,.54);s.quadraticCurveTo(-.36,.6,-.2,.62);
-  const geo=new THREE.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelThickness:.09,bevelSize:.06,bevelSegments:10,curveSegments:40,steps:1});geo.translate(0,0,-.05);
-  const fab=M.fabric(base);const body=new THREE.Mesh(bend(geo,'z',.22),fab);g.add(body);
-  const col=new THREE.Mesh(new THREE.TorusGeometry(.205,.03,14,48,Math.PI),M.fabric(dark(base,.82)));col.rotation.z=Math.PI;col.position.set(0,.62,.13);col.scale.set(1,.68,1);g.add(col);
-  const pg=bend(new THREE.PlaneGeometry(.68,.51,24,1),'z',.22);const p=new THREE.Mesh(pg,printMat(await logoTex(B,B.inkL),true));p.position.set(0,.1,.146);g.add(p);
-  g.rotation.y=-.12;return g},
+ async tshirt(B,base){const g=new THREE.Group();
+  /* חולצה על בובת תצוגה שקופה: גוף נפחי בחתך "סופר־אליפסה", כתפיים משופעות, שרוולים, צווארון ריב ובד ג'רסי אמיתי (Poly Haven, CC0) */
+  const fab=await jersey(base),rib=await jersey(new THREE.Color(base).multiplyScalar(.9));
+  const NU=96,NV=60,se=(c,n)=>Math.sign(c)*Math.pow(Math.abs(c),2/n);
+  const A=v=>.44+.025*Math.sin(Math.min(1,v/.78)*Math.PI*.9),Bd=v=>.19+.04*Math.sin(Math.min(1,v/.78)*Math.PI*.8);
+  const yS=x=>.7-Math.max(0,Math.abs(x)-.18)*.36;/* קו הכתף */
+  const pos=[],uv=[],idx=[];
+  for(let j=0;j<=NV;j++){const v=j/NV;for(let i=0;i<=NU;i++){const u=i/NU,th=u*Math.PI*2,c=Math.cos(th),sn=Math.sin(th);
+    let x,y,z;const a=A(Math.min(v,.78)),b=Bd(Math.min(v,.78)),x0=a*se(c,3.2),z0=b*se(sn,3.2);
+    if(v<=.78){const t=v/.78;x=x0;z=z0;y=-.98+t*1.28}
+    else{const t=(v-.78)/.22,nx=.18*c,nz=.13*sn-.03,ny=sn>0?.6+(1-sn)*.1:.7,k=Math.min(1,Math.max(0,(Math.abs(x0)-.12)/.26)),sx=x0,sz=z0*(.85-k*.75),sy=.5*(1-k)+(yS(x0)-.02)*k,P0=[x0,.3,z0],S=[sx,sy,sz],N=[nx,ny,nz];
+     /* עקומה חלקה שעוברת דרך קו הכתף (S) בדרך מבית השחי לצוואר */
+     const C=[0,1,2].map(k=>2*S[k]-(P0[k]+N[k])/2),q=k=>(1-t)*(1-t)*P0[k]+2*(1-t)*t*C[k]+t*t*N[k];x=q(0);y=q(1);z=q(2)}
+    /* קפלים עדינים: ליד המכפלת ומתחת לבית השחי */
+    const f=.004*Math.sin(x*9+y*4)+.0015*Math.sin(y*16-x*5)+(y<-.6?.0025*Math.sin(th*14):0);
+    const L=Math.hypot(x,z)||1;x+=x/L*f;z+=z/L*f;
+    pos.push(x,y,z);uv.push(u*5,v*4)}}
+  for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const a=j*(NU+1)+i,b2=a+NU+1;idx.push(a,b2,a+1,b2,b2+1,a+1)}
+  const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));tg.setIndex(idx);tg.computeVertexNormals();
+  const torso=new THREE.Mesh(tg,fab);g.add(torso);
+  /* שרוולים: צינור אליפטי שמתחדד, יוצא מהכתף כלפי מטה והחוצה */
+  for(const sx of [-1,1]){const sg=new THREE.CylinderGeometry(.15,.23,.42,48,8,true);sg.translate(0,-.21,0);const sp=sg.attributes.position;
+   for(let i=0;i<sp.count;i++){sp.setZ(i,sp.getZ(i)*.78);const yy=sp.getY(i);sp.setX(i,sp.getX(i)+.006*Math.sin(yy*30+sp.getZ(i)*20))}sg.computeVertexNormals();
+   const sl=new THREE.Mesh(sg,fab);sl.position.set(sx*.37,.52,0);sl.rotation.z=sx*.9;g.add(sl);
+   const cuff=new THREE.Mesh(new THREE.TorusGeometry(.15,.012,10,48),rib);cuff.rotation.x=Math.PI/2;cuff.scale.set(1,.78,1);cuff.position.set(0,-.42,0);sl.add(cuff)}
+  /* צווארון ריב */
+  const cp=[];for(let i=0;i<=64;i++){const th=i/64*Math.PI*2,c=Math.cos(th),sn=Math.sin(th);cp.push(new THREE.Vector3(.18*c,(sn>0?.6+(1-sn)*.1:.7)+.012,.13*sn-.03))}
+  const col=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cp,true),128,.02,12,true),rib);col.scale.set(1.04,1,1.06);g.add(col);
+  const hem=new THREE.Mesh(new THREE.TorusGeometry(1,.008,8,96),rib);hem.rotation.x=Math.PI/2;hem.scale.set(.44,.19,1);hem.position.y=-.975;g.add(hem);
+  /* ההדפס על החזה, מכופף לפי צורת הגוף */
+  const pg=new THREE.PlaneGeometry(.68,.51,32,8),pp=pg.attributes.position;
+  for(let i=0;i<pp.count;i++){const x=pp.getX(i),a=.5,b=.23;pp.setZ(i,b*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/a,3.2)),1/3.2)+.006)}pg.computeVertexNormals();
+  const pm=printMat(await logoTex(B,B.inkL),false);pm.roughness=.6;const p=new THREE.Mesh(pg,pm);p.position.y=.06;g.add(p);
+  return g},
  async cap(B,base){const g=new THREE.Group(),f=M.fabric(base),R=.55,SY=.8;
   const crown=new THREE.Mesh(new THREE.SphereGeometry(R,96,48,0,Math.PI*2,0,Math.PI/2),f);crown.scale.y=SY;g.add(crown);
   const inner=new THREE.Mesh(new THREE.SphereGeometry(R*.985,64,32,0,Math.PI*2,0,Math.PI/2),M.fabric(dark(base,.55)));inner.material.side=THREE.BackSide;inner.scale.y=SY;g.add(inner);
