@@ -743,7 +743,8 @@ function fitBox(el){
   return [].some.call(el.children,function(c){var q=c.getBoundingClientRect();return q.top<r.top+pt-1||q.bottom>r.bottom-pb+1||q.left<r.left-1||q.right>r.right+1})}
  function set(v){f=v;kids.forEach(function(x,j){x.style.fontSize=(base[j]*f).toFixed(2)+'px'})}
  /* יש מקום? מגדילים (עד פי 1.6) */
- if(!over()){while(f<1.6){set(f+.1);if(over()){set(f-.1);break}}}
+ var cap=el.classList.contains('vn-bt')?1:1.6;
+ if(!over()){while(f<cap){set(f+.1);if(over()){set(f-.1);break}}}
  else while(over()&&f>.45)set(f-.06);
  el.style.transform=tf}
 function fitAll(){if(!root)return;[].forEach.call(root.querySelectorAll('.vn-st,.vn-ad,.vn-bt'),fitBox)}
