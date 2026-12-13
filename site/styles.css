@@ -1004,3 +1004,11 @@ html.app .chatpop #chatq{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;p
 .hpan .hg.pm:before{background:#6C5CE7}.hpan .hg.co:before{background:#1FAF5A}
 .hpan .hg span{font-size:12px;font-weight:700;background:#EEF0F7;color:#5A5F7A;border-radius:99px;padding:0 8px}
 .hpan .hl{animation:none;background:none;white-space:normal}
+.hpan .hgd{margin:0 12px 10px;border:1.5px solid #E3E5EF;border-radius:16px;background:#fff;overflow:hidden}
+.hpan .hgd .hg{margin:0;padding:14px;cursor:pointer;list-style:none;user-select:none}
+.hpan .hgd .hg::-webkit-details-marker{display:none}
+.hpan .hch{margin-inline-start:auto;color:#5A5F7A;transition:transform .2s}
+.hpan .hgd[open] .hch{transform:rotate(180deg)}
+.hpan .hgd .hl{padding:0 10px 12px}
+.hpan .hgd:first-of-type{margin-top:14px}
+.hpan .hgd .hg::after{content:none;display:none}
