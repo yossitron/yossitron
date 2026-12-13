@@ -316,3 +316,4 @@
 - History panel grouped by section (ייעוץ עסקי / אנשי מקצוע / שת"פ עסקי) with counts (script e3, styles d7).
 - History groups collapsed by default (details/summary with chevron) (script e4, styles d8).
 - 13.12: worker v25 deployed (Fishel first + WA 054-800-3559, verified via curl). gh-pages 6b40ca8: Citi app with history groups, 3 tabs, ☰ menu, add-business, mute.
+- Edit-with-verification: sheet/edit.gs (new Apps Script file "עדכון"), remind.gs routes mode=update→edPost_, find/sendcode/verify→edGet_, edok→edApprove_; new join with existing phone → {exists}. Email code (6 digits, 10 min, 3 sends/30min, 5 tries); token HMAC 2h. No email → tab "עדכונים לאישור" + mail to Yossi with approve link. Column M = מייל לאימות (private). join.html: lookup → details card → code → prefilled form; email field. Mock tests in scratchpad ed_test.js / jn.cjs. Apps Script NOT yet deployed; join.html NOT yet on gh-pages (deploy script first!).

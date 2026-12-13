@@ -1,4 +1,5 @@
 // קובץ "תזכורת" ב־Apps Script: הרשמה להתראה מציטי.
+// עדכון פרטים לעסק קיים: בקובץ "עדכון" (edit.gs).
 // בקובץ של הקוד הישיר (ישיר.gs) השמות הם joinPost ו־listGet (ולא doPost / doGet). כל השאר עובר אליהם מכאן.
 // 1. לקוח נרשם (שם, מה מחפשים, וואטסאפ או מייל לבחירתו) -> שורה בלשונית "ממתינים לאיש מקצוע".
 //    מייל: אישור אוטומטי ללקוח. וואטסאפ: יוסי מקבל מייל עם כפתור שפותח וואטסאפ עם הודעת אישור מוכנה.
@@ -11,14 +12,21 @@ const RM_HEAD = ['תאריך', 'מה מחפשים', 'שם', 'טלפון', 'מי�
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.mode === 'remind') return rmPost_(p);
+  if (p.mode === 'update') return edPost_(p); // עדכון עסק קיים: רק עם קוד מהמייל, או באישור של יוסי (קובץ עדכון)
+  if (!p.website && edExists_(p)) return out({ ok: false, exists: true }); // הטלפון כבר במאגר: לא דורסים
   const res = joinPost(e);
-  if (!p.website && p.mode !== 'update' && p.name && p.phone && p.consent) { try { matchNew_(p); } catch (err) {} }
+  if (!p.website && p.name && p.phone && p.consent) {
+    try { edSetMail_(p.phone, p.email); } catch (err) {}
+    try { matchNew_(p); } catch (err) {}
+  }
   return res;
 }
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.approve) return approve_(p);
+  if (p.edok) return edApprove_(p);
+  if (p.find != null || p.sendcode || p.verify) return edGet_(p);
   return listGet(e);
 }
 
