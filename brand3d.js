@@ -3,7 +3,6 @@ import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
 import {RGBELoader} from './vendor/RGBELoader.js';
-import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {DecalGeometry} from './vendor/DecalGeometry.js';
 
 const YD={"power":[353,662,8],"keys":[401,709,8],"cap":[674,514,8],"pen":[131,1183,8],"tote":[244,314,8],"bag":[241,311,8],"mug":[321,299,8],"thermo":[300,637,8],"cards":[319,242,8],"tshirt":[544,594,8]};
@@ -64,10 +63,10 @@ const TXL=new THREE.TextureLoader(),TX={};
 function tex(src,srgb){return TX[src]||(TX[src]=TXL.loadAsync(src).then(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t}).catch(()=>null))}
 async function jersey(c){const n=await tex('img/tex/jersey_nor.webp'),r=await tex('img/tex/jersey_arm.webp');
  return new THREE.MeshPhysicalMaterial({color:c,roughness:1,roughnessMap:r,normalMap:n,normalScale:new THREE.Vector2(.7,.7),sheen:.8,sheenRoughness:.6,sheenColor:new THREE.Color(c).lerp(new THREE.Color('#fff'),.25),side:THREE.DoubleSide})}
-const GL={},GLTF=new GLTFLoader();
+const GL={},GLTF=import('./vendor/GLTFLoader.js').then(m=>new m.GLTFLoader()).catch(()=>null);
 async function bin(src,magic){try{const r=await fetch(src);if(r.ok){const b=await r.arrayBuffer(),h=new TextDecoder().decode(new Uint8Array(b,0,Math.min(4,b.byteLength)));if(h.startsWith(magic))return b}}catch(e){}
  const r=await fetch(src+'.b64.txt');if(!r.ok)throw new Error('no '+src);const t=atob((await r.text()).trim()),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer}
-function glb(src){return GL[src]||(GL[src]=bin(src,'glTF').then(b=>GLTF.parseAsync(b,'')).catch(()=>null))}
+function glb(src){return GL[src]||(GL[src]=bin(src,'glTF').then(async b=>{const L=await GLTF;return L?L.parseAsync(b,''):null}).catch(()=>null))}
 const TSF=1;
 /* קרדיט לדגמים ברישיון CC-BY */
 const CREDIT={tshirt:['דגם החולצה: Pieter Ferreira · CC BY 4.0','https://sketchfab.com/3d-models/standard-t-shirt-1815c01895bd4538bc0bd05c3394698d'],cap:['דגם הכובע: Scott VanArsdale · CC BY 4.0','https://sketchfab.com/3d-models/baseball-cap-1c1d34d73fd94e6b9e8f82b1eb7194a0'],tote:['דגם השקית: MoonOctopus · CC BY 4.0','https://sketchfab.com/3d-models/tote-bag-a0e7535ca3464ff183d66e70b4cab3e4'],pen:['דגם העט: dylanheyes · CC BY 4.0','https://sketchfab.com/3d-models/luxury-pen-11c3a825d8cd4c16ab2edc3f5613fd84']};/* כיוון החזית של דגם החולצה */
