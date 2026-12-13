@@ -3,6 +3,8 @@ import * as THREE from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
 import {RGBELoader} from './vendor/RGBELoader.js';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {DecalGeometry} from './vendor/DecalGeometry.js';
 
 const YD={"power":[353,662,8],"keys":[401,709,8],"cap":[674,514,8],"pen":[131,1183,8],"tote":[244,314,8],"bag":[241,311,8],"mug":[321,299,8],"thermo":[300,637,8],"cards":[319,242,8],"tshirt":[544,594,8]};
 const NAVY='#1B2563',GOLD='#D2A43A',CREAM='#EFE5CF';
@@ -62,6 +64,9 @@ const TXL=new THREE.TextureLoader(),TX={};
 function tex(src,srgb){return TX[src]||(TX[src]=TXL.loadAsync(src).then(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t}).catch(()=>null))}
 async function jersey(c){const n=await tex('img/tex/jersey_nor.webp'),r=await tex('img/tex/jersey_arm.webp');
  return new THREE.MeshPhysicalMaterial({color:c,roughness:1,roughnessMap:r,normalMap:n,normalScale:new THREE.Vector2(.7,.7),sheen:.8,sheenRoughness:.6,sheenColor:new THREE.Color(c).lerp(new THREE.Color('#fff'),.25),side:THREE.DoubleSide})}
+const GL={},GLTF=new GLTFLoader();
+function glb(src){return GL[src]||(GL[src]=GLTF.loadAsync(src).catch(()=>null))}
+const TSF=1;/* כיוון החזית של דגם החולצה */
 /* ---------- המודלים ---------- */
 const BUILD={
  async mug(B,base){const g=new THREE.Group(),body=M.ceramic(base),inner=M.glaze('#F4EEDF');
@@ -108,7 +113,7 @@ const BUILD={
   for(let i=1;i<6;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(1.002,.003,.602),M.matte(dark(base,.6)));l.position.y=-.07+i*.0233;g.add(l)}
   const p=planePrint(.78,.46,printMat(await logoTex(B,B.inkL),true));p.rotation.x=-Math.PI/2;p.position.y=.071;g.add(p);
   g.rotation.x=.55;return g},
- async tshirt(B,base){const g=new THREE.Group();
+ async tshirtProc(B,base){const g=new THREE.Group();
   /* חולצה על בובת תצוגה שקופה: גוף נפחי בחתך "סופר־אליפסה", כתפיים משופעות, שרוולים, צווארון ריב ובד ג'רסי אמיתי (Poly Haven, CC0) */
   const fab=await jersey(base),rib=await jersey(new THREE.Color(base).multiplyScalar(.9));
   const NU=96,NV=60,se=(c,n)=>Math.sign(c)*Math.pow(Math.abs(c),2/n);
@@ -141,6 +146,19 @@ const BUILD={
   const pg=new THREE.PlaneGeometry(.68,.51,32,8),pp=pg.attributes.position;
   for(let i=0;i<pp.count;i++){const x=pp.getX(i),a=.5,b=.23;pp.setZ(i,b*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/a,3.2)),1/3.2)+.006)}pg.computeVertexNormals();
   const pm=printMat(await logoTex(B,B.inkL),false);pm.roughness=.6;const p=new THREE.Mesh(pg,pm);p.position.y=.06;g.add(p);
+  return g},
+ /* חולצה: דגם מקצועי "Standard T-shirt" של Pieter Ferreira (Badboy17Aiden) ב־Sketchfab, CC-BY 4.0; צבע הלקוח, בד ג'רסי והלוגו מוטבע על הבד (Decal) */
+ async tshirt(B,base){const gl=await glb('models/tshirt.glb');if(!gl)return BUILD.tshirtProc(B,base);
+  const g=new THREE.Group(),src=gl.scene.clone(true),fab=await jersey(new THREE.Color(base).multiplyScalar(.82));let main=null,mx=0;
+  src.traverse(m=>{if(m.isMesh){m.material=fab;const n=m.geometry.attributes.position.count;if(n>mx){mx=n;main=m}}});
+  const box=new THREE.Box3().setFromObject(src),sz=box.getSize(new THREE.Vector3()),k=1.55/sz.y,c=box.getCenter(new THREE.Vector3());
+  src.scale.setScalar(k);src.position.set(-c.x*k,-c.y*k,-c.z*k);if(TSF<0)src.rotation.y=Math.PI;g.add(src);g.updateMatrixWorld(true);
+  /* מוצאים את נקודת החזה על הבד וקורנים עליה את הלוגו */
+  const ray=new THREE.Raycaster(new THREE.Vector3(0,.17,3),new THREE.Vector3(0,0,-1)),hit=ray.intersectObject(src,true)[0];
+  if(hit){const tx=await logoTex(B,B.inkL,'sq'),pm=printMat(tx,false);pm.roughness=.7;pm.polygonOffsetFactor=-6;
+   /* הדגם בנוי מכמה חלקי בד (ימין/שמאל): מטביעים על כל חלק שבתחום ההדפס */
+   const outer=new Set();for(let x=-.32;x<=.32;x+=.04)for(const y of [-.03,.2,.43]){ray.set(new THREE.Vector3(x,y,3),new THREE.Vector3(0,0,-1));const h=ray.intersectObject(src,true)[0];if(h)outer.add(h.object)}
+   outer.forEach(m=>{const dg=new DecalGeometry(m,hit.point,new THREE.Euler(0,0,0),new THREE.Vector3(.46,.46,.14));if(dg.attributes.position.count)g.add(new THREE.Mesh(dg,pm))})}
   return g},
  async cap(B,base){const g=new THREE.Group(),f=M.fabric(base),R=.55,SY=.8;
   const crown=new THREE.Mesh(new THREE.SphereGeometry(R,96,48,0,Math.PI*2,0,Math.PI/2),f);crown.scale.y=SY;g.add(crown);
@@ -228,7 +246,7 @@ let V=null;
 function viewerUI(){
  const d=document.createElement('div');d.className='b3d';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','צפייה במוצר בתלת מימד');
  d.innerHTML='<div class="b3d-bg" data-x></div><div class="b3d-card"><div class="b3d-top"><button type="button" class="b3d-nav" data-d="-1" aria-label="המוצר הקודם">→</button><b class="b3d-t"></b><button type="button" class="b3d-nav" data-d="1" aria-label="המוצר הבא">←</button><button type="button" class="b3d-x" data-x aria-label="סגור">✕</button></div>'+
-  '<div class="b3d-stage"><canvas></canvas><div class="b3d-photo" hidden><div class="b3d-ph"></div><span class="b3d-deg" aria-hidden="true">0°</span></div><span class="b3d-load">טוען מודל…</span><span class="b3d-hint">👆 גררו לסיבוב · צביטה או גלגלת לזום</span></div>'+
+  '<div class="b3d-stage"><canvas></canvas><div class="b3d-photo" hidden><div class="b3d-ph"></div><span class="b3d-deg" aria-hidden="true">0°</span></div><span class="b3d-load">טוען מודל…</span><a class="b3d-cr" hidden target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/standard-t-shirt-1815c01895bd4538bc0bd05c3394698d">דגם החולצה: Pieter Ferreira · CC BY 4.0</a><span class="b3d-hint">👆 גררו לסיבוב · צביטה או גלגלת לזום</span></div>'+
   '<div class="b3d-ctl"><button type="button" data-v="front">חזית</button><button type="button" data-v="side">צד</button><button type="button" data-v="back">גב</button><button type="button" data-v="top">מלמעלה</button><button type="button" data-v="spin" aria-pressed="true">⟳ סיבוב</button><button type="button" data-v="mode" hidden>📷 צילום אמיתי</button><button type="button" class="b3d-add btn p">+ להצעת מחיר</button></div></div>';
  document.body.appendChild(d);
  const cv=d.querySelector('canvas'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.outputColorSpace=THREE.SRGBColorSpace;r.shadowMap.enabled=true;r.shadowMap.type=THREE.VSMShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.92;r.setPixelRatio(Math.min(2,devicePixelRatio));
@@ -295,8 +313,8 @@ async function show(id,B){
  V.id=id;V.B=B;const d=V.d;d.querySelector('.b3d-t').textContent=(window.BrandCat&&BrandCat.title(id))||id;
  const canPhoto=!!(B.yossi&&YD[id]),photo=canPhoto&&V.mode==='photo',mb=d.querySelector('[data-v="mode"]');mb.hidden=true;mb.textContent=photo?'🔄 תצוגת 360°':'📷 התמונה המקורית';mb.setAttribute('aria-pressed',photo);const ph=d.querySelector('.b3d-photo');V.photo=photo;ph.hidden=!photo;d.querySelector('canvas').style.visibility=photo?'hidden':'';
  V.n12=photo&&YD[id][2]>=8;V.noTop=photo&&YD[id][2]===8;d.querySelector('[data-v="top"]').hidden=photo;d.querySelector('.b3d-hint').textContent=V.noTop?'צביטה או לחיצה כפולה להגדלה':V.n12?'👆 גררו הצידה לסיבוב, ולמטה כדי לראות מלמעלה':photo?'👆 גררו לכל כיוון כדי לסובב את המוצר':'👆 גררו לסיבוב · צביטה או גלגלת לזום';
- if(photo){ph.firstChild.style.aspectRatio='';ph.firstChild.innerHTML='<img class="b3d-one" src="img/yossi/hq/'+id+'.webp" alt="" draggable="false">';const oh=ph.querySelector('.b3d-hq');if(oh)oh.remove();V.hq=null;V.ang=0;V.tilt=0;V.el=0;if(V.setZoom)V.setZoom(1);const dg=ph.querySelector('.b3d-deg');if(dg)dg.hidden=true;
-  d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;
+ d.querySelector('.b3d-cr').hidden=true;if(photo){ph.firstChild.style.aspectRatio='';ph.firstChild.innerHTML='<img class="b3d-one" src="img/yossi/hq/'+id+'.webp" alt="" draggable="false">';const oh=ph.querySelector('.b3d-hq');if(oh)oh.remove();V.hq=null;V.ang=0;V.tilt=0;V.el=0;if(V.setZoom)V.setZoom(1);const dg=ph.querySelector('.b3d-deg');if(dg)dg.hidden=true;
+  d.querySelector('.b3d-load').hidden=true;V.setSpin(false);if(V.scene){dispose(V.scene);V.scene=null}return}d.querySelector('.b3d-load').hidden=false;d.querySelector('.b3d-cr').hidden=id!=='tshirt';
  const scene=await stageFor(V.r),obj=await model(id,B);if(V.id!==id)return;
  const {size}=place(obj,scene);if(V.scene)dispose(V.scene);V.scene=scene;
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));V.size();const tf=Math.tan(THREE.MathUtils.degToRad(V.cam.fov/2)),rad=Math.max(size.x,size.z)/2,need=Math.max(size.y/2/tf,rad/(tf*V.cam.aspect));V.dist=need*1.2+Math.max(size.z,.3)*.6;V.ctl.minDistance=V.dist*.45;V.ctl.maxDistance=V.dist*1.8;V.ctl.target.set(0,0,0);
