@@ -339,7 +339,7 @@ function askAI(raw){var g=cg;
    HIST.push({r:'u',t:raw});HIST.push({r:'a',t:ans});
    var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
    if(wa.length)ansB=ansB.replace(/(בכפתורי|דרך כפתורי|בכפתור) ה?וואטסאפ (ש)?מתחת לתשובה/g,'בלחיצה על שם העסק');
-   if(PMG){var ra=ans.replace(/יוסי ציטרון/g,' ');wa=wa.filter(function(x){var s2=x.n.split(' – ')[0].trim();return s2.length>=2&&ra.indexOf(s2)>=0})}
+   if(PMG){var ra=ans.replace(/יוסי ציטרון(?!\s*[–-]\s*יזמות)/g,' ');wa=wa.filter(function(x){var s2=x.n.split(' – ')[0].trim();return s2.length>=2&&ra.indexOf(s2)>=0})}
    var noAns=PMG&&!COLLAB&&!wa.length&&!/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי|תודה)(\s|$)|\?/.test(raw);
    var used=[];if(!noAns)bub('bot',{t:ansB,isB:1,wa:wa,used:used});
    var rest=wa.filter(function(x){return used.indexOf(x)<0});
@@ -352,7 +352,7 @@ function askAI(raw){var g=cg;
    setQ(ch.length?ch.concat(APP&&PMG?[]:['יצירת קשר']):(PMG?(COLLAB?['עוד רעיונות לשת"פ']:['עוד המלצות','איך לבחור ביניהם?']):DEF))
   }).catch(function(e){typing(false);if(g!==cg)return;if(!navigator.onLine||(e&&e.name==='TypeError'&&PMG&&offGet()))return offReply(raw);localReply(raw)})})}
 /* ===== מצב בלי אינטרנט: חיפוש ברשימת העסקים השמורה בטלפון ===== */
-var OFF_KEY='citi-biz-cache',BIZ_LIST='https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7kHEDs-NbWbSCZtBbRpa7hyDhAyUzjRkIUfgRaw-Mlpsa/exec?list=1';
+var OFF_KEY='citi-biz-cache',BIZ_LIST='https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec?list=1';
 function offGet(){try{var o=JSON.parse(localStorage.getItem(OFF_KEY)||'null');return o&&Array.isArray(o.rows)?o:null}catch(e){return null}}
 function offSave(force){if(!navigator.onLine)return;var o=offGet();if(!force&&o&&Date.now()-o.t<6*36e5)return;
  fetch(BIZ_LIST).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&Array.isArray(d.rows)&&d.rows.length){try{localStorage.setItem(OFF_KEY,JSON.stringify({t:Date.now(),rows:d.rows}))}catch(e){}if(window.__offBar)window.__offBar()}}).catch(function(){})}

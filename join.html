@@ -56,6 +56,17 @@ button[disabled]{opacity:.6;cursor:wait}
 .modes button:active{transform:none;box-shadow:none}
 .upd{display:none}.is-upd .upd{display:block}.is-upd .new-only{display:none}
 .upbox{background:#F1EEFF;border:1.5px solid #CFC5F5;border-radius:14px;padding:14px;margin-bottom:22px;font-size:14.5px}
+.qrow{display:flex;gap:8px;margin-top:12px}.qrow input{flex:1;min-width:0;direction:ltr;text-align:right}
+.qrow button,.sbtn{width:auto;flex:none;font-size:16px;padding:12px 18px;box-shadow:0 4px 0 #D9A91F}
+.sbtn{display:inline-block;margin-top:12px}.sbtn.nv{background:var(--navy);color:#fff;box-shadow:0 4px 0 #0B0826}
+.bcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.bcard h3{margin:0 0 6px;color:var(--navy);font-size:18px}.bcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.bcard dt{color:var(--muted);font-weight:700}.bcard dd{margin:0;overflow-wrap:anywhere}
+.vbox{margin-top:12px;padding:12px;border-radius:12px;background:#FFF8E1;border:1.5px solid #F3DF9B}
+.vbox .qrow input{letter-spacing:4px;font-size:20px;text-align:center}
+.qerr{color:var(--err);margin-top:8px;font-size:14px}.qok{color:var(--ok);font-weight:700}
+.is-upd:not(.unl) #f{display:none}
+.upnote:empty{display:none}.upnote{background:#E6F6EE;border:1.5px solid #B7E2C8;border-radius:14px;padding:12px 14px;margin-bottom:20px;font-size:14.5px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 footer a{color:var(--navy2)}
 </style>
@@ -74,15 +85,17 @@ footer a{color:var(--navy2)}
   <button type="button" id="mNew" class="on" role="tab">➕ עסק חדש<small>הצטרפות ראשונה למאגר</small></button>
   <button type="button" id="mUpd" role="tab">✏️ עדכון פרטים<small>העסק כבר במאגר</small></button>
 </div>
+<div class="upd upbox" id="look">
+  <b>מצאו את העסק שלכם</b><br>
+  הקלידו את מספר הטלפון או המייל של העסק, כמו שהם מופיעים במאגר.
+  <div class="qrow"><input id="q" type="text" inputmode="email" maxlength="80" placeholder="050-1234567 או mail@example.com" autocomplete="off"><button type="button" id="qgo">חיפוש</button></div>
+  <div id="qres" aria-live="polite"></div>
+</div>
 <form id="f" novalidate>
   <input type="hidden" name="mode" id="mode" value="">
-  <div class="upd upbox">
-    <b>עדכון פרטים לעסק שכבר במאגר</b><br>
-    נמצא את העסק לפי מספר הטלפון או לפי השם, ונעדכן רק את מה שתמלאו. שדות שתשאירו ריקים יישארו כמו שהם.
-    <div style="margin-top:12px"><label for="oldphone">מספר הטלפון שמופיע היום במאגר</label>
-      <span class="hint">אם אין מספר במאגר, או שהוא לא השתנה, אפשר להשאיר ריק.</span>
-      <input id="oldphone" name="oldphone" type="tel" maxlength="20" placeholder="050-1234567" inputmode="tel"></div>
-  </div>
+  <input type="hidden" name="id" id="bid" value="">
+  <input type="hidden" name="token" id="btok" value="">
+  <div class="upd upnote" id="upnote"></div>
   <fieldset>
     <legend><b>1</b>פרטי העסק</legend>
     <div class="grid two">
@@ -102,6 +115,9 @@ footer a{color:var(--navy2)}
         <input id="phone" name="phone" type="tel" required maxlength="20" placeholder="050-1234567" autocomplete="tel" inputmode="tel"></div>
       <div><label for="contact">אזור, אתר, מייל או טלפון נוסף</label>
         <input id="contact" name="contact" maxlength="200" placeholder="ירושלים · www.example.co.il"></div>
+      <div><label for="email">מייל לאימות</label>
+        <span class="hint">לא יוצג במאגר. נשלח אליו קוד כשתרצו לעדכן פרטים.</span>
+        <input id="email" name="email" type="email" maxlength="120" placeholder="name@example.com" autocomplete="email" dir="ltr"></div>
     </div>
   </fieldset>
 
@@ -146,22 +162,89 @@ footer a{color:var(--navy2)}
 
 <script>
 // כתובת אפליקציית האינטרנט של Apps Script (גיליון "עסקים")
-var SHEET_API = 'https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7kHEDs-NbWbSCZtBbRpa7hyDhAyUzjRkIUfgRaw-Mlpsa/exec';
+var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec';
 (function () {
-  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go'), card = document.getElementById('card');
   var UPD = false, mNew = document.getElementById('mNew'), mUpd = document.getElementById('mUpd');
+  var q = document.getElementById('q'), qres = document.getElementById('qres'), upnote = document.getElementById('upnote');
+  var BIZ = null, ID = '';
+  function $e(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function api(params, post) {
+    var u = new URLSearchParams(params);
+    return (post ? fetch(SHEET_API, { method: 'POST', body: u }) : fetch(SHEET_API + '?' + u)).then(function (r) { return r.json(); });
+  }
   function setMode(u) {
-    UPD = u; document.getElementById('card').classList.toggle('is-upd', u);
+    UPD = u; card.classList.toggle('is-upd', u); card.classList.remove('unl');
     mNew.classList.toggle('on', !u); mUpd.classList.toggle('on', u);
     document.getElementById('mode').value = u ? 'update' : '';
-    go.textContent = u ? 'עדכון הפרטים' : 'שליחה והצטרפות';
+    go.textContent = u ? 'שמירת העדכון' : 'שליחה והצטרפות';
     document.querySelector('h1').textContent = u ? 'עדכון פרטים במאגר העסקים' : 'הצטרפות למאגר העסקים';
+    document.querySelector('.hero p').textContent = u ? 'מוצאים את העסק, מאמתים שהוא שלכם, ומעדכנים את מה שצריך.' : 'ממלאים פעם אחת, והעסק שלכם נכנס למאגר הקהילה ולהמלצות של ציטי, הבוט של הקהילה.';
+    if (!u) { f.reset(); document.getElementById('bid').value = ''; document.getElementById('btok').value = ''; }
     say('');
   }
   mNew.onclick = function () { setMode(false); };
-  mUpd.onclick = function () { setMode(true); };
+  mUpd.onclick = function () { setMode(true); q.focus(); };
   if (/[?&]update/.test(location.search)) setMode(true);
   function say(t, e) { msg.textContent = t; msg.className = 'msg' + (e ? ' e' : ''); }
+
+  // שלב 1: חיפוש העסק
+  function find() {
+    var v = q.value.trim();
+    if (v.indexOf('@') < 0 && v.replace(/\D/g, '').length < 9) { qres.innerHTML = '<div class="qerr">הקלידו מספר טלפון מלא או כתובת מייל.</div>'; return; }
+    qres.innerHTML = '<div style="margin-top:10px">מחפשים...</div>'; card.classList.remove('unl');
+    api({ find: v }).then(function (d) {
+      if (!d.found) {
+        qres.innerHTML = '<div class="qerr">לא מצאנו עסק עם הפרטים האלה. בדקו שהקלדתם נכון, או הצטרפו כעסק חדש.</div><button type="button" class="sbtn nv" id="toNew">הצטרפות כעסק חדש</button>';
+        document.getElementById('toNew').onclick = function () { setMode(false); };
+        return;
+      }
+      BIZ = d.biz; ID = d.id;
+      var L = [['תחום', BIZ.field], ['טלפון', BIZ.phone], ['שירותים', BIZ.services], ['קהל יעד', BIZ.audience], ['פרטים', BIZ.contact], ['מה מייחד', BIZ.unique], ['שת"פ עם', BIZ.collab]];
+      var h = '<div class="bcard"><h3>' + $e(BIZ.name) + '</h3><dl>' + L.filter(function (x) { return String(x[1] || '').trim(); }).map(function (x) { return '<dt>' + x[0] + '</dt><dd' + (x[0] === 'טלפון' ? ' dir="ltr" style="text-align:right"' : '') + '>' + $e(x[1]) + '</dd>'; }).join('') + '</dl></div>';
+      if (d.mail) h += '<div class="vbox" id="vb">כדי לשמור על העסק שלכם, נשלח קוד אימות למייל <b dir="ltr">' + $e(d.mail) + '</b>.<br><button type="button" class="sbtn" id="send">שלחו לי קוד</button><div id="vstep"></div></div>';
+      else h += '<div class="vbox">לעסק הזה עוד אין מייל לאימות. אפשר לערוך עכשיו, והשינויים יופיעו במאגר אחרי אישור של מנהל המאגר.<br><button type="button" class="sbtn" id="edit">לעריכת הפרטים</button></div>';
+      qres.innerHTML = h;
+      if (d.mail) document.getElementById('send').onclick = send;
+      else document.getElementById('edit').onclick = function () { unlock('', 'אחרי השמירה העדכון יעבור לאישור של מנהל המאגר. כדאי להוסיף מייל לאימות, כדי שבפעם הבאה תוכלו לעדכן לבד.'); };
+    }).catch(function () { qres.innerHTML = '<div class="qerr">החיפוש נכשל. בדקו את החיבור ונסו שוב.</div>'; });
+  }
+  document.getElementById('qgo').onclick = find;
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+
+  // שלב 2: קוד במייל
+  function send() {
+    var b = document.getElementById('send'), vs = document.getElementById('vstep');
+    b.disabled = true; b.textContent = 'שולחים...';
+    api({ sendcode: ID }).then(function (d) {
+      b.disabled = false; b.textContent = 'שליחת קוד חדש';
+      if (!d.ok) { vs.innerHTML = '<div class="qerr">' + (d.error === 'limit' ? 'נשלחו כבר כמה קודים. נסו שוב בעוד חצי שעה.' : 'לא הצלחנו לשלוח קוד. נסו שוב.') + '</div>'; return; }
+      vs.innerHTML = '<div style="margin-top:12px">שלחנו קוד בן 6 ספרות. לא הגיע? בדקו גם בתיקיית הספאם.</div><div class="qrow"><input id="code" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"><button type="button" id="vgo">אישור</button></div><div id="verr"></div>';
+      var c = document.getElementById('code'); c.focus();
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); verify(); } });
+      document.getElementById('vgo').onclick = verify;
+    }).catch(function () { b.disabled = false; b.textContent = 'שלחו לי קוד'; vs.innerHTML = '<div class="qerr">השליחה נכשלה. נסו שוב.</div>'; });
+  }
+  function verify() {
+    var c = document.getElementById('code'), er = document.getElementById('verr');
+    api({ verify: ID, code: c.value }).then(function (d) {
+      if (!d.ok) { er.innerHTML = '<div class="qerr">' + (d.error === 'wrong' ? 'הקוד לא נכון. נסו שוב.' : 'הקוד פג תוקף. שלחו קוד חדש.') + '</div>'; return; }
+      document.getElementById('vb').innerHTML = '<span class="qok">✓ אומת. ערכו את הפרטים למטה ולחצו "שמירת העדכון".</span>';
+      unlock(d.token, '');
+    }).catch(function () { er.innerHTML = '<div class="qerr">הבדיקה נכשלה. נסו שוב.</div>'; });
+  }
+
+  // שלב 3: הטופס, מלא בפרטים הקיימים
+  function unlock(token, note) {
+    document.getElementById('bid').value = ID; document.getElementById('btok').value = token;
+    ['name', 'phone', 'contact', 'services', 'audience', 'unique', 'collab'].forEach(function (k) { f.elements[k].value = BIZ[k] || ''; });
+    var fs = f.elements.field, v = String(BIZ.field || '').trim();
+    if (v && ![].some.call(fs.options, function (o) { return o.value === v; })) { var o = document.createElement('option'); o.textContent = v; fs.appendChild(o); }
+    fs.value = v;
+    upnote.textContent = note; card.classList.add('unl');
+    setTimeout(function () { upnote.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+  }
+
   f.addEventListener('input', function (ev) { ev.target.classList.remove('bad'); });
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -171,18 +254,30 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzUYEXozxccvDniQPT30Cw7
     });
     var ph = f.elements.phone, digits = ph.value.replace(/\D/g, '');
     if (ph.value.trim() && (digits.length < 9 || digits.length > 12)) { ph.classList.add('bad'); bad = bad || ph; }
+    var em = f.elements.email;
+    if (em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { em.classList.add('bad'); bad = bad || em; }
     if (bad) { say('נא למלא את השדות המסומנים', 1); bad.focus(); return; }
     if (!f.elements.consent.checked) { say('נא לאשר את ההופעה במאגר', 1); f.elements.consent.focus(); return; }
     if (!/^https:\/\/script\.google\.com\//.test(SHEET_API)) { say('הטופס עוד לא מחובר לגיליון. נסו שוב בקרוב.', 1); return; }
     var data = new URLSearchParams(new FormData(f));
     go.disabled = true; say('שולחים...');
-    fetch(SHEET_API, { method: 'POST', mode: 'no-cors', body: data })
-      .then(function () {
-        document.getElementById('card').innerHTML = '<div class="done"><div class="ic">✓</div><h2>' + (UPD ? 'תודה, הפרטים עודכנו!' : 'תודה, העסק נוסף למאגר!') + '</h2>' +
-          '<p>' + (UPD ? 'תוך כמה דקות הפרטים החדשים יופיעו במאגר ובהמלצות של ציטי.' : 'תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.') + '</p><a href="biz.html">למאגר העסקים</a></div>';
+    api(data, true).then(function (d) {
+      go.disabled = false;
+      if (d.exists) { // הטלפון כבר במאגר
+        var p = ph.value; setMode(true); q.value = p; find();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      })
-      .catch(function () { go.disabled = false; say('השליחה נכשלה. בדקו את החיבור ונסו שוב.', 1); });
+        var ex = document.getElementById('exm') || document.getElementById('look').insertAdjacentElement('afterbegin', document.createElement('div'));
+        ex.id = 'exm'; ex.className = 'qerr'; ex.style.cssText = 'margin:0 0 10px;font-weight:700'; ex.textContent = 'המספר הזה כבר במאגר. כדי לעדכן את הפרטים צריך לאמת שזה העסק שלכם.';
+        return;
+      }
+      if (d.error === 'needcode') { say('צריך לאמת עם קוד מהמייל. חפשו שוב את העסק ושלחו קוד.', 1); return; }
+      if (!d.ok) { say('השליחה נכשלה. נסו שוב.', 1); return; }
+      var t = d.pending ? ['תודה, הבקשה התקבלה!', 'העדכון יופיע במאגר אחרי אישור של מנהל המאגר.']
+        : UPD ? ['תודה, הפרטים עודכנו!', 'תוך כמה דקות הפרטים החדשים יופיעו במאגר ובהמלצות של ציטי.']
+        : ['תודה, העסק נוסף למאגר!', 'תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.'];
+      card.innerHTML = '<div class="done"><div class="ic">✓</div><h2>' + t[0] + '</h2><p>' + t[1] + '</p><a href="biz.html">למאגר העסקים</a></div>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function () { go.disabled = false; say('השליחה נכשלה. בדקו את החיבור ונסו שוב.', 1); });
   });
 })();
 </script>
