@@ -437,13 +437,14 @@ if(window.CITI_APP)(function(){
  var rs=$('#chatreset');rs.parentNode.insertBefore(hb,rs);
  /* תפריט אחד במקום שני כפתורים */
  var mb=document.createElement('button');mb.type='button';mb.className='mbtn fobtn';mb.setAttribute('aria-label','פורום בעלי עסקים בתחום שלי');mb.title='פורום בעלי עסקים';
- mb.innerHTML='<img src="img/av/m8.webp" alt="" width="40" height="40"><img src="img/av/g1.webp" alt="" width="40" height="40"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v11H9l-5 4z"/></svg></i>';
+ mb.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="12" r="4"/><path d="M3.5 26c.8-4.3 3.8-7 7.5-7s6.7 2.7 7.5 7"/><circle cx="22" cy="13.5" r="3.2"/><path d="M19.6 19.4c.8-.3 1.6-.4 2.4-.4 3.1 0 5.6 2.3 6.3 6"/><path class="fb-b" d="M18 3.5h10a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-5.5l-3 2.5v-2.5h-1.5A1.5 1.5 0 0 1 16.5 10V5A1.5 1.5 0 0 1 18 3.5z"/></svg><span class="fb-t">פורום</span>';
  rs.parentNode.insertBefore(mb,hb);
  var mn=document.createElement('div');mn.className='mmenu';mn.hidden=true;mn.setAttribute('role','menu');
  mn.innerHTML='<button type="button" role="menuitem" data-a="prof">'+IC.u+'הפרופיל שלי</button><button type="button" role="menuitem" data-a="hist">'+IC.h+'השיחות שלי</button><button type="button" role="menuitem" data-a="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>שיחה חדשה</button><button type="button" role="menuitem" data-a="adm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>ניהול הבוט</button>';
  $('#chatpop').appendChild(mn);
  function mClose(){mn.hidden=true;if(window.__pb)__pb.setAttribute('aria-expanded','false')}
  function mToggle(e){e.stopPropagation();var o=mn.hidden;try{mn.querySelector('[data-a=adm]').hidden=!(JSON.parse(localStorage.getItem('citi-forum')||'{}')||{}).adm}catch(er){}mn.hidden=!o;e.currentTarget.setAttribute('aria-expanded',String(o));if(o){var f=mn.querySelector('button');if(f)f.focus()}}
+ if(window.CITI_APP){var cav=document.querySelector('#chatpop .chatav img');if(cav){cav.src='img/citi/t-svc.webp';cav.removeAttribute('width');cav.removeAttribute('height')}}
  mb.onclick=function(){mClose();if(window.__foOpen)window.__foOpen()};
  mn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mClose();if(b.dataset.a==='new')resetChat();else if(b.dataset.a==='prof')pOpen();else if(b.dataset.a==='forum')window.__foOpen();else if(b.dataset.a==='adm')window.__foOpen('admin');else hb.click()});
  document.addEventListener('click',function(e){if(!mn.hidden&&!mn.contains(e.target))mClose()});
@@ -503,8 +504,7 @@ if(window.CITI_APP)(function(){
   var loc=String(B.contact||'').split(/[·|,\n]/).map(function(x){return x.trim()}).filter(function(x){return x&&!/@|www\.|https?:|\.co|\.com|\d{6}/i.test(x)})[0];set('r',loc);
   var bf=bizField(B);if(bf){var ok=bf==='אחר'||FL().some(function(x){return x[1]===bf});E.f.value=ok?bf:'אחר';if(!ok){fm.querySelector('.prf-x').hidden=false;set('fx',bf)}E.f.dispatchEvent(new Event('change',{bubbles:true}))}}
  var pb=document.createElement('button');pb.type='button';pb.className='pbtn';pb.setAttribute('aria-label','הפרופיל שלי והשיחות שלי');pb.setAttribute('aria-haspopup','menu');pb.setAttribute('aria-expanded','false');window.__pb=pb;mb.parentNode.insertBefore(pb,mb);
- function fbDraw(){var p=PROF()||{},i=FIELDS.map(function(x){return x[1]}).indexOf(fNorm(p.f||'')),g=(i>=0?GF(i,p.x):[]).filter(function(x){return !/^o/.test(x)&&x!==p.ic});if(g.length<2)g=g.concat(['m8','g1'].filter(function(x){return g.indexOf(x)<0}));var im=mb.querySelectorAll('img');im[0].src='img/av/'+g[0]+'.webp';im[1].src='img/av/'+g[1]+'.webp'}
- function pDrawBtn(){fbDraw();var p=PROF();pb.innerHTML=p?AVI(AV(p)):IC.u;pb.classList.toggle('has',!!p);pb.title=p&&p.n?p.n:'הפרופיל שלי'}
+ function pDrawBtn(){var p=PROF();pb.innerHTML=p?AVI(AV(p)):IC.u;pb.classList.toggle('has',!!p);pb.title=p&&p.n?p.n:'הפרופיל שלי'}
  pDrawBtn();pb.onclick=mToggle;
  var pp=document.createElement('div');pp.className='hpan ppan';pp.hidden=true;pp.setAttribute('role','dialog');pp.setAttribute('aria-label','הפרופיל שלי');$('#chatpop').appendChild(pp);
  function pClose(){pp.hidden=true}
