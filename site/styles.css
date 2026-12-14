@@ -1176,3 +1176,10 @@ html.app .chatpop .chatav::after{display:none}
 html.app .chatpop .chatav img{width:auto!important;height:46px!important;max-width:none;object-fit:contain;object-position:50% 50%;opacity:.95;filter:drop-shadow(0 0 6px rgba(255,210,74,.25))}
 /* תפריט הפרופיל נפתח מימין */
 html.app .chatpop .mmenu{left:auto;right:8px}
+/* הפורום בשורת הכפתורים; בכותרת רק פרופיל וציטי */
+html.app .chatpop .chath .fobtn{display:none!important}
+html.app .chatpop .chath{padding-bottom:4px}
+html.app .appsw{gap:5px}
+html.app .appsw button{font-size:13.5px;gap:4px;padding:9px 2px;white-space:nowrap}
+html.app .appsw button svg{width:15px;height:15px}
+html.app .appsw .appsw-fo{flex:.78}
