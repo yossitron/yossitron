@@ -1164,8 +1164,8 @@ html.app .chatpop .chath small{font-size:12.5px;margin-top:1px}
 html.app .chatpop .chath .pbtn{width:auto;height:40px;display:flex;align-items:center;gap:7px;padding:0 4px 0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);font:700 13px Heebo,sans-serif;color:#fff}
 html.app .chatpop .chath .pbtn img,html.app .chatpop .chath .pbtn svg{width:32px;height:32px;flex:none;border-radius:50%;border:2px solid #FFD24A;box-sizing:border-box;background:#fff}
 html.app .chatpop .chath .pbtn svg{padding:4px;background:rgba(255,210,74,.14);color:#fff}
-html.app .chatpop .chath .pbtn::after{content:"";order:2;width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat}
-html.app .chatpop .chath .pbtn{padding:0 4px 0 6px;gap:3px}
+html.app .chatpop .chath .pbtn::after{content:"";order:-1;width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat}
+html.app .chatpop .chath .pbtn{padding:0 6px 0 4px;gap:3px}
 html.app .chatpop .chath .pbtn[aria-expanded=true]::after{transform:rotate(180deg)}
 /* כפתור הפורום משמאל: אייקון קבוצה + בועה */
 html.app .mbtn.fobtn{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;border:2px solid #FFD24A;background:#fff;position:relative;overflow:visible}
