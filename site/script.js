@@ -565,7 +565,8 @@ if(window.CITI_APP)(function(){
  var fcur={f:''};
  // ראש המסך: חזרה, כותרת וסגירה. הכותרת מקבלת פוקוס בכל מעבר מסך (נגישות)
  function fHead(t,sub,back){return '<div class="fo-top">'+(back?'<button type="button" class="fo-ic fo-bk" aria-label="חזרה">'+FI.back+'</button>':'')+'<div class="fo-tt"><h2 id="fo-ttl" tabindex="-1">'+esc(t)+'</h2>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div><button type="button" class="fo-ic hx" aria-label="סגירת הפורום">'+IC.x+'</button></div>'}
- function fShow(h,keep){var y=fp.scrollTop;fp.innerHTML=h+'<p class="fo-live" role="status" aria-live="polite"></p>';fp.hidden=false;fp.scrollTop=keep?y:0;if(!keep){var t=fp.querySelector('#fo-ttl');if(t)t.focus({preventScroll:true})}}
+ var fClosed=true;function fClose(){fClosed=true;fp.hidden=true}
+ function fShow(h,keep){if(fClosed)return;var y=fp.scrollTop;fp.innerHTML=h+'<p class="fo-live" role="status" aria-live="polite"></p>';fp.hidden=false;fp.scrollTop=keep?y:0;if(!keep){var t=fp.querySelector('#fo-ttl');if(t)t.focus({preventScroll:true})}}
  function fSay(t,bad){var l=fp.querySelector('.fo-live');if(l){l.textContent=t;l.className='fo-live'+(bad?' bad':'')+(t?' on':'')}}
  function fLoad(force){if(fd&&!force)return Promise.resolve(fd);return fget('forum=1').then(function(j){if(!j||!j.ok)throw 0;fd=j;return j})}
  function fMe(){var o=FO();if(!o)return Promise.resolve(null);if(fme)return Promise.resolve(fme);
@@ -573,7 +574,7 @@ if(window.CITI_APP)(function(){
  function fGo(v,arg){fst.push([v,arg]);fRender()}
  function fBack(){fst.pop();if(!fst.length)fst=[['home']];fRender()}
  function fRender(keep){var v=fst[fst.length-1]||['home'];({home:fHome,topic:fTopic,disc:fDisc,join:fJoin,newd:fNewD,newt:fNewT,newf:fNewF,pend:fAdmin,admin:fAdmin})[v[0]](v[1],keep)}
- function fOpen(v){if(typeof hClose==='function')hClose();pClose();fcur.f=fcur.f||fDef();fst=[['home']];fShow(fHead('פורום בעלי עסקים')+'<div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div>');
+ function fOpen(v){fClosed=false;if(typeof hClose==='function')hClose();pClose();fcur.f=fcur.f||fDef();fst=[['home']];fShow(fHead('פורום בעלי עסקים')+'<div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div>');
   Promise.all([fLoad(true),fMe(),catLoad()]).then(function(){if(v==='admin'&&(FO()||{}).adm)fst.push(['admin']);fRender()}).catch(function(){fShow(fHead('פורום בעלי עסקים')+fErrBox())})}
  window.__foOpen=fOpen;
  function fErrBox(){return '<div class="fo-empty"><img src="img/citi-oops.webp" alt="" width="120" height="120"><b>אין חיבור כרגע</b><p>בדקו את האינטרנט ונסו שוב.</p><button type="button" class="fo-cta" data-go="retry">ניסיון חוזר</button></div>'}
@@ -683,9 +684,9 @@ if(window.CITI_APP)(function(){
  fp.addEventListener('input',function(e){if(e.target.classList.contains('fo-q')){fq=e.target.value;clearTimeout(fp._q);fp._q=setTimeout(function(){fHome(0,1);var q=fp.querySelector('.fo-q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}
   if(e.target.classList.contains('fo-code')){e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)e.target.form.requestSubmit?e.target.form.requestSubmit():e.target.form.dispatchEvent(new Event('submit',{cancelable:true}))}
   if(e.target.id==='fo-rep'){e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'}});
- fp.addEventListener('keydown',function(e){if(e.key==='Escape'){fp.hidden=true}});
+ fp.addEventListener('keydown',function(e){if(e.key==='Escape'){fClose()}});
  fp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.type==='submit'&&b.form)return;var me=FO();
-  if(b.classList.contains('hx')){fp.hidden=true;return}
+  if(b.classList.contains('hx')){fClose();return}
   if(b.classList.contains('fo-bk'))return fBack();
   if(b.dataset.f){fcur.f=b.dataset.f;fq='';fst=[['home']];return fHome()}
   if(b.dataset.tab){ftab=b.dataset.tab;return fHome(0,1)}
