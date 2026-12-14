@@ -1279,3 +1279,5 @@ html.app .appsw .appsw-fo{flex:.78}
 .fo-shli{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;text-align:start;cursor:pointer;font:inherit;color:inherit}
 .fo-shli .fo-cb{flex:1;display:grid}.fo-shli b{font:700 15px Heebo,sans-serif}.fo-shli small{font:400 12.5px Heebo,sans-serif;color:var(--fm)}
 .fo-shli .fo-cic{width:36px;height:36px}
+.fo-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin-top:6px;padding-top:12px;border-top:1px solid var(--fl);font:400 13px Heebo,sans-serif;color:var(--fm)}
+.fo-foot .fo-link{font-size:13px;min-height:36px}

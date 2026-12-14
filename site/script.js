@@ -636,8 +636,8 @@ if(window.CITI_APP)(function(){
  // ===== מסך הבית: תחום, נושאים, בעלי עסקים =====
  function fHome(_,keep){var f=fcur.f,me=FO(),C=fCount(f),mem=(fd.members||{})[f]||[];
   var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+FF().map(function(x){var on=x===f;return '<button type="button" role="tab" aria-selected="'+on+'" class="fo-chip'+(on?' on':'')+'" data-f="'+esc(x)+'">'+esc(x.split(/[ ,]/)[0])+'</button>'}).join('')+'<button type="button" class="fo-chip fo-chip-add" data-go="'+(me?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
-  var who=me?'<div class="fo-me">'+fAv((fme||{}).ic||(PROF()||{}).ic,me.n)+'<div><b>שלום '+esc(me.n)+'</b><small>'+(me.adm?'מנהל הפורום':'חבר/ת פורום')+' · <button type="button" class="fo-link fo-sw" data-go="switch">החלפת חשבון</button></small></div>'+(me.adm?'<button type="button" class="fo-pill" data-go="admin">ניהול</button>':'')+'</div>'
-   :'<div class="fo-join"><img src="img/citi-write.webp" alt="" width="64" height="64"><div><b>מצטרפים בחינם, בדקה</b><p>שואלים, מתייעצים ומכירים בעלי עסקים מהתחום.</p></div><button type="button" class="fo-cta" data-go="join">הצטרפות</button></div>';
+  var foot=me?'<div class="fo-foot">'+(me.adm?'<button type="button" class="fo-link" data-go="admin">ניהול הפורום</button><span aria-hidden="true">·</span>':'')+'<span>מחובר/ת: '+esc(me.n)+'</span><span aria-hidden="true">·</span><button type="button" class="fo-link fo-sw" data-go="switch">החלפת חשבון</button></div>':'';
+  var who=me?'':'<div class="fo-join"><img src="img/citi-write.webp" alt="" width="64" height="64"><div><b>מצטרפים בחינם, בדקה</b><p>שואלים, מתייעצים ומכירים בעלי עסקים מהתחום.</p></div><button type="button" class="fo-cta" data-go="join">הצטרפות</button></div>';
   var tabs='<div class="fo-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(ftab==='t')+'" data-tab="t">נושאים <span>'+C.M.length+'</span></button><button type="button" role="tab" aria-selected="'+(ftab==='p')+'" data-tab="p">בעלי עסקים <span>'+mem.length+'</span></button></div>';
   var body;
   if(ftab==='t'){var q=NB(fq),hits=q?C.S.filter(function(x){return NB(x.t).indexOf(q)>=0}):[];
@@ -648,7 +648,7 @@ if(window.CITI_APP)(function(){
      :'<div class="fo-empty"><img src="img/citi-write.webp" alt="" width="110" height="110"><b>עוד אין נושאים בתחום הזה</b></div>')+
     (me?'<button type="button" class="fo-ghost" data-go="newt">'+FI.plus+(me.adm?'פתיחת נושא חדש':'הצעת נושא חדש')+'</button>':'');
   }else body='<div class="fo-ppl" aria-live="polite"></div>';
-  fShow(fHead('פורום בעלי עסקים','שאלות, טיפים ושיתופי פעולה בין בעלי עסקים')+'<div class="fo">'+chips+who+tabs+body+'</div>',keep);
+  fShow(fHead('פורום בעלי עסקים','שאלות, טיפים ושיתופי פעולה בין בעלי עסקים')+'<div class="fo">'+chips+who+tabs+body+foot+'</div>',keep);
   var ch=fp.querySelector('.fo-chip.on');if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'center'});
   if(ftab==='p')fPeople(f,mem)}
  function fDelT(t){var me=FO();return me&&me.adm?'<button type="button" class="fo-ic fo-xdel" data-hide="t" data-id="'+esc(t.id)+'" aria-label="מחיקת '+esc(t.t)+'">'+FI.trash+'</button>':''}
