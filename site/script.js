@@ -468,8 +468,9 @@ if(window.CITI_APP)(function(){
   if(b.classList.contains('hd')){hStore(hLoad().filter(function(x){return x.id!==b.dataset.id}));if(cur&&cur.id===b.dataset.id)cur=null;return hDraw()}
   if(b.classList.contains('hall')&&confirm('למחוק את כל השיחות השמורות?')){try{localStorage.removeItem(HK)}catch(er){}cur=null;hDraw()}});
  /* הפרופיל שלי: נשמר רק בטלפון, וציטי מתאים אליו את התשובות */
- var PK='citi-prof',FIELDS=PMCAT.L.map(function(c,i){return [['o1','p12','o6','o2','o3','o10','o7','o6','o8','o9'][i],c[1]]}).concat([['o12','אחר']]),
-  GRP=[['g1','p1','m8','f1','p6','o1'],['m1','p12','p11','p10','p15','m7','o11'],['m9','g6','p7','f6','p14','o6'],['m6','g2','p2','f2','o2'],['g3','p4','p13','f3','o3'],['g9','m4','f9','o10','m2','g4','f4','o4'],['g7','p5','p8','f7','o7','g5','p16','f5','o5'],['p8','m3','o6','p5','g7','o7'],['p3','p9','m5','o8'],['m3','g8','f8','o9'],['o12']],
+ var PK='citi-prof',FDEF={events:'o1',health:'p12',beauty:'p11',build:'o6',tech:'o2',food:'o3',trade:'o10',fin:'o7',biz:'p8',law:'o5',re:'o6',mkt:'o8',travel:'o9'},FIELDS=PMCAT.L.map(function(c){return [FDEF[c[0]]||'o12',c[1]]}).concat([['o12','אחר']]),
+  GRPI={events:['g1','p1','m8','f1','p6','o1'],health:['m1','p12','p10','p15','m7','o11'],beauty:['p11','f9','g9','f4','o12'],build:['m9','g6','p7','f6','p14','o6'],tech:['m6','g2','p2','f2','o2'],food:['g3','p4','p13','f3','o3'],trade:['g9','m4','f9','o10','m2','g4','f4','o4'],fin:['p5','g7','f7','m3','o7'],biz:['p8','m3','g7','p5','o7'],law:['g5','p16','f5','o5'],re:['m3','p8','o6'],mkt:['p3','p9','m5','o8'],travel:['m3','g8','f8','o9']},
+  GRP=PMCAT.L.map(function(c){return GRPI[c[0]]||['o12']}).concat([['o12']]),
   ICONS=[].concat.apply([],GRP).filter(function(x,i,a){return a.indexOf(x)===i}),
   AV=function(p){var f=p&&FIELDS.filter(function(x){return x[1]===p.f})[0];return p&&/^[opfgm]\d{1,2}$/.test(p.ic||'')?p.ic:f?f[0]:'o12'},
   ICB=function(x,ic){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+x+'" aria-label="דמות">'+AVI(x)+'</button>'},
@@ -650,7 +651,7 @@ if(window.CITI_APP)(function(){
 
  // ===== מסך הבית: תחום, נושאים, בעלי עסקים =====
  // ===== עיצוב: סמל וצבע לכל תחום, סמל לכל נושא =====
- var FXM=[[/אירוע|צילום|מוזיק/,'camera','#E4497F'],[/בריאות|טיפוח|טיפול/,'leaf','#2E9E6A'],[/טכנולוג|דיגיטל/,'laptop','#4C5BD4'],[/מזון|קייטרינג|מתנות/,'cake','#D9822B'],[/מסחר|אופנה|יודאיקה/,'ring','#A8456B'],[/פיננס|ייעוץ עסקי/,'case','#2F6DB5'],[/בנייה|שיפוצ|תחזוק/,'helmet','#C2571A'],[/נדל|תיווך|משכנת/,'house','#B86E00'],[/שיווק|מיתוג|תוכן/,'mega','#7B4BC4'],[/תייר|נופש/,'plane','#0B8FB3'],[/משפט|זכויות/,'scales','#B3361E'],[/חינוך|הדרכה/,'books','#0E8A8A']];
+ var FXM=[[/אירוע|צילום|מוזיק/,'camera','#E4497F'],[/טיפוח|יופי/,'leaf','#C2477F'],[/בריאות|טיפול/,'leaf','#2E9E6A'],[/טכנולוג|דיגיטל/,'laptop','#4C5BD4'],[/מסחר|מתנות|אופנה|יודאיקה/,'ring','#A8456B'],[/מזון|קייטרינג/,'cake','#D9822B'],[/פיננס|משכנת/,'coins','#2F6DB5'],[/ייעוץ עסקי|מכירות/,'case','#3E5C8A'],[/בנייה|שיפוצ|תחזוק/,'helmet','#C2571A'],[/נדל|תיווך/,'house','#B86E00'],[/שיווק|מיתוג|תוכן/,'mega','#7B4BC4'],[/תייר|נופש/,'plane','#0B8FB3'],[/משפט|זכויות/,'scales','#B3361E'],[/חינוך|הדרכה/,'books','#0E8A8A']];
  function FX(f){var m=['bulb','#5B3FE0'];for(var i=0;i<FXM.length;i++)if(FXM[i][0].test(f)){m=[FXM[i][1],FXM[i][2]];break}return {e:'<img src="img/fo/'+m[0]+'.webp" alt="" width="64" height="64" loading="lazy" decoding="async">',c:m[1]}}
  var TI={coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg>',
   target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',

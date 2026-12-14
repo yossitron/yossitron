@@ -129,7 +129,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
 <script src="si.js"></script>
-<script src="cats.js?v=1"></script>
+<script src="cats.js?v=2"></script>
 </head>
 <body>
 <header class="hero">
@@ -361,7 +361,7 @@ $('collab').addEventListener('click',function(){collabMode=!collabMode;this.clas
   else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder='מה מחפשים? למשל: משכנתא, צלם';}});
 $('cmore').addEventListener('click',function(){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(e){}});
 $('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
-var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={law:'fin',gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
+var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
 var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}
 try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length){load(c.rows);auto();}}catch(e){}
 fetch(API).then(function(r){return r.json();}).then(function(d){
