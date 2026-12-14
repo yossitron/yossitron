@@ -354,3 +354,6 @@
   - Added 13 conditional-format rules over A3:M1046 (CUSTOM_FORMULA on $B) that color the whole row by category. These override the accidental #FFD84C yellow on form-added rows.
   - The cause of the duplicate number is fixed in the code: joinPost now uses max(#)+1, in sheet/parts/part1.gs, all-in-one.gs and form-direct.gs.
   - The fix is NOT deployed yet. Yossi has to re-paste part 1 into the Apps Script project and deploy a new version.
+  - Also on 15.12:
+    - A top-priority CF rule keeps bright yellow (#FFFF00) for the "missing details" businesses, by # (16, 85, 112, 153–176 list). A business that later fills in its details stays yellow until its # is removed from that rule.
+    - Hidden tabs: עסקים (sheetId 0), "גיבוי לפני תמצות (10.12)" (777), "עדכונים לאישור". Hidden is not secure: editors can unhide, and the data stays in the public ?list API.
