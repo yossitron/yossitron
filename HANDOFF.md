@@ -427,6 +427,7 @@
 - script.js?v=j1: FIELDS/GRP לפי מזהה (FDEF, GRPI), FXM עם טיפוח/פיננסים/ייעוץ. join.html: optgroups חדשים. biz.html: ?c=law כבר לא מופנה (קטגוריה אמיתית).
 - 15.12 00:58: גם האתר החי עודכן ("תעדכן הכל"): artifact 1797289040-61dd (join, styles, index, script, biz, cats.js, img/fo, img/av). תואם עכשיו ל־gh-pages, חוץ מקבצי האפליקציה (app.html, sw.js, manifest) שלא שייכים לארטיפקט.
 
-## 15.12 01:10 – סמל לטיפוח ויופי (בענף, ממתין ל"מאשר")
+## 15.12 01:10 – סמל לטיפוח ויופי (פורסם)
 - "טיפוח ויופי" ו"בריאות וטיפול" קיבלו שניהם את `leaf`. נוסף `site/img/fo/beauty.webp`: סט טיפוח: בקבוק בושם, שפתון ופודרייה בצבעי המותג (כחול כהה, זהב, ורוד; בקשת יוסי: "יותר נוכחת"). הוא רונדר בתלת־ממד עם three ו־`img/env/studio.hdr` (הקוד ב־/home/claude/t/beauty/r2.html, לא בריפו). ב־FXM הטיפוח מקבל עכשיו `beauty`, והבריאות נשארת עם העלה. script.js?v=j3.
+- 01:16: פורסם באישור יוסי: gh-pages e672a89, artifact 1797290134-1c3f.
 - 01:15: הסמל הוחלף בתמונת Gemini שיוסי יצר (בושם עם פפיון, שפתון, מברשת; המקור ב־`brand-assets/src/beauty-gemini.jpg`, נבחרה התמונה השנייה מבין שתיים). הרקע הוסר עם flood-fill מהשוליים (`/home/claude/t/gem/cut.py`). script.js?v=j4.
