@@ -172,11 +172,9 @@ public class MainActivity extends Activity {
         if (p.equals("sw.js")) return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", cors(), new ByteArrayInputStream(new byte[0]));
         try {
           InputStream in = getAssets().open("www/" + p);
-          served++;
           String m = mime(p);
           return new WebResourceResponse(m, m.startsWith("text/") || m.contains("javascript") ? "utf-8" : null, 200, "OK", cors(), in);
         } catch (Exception e) { // קבצים כבדים שלא נכללו (סרטונים וכו'): לא טוענים
-          note("חסר בקובץ: " + p);
           return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", cors(), new ByteArrayInputStream(new byte[0]));
         }
       }
