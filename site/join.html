@@ -31,7 +31,7 @@ legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-ra
 label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 .req{color:var(--err)}
 .hint{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:-3px;margin-bottom:6px}
-.is-upd #emreq{display:none}
+.is-upd:not(.nom) #emreq{display:none}
 .shm{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-weight:500;font-size:15px;cursor:pointer}.shm input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--gold,#FFC21A)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FBFBFE;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
 textarea{min-height:92px;resize:vertical}
@@ -177,7 +177,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     return (post ? fetch(SHEET_API, { method: 'POST', body: u }) : fetch(SHEET_API + '?' + u)).then(function (r) { return r.json(); });
   }
   function setMode(u) {
-    UPD = u; card.classList.toggle('is-upd', u); card.classList.remove('unl');
+    UPD = u; card.classList.toggle('is-upd', u); card.classList.remove('unl', 'nom');
     mNew.classList.toggle('on', !u); mUpd.classList.toggle('on', u);
     document.getElementById('mode').value = u ? 'update' : '';
     go.textContent = u ? 'שמירת העדכון' : 'שליחה והצטרפות';
@@ -195,7 +195,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
   function find() {
     var v = q.value.trim();
     if (v.indexOf('@') < 0 && v.replace(/\D/g, '').length < 9) { qres.innerHTML = '<div class="qerr">הקלידו מספר טלפון מלא או כתובת מייל.</div>'; return; }
-    qres.innerHTML = '<div style="margin-top:10px">מחפשים...</div>'; card.classList.remove('unl');
+    qres.innerHTML = '<div style="margin-top:10px">מחפשים...</div>'; card.classList.remove('unl', 'nom');
     api({ find: v }).then(function (d) {
       if (!d.found) {
         qres.innerHTML = '<div class="qerr">לא מצאנו עסק עם הפרטים האלה. בדקו שהקלדתם נכון, או הצטרפו כעסק חדש.</div><button type="button" class="sbtn nv" id="toNew">הצטרפות כעסק חדש</button>';
@@ -206,10 +206,10 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
       var L = [['תחום', BIZ.field], ['טלפון', BIZ.phone], ['שירותים', BIZ.services], ['קהל יעד', BIZ.audience], ['פרטים', BIZ.contact], ['מה מייחד', BIZ.unique], ['שת"פ עם', BIZ.collab]];
       var h = '<div class="bcard"><h3>' + $e(BIZ.name) + '</h3><dl>' + L.filter(function (x) { return String(x[1] || '').trim(); }).map(function (x) { return '<dt>' + x[0] + '</dt><dd' + (x[0] === 'טלפון' ? ' dir="ltr" style="text-align:right"' : '') + '>' + $e(x[1]) + '</dd>'; }).join('') + '</dl></div>';
       if (d.mail) h += '<div class="vbox" id="vb">כדי לשמור על העסק שלכם, נשלח קוד אימות למייל <b dir="ltr">' + $e(d.mail) + '</b>.<br><button type="button" class="sbtn" id="send">שלחו לי קוד</button><div id="vstep"></div></div>';
-      else h += '<div class="vbox">לעסק הזה עוד אין מייל לאימות. אפשר לערוך עכשיו, והשינויים יופיעו במאגר אחרי אישור של מנהל המאגר.<br><button type="button" class="sbtn" id="edit">לעריכת הפרטים</button></div>';
+      else h += '<div class="vbox">לעסק הזה עוד אין מייל לאימות. כדי לעדכן פרטים צריך להזין מייל. אחרי אישור מנהל המאגר, המייל הזה ישמש לעדכונים בעתיד.<br><button type="button" class="sbtn" id="edit">לעריכת הפרטים</button></div>';
       qres.innerHTML = h;
       if (d.mail) document.getElementById('send').onclick = send;
-      else document.getElementById('edit').onclick = function () { unlock('', 'אחרי השמירה העדכון יעבור לאישור של מנהל המאגר. כדאי להוסיף מייל לאימות, כדי שבפעם הבאה תוכלו לעדכן לבד.'); };
+      else document.getElementById('edit').onclick = function () { card.classList.add('nom'); unlock('', 'חובה להזין מייל. העדכון יעבור לאישור מנהל המאגר, ואחרי האישור תוכלו לעדכן בעצמכם עם קוד למייל.'); };
     }).catch(function () { qres.innerHTML = '<div class="qerr">החיפוש נכשל. בדקו את החיבור ונסו שוב.</div>'; });
   }
   document.getElementById('qgo').onclick = find;
@@ -258,7 +258,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     var ph = f.elements.phone, digits = ph.value.replace(/\D/g, '');
     if (ph.value.trim() && (digits.length < 9 || digits.length > 12)) { ph.classList.add('bad'); bad = bad || ph; }
     var em = f.elements.email;
-    if (!UPD && !em.value.trim()) { em.classList.add('bad'); bad = bad || em; }
+    if ((!UPD || card.classList.contains('nom')) && !em.value.trim()) { em.classList.add('bad'); bad = bad || em; }
     if (em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { em.classList.add('bad'); bad = bad || em; }
     if (bad) { say('נא למלא את השדות המסומנים', 1); bad.focus(); return; }
     if (!f.elements.consent.checked) { say('נא לאשר את ההופעה במאגר', 1); f.elements.consent.focus(); return; }
