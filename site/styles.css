@@ -1185,6 +1185,22 @@ html.app .chatpop .mmenu{left:8px;right:auto}
 html.app .chatpop .chath .fobtn{display:none!important}
 html.app .chatpop .chath{padding-bottom:4px}
 html.app .appsw{gap:5px}
-html.app .appsw button{font-size:12.5px;gap:4px;padding:8px 2px;white-space:nowrap}
+html.app .appsw button{font-size:11.5px;gap:3px;padding:8px 2px;white-space:nowrap;letter-spacing:-.1px}
 html.app .appsw button svg{width:14px;height:14px}
 html.app .appsw .appsw-fo{flex:.78}
+/* ציטי בפורום */
+.fo-cav{background:#FFF3C4}.fo-cav img{width:100%;height:100%;object-fit:cover}
+.fo-x.fo-bt .fo-xb{background:#EEF7FF;border:1px solid #CFE5FA}
+.fo-bot{font:700 11px Heebo,sans-serif;font-style:normal;color:#fff;background:var(--fb);border-radius:99px;padding:1px 7px}
+.fo-x.fo-bt .fo-xb p{white-space:pre-line}
+.fo-ask{display:flex;align-items:center;gap:8px;margin:4px auto 0;padding:7px 14px 7px 10px;border:1.5px dashed var(--fb);border-radius:99px;background:#fff;color:var(--fb);font:700 14px Heebo,sans-serif;cursor:pointer}
+.fo-ask img{border-radius:50%;background:#FFF3C4}
+.fo-ct{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--fl);background:#fff;display:grid;place-items:center;cursor:pointer;position:relative;padding:0;filter:grayscale(1);opacity:.6}
+.fo-ct img{border-radius:50%}
+.fo-ct[aria-pressed=true]{border-color:var(--fb);filter:none;opacity:1;background:#FFF3C4}
+.fo-ct[aria-pressed=true]::after{content:"";position:absolute;bottom:1px;left:1px;width:11px;height:11px;border-radius:50%;background:#22C55E;border:2px solid #fff}
+.cfo{background:#17123F!important;color:#FFD24A!important}
+.fo-ct{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.fo-ct i{font:700 10px/1 Heebo,sans-serif;font-style:normal;color:var(--fm);margin-top:1px}
+.fo-ct[aria-pressed=true] i{color:#15803D}
+.fo-ct[aria-pressed=true]::after{display:none}
