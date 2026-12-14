@@ -713,7 +713,7 @@ if(window.CITI_APP)(function(){
  // ===== הצטרפות: מסך אחד, ואז קוד =====
  function fJoin(step){var p=PROF()||{},o=fJoin.o||{};
   if(step!=='code'){fShow(fHead('הצטרפות לפורום','חינם · לוקח דקה',1)+'<form class="fo fo-jf" novalidate>'+
-    '<div class="fo-jhead">'+fAv(p.ic,p.n)+'<p>הפרטים נלקחו מהפרופיל שלך. אפשר לשנות.</p></div>'+
+    '<div class="fo-jhead">'+fAv(p.ic,p.n)+'<p>'+(PROF()?'הפרטים נלקחו מהפרופיל שלך. אפשר לשנות.':'מתחילים במייל. אם העסק שלך במאגר, את השאר נמלא לבד.')+'</p></div>'+
     '<label class="fo-l">מייל<input name="email" type="email" dir="ltr" maxlength="120" required autocomplete="email" inputmode="email" value="'+esc(o.email||'')+'"><small>אם העסק שלך במאגר, נמלא את השאר לבד. המייל לא מוצג לאף אחד.</small></label>'+
     '<label class="fo-l">איך לקרוא לך?<input name="name" maxlength="40" required autocomplete="given-name" value="'+esc(o.name||p.n||'')+'"></label>'+
     '<label class="fo-l">שם העסק <i>(לא חובה)</i><input name="biz" maxlength="60" autocomplete="organization" value="'+esc(o.biz||p.b||(BIZ()||{}).name||'')+'"></label>'+
