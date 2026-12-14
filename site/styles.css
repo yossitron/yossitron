@@ -1302,3 +1302,7 @@ html.app .appsw .appsw-fo{flex:.78}
 .fpan .fo-tabs{background:#F1EFF8}
 .fpan .fo-tabs button[aria-selected=true] span{background:var(--fb);color:#fff}
 .fpan .fo-ghost{border-color:#D9D3F5;background:#FBFAFF}
+.fo-che img{width:22px;height:22px;display:block}
+.fpan .fo-chip.on .fo-che{background:#fff;border-radius:8px;padding:2px;margin-inline-start:-6px}
+.fo-hic{background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.fo-hic img{width:44px;height:44px}
