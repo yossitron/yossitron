@@ -382,3 +382,10 @@
 - Client (script.js): menu "פורום בעלי עסקים", chip TO_FO in greeting when profile has field, panel .fpan; invite same-field directory businesses (fNorm) via wa.me prefilled message with app.html link.
 - Tested with node VM harness of parts 1,2,3,5,6 (scratchpad fo/gas.js) + Playwright end to end.
 - 14.12: opened 60 general topics directly in sheet tab 'פורום – נושאים' (12 fields × 4 shared: מחירים ותמחור / איך משיגים לקוחות / ספקים ואנשי מקצוע מומלצים / שיתופי פעולה והפניות + 1 field-specific). IDs prefixed 't' so the sheet won't parse hex as numbers. Verified ?forum=1 returns 60.
+
+## פורום – עיצוב מחדש (14.12)
+- לקוח חדש ב-site/script.js (בלוק הפורום) + styles.css (fo-*), גרסאות g6/f4.
+- הצטרפות במסך אחד (מילוי מהפרופיל) + קוד 6 ספרות שנשלח אוטומטית, שליחה מחדש אחרי 30 שנ׳.
+- לשוניות נושאים/בעלי עסקים, חיפוש דיונים, דיון חדש במסך נפרד עם בדיקת דמיון.
+- מנהל (המייל של בעל הסקריפט): פתיחת נושא מיידית, בקשות ממתינות (אישור/דחייה), מחיקת כל הודעה, הסתרת נושא. חבר: מחיקת הודעה שלו.
+- part6.gs עודכן (fme/fhide/fpend/fapp, עמודת דמות). דף ההעתקה עודכן לחלק6 בלבד. ממתין: יוסי מחליף את חלק6 ופורס, ואז "מאשר" לפרסום האתר.
