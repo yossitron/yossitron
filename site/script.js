@@ -623,7 +623,7 @@ if(window.CITI_APP)(function(){
   var ch=fp.querySelector('.fo-chip.on');if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'center'});
   if(ftab==='p')fPeople(f,mem)}
  function fDelT(t){var me=FO();return me&&me.adm?'<button type="button" class="fo-ic fo-xdel" data-hide="t" data-id="'+esc(t.id)+'" aria-label="מחיקת '+esc(t.t)+'">'+FI.trash+'</button>':''}
- function fDiscItem(x){return '<li class="fo-li"><button type="button" class="fo-card fo-dc" data-t="'+esc(x.id)+'">'+fAv(fd.ics&&fd.ics[x.u],x.by)+'<span class="fo-cb"><b>'+esc(x.t)+'</b><small>'+esc(String(x.by||'').split(' – ')[0])+' · '+PL(x.n,'תגובה','תגובות')+' · '+ago(x.at)+'</small></span><span class="fo-go">'+FI.back+'</span></button>'+fDelT(x)+'</li>'}
+ function fDiscItem(x){return '<li class="fo-li"><button type="button" class="fo-card fo-dc" data-t="'+esc(x.id)+'">'+fAv(fd.ics&&fd.ics[x.u],x.by)+'<span class="fo-cb"><b>'+(x.lk?'<span aria-label="נסגר">🔒 </span>':'')+esc(x.t)+'</b><small>'+esc(String(x.by||'').split(' – ')[0])+' · '+PL(x.n,'תגובה','תגובות')+' · '+ago(x.at)+'</small></span><span class="fo-go">'+FI.back+'</span></button>'+fDelT(x)+'</li>'}
  // חברי הפורום מהתחום, ועסקים מהמאגר באותו תחום שעוד לא הצטרפו – עם הזמנה בוואטסאפ
  function fPeople(f,mem){var box=fp.querySelector('.fo-ppl');if(!box)return;var have={};mem.forEach(function(m){have[NB(m.b)]=1;have[NB(m.n)]=1});
   var draw=function(rows){var me=FO()||{},inv=rows.filter(function(r){return bizField(r)===f&&!have[NB(r.name)]&&r.phone}).slice(0,40);
@@ -644,8 +644,8 @@ if(window.CITI_APP)(function(){
 
  // ===== דיון: הודעות ותגובה =====
  function fDisc(id,keep){var t=fd.topics.filter(function(x){return x.id===id})[0];if(!t)return fBack();var me=FO(),par=fd.topics.filter(function(x){return x.id===t.p})[0];
-  fShow(fHead(t.t,par?par.t:t.f,1)+'<div class="fo fo-dv"><div class="fo-msgs"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div>'+(me&&me.adm?'<button type="button" class="fo-del" data-hide="t" data-id="'+esc(id)+'">מחיקת הדיון</button>':'')+'</div>'+
-   (me?'<form class="fo-comp">'+(CITI_API?'<button type="button" class="fo-ct" data-go="cauto" aria-pressed="'+cAuto()+'" title="ציטי יענה על שאלות בדיון"><img src="img/citi.webp" alt="" width="22" height="22"><span class="sr">ציטי עונה על שאלות</span><i>'+(cAuto()?'פועל':'כבוי')+'</i></button>':'')+'<label class="sr" for="fo-rep">תגובה</label><textarea id="fo-rep" name="text" maxlength="1500" rows="1" placeholder="כתיבת תגובה…" required></textarea><button class="fo-send" aria-label="שליחה">'+FI.send+'</button></form>'
+  fShow(fHead(t.t,par?par.t:t.f,1)+'<div class="fo fo-dv"><div class="fo-msgs"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div>'+(me&&me.adm?'<div class="fo-adm"><button type="button" class="fo-lock" data-lock="'+(t.lk?'0':'1')+'" data-id="'+esc(id)+'">'+(t.lk?'🔓 פתיחת הדיון מחדש':'🔒 סגירת הדיון לתגובות')+'</button><button type="button" class="fo-del" data-hide="t" data-id="'+esc(id)+'">מחיקת הדיון</button></div>':'')+'</div>'+
+   (t.lk?'<div class="fo-comp fo-locked" role="note">🔒 הדיון נסגר לתגובות על ידי מנהל הפורום</div>':me?'<form class="fo-comp">'+(CITI_API?'<button type="button" class="fo-ct" data-go="cauto" aria-pressed="'+cAuto()+'" title="ציטי יענה על שאלות בדיון"><img src="img/citi.webp" alt="" width="22" height="22"><span class="sr">ציטי עונה על שאלות</span><i>'+(cAuto()?'פועל':'כבוי')+'</i></button>':'')+'<label class="sr" for="fo-rep">תגובה</label><textarea id="fo-rep" name="text" maxlength="1500" rows="1" placeholder="כתיבת תגובה…" required></textarea><button class="fo-send" aria-label="שליחה">'+FI.send+'</button></form>'
      :'<div class="fo-comp fo-comp-j"><button type="button" class="fo-cta fo-wide" data-go="join">הצטרפות כדי להגיב</button></div>'),keep);
   fget('ft='+encodeURIComponent(id)).then(function(j){var b=fp.querySelector('.fo-msgs');if(!b)return;if(!j.ok){b.innerHTML='<p class="fo-e">הדיון לא נמצא</p>';return}
    fDisc.msgs=j.msgs;
@@ -657,7 +657,7 @@ if(window.CITI_APP)(function(){
       '<div class="fo-xb">'+(mine||grp?'<b class="sr">'+esc(m.n)+'</b>':'<header><b style="color:'+(bot?'#2F6DB5':nc(m.u))+'">'+esc(m.n)+'</b>'+(bot?'<em class="fo-bot">בוט</em>':'')+(m.b?'<span>'+esc(m.b)+'</span>':'')+'</header>')+
       '<p>'+esc(m.x).replace(/\n/g,'<br>')+'</p><footer>'+(can?'<button type="button" class="fo-ic fo-xdel" data-hide="m" data-id="'+esc(m.id)+'" aria-label="מחיקת ההודעה">'+FI.trash+'</button>':'')+'<time datetime="'+new Date(m.at).toISOString()+'">'+hm(m.at)+'</time>'+(mine?'<i class="fo-tick" aria-hidden="true">✓✓</i>':'')+'</footer></div></article>'}).join('')
     :'<div class="fo-empty"><img src="img/citi-write.webp" alt="" width="100" height="100"><b>עוד אין הודעות</b><p>כתבו את ההודעה הראשונה.</p></div>';
-   if(me&&j.msgs.length&&CITI_API){var ab=document.createElement('button');ab.type='button';ab.className='fo-ask';ab.dataset.go='citi';ab.innerHTML='<img src="img/citi.webp" alt="" width="26" height="26">לשאול את ציטי על הדיון';b.appendChild(ab)}
+   if(me&&!t.lk&&j.msgs.length&&CITI_API){var ab=document.createElement('button');ab.type='button';ab.className='fo-ask';ab.dataset.go='citi';ab.innerHTML='<img src="img/citi.webp" alt="" width="26" height="26">לשאול את ציטי על הדיון';b.appendChild(ab)}
    if(fDisc.auto===id){fDisc.auto='';var lm=j.msgs[j.msgs.length-1];if(lm&&me&&lm.u===me.id)fCitiRun(id,lm.x,false)}
    if(keep)fp.scrollTop=fp.scrollHeight}).catch(function(){var b=fp.querySelector('.fo-msgs');if(b)b.innerHTML=fErrBox()})}
 
@@ -710,7 +710,7 @@ if(window.CITI_APP)(function(){
 
  function fSimBox(fm,html,force){fm.querySelector('.fo-sim').innerHTML=html+(force?'<button type="button" class="fo-ghost" data-force="1">'+force+'</button>':'');var bt=fm.querySelector('button:not([type=button])');if(bt)bt.hidden=true;var c=fm.querySelector('.fo-citi');if(c)c.scrollIntoView({block:'center'})}
  function fCiti(t){return '<div class="fo-citi" role="alert"><img src="img/citi.webp" alt="" width="44" height="44"><div><b>ציטי:</b> '+t+'</div></div>'}
- var ERR={mail:'כתובת המייל לא תקינה',missing:'נא למלא שם',limit:'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',wrong:'הקוד לא נכון. נסו שוב.',expired:'הקוד פג. לחצו "שליחה מחדש".',auth:'צריך להצטרף מחדש לפורום',title:'נא לכתוב כותרת (לפחות 3 אותיות)',empty:'נא לכתוב הודעה',notfound:'לא נמצא'};
+ var ERR={locked:'הדיון נסגר לתגובות',mail:'כתובת המייל לא תקינה',missing:'נא למלא שם',limit:'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',wrong:'הקוד לא נכון. נסו שוב.',expired:'הקוד פג. לחצו "שליחה מחדש".',auth:'צריך להצטרף מחדש לפורום',title:'נא לכתוב כותרת (לפחות 3 אותיות)',empty:'נא לכתוב הודעה',notfound:'לא נמצא'};
  function fErr(j){if(j&&j.error==='auth'){FOset(null);fme=null}return ERR[j&&j.error]||'משהו השתבש. נסו שוב.'}
  function fBusy(b,on,t){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.innerHTML;b.innerHTML='<span class="fo-spin" aria-hidden="true"></span>'+(t||'רגע…')}else if(b.dataset.t)b.innerHTML=b.dataset.t}
  fp.addEventListener('input',function(e){if(e.target.classList.contains('fo-q')){fq=e.target.value;clearTimeout(fp._q);fp._q=setTimeout(function(){fHome(0,1);var q=fp.querySelector('.fo-q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}
@@ -734,6 +734,8 @@ if(window.CITI_APP)(function(){
   if(b.dataset.kick&&me){if(!confirm('להסיר את '+b.dataset.n+' מהפורום? ההודעות שלו יישארו.'))return;fBusy(b,true,'');
    fpost({mode:'fkick',token:me.token,id:b.dataset.kick}).then(function(j){if(!j.ok)return fSay(fErr(j),1);fLoad(true).then(function(){fAdmin(0,1);fSay('הוסר מהפורום')})}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
   if(g==='newd')return fGo('newd',fst[fst.length-1][1]);
+  if(b.dataset.lock&&me&&me.adm){var on=b.dataset.lock==='1';if(on&&!confirm('לסגור את הדיון לתגובות? הוא יישאר לקריאה.'))return;fBusy(b,true,'');
+   fpost({mode:'flock',token:me.token,id:b.dataset.id,on:on?'1':'0'}).then(function(j){if(!j.ok){fBusy(b,false);return fSay(fErr(j),1)}fLoad(true).then(function(){fRender(1);fSay(on?'הדיון נסגר 🔒':'הדיון נפתח מחדש')})}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
   if(g==='cauto'){var on=!cAuto();try{localStorage.setItem(CAUTO,on?'1':'0')}catch(er){}b.setAttribute('aria-pressed',String(on));b.querySelector('i').textContent=on?'פועל':'כבוי';return fSay(on?'ציטי יענה על שאלות שתכתבו כאן':'ציטי לא יענה אוטומטית. אפשר תמיד לבקש ממנו')}
   if(g==='citi'){var cid=fst[fst.length-1][1],ct=fd.topics.filter(function(x){return x.id===cid})[0],L=(fDisc.msgs||[]).filter(function(m){return m.u!=='citi'}).slice(-1)[0];b.remove();return fCitiRun(cid,(ct?ct.t+'. ':'')+(L?L.x:''),true)}
   if(g==='resend'){fBusy(b,true);fSendCode(fJoin.o).then(function(j){fBusy(b,false);fSay(j.ok?'שלחנו קוד חדש':fErr(j),!j.ok)}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}

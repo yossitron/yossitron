@@ -1235,3 +1235,6 @@ html.app .appsw .appsw-fo{flex:.78}
 .fpan:has(.fo-dv) .fo-comp{background:#F0F2F5;border-top:0}
 .fpan:has(.fo-dv) .fo-comp textarea{background:#fff;border-color:#fff;border-radius:22px}
 .fpan:has(.fo-dv) .fo-send{background:#00A884}
+.fo-adm{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
+.fo-lock{min-height:44px;border:0;background:none;color:#17123F;font:700 14px Heebo,sans-serif;cursor:pointer;text-decoration:underline}
+.fo-locked{justify-content:center;align-items:center;font:600 14.5px Heebo,sans-serif;color:#54656F;text-align:center}
