@@ -590,6 +590,7 @@ function showPage(id){
  try{dispatchEvent(new Event('resize'))}catch(e){}
  return true}
 function goTo(id){
+ if(window.__appGo)window.__appGo();
  if(id==='top')id='pg-home';
  var el=document.getElementById(id);if(!el)return;
  var p=el.classList&&el.classList.contains('pg')?el:el.closest('.pg');
@@ -668,6 +669,10 @@ if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');v
  window.__offBar=function(){var on=navigator.onLine,o=window.__offGet&&__offGet();ob.hidden=on;ob.innerHTML='<b>אין חיבור לאינטרנט</b> · '+(o?'חיפוש בעלי מקצוע ברשימה השמורה מ־'+(new Date(o.t).getDate()+'/'+(new Date(o.t).getMonth()+1)):'עוד אין רשימה שמורה')};
  addEventListener('online',__offBar);addEventListener('offline',__offBar);__offBar();
  window.__offSave&&__offSave();
+ /* דף מהאתר (למשל מיתוג על מוצרים): יוצאים זמנית מהאפליקציה לדף, וחוזרים לציטי בכפתור או בחזרה של הטלפון */
+ window.__appGo=function(){var H=document.documentElement;if(!H.classList.contains('app'))return;H.classList.remove('app');H.classList.add('appout');try{history.pushState({ax:1},'')}catch(e){}};
+ var bk=document.createElement('button');bk.type='button';bk.className='appback';bk.textContent='‹ חזרה לציטי';bk.onclick=function(){history.back()};document.body.appendChild(bk);
+ addEventListener('popstate',function(){var H=document.documentElement;if(!H.classList.contains('appout'))return;H.classList.remove('appout');H.classList.add('app');scrollTo(0,0);window.openChat&&openChat()});
  setTimeout(function(){var PMG=window.__getPM?__getPM():true;window.__appMode(PMG);window.openChat&&openChat();var h=document.querySelector('.chath b');if(h)h.textContent=PMG?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי'},300);
 }
 /* קישור ישיר לציטי: ?citi או ?pm (קהילת פלוס מינוס) פותחים את הצ'אט מיד */
