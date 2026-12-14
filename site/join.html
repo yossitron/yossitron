@@ -31,6 +31,8 @@ legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-ra
 label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 .req{color:var(--err)}
 .hint{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:-3px;margin-bottom:6px}
+.is-upd #emreq{display:none}
+.shm{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-weight:500;font-size:15px;cursor:pointer}.shm input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--gold,#FFC21A)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FBFBFE;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
 textarea{min-height:92px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 4px rgba(255,210,74,.45);background:#fff}
@@ -115,9 +117,10 @@ footer a{color:var(--navy2)}
         <input id="phone" name="phone" type="tel" required maxlength="20" placeholder="050-1234567" autocomplete="tel" inputmode="tel"></div>
       <div><label for="contact">אזור, אתר, מייל או טלפון נוסף</label>
         <input id="contact" name="contact" maxlength="200" placeholder="ירושלים · www.example.co.il"></div>
-      <div><label for="email">מייל לאימות</label>
-        <span class="hint">לא יוצג במאגר. נשלח אליו קוד כשתרצו לעדכן פרטים.</span>
-        <input id="email" name="email" type="email" maxlength="120" placeholder="name@example.com" autocomplete="email" dir="ltr"></div>
+      <div><label for="email">מייל <span class="req" id="emreq">*</span></label>
+        <span class="hint">חובה בהוספת עסק: אליו יישלח קוד אימות כשתרצו לעדכן את הפרטים.</span>
+        <input id="email" name="email" type="email" maxlength="120" placeholder="name@example.com" autocomplete="email" dir="ltr">
+        <label class="shm"><input type="checkbox" id="showmail"> להציג את המייל לכל המשתמשים במאגר ובהמלצות של ציטי</label></div>
     </div>
   </fieldset>
 
@@ -255,11 +258,15 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     var ph = f.elements.phone, digits = ph.value.replace(/\D/g, '');
     if (ph.value.trim() && (digits.length < 9 || digits.length > 12)) { ph.classList.add('bad'); bad = bad || ph; }
     var em = f.elements.email;
+    if (!UPD && !em.value.trim()) { em.classList.add('bad'); bad = bad || em; }
     if (em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { em.classList.add('bad'); bad = bad || em; }
     if (bad) { say('נא למלא את השדות המסומנים', 1); bad.focus(); return; }
     if (!f.elements.consent.checked) { say('נא לאשר את ההופעה במאגר', 1); f.elements.consent.focus(); return; }
     if (!/^https:\/\/script\.google\.com\//.test(SHEET_API)) { say('הטופס עוד לא מחובר לגיליון. נסו שוב בקרוב.', 1); return; }
     var data = new URLSearchParams(new FormData(f));
+    // סימון "להציג את המייל": המייל נוסף לפרטי ההתקשרות שמוצגים במאגר
+    var mv = em.value.trim(), cv = (data.get('contact') || '').trim();
+    if (document.getElementById('showmail').checked && mv && cv.toLowerCase().indexOf(mv.toLowerCase()) < 0) data.set('contact', cv ? cv + ' · ' + mv : mv);
     go.disabled = true; say('שולחים...');
     api(data, true).then(function (d) {
       go.disabled = false;
