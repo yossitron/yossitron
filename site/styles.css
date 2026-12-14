@@ -1018,3 +1018,4 @@ html.app .chatpop #chatq{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;p
 html.appout .appbg,html.appout .appsite,html.appout .appsw{display:none!important}
 html.appout .appback{display:block;position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:9999;border:0;border-radius:999px;padding:12px 22px;background:#17123F;color:#FFD24A;font:800 16px Rubik,Heebo,sans-serif;box-shadow:0 8px 22px #17123F55;cursor:pointer}
 .cbub .cph{white-space:nowrap;unicode-bidi:isolate;direction:ltr;display:inline-block;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cbub .ctx:empty{display:none}.cbub .ctx:empty+.clinks{margin-top:0}

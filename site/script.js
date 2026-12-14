@@ -281,9 +281,9 @@ function fixq(q){var V=voc();return q.split(' ').map(function(w){
  return best||w}).join(' ')}
 var told=false;
 /* סיום לכל תשובה עניינית: דפים רלוונטיים באתר, הפניה ליוסי, ותזכורת שזה לא ייעוץ */
-function tail(pages){var l=(pages||[]).filter(function(x){return PG[x]}).slice(0,2).map(function(x){return {l:'← '+PG[x],h:'#'+x}});
+function tail(pages,ans,raw){var l=(pages||[]).filter(function(x){return PG[x]}).slice(0,2).map(function(x){return {l:'← '+PG[x],h:'#'+x}});
  l.push({l:'וואטסאפ ליוסי',h:LINKS[0].h});
- var t=told?'לתשובה מדויקת שמותאמת לעסק שלכם, כדאי לדבר עם יוסי.':'זה מידע כללי, ולא תחליף לייעוץ מקצועי. לתשובה מדויקת שמותאמת לעסק שלכם, כדאי לדבר עם יוסי.';told=true;
+ var t=/5671970|יוסי ציטרון|צור קשר/.test(ans||'')||/קשר|טלפון|לפנות|להשיג|לדבר עם יוסי/.test(raw||'')?'':told?'לתשובה מדויקת שמותאמת לעסק שלכם, כדאי לדבר עם יוסי.':'זה מידע כללי, ולא תחליף לייעוץ מקצועי. לתשובה מדויקת שמותאמת לעסק שלכם, כדאי לדבר עם יוסי.';if(t)told=true;
  return {t:t,links:l}}
 var GREET=[
 {re:/^(שלום|היי|הי|הלו|בוקר טוב|ערב טוב|צהריים טובים|מה נשמע|מה קורה|מה המצב)/,m:['שלום, שמח שהגעתם. אפשר לשאול על יוסי, או סתם על כתיבה ושיווק: כותרות, סלוגנים, רדיו, תמחור, ואפילו איך מקימים עסק.'],c:DEF},
@@ -358,7 +358,7 @@ function askAI(raw){var g=cg;
    if(noAns)window.PM_NEED=raw.slice(0,120);
    if(noAns)bub('bot',{t:'כרגע אין לי המלצה בשבילך. אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.',links:[{l:'לפנות ליוסי בוואטסאפ',h:'https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי מציטי של פלוס מינוס. אני מחפש: '+raw.slice(0,200))},{l:'לבקש המלצה בקבוצת העצמאים פלוס מינוס (הודעה מוכנה תועתק)',h:'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'},{l:'להירשם ולקבל התראה',h:'biz.html?remind=1&q='+encodeURIComponent(raw.slice(0,120))}]});
    if(r.biz)bub('bot',{t:'בעלי מקצוע מהקהילה ושיתופי פעולה:',links:[{l:'ציטי של מאגר העסקים',h:'biz.html?ai=1&q='+encodeURIComponent(raw.slice(0,120))}]});
-   if(o.scope!=='out'&&!(APP&&PMG))bub('bot',tail(Array.isArray(o.pages)?o.pages:[]));
+   if(o.scope!=='out'&&!(APP&&PMG))bub('bot',tail(Array.isArray(o.pages)?o.pages:[],ans,raw));
    var ch=(Array.isArray(o.chips)?o.chips:[]).filter(function(c){return typeof c==='string'&&c.length>1&&c.length<40}).slice(0,3);
    setQ(ch.length?ch.concat(APP&&PMG?[]:['יצירת קשר']):(PMG?(COLLAB?['עוד רעיונות לשת"פ']:['עוד המלצות','איך לבחור ביניהם?']):DEF))
   }).catch(function(e){typing(false);if(g!==cg)return;if(!navigator.onLine||(e&&e.name==='TypeError'&&PMG&&offGet()))return offReply(raw);localReply(raw)})})}
