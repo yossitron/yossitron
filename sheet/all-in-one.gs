@@ -46,7 +46,7 @@ function joinPost(e) { // נקרא מ־doPost שבקובץ remind.gs
       // עסק מתחת לשורת ההפרדה שהשלים פרטים: עולה מעליה, אל העסקים הפעילים
       if (sep && row > sep && String(cur[4]).trim()) sh.moveRows(sh.getRange(row + ':' + row), sep);
     } else {
-      const n = (Number(sh.getRange(last, 1).getValue()) || last - 2) + 1;
+      const n = Math.max(0, ...all.map(r => Number(r[0]) || 0)) + 1; // מספר רץ: הגבוה במאגר + 1
       const vals = [n, c(p.field || 'אחר'), c(p.name), "'" + c(p.phone), c(p.services), c(p.audience), c(p.contact), c(p.notes), c(p.unique), c(p.collab), new Date(), UPD ? 'עדכון – עסק לא נמצא, נוסף כחדש' : 'טופס הצטרפות'];
       // עסק חדש נכנס מעל "עסקים שנדרש עדכון פרטים" (אם יש כזו שורה), ולא בתחתית
       if (sep) { sh.insertRowBefore(sep); sh.getRange(sep, 1, 1, 12).setValues([vals]); sh.getRange(sep, 4).setNumberFormat('@'); }

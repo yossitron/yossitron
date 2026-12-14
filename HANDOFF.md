@@ -349,3 +349,8 @@
   - If he used the APK: it serves the site from its bundled assets, so none of today's site fixes are in it (JSON parsing, collab using the AI, the back button). The APK must be rebuilt with fresh assets from site/.
   - If it is the installed web app: try closing and reopening it (the service worker is network-first).
   - Ask for a screenshot of what happens.
+- 15.12, the "עסקים" sheet:
+  - Fixed via the Sheets API: duplicate numbers 177 and 178 became 209–248 in column A.
+  - Added 13 conditional-format rules over A3:M1046 (CUSTOM_FORMULA on $B) that color the whole row by category. These override the accidental #FFD84C yellow on form-added rows.
+  - The cause of the duplicate number is fixed in the code: joinPost now uses max(#)+1, in sheet/parts/part1.gs, all-in-one.gs and form-direct.gs.
+  - The fix is NOT deployed yet. Yossi has to re-paste part 1 into the Apps Script project and deploy a new version.
