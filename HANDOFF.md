@@ -425,4 +425,4 @@
 - cats.js?v=2: events, health (בריאות וטיפול), beauty (טיפוח ויופי, חדש), build, tech, food (מזון וקייטרינג), trade (מסחר, מתנות, אופנה ויודאיקה), fin (פיננסים, משכנתאות וביטוח), biz (ייעוץ עסקי ומכירות, חדש), law (משפטים וזכויות, חדש), re (נדל״ן ותיווך), mkt, travel. כללי R לפי שירותים: law → fin → re → beauty → health → events(בלונים) → trade(מתנות) → biz → mkt → food...
 - ישן→חדש בפורום (A): "פיננסים וייעוץ עסקי" → biz, "משכנתאות ומימון" → fin, "משפטים וזכויות" → law, "בריאות, טיפוח וטיפול" → health. ל"טיפוח ויופי" נפתחו 5 נושאים בגיליון (tb7a1c0e501–505).
 - script.js?v=j1: FIELDS/GRP לפי מזהה (FDEF, GRPI), FXM עם טיפוח/פיננסים/ייעוץ. join.html: optgroups חדשים. biz.html: ?c=law כבר לא מופנה (קטגוריה אמיתית).
-- האתר החי ב־artifact לא עודכן (כמו בפרסומים האחרונים).
+- 15.12 00:58: גם האתר החי עודכן ("תעדכן הכל"): artifact 1797289040-61dd (join, styles, index, script, biz, cats.js, img/fo, img/av). תואם עכשיו ל־gh-pages, חוץ מקבצי האפליקציה (app.html, sw.js, manifest) שלא שייכים לארטיפקט.
