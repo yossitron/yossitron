@@ -147,6 +147,7 @@ addEventListener('pointermove',function(e){if(!dg)return;ry+=(e.clientX-lx)*.6;r
 var bc=$('#bc');function fl(){bc.classList.toggle('flip')}
 bc.onclick=function(e){if(!e.target.closest('a'))fl()};$('.bc-fb').onclick=fl;
 $('.skip').onclick=function(){var pg=[].filter.call(document.querySelectorAll('.pg'),function(p){return !p.hidden})[0],h=pg&&pg.querySelector('h1,h2');if(!h)return;if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus();h.scrollIntoView({block:'start'})};
+function PROF(){try{var p=JSON.parse(localStorage.getItem('citi-prof')||'null');return p&&typeof p==='object'&&!Array.isArray(p)?p:null}catch(e){return null}}
 var DEF=['מי זה יוסי?','מה הוא עושה?','איך מקדמים עסק?','איך מתמחרים?','סלוגן לעסק שלי','יצירת קשר'];
 var clog=$('#chatlog'),cqs=$('#chatq'),lastSl='',lastName='',st=null,chain=Promise.resolve(),cg=0;
 var LINKS=[{l:'שלח הודעה בוואטסאפ',h:'https://wa.me/972585671970?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C'},{l:'חיוג: 058-5671970',h:'tel:0585671970'},{l:'שלח מייל',h:'mailto:yossitron@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8&body=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%0A%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%9B%D7%AA%D7%99%D7%91%D7%94%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%9F.%0A%D7%A9%D7%9E%D7%99%3A%20%0A%D7%94%D7%A2%D7%A1%D7%A7%3A%20%0A%D7%91%D7%9E%D7%94%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%96%D7%95%D7%A8%3A%20%0A'}];
@@ -340,7 +341,7 @@ var KEEP=/סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן|(תן
 function askAI(raw){var g=cg;
  chain=chain.then(function(){if(g!==cg)return;setQ([]);typing(true);
   var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},18000);
-  return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:COLLAB?(HIST.length?raw+' (בהקשר של שיתופי פעולה עם עסקים מהקהילה)':'העסק שלי: '+raw+'. אני מחפש שיתופי פעולה עם עסקים מהקהילה. עם מי כדאי לי לעשות שת"פ, למה, ומה להציע להם?'):raw,hist:HIST.slice(-8),mode:PMG?'dir':'site'}),signal:ctl&&ctl.signal})
+  return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:COLLAB?(HIST.length?raw+' (בהקשר של שיתופי פעולה עם עסקים מהקהילה)':'העסק שלי: '+raw+'. אני מחפש שיתופי פעולה עם עסקים מהקהילה. עם מי כדאי לי לעשות שת"פ, למה, ומה להציע להם?'):raw,hist:HIST.slice(-8),mode:PMG?'dir':'site',prof:PROF()}),signal:ctl&&ctl.signal})
    .then(function(res){clearTimeout(tm);if(res.status===429||res.status===403)AI=false;if(!res.ok)throw {code:'http'};return res.json()}).then(function(r){
    if(g!==cg)return;typing(false);var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);
    o=pj(m&&m[0]);
@@ -399,16 +400,16 @@ function reply(raw){var q=norm(raw);
  localReply(raw)}
 var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,COLLAB=!!(APP&&(function(){try{return localStorage.getItem('citi-app-mode')==='co'}catch(e){return false}})()),TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
 function setPM(on){PMG=on;PMSW=on;if(window.__appMode)window.__appMode(on);var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full')&&!window.CITI_APP)ff.click();resetChat()}window.__setPM=setPM;window.__getPM=function(){return PMG};window.__getMode=function(){return PMG?(COLLAB?'co':'pm'):'yo'};window.__setMode=function(m){if(window.__histFlush)window.__histFlush();COLLAB=m==='co';setPM(m!=='yo')};
-function resetChat(){
+function resetChat(){var NM=String((PROF()||{}).n||'').slice(0,30);
  cg++;chain=Promise.resolve();st=null;lastName='';HIST=[];told=false;clog.innerHTML='';typing(false);setQ([]);
  if(PMG){var hf=null;try{hf=JSON.parse(localStorage.getItem('pm-citi-hand')||'null');localStorage.removeItem('pm-citi-hand')}catch(e){}
   if(hf&&Array.isArray(hf.hist)&&hf.hist.length&&Date.now()-hf.at<3600000){var g0=cg,H=hf.hist.filter(function(h){return h&&typeof h.t==='string'}).slice(-8),wa=(Array.isArray(hf.wa)?hf.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u)}).slice(0,4);
    HIST=H.map(function(h){return {r:h.r==='u'?'u':'a',t:h.t.slice(0,1200)}});
    chain=chain.then(function(){if(g0!==cg)return;H.forEach(function(h,i){if(h.r==='u')bub('user',h.t);else bub('bot',{t:String(h.b||h.t).slice(0,1600),isB:1,wa:i===H.length-1?wa:[],used:[]})})});
    return say(['ממשיכים מאיפה שעצרנו במאגר העסקים. אפשר לשאול שאלת המשך, לבקש עוד המלצות או לפרט מה בדיוק אתם צריכים.'],['עוד המלצות','איך לבחור ביניהם?','יצירת קשר'].concat(PMSW&&!APP?[TO_YO]:[]))}
-  if(COLLAB)return say(['שלום! כאן מוצאים שותפים לשיתופי פעולה והפניות הדדיות מתוך עסקי קהילת פלוס מינוס.','ספרו לי מה העסק שלכם, ואציע עם אילו עסקים מהקהילה כדאי לכם לעשות שת"פ, למה, ומה להציע להם.'],['אני צלם אירועים','יש לי חנות בגדים','אני רואה חשבון','אני מעצבת גרפית']);
-  return say(['שלום לחברי קהילת פלוס מינוס! אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם.'+(APP?'':' אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.')],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?'].concat(APP?[]:['עם מי לעשות שת"פ?']).concat(['יצירת קשר']).concat(PMSW&&!APP?[TO_YO]:[]));}
- say(['שלום, אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.','מחפשים בעל מקצוע או שיתוף פעולה? יש לי מאגר של עסקים מקהילת פלוס מינוס. לחצו על "'+TO_PM+'".'],[TO_PM].concat(DEF))}
+  if(COLLAB)return say([(NM?'שלום '+NM+'! ':'שלום! ')+'כאן מוצאים שותפים לשיתופי פעולה והפניות הדדיות מתוך עסקי קהילת פלוס מינוס.','ספרו לי מה העסק שלכם, ואציע עם אילו עסקים מהקהילה כדאי לכם לעשות שת"פ, למה, ומה להציע להם.'],['אני צלם אירועים','יש לי חנות בגדים','אני רואה חשבון','אני מעצבת גרפית']);
+  return say([(NM?'שלום '+NM+'! ':'שלום לחברי קהילת פלוס מינוס! ')+'אני ציטי, העוזר הדיגיטלי של עסקי פלוס מינוס.','ספרו לי מה אתם מחפשים, ואמליץ לכם על בעלי מקצוע ועסקים מהקהילה, עם קישור ישיר לוואטסאפ שלהם.'+(APP?'':' אפשר גם לשאול איך לקדם את העסק או עם מי כדאי לעשות שיתוף פעולה.')],['אני מחפש צלם','צריך רואה חשבון','מי בונה אתרים?'].concat(APP?[]:['עם מי לעשות שת"פ?']).concat(['יצירת קשר']).concat(PMSW&&!APP?[TO_YO]:[]));}
+ say([(NM?'שלום '+NM+', ':'שלום, ')+'אני ציטי, העוזר הדיגיטלי של יוסי ציטרון. אפשר לשאול אותי כל שאלה על העסק שלכם: יזמות, ניהול, שיווק, מיתוג, מכירות ותמחור, וגם על יוסי ועל השירותים שלו.','אפשר לכתוב חופשי, גם עם שגיאות. אני אבין.','מחפשים בעל מקצוע או שיתוף פעולה? יש לי מאגר של עסקים מקהילת פלוס מינוס. לחצו על "'+TO_PM+'".'],[TO_PM].concat(DEF))}
 $('#chatform').onsubmit=function(e){e.preventDefault();var inp=$('#chatin'),v=inp.value.trim();if(!v)return;inp.value='';ask(v.slice(0,200))};
 $('#chatreset').onclick=resetChat;
 /* היסטוריית שיחות (באפליקציה): נשמרת רק בטלפון */
@@ -429,6 +430,7 @@ if(window.CITI_APP)(function(){
   hClose();setTimeout(function(){clog.scrollTop=clog.scrollHeight},30)}
  var IC={h:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  u:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'};
  var hb=document.createElement('button');hb.type='button';hb.className='hbtn';hb.setAttribute('aria-label','השיחות שלי');hb.innerHTML=IC.h+'<span>היסטוריה</span>';
  var rs=$('#chatreset');rs.parentNode.insertBefore(hb,rs);
@@ -437,11 +439,11 @@ if(window.CITI_APP)(function(){
  mb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
  rs.parentNode.insertBefore(mb,hb);
  var mn=document.createElement('div');mn.className='mmenu';mn.hidden=true;mn.setAttribute('role','menu');
- mn.innerHTML='<button type="button" role="menuitem" data-a="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>שיחה חדשה</button><button type="button" role="menuitem" data-a="hist">'+IC.h+'השיחות שלי</button>';
+ mn.innerHTML='<button type="button" role="menuitem" data-a="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>שיחה חדשה</button><button type="button" role="menuitem" data-a="hist">'+IC.h+'השיחות שלי</button><button type="button" role="menuitem" data-a="prof">'+IC.u+'הפרופיל שלי</button>';
  $('#chatpop').appendChild(mn);
  function mClose(){mn.hidden=true;mb.setAttribute('aria-expanded','false')}
  mb.onclick=function(e){e.stopPropagation();var o=mn.hidden;mn.hidden=!o;mb.setAttribute('aria-expanded',String(o))};
- mn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mClose();if(b.dataset.a==='new')resetChat();else hb.click()});
+ mn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mClose();if(b.dataset.a==='new')resetChat();else if(b.dataset.a==='prof')pOpen();else hb.click()});
  document.addEventListener('click',function(e){if(!mn.hidden&&!mn.contains(e.target))mClose()});
  var pan=document.createElement('div');pan.className='hpan';pan.hidden=true;pan.setAttribute('role','dialog');pan.setAttribute('aria-label','השיחות שלי');
  $('#chatpop').appendChild(pan);
@@ -459,6 +461,39 @@ if(window.CITI_APP)(function(){
   if(b.classList.contains('ho'))return hOpen(b.dataset.id);
   if(b.classList.contains('hd')){hStore(hLoad().filter(function(x){return x.id!==b.dataset.id}));if(cur&&cur.id===b.dataset.id)cur=null;return hDraw()}
   if(b.classList.contains('hall')&&confirm('למחוק את כל השיחות השמורות?')){try{localStorage.removeItem(HK)}catch(er){}cur=null;hDraw()}});
+ /* הפרופיל שלי: נשמר רק בטלפון, וציטי מתאים אליו את התשובות */
+ var PK='citi-prof',FIELDS=[['🎉','אירועים, צילום ומוזיקה'],['💆','בריאות, טיפוח וטיפול'],['📚','חינוך והדרכה'],['💻','טכנולוגיה ודיגיטל'],['🍰','מזון, קייטרינג ומתנות'],['🛒','מסחר ושירותים'],['⚖️','משפטים וזכויות'],['🏗️','נדל״ן, בנייה ותחזוקה'],['💰','פיננסים וייעוץ עסקי'],['📣','שיווק, מיתוג ותוכן'],['✈️','תיירות ונופש'],['💍','תכשיטים, אופנה ואופטיקה'],['✨','אחר']],
+  ICONS=['📷','🎨','✍','🎙','💡','🎯','🏆','💪','🌱','🚗','🤝','🧰'].concat(FIELDS.map(function(f){return f[0]})),
+  STAGES=['רק מתחיל/ה','פעיל/ה עד שנתיים','עסק ותיק'];
+ var pb=document.createElement('button');pb.type='button';pb.className='pbtn';pb.setAttribute('aria-label','הפרופיל שלי');mb.parentNode.insertBefore(pb,mb);
+ function pDrawBtn(){var p=PROF();pb.innerHTML=p&&p.ic?'<span>'+esc(p.ic)+'</span>':IC.u;pb.title=p&&p.n?p.n:'הפרופיל שלי'}
+ pDrawBtn();pb.onclick=function(){pOpen()};
+ var pp=document.createElement('div');pp.className='hpan ppan';pp.hidden=true;pp.setAttribute('role','dialog');pp.setAttribute('aria-label','הפרופיל שלי');$('#chatpop').appendChild(pp);
+ function pClose(){pp.hidden=true}
+ function pOpen(){var p=PROF()||{},ic=p.ic||'';hClose();
+  var opt=function(l,v){return l.map(function(x){var t=Array.isArray(x)?x[1]:x;return '<option'+(t===v?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
+  pp.innerHTML='<div class="hph"><b>הפרופיל שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
+   '<form class="prf" novalidate><p class="prf-i">ככה ציטי יכיר אותך, יפנה אליך בשם ויתאים את הרעיונות לעסק שלך.</p>'+
+   '<label>איך לקרוא לך?<input name="n" maxlength="30" autocomplete="given-name" value="'+esc(p.n||'')+'"></label>'+
+   '<div class="prf-l">אייקון</div><div class="prf-ic" role="radiogroup">'+ICONS.map(function(x){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+esc(x)+'">'+x+'</button>'}).join('')+'</div>'+
+   '<label>שם העסק<input name="b" maxlength="60" value="'+esc(p.b||'')+'"></label>'+
+   '<label>תחום<select name="f"><option value="">בחירה…</option>'+opt(FIELDS,p.f)+'</select></label>'+
+   '<label>מה העסק עושה?<textarea name="s" maxlength="200" rows="2" placeholder="למשל: צילום משפחות וילדים">'+esc(p.s||'')+'</textarea></label>'+
+   '<label>מי הלקוחות שלך?<input name="a" maxlength="80" value="'+esc(p.a||'')+'"></label>'+
+   '<label>אזור<input name="r" maxlength="40" value="'+esc(p.r||'')+'"></label>'+
+   '<label>שלב העסק<select name="g"><option value="">בחירה…</option>'+opt(STAGES,p.g)+'</select></label>'+
+   '<label>מה המטרה שלך עכשיו?<textarea name="o" maxlength="200" rows="2" placeholder="למשל: עוד לקוחות בחודשים הקרובים">'+esc(p.o||'')+'</textarea></label>'+
+   '<button type="submit" class="prf-save">שמירה</button>'+(PROF()?'<button type="button" class="prf-del">מחיקת הפרופיל</button>':'')+'</form><p class="hn">הפרופיל נשמר רק בטלפון שלך.</p>';
+  pp.hidden=false;pp.scrollTop=0}
+ pp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('hx'))return pClose();
+  if(b.dataset.ic){[].forEach.call(pp.querySelectorAll('.prf-ic button'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});return}
+  if(b.classList.contains('prf-del')&&confirm('למחוק את הפרופיל?')){try{localStorage.removeItem(PK)}catch(er){}pDrawBtn();pClose()}});
+ pp.addEventListener('change',function(e){if(e.target.name!=='f'||pp.querySelector('.prf-ic .on'))return;var f=FIELDS.filter(function(x){return x[1]===e.target.value})[0];var b=f&&pp.querySelector('.prf-ic [data-ic="'+f[0]+'"]');if(b)b.click()});
+ pp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,p={};['n','b','f','s','a','r','g','o'].forEach(function(k){var v=String(fm.elements[k].value||'').trim();if(v)p[k]=v});
+  var on=pp.querySelector('.prf-ic .on');if(on)p.ic=on.dataset.ic;else{var f=FIELDS.filter(function(x){return x[1]===p.f})[0];p.ic=f?f[0]:'✨'}
+  try{localStorage.setItem(PK,JSON.stringify(p))}catch(er){}pDrawBtn();pClose();
+  if(!clog.querySelector('.cbub.user')){resetChat()}});
 })();
 
 /* צ׳אט: מסך מלא ושאלה קולית (זיהוי דיבור בעברית, ותשובה בקול אחרי שאלה קולית) */
