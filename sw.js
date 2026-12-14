@@ -17,7 +17,9 @@ var OFFLINE = '<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><m
 self.addEventListener('fetch', function (e) {
   var q = e.request, u = q.url;
   if (q.method !== 'GET' || q.headers.has('range') || !ok(u)) return;
-  e.respondWith(fetch(q).then(function (r) {
+  // דפים: תמיד בודקים מול השרת אם יש גרסה חדשה (בלי לחכות לעותק שמור בדפדפן)
+  var page = q.mode === 'navigate' || /\.html(\?|$)/.test(u);
+  e.respondWith((page ? fetch(u, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(q)).then(function (r) {
     if (r && (r.ok || r.type === 'opaque')) { var cp = r.clone(); caches.open(C).then(function (c) { c.put(q, cp); }); }
     return r;
   }).catch(function () {
