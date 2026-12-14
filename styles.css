@@ -1308,3 +1308,9 @@ html.app .appsw .appsw-fo{flex:.78}
 .fpan .fo-che img{display:block;width:24px;height:24px;object-fit:contain}
 .fpan .fo-chip.on .fo-che img{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .fo-hic{background:rgba(255,255,255,.92)}.fo-hic img{width:44px;height:44px;object-fit:contain}
+/* אימות חד־פעמי בפרסום הראשון: גיליון קומפקטי בלי כיסוי סגול */
+.fo-vw .fo-shcv{height:44px;background:none}.fo-vw .fo-shcv::after{display:none}
+.fo-vw .fo-shgrab{background:#D5D2E3}
+.fo-vw .fo-shx{background:#ECEAF4!important;color:var(--fi)}
+.fo-vw .fo .fo-jhead{align-items:flex-start}.fo-vw h3{margin:0 0 4px;font-size:1.2rem}
+.fo-vw .fo-jhead p{margin:0}
