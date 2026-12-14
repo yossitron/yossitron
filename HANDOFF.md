@@ -357,3 +357,7 @@
   - Also on 15.12:
     - A top-priority CF rule keeps bright yellow (#FFFF00) for the "missing details" businesses, by # (16, 85, 112, 153–176 list). A business that later fills in its details stays yellow until its # is removed from that rule.
     - Hidden tabs: עסקים (sheetId 0), "גיבוי לפני תמצות (10.12)" (777), "עדכונים לאישור". Hidden is not secure: editors can unhide, and the data stays in the public ?list API.
+
+### 14.12 – תמצות טקסטים + עמודת מייל מוצג
+- עמודות E/I בעסקים קוצרו ב-57 תאים. גיבוי מלא: גיליון מוסתר "גיבוי לפני תמצות (14.12)" (sheetId 778).
+- נוספה עמודה N "מייל (מוצג במאגר)": נוסחת ARRAYFORMULA ב-N3 ששולפת מייל מעמודה G. מתעדכנת אוטומטית (גם מטופס עם "להציג את המייל"). לא לכתוב ערכים ידניים ב-N. הקוד כותב רק 12 עמודות, לכן הוא לא מושפע.
