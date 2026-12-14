@@ -483,6 +483,18 @@ if(window.CITI_APP)(function(){
  function catLoad(){fetch(CAT_URL+'?cats=1').then(function(r){return r.json()}).then(function(j){if(j&&Array.isArray(j.cats))try{localStorage.setItem('citi-cats',JSON.stringify(j.cats.slice(0,30)))}catch(e){}}).catch(function(){})}
  function catSend(t){var k='citi-cat-sent';if(localStorage.getItem(k)===t||FL().some(function(x){return x[1]===t}))return;try{localStorage.setItem(k,t)}catch(e){}
   try{fetch(CAT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({mode:'cat',name:t})})}catch(e){}}
+ /* מילוי אוטומטי: מהטופס של הוספת העסק (נשמר בטלפון), או לפי מספר הטלפון מהמאגר הציבורי */
+ var NPH=function(x){var d=String(x||'').replace(/\D/g,'');if(d.indexOf('972')===0)d='0'+d.slice(3);return d};
+ function BIZ(){try{var b=JSON.parse(localStorage.getItem('citi-biz')||'null');return b&&typeof b==='object'&&b.name?b:null}catch(e){return null}}
+ function bizFind(ph,cb){var n=NPH(ph),hit=function(rows){return (rows||[]).filter(function(r){return n.length>=9&&NPH(r.phone)===n})[0]||null};
+  var c=null;try{c=JSON.parse(localStorage.getItem(OFF_KEY)||'null')}catch(e){}var h=c&&hit(c.rows);if(h)return cb(h);
+  fetch(BIZ_LIST).then(function(r){return r.json()}).then(function(d){cb(d&&d.ok?hit(d.rows):null)}).catch(function(){cb(null)})}
+ var FMAP={'פיננסים':8,'ייעוץ':8,'משפטים':6,'שיווק':9,'עיצוב':9,'תקשורת':9,'טכנולוגיה':3,'דיגיטל':3,'צילום':0,'וידאו':0,'אירועים':0,'מזון':4,'מתנות':4,'טיפוח':1,'בריאות':1,'חינוך':2,'נדלן':7,'בנייה':7,'ניקיון':7,'אבטחה':5,'הובלות':5,'מכירות':5,'עמותות':5,'מסחר':5,'תיירות':10,'יודאיקה':11,'תכשיטים':11,'אופטיקה':11};
+ function fNorm(x){x=String(x||'').trim();if(!x||x==='אחר')return x;if(FL().some(function(y){return y[1]===x}))return x;var k=x.split(/[ ,]/)[0].replace(/["״׳']/g,'');if(x.indexOf('עיצוב פנים')===0)k='בנייה';return FMAP[k]!=null?FIELDS[FMAP[k]][1]:x}
+ function pFill(B){var fm=pp.querySelector('.prf');if(!fm||!B)return;var E=fm.elements,set=function(k,v){v=String(v||'').replace(/\s+/g,' ').trim();if(v)E[k].value=v.slice(0,+E[k].getAttribute('maxlength')||200)};
+  set('b',B.name);set('s',B.services);set('a',B.audience);
+  var loc=String(B.contact||'').split(/[·|,\n]/).map(function(x){return x.trim()}).filter(function(x){return x&&!/@|www\.|https?:|\.co|\.com|\d{6}/i.test(x)})[0];set('r',loc);
+  var bf=fNorm(B.field);if(bf){var ok=bf==='אחר'||FL().some(function(x){return x[1]===bf});E.f.value=ok?bf:'אחר';if(!ok){fm.querySelector('.prf-x').hidden=false;set('fx',bf)}E.f.dispatchEvent(new Event('change',{bubbles:true}))}}
  var pb=document.createElement('button');pb.type='button';pb.className='pbtn';pb.setAttribute('aria-label','הפרופיל שלי');mb.parentNode.insertBefore(pb,mb);
  function pDrawBtn(){var p=PROF();pb.innerHTML=p?AVI(AV(p)):IC.u;pb.classList.toggle('has',!!p);pb.title=p&&p.n?p.n:'הפרופיל שלי'}
  pDrawBtn();pb.onclick=function(){pOpen()};
@@ -492,6 +504,7 @@ if(window.CITI_APP)(function(){
   var opt=function(l,v){return l.map(function(x){var t=Array.isArray(x)?x[1]:x;return '<option'+(t===v?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
   pp.innerHTML='<div class="hph"><b>הפרופיל שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
    '<form class="prf" novalidate><p class="prf-i">ככה ציטי יכיר אותך, יפנה אליך בשם ויתאים את הרעיונות לעסק שלך.</p>'+
+   '<div class="prf-auto"><button type="button" class="prf-af">מילוי אוטומטי מפרטי העסק שלי</button><div class="prf-afp" hidden><label>הטלפון של העסק, כמו שמופיע במאגר<input name="aph" type="tel" inputmode="tel" maxlength="20" placeholder="050-1234567" autocomplete="tel"></label><button type="button" class="prf-afg">חיפוש ומילוי</button></div><p class="prf-afm" role="status"></p></div>'+
    '<label>איך לקרוא לך?<input name="n" maxlength="30" autocomplete="given-name" value="'+esc(p.n||'')+'"></label>'+
    '<label>שם העסק<input name="b" maxlength="60" value="'+esc(p.b||'')+'"></label>'+
    '<div class="prf-l">אני</div><div class="prf-sx" role="radiogroup">'+[['m','גבר'],['w','אישה']].map(function(x){return '<label><input type="radio" name="x" value="'+x[0]+'"'+(p.x===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div>'+
@@ -504,9 +517,13 @@ if(window.CITI_APP)(function(){
    '<label>שלב העסק<select name="g"><option value="">בחירה…</option>'+opt(STAGES,p.g)+'</select></label>'+
    '<label>מה המטרה שלך עכשיו?<textarea name="o" maxlength="200" rows="2" placeholder="למשל: עוד לקוחות בחודשים הקרובים">'+esc(p.o||'')+'</textarea></label>'+
    '<button type="submit" class="prf-save">שמירה</button>'+(PROF()?'<button type="button" class="prf-del">מחיקת הפרופיל</button>':'')+'</form><p class="hn">הפרופיל נשמר רק בטלפון שלך.</p>';
-  pp.hidden=false;pp.scrollTop=0}
+  pp.hidden=false;pp.scrollTop=0;if(!PROF()&&BIZ()){pFill(BIZ());pp.querySelector('.prf-afm').textContent='מילאנו את הפרטים מהטופס של העסק שלך. אפשר לשנות.'}}
  pp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('hx'))return pClose();
+  var am=pp.querySelector('.prf-afm');
+  if(b.classList.contains('prf-af')){if(BIZ()){pFill(BIZ());am.textContent='הפרטים מולאו מהטופס של העסק שלך. אפשר לשנות.';return}var ap=pp.querySelector('.prf-afp');ap.hidden=false;ap.querySelector('input').focus();return}
+  if(b.classList.contains('prf-afg')){var v=pp.querySelector('[name=aph]').value;if(NPH(v).length<9){am.textContent='נא לכתוב מספר טלפון מלא';return}am.textContent='מחפשים…';b.disabled=true;
+   bizFind(v,function(r){b.disabled=false;if(!r){am.textContent='לא מצאנו עסק עם המספר הזה במאגר. אפשר למלא ידנית.';return}pFill(r);pp.querySelector('.prf-afp').hidden=true;am.textContent='מצאנו את "'+r.name+'" ומילאנו את הפרטים. אפשר לשנות.'});return}
   if(b.dataset.g){var sb=pp.querySelector('.prf-sub'),gi=+b.dataset.g,op=sb.dataset.g===String(gi)&&!sb.hidden,cur=pp.querySelector('.prf-av [data-ic].on');[].forEach.call(pp.querySelectorAll('.prf-g'),function(x){x.classList.toggle('open',!op&&x===b)});
    sb.hidden=op;sb.dataset.g=gi;if(!op){sb.innerHTML='<div class="prf-ic">'+GF(gi,(pp.querySelector('[name=x]:checked')||{}).value).map(function(x){return ICB(x,cur?cur.dataset.ic:'')}).join('')+'</div>'}return}
   if(b.dataset.ic){[].forEach.call(pp.querySelectorAll('.prf-av [data-ic]'),function(x){var on=x.dataset.ic===b.dataset.ic;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});

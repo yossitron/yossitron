@@ -279,6 +279,8 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
       }
       if (d.error === 'needcode') { say('צריך לאמת עם קוד מהמייל. חפשו שוב את העסק ושלחו קוד.', 1); return; }
       if (!d.ok) { say('השליחה נכשלה. נסו שוב.', 1); return; }
+      // שומרים בטלפון את פרטי העסק, כדי שהפרופיל של ציטי יתמלא מהם אוטומטית
+      try { var B = {}; ['name', 'field', 'phone', 'services', 'audience', 'contact'].forEach(function (k) { var v = (data.get(k) || '').trim(); if (v) B[k] = v.slice(0, 600); }); localStorage.setItem('citi-biz', JSON.stringify(B)); } catch (er) {}
       var t = d.pending ? ['תודה, הבקשה התקבלה!', 'העדכון יופיע במאגר אחרי אישור של מנהל המאגר.']
         : UPD ? ['תודה, הפרטים עודכנו!', 'תוך כמה דקות הפרטים החדשים יופיעו במאגר ובהמלצות של ציטי.']
         : ['תודה, העסק נוסף למאגר!', 'תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.'];

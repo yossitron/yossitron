@@ -375,3 +375,4 @@
 - נוספו g1–g9 (נשים מגוונות) ו-m1–m9 (גברים מגוונים), חתוכים קרוב לפנים. f10–f18 נשארו כקבצים אבל לא בבחירה (דומות מדי ל-f1–f9). הדמות הראשונה בכל תחום מתחלפת בין גבר לאישה.
 - 14.12 PUBLISHED gh-pages 025d42d (profile + characters) and worker deployed (prof block; verified answer uses name/field).
 - PUBLISHED gh-pages 84b9878: gender choice in profile (p.x = m/w). Men see men + objects, women see women + objects, none chosen = all. SXF/GF in script.js.
+- Profile auto-fill (NOT published): join.html saves localStorage 'citi-biz' on successful submit. Profile has "מילוי אוטומטי מפרטי העסק שלי": uses citi-biz, or asks for the business phone and matches the public list (?list=1 / citi-biz-cache). New profile + citi-biz → filled on open. Short join fields mapped to FIELDS via FMAP/fNorm.
