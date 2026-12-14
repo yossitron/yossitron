@@ -590,22 +590,31 @@ if(window.CITI_APP)(function(){
  // ===== כרטיס פרופיל של חבר בפורום =====
  function fBizOf(b,n,f,cb){var k=NB(b||'');if(k.length<2)return cb(null);var go=function(rows){var r=(rows||[]).filter(function(r){var a=NB(String(r.name||'').split(/ [–-] /)[0]),full=NB(r.name);return a&&(full===k||a===k||(k.length>3&&full.indexOf(k)>=0)||(a.length>3&&k.indexOf(a)>=0))})[0];cb(r||null)};
   var c=offGet();if(c)return go(c.rows);fetch(BIZ_LIST).then(function(r){return r.json()}).then(function(j){go(j&&j.rows)}).catch(function(){cb(null)})}
- function fProf(d){var me=FO()||{},pp=(fd.pp||{})[d.pu]||{},T=fd.topics.filter(function(x){return x.u===d.pu&&x.k==='sub'}).sort(function(a,b){return b.at-a.at}),f=pp.f||'';
+ var PI={brief:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2.8 2.8 0 0 0-4 0l-.9.9a1.4 1.4 0 1 1-2-2l2.8-2.8a5 5 0 0 1 6.1-.7l.5.3a4 4 0 0 0 2.9.5M21 3.5 22 13h-2M3 3.5 2 13l6.5 6.5a1.4 1.4 0 0 0 2-2M3 4h8"/></svg>',
+  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>'};
+ function fProf(d){var me=FO()||{},pp=(fd.pp||{})[d.pu]||{},T=fd.topics.filter(function(x){return x.u===d.pu&&x.k==='sub'}).sort(function(a,b){return b.at-a.at}),f=pp.f||'',self=d.pu===me.id;
+  var since=pp.at?new Date(pp.at).toLocaleDateString('he-IL',{month:'short',year:'numeric'}):'–',rep=T.reduce(function(a,x){return a+(x.n||0)},0);
   fProfClose();var w=document.createElement('div');w.className='fo-shw fpan';fProf.from=document.activeElement;
-  w.innerHTML='<div class="fo-shbg" data-x="1"></div><section class="fo-sh" role="dialog" aria-modal="true" aria-labelledby="fo-shn"><button type="button" class="fo-ic fo-shx" data-x="1" aria-label="סגירה">'+IC.x+'</button>'+
-   '<div class="fo-shh">'+fAv(d.pic,d.pn).replace('fo-av','fo-av fo-shav')+'<h3 id="fo-shn" tabindex="-1">'+esc(d.pn)+(d.pu===me.id?' <small>(זה את/ה)</small>':'')+'</h3>'+(d.pbz?'<p class="fo-shb">'+esc(d.pbz)+'</p>':'')+
-   '<div class="fo-shtags">'+(f?'<span>'+esc(f)+'</span>':'')+(pp.at?'<span>בפורום מ'+new Date(pp.at).toLocaleDateString('he-IL',{month:'long',year:'numeric'})+'</span>':'')+'</div></div>'+
-   '<div class="fo-shbiz"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div>'+
-   (T.length?'<h4>דיונים שפתח/ה</h4><ul class="fo-shl">'+T.slice(0,5).map(function(x){return '<li><button type="button" class="fo-card" data-t="'+esc(x.id)+'"><span class="fo-cb"><b>'+(x.lk?'🔒 ':'')+esc(x.t)+'</b><small>'+PL(x.n,'תגובה','תגובות')+' · '+ago(x.at)+'</small></span><span class="fo-go">'+FI.back+'</span></button></li>'}).join('')+'</ul>':'')+'</section>';
+  w.innerHTML='<div class="fo-shbg"></div><section class="fo-sh" role="dialog" aria-modal="true" aria-labelledby="fo-shn"><div class="fo-shcv"><span class="fo-shgrab" aria-hidden="true"></span><button type="button" class="fo-ic fo-shx" data-x="1" aria-label="סגירה">'+IC.x+'</button></div>'+
+   '<div class="fo-shh">'+fAv(d.pic,d.pn).replace('fo-av','fo-av fo-shav')+'<h3 id="fo-shn" tabindex="-1">'+esc(d.pn)+(self?'<small>זה הפרופיל שלך</small>':'')+'</h3>'+
+   (d.pbz?'<p class="fo-shb">'+PI.brief+esc(d.pbz)+'</p>':'')+(f?'<span class="fo-shf">'+PI.tag+esc(f)+'</span>':'')+'</div>'+
+   '<dl class="fo-shst"><div><dt>דיונים</dt><dd>'+T.length+'</dd></div><div><dt>תגובות בדיונים שלו/ה</dt><dd>'+rep+'</dd></div><div><dt>בפורום מאז</dt><dd>'+esc(since)+'</dd></div></dl>'+
+   '<div class="fo-shact"></div><div class="fo-shbiz"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div>'+
+   (T.length?'<h4 class="fo-shh4">דיונים שפתח/ה</h4><ul class="fo-shl">'+T.slice(0,5).map(function(x){return '<li><button type="button" class="fo-shli" data-t="'+esc(x.id)+'"><span class="fo-cic">'+FI.chat+'</span><span class="fo-cb"><b>'+(x.lk?'🔒 ':'')+esc(x.t)+'</b><small>'+PL(x.n,'תגובה','תגובות')+' · '+ago(x.at)+'</small></span><span class="fo-go">'+FI.back+'</span></button></li>'}).join('')+'</ul>':'')+'</section>';
   document.body.appendChild(w);var h=w.querySelector('#fo-shn');h.focus({preventScroll:true});
   w.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();fProfClose()}});
   w.addEventListener('click',function(e){if(e.target.classList.contains('fo-shbg'))return fProfClose();var b=e.target.closest('button');if(!b)return;if(b.dataset.x)return fProfClose();
    if(b.dataset.t){fProfClose();var t=fd.topics.filter(function(x){return x.id===b.dataset.t})[0];if(t)fGo('disc',t.id)}});
-  fBizOf(d.pbz,d.pn,f,function(r){var bx=w.querySelector('.fo-shbiz');if(!bx)return;if(!r){bx.innerHTML=d.pbz?'<p class="fo-hint">העסק עוד לא במאגר העסקים של הקהילה.</p>':'';return}
+  fBizOf(d.pbz,d.pn,f,function(r){var bx=w.querySelector('.fo-shbiz'),ac=w.querySelector('.fo-shact');if(!bx)return;
+   if(!r){bx.innerHTML=d.pbz&&!self?'<p class="fo-shnone">העסק עוד לא במאגר העסקים של הקהילה</p>':'';return}
    var ph=String(r.phone||'').replace(/\D/g,'');if(ph.indexOf('0')===0)ph='972'+ph.slice(1);
-   var row=function(l,v){return v?'<div class="fo-shr"><b>'+l+'</b><p>'+esc(v)+'</p></div>':''};
-   bx.innerHTML='<h4>על העסק</h4>'+row('מה העסק עושה',r.services)+row('למי זה מתאים',r.audience)+row('מה מייחד',r.unique)+row('מחפש/ת שת"פ עם',r.collab)+
-    (ph.length>9?'<a class="fo-inv fo-shwa" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent('שלום '+d.pn+', '+(me.n?'כאן '+me.n+' ':'')+'מהפורום של ציטי. ')+'">'+FI.wa+'הודעה בוואטסאפ</a>':'')})}
+   var row=function(ic,l,v){return v?'<li><span class="fo-shic">'+ic+'</span><div><b>'+l+'</b><p>'+esc(v)+'</p></div></li>':''};
+   if(!self)ac.innerHTML=(ph.length>9?'<a class="fo-sha fo-sha-wa" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent('שלום '+d.pn+', '+(me.n?'כאן '+me.n+' ':'')+'מהפורום של ציטי. ')+'">'+FI.wa+'וואטסאפ</a>':'')+
+    '<a class="fo-sha" href="biz.html?q='+encodeURIComponent(String(r.name||'').split(/ [–-] /)[0])+'">'+PI.brief+'במאגר העסקים</a>';
+   bx.innerHTML='<h4 class="fo-shh4">על העסק</h4><ul class="fo-shab">'+row(PI.brief,'מה העסק עושה',r.services)+row(PI.users,'למי זה מתאים',r.audience)+row(PI.star,'מה מייחד',r.unique)+row(PI.hand,'מחפש/ת שיתופי פעולה עם',r.collab)+'</ul>'})}
  function fProfClose(){var w=document.querySelector('.fo-shw');if(w){w.remove();if(fProf.from&&fProf.from.isConnected)fProf.from.focus({preventScroll:true})}}
  // ===== ציטי בתוך הדיון =====
  var CAUTO='citi-fo-auto';function cAuto(){try{return localStorage.getItem(CAUTO)!=='0'}catch(e){return true}}
