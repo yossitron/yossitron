@@ -1034,7 +1034,7 @@ html.app .pbtn+.mbtn{margin-inline-start:0}
 .prf-ic img{width:100%;height:100%;object-fit:cover;display:block}
 .prf-ic button.on{border-color:#FFC21A;box-shadow:0 0 0 3px #FFC21A}
 .prf-s{font-size:.8rem;color:#6B7088;margin:6px 0 4px}
-.prf-m{margin-top:10px}.prf-m summary{cursor:pointer;font:700 14px Heebo,sans-serif;color:#17123F;padding:8px 0;list-style-position:inside}.prf-m[open] summary{margin-bottom:6px}
+.prf-m{margin-top:10px}.prf-m summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font:700 15px Heebo,sans-serif;color:#17123F;padding:10px 14px;border:1.5px solid #DDE0EC;border-radius:12px;background:#F7F8FC}.prf-m summary::after{font-size:22px}.prf-m[open] summary{margin-bottom:6px}
 .prf-save{margin-top:4px;border:0;border-radius:14px;background:#17123F;color:#FFD24A;font:800 17px Heebo,sans-serif;padding:14px;cursor:pointer}
 .prf-del{border:0;background:none;color:#B3261E;font:600 14px Heebo,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
 html.app .pbtn.has{background:#fff;overflow:hidden;border-width:2px}
