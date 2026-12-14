@@ -467,19 +467,27 @@ if(window.CITI_APP)(function(){
   AV=function(p){var f=p&&FIELDS.filter(function(x){return x[1]===p.f})[0];return p&&/^[op]\d{1,2}$/.test(p.ic||'')?p.ic:f?f[0]:'o12'},
   AVI=function(id){return '<img src="img/av/'+id+'.webp" alt="" width="96" height="96" loading="lazy" decoding="async">'},
   STAGES=['רק מתחיל/ה','פעיל/ה עד שנתיים','עסק ותיק'];
+ /* תחומים חדשים: מי שכותב תחום שאין ברשימה נספר בגיליון. תחום מבוקש (3 משתמשים) נכנס לרשימה כאן */
+ var CAT_URL=BIZ_LIST.replace('?list=1','');
+ function CATS(){try{var a=JSON.parse(localStorage.getItem('citi-cats')||'[]');return Array.isArray(a)?a.filter(function(x){return typeof x==='string'}).slice(0,30):[]}catch(e){return []}}
+ function FL(){var o=FIELDS.slice(0,-1),have=o.map(function(x){return x[1]});CATS().forEach(function(c){if(have.indexOf(c)<0)o.push(['o12',c])});return o.concat([FIELDS[FIELDS.length-1]])}
+ function catLoad(){fetch(CAT_URL+'?cats=1').then(function(r){return r.json()}).then(function(j){if(j&&Array.isArray(j.cats))try{localStorage.setItem('citi-cats',JSON.stringify(j.cats.slice(0,30)))}catch(e){}}).catch(function(){})}
+ function catSend(t){var k='citi-cat-sent';if(localStorage.getItem(k)===t||FL().some(function(x){return x[1]===t}))return;try{localStorage.setItem(k,t)}catch(e){}
+  try{fetch(CAT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({mode:'cat',name:t})})}catch(e){}}
  var pb=document.createElement('button');pb.type='button';pb.className='pbtn';pb.setAttribute('aria-label','הפרופיל שלי');mb.parentNode.insertBefore(pb,mb);
  function pDrawBtn(){var p=PROF();pb.innerHTML=p?AVI(AV(p)):IC.u;pb.classList.toggle('has',!!p);pb.title=p&&p.n?p.n:'הפרופיל שלי'}
  pDrawBtn();pb.onclick=function(){pOpen()};
  var pp=document.createElement('div');pp.className='hpan ppan';pp.hidden=true;pp.setAttribute('role','dialog');pp.setAttribute('aria-label','הפרופיל שלי');$('#chatpop').appendChild(pp);
  function pClose(){pp.hidden=true}
- function pOpen(){var p=PROF()||{},ic=PROF()?AV(p):'';hClose();
+ function pOpen(){var p=PROF()||{},ic=PROF()?AV(p):'',cust=!!(p.f&&FL().every(function(x){return x[1]!==p.f}));hClose();catLoad();
   var opt=function(l,v){return l.map(function(x){var t=Array.isArray(x)?x[1]:x;return '<option'+(t===v?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
   pp.innerHTML='<div class="hph"><b>הפרופיל שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
    '<form class="prf" novalidate><p class="prf-i">ככה ציטי יכיר אותך, יפנה אליך בשם ויתאים את הרעיונות לעסק שלך.</p>'+
    '<label>איך לקרוא לך?<input name="n" maxlength="30" autocomplete="given-name" value="'+esc(p.n||'')+'"></label>'+
    '<div class="prf-l">הדמות שלי</div><div class="prf-ic" role="radiogroup">'+ICONS.map(function(x){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+x+'" aria-label="דמות">'+AVI(x)+'</button>'}).join('')+'</div>'+
    '<label>שם העסק<input name="b" maxlength="60" value="'+esc(p.b||'')+'"></label>'+
-   '<label>תחום<select name="f"><option value="">בחירה…</option>'+opt(FIELDS,p.f)+'</select></label>'+
+   '<label>תחום<select name="f"><option value="">בחירה…</option>'+opt(FL(),cust?'אחר':p.f)+'</select></label>'+
+   '<label class="prf-x"'+(cust?'':' hidden')+'>איזה תחום?<input name="fx" maxlength="40" placeholder="למשל: מוזיקה לאירועים" value="'+esc(cust?p.f:'')+'"></label>'+
    '<label>מה העסק עושה?<textarea name="s" maxlength="200" rows="2" placeholder="למשל: צילום משפחות וילדים">'+esc(p.s||'')+'</textarea></label>'+
    '<label>מי הלקוחות שלך?<input name="a" maxlength="80" value="'+esc(p.a||'')+'"></label>'+
    '<label>אזור<input name="r" maxlength="40" value="'+esc(p.r||'')+'"></label>'+
@@ -491,8 +499,8 @@ if(window.CITI_APP)(function(){
   if(b.classList.contains('hx'))return pClose();
   if(b.dataset.ic){[].forEach.call(pp.querySelectorAll('.prf-ic button'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});return}
   if(b.classList.contains('prf-del')&&confirm('למחוק את הפרופיל?')){try{localStorage.removeItem(PK)}catch(er){}pDrawBtn();pClose()}});
- pp.addEventListener('change',function(e){if(e.target.name!=='f'||pp.querySelector('.prf-ic .on'))return;var f=FIELDS.filter(function(x){return x[1]===e.target.value})[0];var b=f&&pp.querySelector('.prf-ic [data-ic="'+f[0]+'"]');if(b)b.click()});
- pp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,p={};['n','b','f','s','a','r','g','o'].forEach(function(k){var v=String(fm.elements[k].value||'').trim();if(v)p[k]=v});
+ pp.addEventListener('change',function(e){if(e.target.name==='f'){var x=pp.querySelector('.prf-x');x.hidden=e.target.value!=='אחר';if(!x.hidden)x.querySelector('input').focus()}if(e.target.name!=='f'||pp.querySelector('.prf-ic .on'))return;var f=FIELDS.filter(function(x){return x[1]===e.target.value})[0];var b=f&&pp.querySelector('.prf-ic [data-ic="'+f[0]+'"]');if(b)b.click()});
+ pp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,p={};['n','b','f','s','a','r','g','o'].forEach(function(k){var v=String(fm.elements[k].value||'').trim();if(v)p[k]=v});var fx=String(fm.elements.fx.value||'').replace(/\s+/g,' ').trim().slice(0,40);if(p.f==='אחר'&&fx.length>1){p.f=fx;catSend(fx)}
   var on=pp.querySelector('.prf-ic .on');p.ic=on?on.dataset.ic:AV(p);
   try{localStorage.setItem(PK,JSON.stringify(p))}catch(er){}pDrawBtn();pClose();
   if(!clog.querySelector('.cbub.user')){resetChat()}});

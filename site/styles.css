@@ -1037,3 +1037,4 @@ html.app .pbtn+.mbtn{margin-inline-start:0}
 .prf-del{border:0;background:none;color:#B3261E;font:600 14px Heebo,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
 html.app .pbtn.has{background:#fff;overflow:hidden;border-width:2px}
 html.app .pbtn img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.prf-x[hidden]{display:none}
