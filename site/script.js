@@ -190,7 +190,7 @@ var IN=[
   st='slogan';say(['בשמחה. מה שם העסק או התחום שלו? למשל: מאפיית הכפר.'],['מאפייה','מוסך','חנות פרחים','ביטול'])}},
  {re:/על מוצרים|מעבדת|מחולל|מיתוג/,f:function(){
   say(['פותח את דף המיתוג: הסלוגן, לוגו וצבעים לעסק, על כל המוצרים.'],['יצירת קשר','איפה הוא עבד?','כישורים']);
-  chain=chain.then(function(){if(lastName&&window.BrandKit)BrandKit.fromSlogan(lastName,detect(lastName),lastSl);if($('#biz'))$('#biz').value=lastName;goTo('brandcat');window.closeChat&&window.closeChat()})}},
+  chain=chain.then(function(){try{if(lastName&&window.BrandKit)BrandKit.fromSlogan(lastName,detect(lastName),lastSl)}catch(e){}try{if($('#biz'))$('#biz').value=lastName}catch(e){}goTo('brandcat');window.closeChat&&window.closeChat()}).catch(function(){})}},
  {re:/טופס/,f:function(){
   say(['מעביר אתכם לטופס יצירת הקשר. ההודעה שתמלאו תיפתח בוואטסאפ או במייל, מוכנה לשליחה.'],DEF);
   chain=chain.then(function(){goTo('contact');window.closeChat&&window.closeChat()})}},

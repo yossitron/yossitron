@@ -28,6 +28,7 @@ import java.util.Map;
 // בקשות לכתובת האתר נענות מתוך הקובץ; רק השאלות לציטי ורשימת העסקים יוצאות לאינטרנט.
 public class MainActivity extends Activity {
   static final String BASE = "https://yossitron.github.io/yossitron/";
+  static volatile long netBad = 0;
   static final String LIST = "script.google.com/macros/s/";
   WebView web;
   TextView diag;
@@ -170,6 +171,20 @@ public class MainActivity extends Activity {
         q = p.indexOf('#'); if (q >= 0) p = p.substring(0, q);
         if (p.isEmpty()) p = "index.html";
         if (p.equals("sw.js")) return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", cors(), new ByteArrayInputStream(new byte[0]));
+        // קודם הגרסה העדכנית מהאתר (כך תיקונים באתר מגיעים גם לאפליקציה), ואם אין גישה – מהעותק שבתוך הקובץ
+        if ("GET".equals(method) && !p.endsWith(".mp4") && !p.endsWith(".glb") && System.currentTimeMillis() > netBad) {
+          try {
+            HttpURLConnection c = (HttpURLConnection) new URL(BASE + p + "?l=" + (System.currentTimeMillis() / 60000)).openConnection();
+            c.setConnectTimeout(5000); c.setReadTimeout(8000); c.setUseCaches(false);
+            if (c.getResponseCode() == 200) {
+              InputStream in = c.getInputStream(); ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] buf = new byte[8192]; int n;
+              while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
+              in.close();
+              String m = mime(p);
+              return new WebResourceResponse(m, m.startsWith("text/") || m.contains("javascript") ? "utf-8" : null, 200, "OK", cors(), new ByteArrayInputStream(o.toByteArray()));
+            }
+          } catch (Exception e) { netBad = System.currentTimeMillis() + 60000; } // אין גישה לאתר: דקה מהעותק שבקובץ
+        }
         try {
           InputStream in = getAssets().open("www/" + p);
           String m = mime(p);
