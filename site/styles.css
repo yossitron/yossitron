@@ -1158,3 +1158,12 @@ html.app .chatpop .chath .pbtn{order:-1;margin-inline-start:0;margin-inline-end:
 html.app .chatpop .chath .chatav{margin-inline-start:auto}
 html.app .chatpop .chath>div:nth-child(2){flex:0 1 auto;margin-inline-end:auto}
 html.app .chatpop .chath .mbtn{order:10;margin-inline-start:4px}
+/* כפתור הפורום משמאל: שתי דמויות מהתחום + בועת שיחה */
+html.app .mbtn.fobtn{position:relative;width:58px;height:44px;border:0;background:none;border-radius:0;padding:0;display:block}
+html.app .fobtn img{position:absolute;top:2px;width:38px;height:38px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #FFD24A}
+html.app .fobtn img:first-child{left:0;z-index:1}
+html.app .fobtn img:nth-child(2){left:18px}
+html.app .fobtn i{position:absolute;bottom:-2px;left:-4px;z-index:2;width:22px;height:22px;border-radius:50%;background:#5B3FE0;color:#fff;display:grid;place-items:center;border:2px solid #2A2366}
+html.app .fobtn i svg{width:12px;height:12px}
+/* תפריט הפרופיל נפתח מימין */
+html.app .chatpop .mmenu{left:auto;right:8px}
