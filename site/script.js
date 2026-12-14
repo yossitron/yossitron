@@ -501,7 +501,7 @@ if(window.CITI_APP)(function(){
   if(!p.b&&v(B.name))p.b=v(B.name).slice(0,60);if(!p.s&&v(B.services))p.s=v(B.services).slice(0,300);if(!p.a&&v(B.audience))p.a=v(B.audience).slice(0,200);
   if(!p.r){var loc=String(B.contact||'').split(/[·|,\n]/).map(function(x){return x.trim()}).filter(function(x){return x&&!/@|www\.|https?:|\.co|\.com|\d{6}/i.test(x)})[0];if(loc)p.r=loc.slice(0,60)}
   if(!p.f){var bf=bizField(B);if(bf&&FL().some(function(x){return x[1]===bf}))p.f=bf}
-  if(!p.n){var nm=v(String(B.name).split(/ [–-] /)[0]);if(nm&&nm.length<=40)p.n=nm}
+  if(!p.n){var nm=v(String(B.name).split(/ [–-] /)[0]);if(nm&&nm.length<=40)p.n=nm}if(!p.p&&NPH(B.phone).length>=9)p.p=NPH(B.phone);
   try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}if(typeof pDrawBtn==='function')pDrawBtn();return p}
  function bizFind(ph,cb){var n=NPH(ph),hit=function(rows){return (rows||[]).filter(function(r){return n.length>=9&&NPH(r.phone)===n})[0]||null};
   var c=null;try{c=JSON.parse(localStorage.getItem(OFF_KEY)||'null')}catch(e){}var h=c&&hit(c.rows);if(h)return cb(h);
@@ -510,10 +510,15 @@ if(window.CITI_APP)(function(){
  var FRET=['חינוך והדרכה','מסחר ושירותים','מסחר ושירותים נוספים'];
  function fNorm(x){x=String(x||'').trim();if(!x||x==='אחר')return x;if(FRET.indexOf(x)>=0)return 'אחר';if(FL().some(function(y){return y[1]===x}))return x;var y=PMCAT.field(x);return y===PMCAT.OTHER?x:y}
  function bizField(r){return PMCAT.of(r)}
- function pFill(B){var fm=pp.querySelector('.prf');if(!fm||!B)return;var E=fm.elements,set=function(k,v){v=String(v||'').replace(/\s+/g,' ').trim();if(v)E[k].value=v.slice(0,+E[k].getAttribute('maxlength')||200)};
+ function pFill(B,only){var fm=pp.querySelector('.prf');if(!fm||!B)return;var E=fm.elements,set=function(k,v){v=String(v||'').replace(/\s+/g,' ').trim();if(v&&!(only&&String(E[k].value).trim()))E[k].value=v.slice(0,+E[k].getAttribute('maxlength')||200)};
+  if(NPH(B.phone).length>=9)set('p',NPH(B.phone));if(!only){var nm=String(B.name||'').split(/ [–-] /)[0].trim();if(nm.length<=30)set('n',nm)}else if(!E.n.value.trim()){var nm2=String(B.name||'').split(/ [–-] /)[0].trim();if(nm2.length<=30)set('n',nm2)}
   set('b',B.name);set('s',B.services);set('a',B.audience);
   var loc=String(B.contact||'').split(/[·|,\n]/).map(function(x){return x.trim()}).filter(function(x){return x&&!/@|www\.|https?:|\.co|\.com|\d{6}/i.test(x)})[0];set('r',loc);
-  var bf=bizField(B);if(bf){var ok=bf==='אחר'||FL().some(function(x){return x[1]===bf});E.f.value=ok?bf:'אחר';if(!ok){fm.querySelector('.prf-x').hidden=false;set('fx',bf)}E.f.dispatchEvent(new Event('change',{bubbles:true}))}}
+  var bf=bizField(B);if(bf&&!(only&&E.f.value)){var ok=bf==='אחר'||FL().some(function(x){return x[1]===bf});E.f.value=ok?bf:'אחר';if(!ok){fm.querySelector('.prf-x').hidden=false;set('fx',bf)}E.f.dispatchEvent(new Event('change',{bubbles:true}))}}
+ // טלפון או מייל בפרופיל: מחפשים את העסק במאגר וממלאים שדות ריקים
+ function pLook(x){var v=String(x.value||'').trim(),am=pp.querySelector('.prf-afm'),isM=x.name==='e';if(!v)return;if(isM?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):NPH(v).length<9){am.textContent=isM?'המייל לא נראה תקין':'נא לכתוב מספר טלפון מלא';return}
+  am.textContent='מחפשים את העסק שלך במאגר…';var q=pLook.q=v;
+  (isM?function(y,cb){bizByMail(y).then(cb)}:bizFind)(v,function(r){if(pLook.q!==q||pp.hidden)return;if(!r){am.textContent='';return}pFill(r,1);am.textContent='✓ מצאנו את "'+r.name+'" במאגר והשלמנו פרטים חסרים. אפשר לשנות.'})}
  var pb=document.createElement('button');pb.type='button';pb.className='pbtn';pb.setAttribute('aria-label','הפרופיל שלי והשיחות שלי');pb.setAttribute('aria-haspopup','menu');pb.setAttribute('aria-expanded','false');window.__pb=pb;mb.parentNode.insertBefore(pb,mb);
  function pDrawBtn(){var p=PROF();pb.innerHTML=p?AVI(AV(p)):IC.u;pb.classList.toggle('has',!!p);pb.title=p&&p.n?p.n:'הפרופיל שלי'}
  pDrawBtn();pb.onclick=mToggle;
@@ -523,7 +528,9 @@ if(window.CITI_APP)(function(){
   var opt=function(l,v){return l.map(function(x){var t=Array.isArray(x)?x[1]:x;return '<option'+(t===v?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
   pp.innerHTML='<div class="hph"><b>הפרופיל שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
    '<form class="prf" novalidate><p class="prf-i">ככה ציטי יכיר אותך, יפנה אליך בשם ויתאים את הרעיונות לעסק שלך.</p>'+
-   '<div class="prf-auto"><button type="button" class="prf-af">מילוי אוטומטי מפרטי העסק שלי</button><div class="prf-afp" hidden><label>הטלפון או המייל של העסק, כמו שמופיעים במאגר<input name="aph" type="text" dir="ltr" maxlength="120" placeholder="050-1234567 / name@gmail.com" autocomplete="email"></label><button type="button" class="prf-afg">חיפוש ומילוי</button></div><p class="prf-afm" role="status"></p></div>'+
+   '<label>טלפון<input name="p" type="tel" dir="ltr" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="050-1234567" value="'+esc(p.p||'')+'"></label>'+
+   '<label>מייל<input name="e" type="email" dir="ltr" maxlength="120" autocomplete="email" inputmode="email" placeholder="name@gmail.com" value="'+esc(p.e||'')+'"><small class="prf-sm">אם העסק שלך במאגר, נמלא את שאר הפרטים לבד. הטלפון והמייל לא מוצגים לאף אחד.</small></label>'+
+   '<p class="prf-afm" role="status"></p>'+
    '<label>איך לקרוא לך?<input name="n" maxlength="30" autocomplete="given-name" value="'+esc(p.n||'')+'"></label>'+
    '<label>שם העסק<input name="b" maxlength="60" value="'+esc(p.b||'')+'"></label>'+
    '<div class="prf-l">אני</div><div class="prf-sx" role="radiogroup">'+[['m','גבר'],['w','אישה']].map(function(x){return '<label><input type="radio" name="x" value="'+x[0]+'"'+(p.x===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div>'+
@@ -536,22 +543,19 @@ if(window.CITI_APP)(function(){
    '<label>שלב העסק<select name="g"><option value="">בחירה…</option>'+opt(STAGES,p.g)+'</select></label>'+
    '<label>מה המטרה שלך עכשיו?<textarea name="o" maxlength="200" rows="2" placeholder="למשל: עוד לקוחות בחודשים הקרובים">'+esc(p.o||'')+'</textarea></label>'+
    '<button type="submit" class="prf-save">שמירה</button>'+(PROF()?'<button type="button" class="prf-del">מחיקת הפרופיל</button>':'')+'</form><p class="hn">הפרופיל נשמר רק בטלפון שלך.</p>';
-  pp.hidden=false;pp.scrollTop=0;if(!PROF()&&BIZ()){pFill(BIZ());pp.querySelector('.prf-afm').textContent='מילאנו את הפרטים מהטופס של העסק שלך. אפשר לשנות.'}}
+  pp.hidden=false;pp.scrollTop=0;(function(){var E=pp.querySelector('.prf').elements,vm='';try{vm=localStorage.getItem(VM)||''}catch(e){}var bz=BIZ()||{};if(!E.e.value){var m=/@/.test(vm)?vm:(String(bz.contact||'').match(/[^\s@,|·]+@[^\s@,|·]+\.[a-z]{2,}/i)||[''])[0];if(m)E.e.value=m}if(!E.p.value){var ph=NPH(bz.phone)||(/@/.test(vm)?'':NPH(vm));if(ph.length>=9)E.p.value=ph}})();if(!PROF()&&BIZ()){pFill(BIZ());pp.querySelector('.prf-afm').textContent='מילאנו את הפרטים מהטופס של העסק שלך. אפשר לשנות.'}}
  pp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('hx'))return pClose();
   var am=pp.querySelector('.prf-afm');
-  if(b.classList.contains('prf-af')){if(BIZ()){pFill(BIZ());am.textContent='הפרטים מולאו מהטופס של העסק שלך. אפשר לשנות.';return}var ap=pp.querySelector('.prf-afp');ap.hidden=false;ap.querySelector('input').focus();return}
-  if(b.classList.contains('prf-afg')){var v=pp.querySelector('[name=aph]').value.trim(),isM=/@/.test(v);if(isM?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):NPH(v).length<9){am.textContent='נא לכתוב מספר טלפון מלא או מייל';return}am.textContent='מחפשים…';b.disabled=true;
-   (isM?function(x,cb){bizByMail(x).then(cb)}:bizFind)(v,function(r){b.disabled=false;if(!r){am.textContent='לא מצאנו עסק עם הפרט הזה במאגר. אפשר למלא ידנית.';return}pFill(r);pp.querySelector('.prf-afp').hidden=true;am.textContent='מצאנו את "'+r.name+'" ומילאנו את הפרטים. אפשר לשנות.'});return}
   if(b.dataset.g){var sb=pp.querySelector('.prf-sub'),gi=+b.dataset.g,op=sb.dataset.g===String(gi)&&!sb.hidden,cur=pp.querySelector('.prf-av [data-ic].on');[].forEach.call(pp.querySelectorAll('.prf-g'),function(x){x.classList.toggle('open',!op&&x===b)});
    sb.hidden=op;sb.dataset.g=gi;if(!op){sb.innerHTML='<div class="prf-ic">'+GF(gi,(pp.querySelector('[name=x]:checked')||{}).value).map(function(x){return ICB(x,cur?cur.dataset.ic:'')}).join('')+'</div>'}return}
   if(b.dataset.ic){[].forEach.call(pp.querySelectorAll('.prf-av [data-ic]'),function(x){var on=x.dataset.ic===b.dataset.ic;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
    [].forEach.call(pp.querySelectorAll('.prf-g'),function(x){var g=GF(+x.dataset.g,(pp.querySelector('[name=x]:checked')||{}).value),h=g.indexOf(b.dataset.ic)>=0;x.classList.toggle('has',h);x.querySelector('img').src='img/av/'+(h?b.dataset.ic:g[0])+'.webp'});return}
   if(b.classList.contains('prf-del')&&confirm('למחוק את הפרופיל?')){try{localStorage.removeItem(PK)}catch(er){}pDrawBtn();pClose()}});
- pp.addEventListener('change',function(e){if(e.target.name==='f'){var x=pp.querySelector('.prf-x');x.hidden=e.target.value!=='אחר';if(!x.hidden)x.querySelector('input').focus()}if(e.target.name!=='f'&&e.target.name!=='x')return;var fm=pp.querySelector('.prf'),on=pp.querySelector('.prf-av [data-ic].on');pp.querySelector('.prf-av').innerHTML=ICH(fm.elements.f.value,on?on.dataset.ic:'',(fm.querySelector('[name=x]:checked')||{}).value)});
- pp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,p={};['n','b','f','s','a','r','g','o'].forEach(function(k){var v=String(fm.elements[k].value||'').trim();if(v)p[k]=v});var sx=fm.querySelector('[name=x]:checked');if(sx)p.x=sx.value;var fx=String(fm.elements.fx.value||'').replace(/\s+/g,' ').trim().slice(0,40);if(p.f==='אחר'&&fx.length>1){p.f=fx;catSend(fx)}
+ pp.addEventListener('change',function(e){if(e.target.name==='p'||e.target.name==='e')return pLook(e.target);if(e.target.name==='f'){var x=pp.querySelector('.prf-x');x.hidden=e.target.value!=='אחר';if(!x.hidden)x.querySelector('input').focus()}if(e.target.name!=='f'&&e.target.name!=='x')return;var fm=pp.querySelector('.prf'),on=pp.querySelector('.prf-av [data-ic].on');pp.querySelector('.prf-av').innerHTML=ICH(fm.elements.f.value,on?on.dataset.ic:'',(fm.querySelector('[name=x]:checked')||{}).value)});
+ pp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,p={};['n','b','f','s','a','r','g','o','p','e'].forEach(function(k){var v=String(fm.elements[k].value||'').trim();if(v)p[k]=v});if(p.p)p.p=NPH(p.p).length>=9?NPH(p.p):'';if(p.e&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.e))delete p.e;if(!p.p)delete p.p;var sx=fm.querySelector('[name=x]:checked');if(sx)p.x=sx.value;var fx=String(fm.elements.fx.value||'').replace(/\s+/g,' ').trim().slice(0,40);if(p.f==='אחר'&&fx.length>1){p.f=fx;catSend(fx)}
   var on=pp.querySelector('.prf-av [data-ic].on');p.ic=on?on.dataset.ic:AV(p);
-  try{localStorage.setItem(PK,JSON.stringify(p))}catch(er){}pDrawBtn();pClose();
+  try{localStorage.setItem(PK,JSON.stringify(p));if(p.e)localStorage.setItem(VM,p.e)}catch(er){}pDrawBtn();pClose();fSync(p);
   if(!clog.querySelector('.cbub.user')){resetChat()}});
  /* ===== פורום בעלי עסקים לפי תחומים ===== */
  var FK='citi-forum',fd=null,fst=[],fq='',ftab='t',fme=null;
@@ -721,19 +725,25 @@ if(window.CITI_APP)(function(){
  function fJoin(step){var p=PROF()||{},o=fJoin.o||{};
   if(step!=='code'){fShow(fHead('הצטרפות לפורום','חינם · לוקח דקה',1)+'<form class="fo fo-jf" novalidate>'+
     '<div class="fo-jhead">'+fAv(p.ic,p.n)+'<p>'+(PROF()?'הפרטים נלקחו מהפרופיל שלך. אפשר לשנות.':'מתחילים במייל. אם העסק שלך במאגר, את השאר נמלא לבד.')+'</p></div>'+
-    '<label class="fo-l">מייל<input name="email" type="email" dir="ltr" maxlength="120" required autocomplete="email" inputmode="email" value="'+esc(o.email||'')+'"><small>אם העסק שלך במאגר, נמלא את השאר לבד. המייל לא מוצג לאף אחד.</small></label>'+
+    '<label class="fo-l">מייל או טלפון<input name="email" type="text" dir="ltr" maxlength="120" required autocomplete="email" value="'+esc(o.email||o.phone||p.e||p.p||'')+'"><small>אם העסק שלך במאגר, נמלא את השאר לבד. לפי טלפון, הקוד יישלח למייל של העסק במאגר. לא מוצג לאף אחד.</small></label>'+
     '<label class="fo-l">איך לקרוא לך?<input name="name" maxlength="40" required autocomplete="given-name" value="'+esc(o.name||p.n||'')+'"></label>'+
     '<label class="fo-l">שם העסק <i>(לא חובה)</i><input name="biz" maxlength="60" autocomplete="organization" value="'+esc(o.biz||p.b||(BIZ()||{}).name||'')+'"></label>'+
     '<label class="fo-l">תחום<select name="field">'+FF().map(function(x){return '<option'+(x===(o.field||fcur.f)?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label>'+
 
     '<button class="fo-cta fo-wide">שליחת קוד</button></form>');return}
-  fShow(fHead('הקוד שקיבלת במייל','נשלח אל '+o.email,1)+'<form class="fo fo-cf" novalidate><img class="fo-mail" src="img/citi-write.webp" alt="" width="96" height="96">'+
+  fShow(fHead('הקוד שקיבלת במייל','נשלח אל '+fTo(o),1)+'<form class="fo fo-cf" novalidate><img class="fo-mail" src="img/citi-write.webp" alt="" width="96" height="96">'+
    '<label class="fo-l fo-codel">קוד בן 6 ספרות<input class="fo-code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required dir="ltr"></label>'+
    '<button class="fo-cta fo-wide">כניסה לפורום</button>'+
-   '<p class="fo-hint">לא הגיע? כדאי לבדוק בספאם או ב"קידומי מכירות".</p><div class="fo-row"><button type="button" class="fo-link" data-go="resend" disabled>שליחה מחדש (30)</button><button type="button" class="fo-link" data-go="join">שינוי מייל</button></div></form>');
+   '<p class="fo-hint">לא הגיע? כדאי לבדוק בספאם או ב"קידומי מכירות".</p><div class="fo-row"><button type="button" class="fo-link" data-go="resend" disabled>שליחה מחדש (30)</button><button type="button" class="fo-link" data-go="join">שינוי מייל או טלפון</button></div></form>');
   var b=fp.querySelector('[data-go=resend]'),n=30,ti=setInterval(function(){if(!b.isConnected)return clearInterval(ti);n--;if(n<=0){clearInterval(ti);b.disabled=false;b.textContent='שליחה מחדש'}else b.textContent='שליחה מחדש ('+n+')'},1000);
   setTimeout(function(){var c=fp.querySelector('.fo-code');if(c)c.focus()},50)}
- function fSendCode(o){var p=PROF()||{};return fpost({mode:'fjoin',name:o.name,biz:o.biz,field:o.field,email:o.email,ic:p.ic||''})}
+ function fSendCode(o){var p=PROF()||{};return fpost({mode:'fjoin',name:o.name,biz:o.biz,field:o.field,email:o.email||'',phone:o.phone||p.p||'',ic:p.ic||''}).then(function(j){if(j&&j.ok)o.mask=j.mail||'';return j})}
+ // מייל או טלפון (טלפון: הקוד נשלח למייל של העסק במאגר)
+ function fId(v,o){v=String(v||'').trim();o.email='';o.phone='';o.mask='';if(/@/.test(v)){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'נא לכתוב מייל תקין';o.email=v;return ''}var d=NPH(v);if(d.length<9)return 'נא לכתוב מייל או מספר טלפון מלא';o.phone=d;return ''}
+ function fTo(o){return o.email||o.mask||o.phone}
+ function fVerOk(o){var p=PROF();if(!p)return;if(o.email&&!p.e)p.e=o.email;if(o.phone&&!p.p)p.p=o.phone;try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
+ // שמירת פרופיל: מעדכנים גם את הפרופיל בפורום (שם, עסק, תחום, טלפון, דמות)
+ function fSync(p){var me=FO();if(!me||!p)return;var f=fNorm(p.f||'');fpost({mode:'fupd',token:me.token,name:p.n||'',biz:p.b||'',field:FF().indexOf(f)>=0?f:'',phone:p.p||'',ic:p.ic||''}).then(function(j){if(!j||!j.ok)return;me.n=j.n;me.f=j.f;FOset(me);fme=null;if(fd)fLoad(true)}).catch(function(){})}
 
  // ===== דיון חדש (עם בדיקת נושא דומה) =====
  function fNewD(pid){var t=fd.topics.filter(function(x){return x.id===pid})[0],pr=fNewD.pre||{};fNewD.pre=null;
@@ -767,14 +777,14 @@ if(window.CITI_APP)(function(){
 
  function fSimBox(fm,html,force){fm.querySelector('.fo-sim').innerHTML=html+(force?'<button type="button" class="fo-ghost" data-force="1">'+force+'</button>':'');var bt=fm.querySelector('button:not([type=button])');if(bt)bt.hidden=true;var c=fm.querySelector('.fo-citi');if(c)c.scrollIntoView({block:'center'})}
  function fCiti(t){return '<div class="fo-citi" role="alert"><img src="img/citi.webp" alt="" width="44" height="44"><div><b>ציטי:</b> '+t+'</div></div>'}
- var ERR={locked:'הדיון נסגר לתגובות',mail:'כתובת המייל לא תקינה',missing:'נא למלא שם',limit:'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',wrong:'הקוד לא נכון. נסו שוב.',expired:'הקוד פג. לחצו "שליחה מחדש".',auth:'צריך להצטרף מחדש לפורום',title:'נא לכתוב כותרת (לפחות 3 אותיות)',empty:'נא לכתוב הודעה',notfound:'לא נמצא'};
+ var ERR={locked:'הדיון נסגר לתגובות',mail:'כתובת המייל לא תקינה',missing:'נא למלא שם',limit:'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',wrong:'הקוד לא נכון. נסו שוב.',expired:'הקוד פג. לחצו "שליחה מחדש".',auth:'צריך להצטרף מחדש לפורום',title:'נא לכתוב כותרת (לפחות 3 אותיות)',empty:'נא לכתוב הודעה',notfound:'לא נמצא',nophone:'המספר הזה לא נמצא במאגר העסקים. אפשר לכתוב מייל במקום.',nomail:'לעסק הזה אין מייל במאגר. אפשר לכתוב מייל במקום.'};
  function fErr(j){if(j&&j.error==='auth'){FOset(null);fme=null}return ERR[j&&j.error]||'משהו השתבש. נסו שוב.'}
  function fBusy(b,on,t){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.innerHTML;b.innerHTML='<span class="fo-spin" aria-hidden="true"></span>'+(t||'רגע…')}else if(b.dataset.t)b.innerHTML=b.dataset.t}
  fp.addEventListener('input',function(e){if(e.target.classList.contains('fo-q')){fq=e.target.value;clearTimeout(fp._q);fp._q=setTimeout(function(){fHome(0,1);var q=fp.querySelector('.fo-q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}
   if(e.target.classList.contains('fo-code')){e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)e.target.form.requestSubmit?e.target.form.requestSubmit():e.target.form.dispatchEvent(new Event('submit',{cancelable:true}))}
   if(e.target.id==='fo-rep'){e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'}});
- fp.addEventListener('change',function(e){var x=e.target,fm=x.form;if(x.name!=='email'||!fm||!fm.classList.contains('fo-jf'))return;var m=x.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return;
-  fSay('מחפשים את העסק שלך במאגר…');bizByMail(m).then(function(B){if(!B||!fm.isConnected)return fSay('');var E=fm.elements,nm=String(B.name).split(/ [–-] /)[0].trim();
+ fp.addEventListener('change',function(e){var x=e.target,fm=x.form;if(x.name!=='email'||!fm||!fm.classList.contains('fo-jf'))return;var m=x.value.trim(),isM=/@/.test(m);if(isM?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m):NPH(m).length<9)return;
+  fSay('מחפשים את העסק שלך במאגר…');(isM?bizByMail(m):new Promise(function(r){bizFind(m,r)})).then(function(B){if(!B||!fm.isConnected)return fSay('');var E=fm.elements,nm=String(B.name).split(/ [–-] /)[0].trim();
    if(!E.name.value.trim()&&nm.length<=40)E.name.value=nm;if(!E.biz.value.trim())E.biz.value=String(B.name).slice(0,60);var bf=bizField(B);if(FF().indexOf(bf)>=0)E.field.value=bf;
    profMerge(B);fSay('✓ מצאנו את "'+B.name+'" במאגר ומילאנו את הפרטים. אפשר לשנות.')})});
  fp.addEventListener('keydown',function(e){if(e.key==='Escape'){if(document.querySelector('.fo-shw'))return fProfClose();fClose()}});
@@ -809,51 +819,51 @@ if(window.CITI_APP)(function(){
 
  // ===== אימות חד־פעמי בפרסום הראשון: מי שיש לו פרופיל לא צריך "הצטרפות". רק מייל + קוד, ואז ההודעה נשלחת =====
  var VM='citi-fo-mail';
- function fVerify(src){var p=PROF()||{},em='';try{em=localStorage.getItem(VM)||''}catch(e){}em=em||(BIZ()||{}).contact||'';if(!/@/.test(em))em='';
+ function fVerify(src){var p=PROF()||{},em='';try{em=localStorage.getItem(VM)||''}catch(e){}em=p.e||em||p.p||(BIZ()||{}).phone||'';
   var old=document.querySelector('.fo-vw');if(old)old.remove();
   var w=document.createElement('div');w.className='fo-shw fo-vw fpan';var from=document.activeElement,o={};
   var close=function(){w.remove();if(from&&from.isConnected)from.focus({preventScroll:true})};
   var say=function(t,bad){var l=w.querySelector('.fo-vl');l.textContent=t;l.className='fo-vl fo-live on'+(bad?' bad':'')};
   var draw=function(step){var sh=w.querySelector('.fo-sh');
    sh.innerHTML='<div class="fo-shcv"><span class="fo-shgrab" aria-hidden="true"></span><button type="button" class="fo-ic fo-shx" data-x="1" aria-label="סגירה">'+IC.x+'</button></div>'+
-   (step!=='code'?'<form class="fo fo-vf" novalidate><div class="fo-jhead">'+fAv(p.ic,p.n)+'<div><h3 id="fo-vt" tabindex="-1">רגע לפני שמפרסמים</h3><p>פעם אחת בלבד: נשלח קוד למייל, כדי שאף אחד לא יוכל לכתוב בשמך.</p></div></div>'+
+   (step!=='code'?'<form class="fo fo-vf" novalidate><div class="fo-jhead">'+fAv(p.ic,p.n)+'<div><h3 id="fo-vt" tabindex="-1">רגע לפני שמפרסמים</h3><p>פעם אחת בלבד: נשלח קוד למייל, כדי שאף אחד לא יוכל לכתוב בשמך. אפשר לכתוב מייל או את הטלפון של העסק במאגר.</p></div></div>'+
      (p.n?'':'<label class="fo-l">איך לקרוא לך?<input name="name" maxlength="40" required autocomplete="given-name"></label>')+
-     '<label class="fo-l">המייל שלך<input name="email" type="email" dir="ltr" maxlength="120" required autocomplete="email" inputmode="email" value="'+esc(o.email||em)+'"><small>המייל לא מוצג לאף אחד.</small></label>'+
+     '<label class="fo-l">מייל או טלפון<input name="email" type="text" dir="ltr" maxlength="120" required autocomplete="email" value="'+esc(o.email||o.phone||em)+'"><small>לפי טלפון, הקוד יישלח למייל של העסק במאגר. לא מוצג לאף אחד.</small></label>'+
      '<button class="fo-cta fo-wide">שליחת קוד</button><p class="fo-vl fo-live" role="status" aria-live="polite"></p></form>'
-   :'<form class="fo fo-vc" novalidate><h3 id="fo-vt" tabindex="-1">הקוד שקיבלת במייל</h3><p class="fo-hint">נשלח אל <span dir="ltr">'+esc(o.email)+'</span></p>'+
+   :'<form class="fo fo-vc" novalidate><h3 id="fo-vt" tabindex="-1">הקוד שקיבלת במייל</h3><p class="fo-hint">נשלח אל <span dir="ltr">'+esc(fTo(o))+'</span></p>'+
      '<label class="fo-l fo-codel">קוד בן 6 ספרות<input class="fo-code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required dir="ltr"></label>'+
      '<button class="fo-cta fo-wide">אישור ופרסום</button><p class="fo-hint">לא הגיע? כדאי לבדוק בספאם.</p>'+
-     '<div class="fo-row"><button type="button" class="fo-link" data-v="resend" disabled>שליחה מחדש (30)</button><button type="button" class="fo-link" data-v="mail">שינוי מייל</button></div><p class="fo-vl fo-live" role="status" aria-live="polite"></p></form>');
+     '<div class="fo-row"><button type="button" class="fo-link" data-v="resend" disabled>שליחה מחדש (30)</button><button type="button" class="fo-link" data-v="mail">שינוי מייל או טלפון</button></div><p class="fo-vl fo-live" role="status" aria-live="polite"></p></form>');
    var h=w.querySelector('#fo-vt');if(h)h.focus({preventScroll:true});
    if(step==='code'){var r=w.querySelector('[data-v=resend]'),n=30,ti=setInterval(function(){if(!r.isConnected)return clearInterval(ti);n--;if(n<=0){clearInterval(ti);r.disabled=false;r.textContent='שליחה מחדש'}else r.textContent='שליחה מחדש ('+n+')'},1000);
     setTimeout(function(){var c=w.querySelector('.fo-code');if(c)c.focus()},60)}};
   w.innerHTML='<div class="fo-shbg"></div><section class="fo-sh" role="dialog" aria-modal="true" aria-labelledby="fo-vt"></section>';document.body.appendChild(w);draw();
   var send=function(bt){p=PROF()||p;var f=fNorm(p.f||'');o.field=FF().indexOf(f)>=0?f:fcur.f;o.biz=p.b||(BIZ()||{}).name||'';fBusy(bt,true,'שולחים קוד…');
-   return fSendCode(o).then(function(j){fBusy(bt,false);if(!j.ok){say(fErr(j),1);return false}try{localStorage.setItem(VM,o.email)}catch(e){}return true}).catch(function(){fBusy(bt,false);say('אין חיבור כרגע. נסו שוב.',1);return false})};
+   return fSendCode(o).then(function(j){fBusy(bt,false);if(!j.ok){say(fErr(j),1);return false}try{localStorage.setItem(VM,o.email||o.phone)}catch(e){}return true}).catch(function(){fBusy(bt,false);say('אין חיבור כרגע. נסו שוב.',1);return false})};
   w.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();close()}});
   w.addEventListener('input',function(e){var c=e.target;if(c.classList.contains('fo-code')){c.value=c.value.replace(/\D/g,'').slice(0,6);if(c.value.length===6)c.form.requestSubmit?c.form.requestSubmit():c.form.dispatchEvent(new Event('submit',{cancelable:true}))}});
   w.addEventListener('click',function(e){if(e.target.classList.contains('fo-shbg'))return close();var b=e.target.closest('button');if(!b)return;if(b.dataset.x)return close();
    if(b.dataset.v==='mail')return draw();if(b.dataset.v==='resend')send(b).then(function(ok){if(ok)say('שלחנו קוד חדש')})});
   w.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,E=fm.elements,bt=fm.querySelector('button:not([type=button])');
-   if(fm.classList.contains('fo-vf')){o.name=p.n||String((E.name||{}).value||'').trim();o.email=String(E.email.value||'').trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)){E.email.setAttribute('aria-invalid','true');E.email.focus();return say('נא לכתוב מייל תקין',1)}
-    fJoin.o=o;fBusy(bt,true,'מחפשים את העסק שלך…');bizByMail(o.email).then(function(B){fBusy(bt,false);if(B){p=profMerge(B);o.found=B.name;if(!o.name)o.name=p.n}
+   if(fm.classList.contains('fo-vf')){o.name=p.n||String((E.name||{}).value||'').trim();var ie=fId(E.email.value,o);
+    if(ie){E.email.setAttribute('aria-invalid','true');E.email.focus();return say(ie,1)}
+    fJoin.o=o;fBusy(bt,true,'מחפשים את העסק שלך…');(o.email?bizByMail(o.email):new Promise(function(r){bizFind(o.phone,r)})).then(function(B){fBusy(bt,false);if(B){p=profMerge(B);o.found=B.name;if(!o.name)o.name=p.n}
      if(!o.name){if(E.name)E.name.focus();return say('נא לכתוב שם',1)}
      send(bt).then(function(ok){if(ok){draw('code');if(o.found)say('✓ מצאנו את "'+o.found+'" במאגר. הפרטים מולאו בפרופיל שלך.')}})});return}
    var code=String(E.code.value||'');if(code.length!==6){E.code.focus();return say('הקוד הוא 6 ספרות',1)}fBusy(bt,true,'בודקים…');
-   fpost({mode:'fver',email:o.email,code:code}).then(function(j){if(!j.ok){fBusy(bt,false);E.code.value='';E.code.focus();return say(fErr(j),1)}
-    FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});fme=null;w.remove();fMe();
+   fpost({mode:'fver',email:o.email,phone:o.phone,code:code}).then(function(j){if(!j.ok){fBusy(bt,false);E.code.value='';E.code.focus();return say(fErr(j),1)}
+    fVerOk(o);FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});fme=null;w.remove();fMe();
     if(src&&src.isConnected){src.requestSubmit?src.requestSubmit():src.dispatchEvent(new Event('submit',{cancelable:true}))}else{fRender(1)}})
     .catch(function(){fBusy(bt,false);say('אין חיבור כרגע. נסו שוב.',1)})})}
  fp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,E=fm.elements,bt=fm.querySelector('button:not([type=button])'),me=FO();
   var V=function(k){return String((E[k]||{}).value||'').trim()},need=function(k,msg){var x=E[k];if(x&&!V(k)){x.setAttribute('aria-invalid','true');x.focus();fSay(msg,1);return true}if(x)x.removeAttribute('aria-invalid')};
   var net=function(){fBusy(bt,false);fSay('אין חיבור כרגע. נסו שוב.',1)};
-  if(fm.classList.contains('fo-jf')){if(need('name','נא לכתוב שם'))return;if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(V('email'))){E.email.setAttribute('aria-invalid','true');E.email.focus();return fSay('נא לכתוב מייל תקין',1)}
-   fJoin.o={name:V('name'),biz:V('biz'),field:V('field'),email:V('email')};fBusy(bt,true,'שולחים קוד…');
+  if(fm.classList.contains('fo-jf')){if(need('name','נא לכתוב שם'))return;var jo={name:V('name'),biz:V('biz'),field:V('field')},ie=fId(V('email'),jo);if(ie){E.email.setAttribute('aria-invalid','true');E.email.focus();return fSay(ie,1)}
+   fJoin.o=jo;fBusy(bt,true,'שולחים קוד…');
    fSendCode(fJoin.o).then(function(j){fBusy(bt,false);if(!j.ok)return fSay(fErr(j),1);fst[fst.length-1]=['join','code'];fRender()}).catch(net);return}
   if(fm.classList.contains('fo-cf')){if(V('code').length!==6){E.code.focus();return fSay('הקוד הוא 6 ספרות',1)}fBusy(bt,true,'בודקים…');
-   fpost({mode:'fver',email:fJoin.o.email,code:V('code')}).then(function(j){fBusy(bt,false);if(!j.ok){E.code.value='';E.code.focus();return fSay(fErr(j),1)}
-    FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});fme=null;fcur.f=fNorm(j.f)||fcur.f;fst=[['home']];Promise.all([fLoad(true),fMe()]).then(function(){fRender();fSay('ברוכים הבאים לפורום!')})}).catch(net);return}
+   fpost({mode:'fver',email:fJoin.o.email,phone:fJoin.o.phone,code:V('code')}).then(function(j){fBusy(bt,false);if(!j.ok){E.code.value='';E.code.focus();return fSay(fErr(j),1)}
+    fVerOk(fJoin.o);FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});fme=null;fcur.f=fNorm(j.f)||fcur.f;fst=[['home']];Promise.all([fLoad(true),fMe()]).then(function(){fRender();fSay('ברוכים הבאים לפורום!')})}).catch(net);return}
   if(!me){if(!PROF())return fGo('join');return fVerify(fm)}
   if(fm.classList.contains('fo-rq')){if(V('title').length<3){E.title.focus();return fSay(ERR.title,1)}fBusy(bt,true,'שולחים…');
    fpost({mode:'freq',token:me.token,field:fcur.f,title:V('title'),text:V('text'),force:fm.dataset.force||''}).then(function(j){fBusy(bt,false);
