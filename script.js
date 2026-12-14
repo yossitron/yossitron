@@ -323,6 +323,14 @@ function localReply(raw){
   if(IN[i].re.test(q)){var it=IN[i];if(it.f)return it.f(raw,q);return say(it.m,it.c)}}
  creative(raw,q)}
 /* ===== ציטי החכם: שאלות חופשיות עוברות לשרת של ציטי (worker/citi-worker.js), ואם אין חיבור הבוט המקומי עונה ===== */
+/* JSON מהמודל לפעמים שבור (ירידות שורה או מרכאות בתוך הטקסט): מחלצים את התשובה בכל מקרה */
+function pj(t){if(!t)return null;try{return JSON.parse(t)}catch(e){}
+ try{return JSON.parse(t.replace(/\r?\n/g,'\\n'))}catch(e){}
+ var a=t.match(/"answer"\s*:\s*"([\s\S]*?)"[\s,]*"(?:pages|chips|scope)"/)||t.match(/"answer"\s*:\s*"([\s\S]*?)"?\s*\}?\s*$/);if(!a)return null;
+ function un(x){return x.replace(/\\n/g,'\n').replace(/\\"/g,'"').replace(/\\\\/g,'\\').replace(/\\(?=\s|$)/g,'').replace(/""+/g,'"')}
+ var c=t.match(/"chips"\s*:\s*\[([\s\S]*?)\]/),ch=c?(c[1].match(/"((?:[^"\\]|\\.)*)"/g)||[]).map(function(x){return un(x.slice(1,-1))}).filter(Boolean).slice(0,3):[];
+ var p=t.match(/"pages"\s*:\s*\[([\s\S]*?)\]/),pg=p?(p[1].match(/pg-[\w-]+/g)||[]):[],sc=t.match(/"scope"\s*:\s*"(\w+)"/);
+ return {answer:un(a[1]).trim(),chips:ch,pages:pg,scope:sc?sc[1]:'in'}}
 var CITI_API='https://square-dew-9161.a0503819577.workers.dev';/* כתובת השרת אחרי ההתקנה, למשל https://citi.xxx.workers.dev */
 var AI=!!CITI_API,HIST=[];
 var KEEP=/סלוגן (ל|עבור)|עוד רעיונות|עוד סלוגן|(תן|תכתוב|תכין|תציע).{0,20}סלוגן|על מוצרים|מעבדת|מחולל|טופס/;
@@ -332,7 +340,7 @@ function askAI(raw){var g=cg;
   return fetch(CITI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:COLLAB?(HIST.length?raw+' (בהקשר של שיתופי פעולה עם עסקים מהקהילה)':'העסק שלי: '+raw+'. אני מחפש שיתופי פעולה עם עסקים מהקהילה. עם מי כדאי לי לעשות שת"פ, למה, ומה להציע להם?'):raw,hist:HIST.slice(-8),mode:PMG?'dir':'site'}),signal:ctl&&ctl.signal})
    .then(function(res){clearTimeout(tm);if(res.status===429||res.status===403)AI=false;if(!res.ok)throw {code:'http'};return res.json()}).then(function(r){
    if(g!==cg)return;typing(false);var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);
-   try{o=m&&JSON.parse(m[0])}catch(e){}
+   o=pj(m&&m[0]);
    if(!o||typeof o.answer!=='string'||!o.answer.trim())o={answer:txt.replace(/[{}]/g,'').trim(),pages:[],chips:[]};
    if(!o.answer){throw {code:'empty'}}
    var ansB=o.answer.replace(/__|^#+\s*/gm,'').trim().slice(0,1600),ans=ansB.replace(/\*\*/g,'');
@@ -383,6 +391,7 @@ function offReply(raw){var g=cg;
 window.addEventListener('online',function(){AI=!!CITI_API;offSave(true)});
 function reply(raw){var q=norm(raw);
  if(!navigator.onLine)return offReply(raw);
+ if(PMG&&raw.trim()!=='יצירת קשר'){st=null;return AI?askAI(raw):offReply(raw)} /* במאגר ובשת"פ: תמיד ציטי החכם (לא סלוגנים מקומיים) */
  if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
  localReply(raw)}
 var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,COLLAB=!!(APP&&(function(){try{return localStorage.getItem('citi-app-mode')==='co'}catch(e){return false}})()),TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
