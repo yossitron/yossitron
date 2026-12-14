@@ -1045,7 +1045,7 @@ html.app .pbtn+.mbtn{margin-inline-start:0}
 .prf-m{margin-top:10px}.prf-m summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font:700 15px Heebo,sans-serif;color:#17123F;padding:10px 14px;border:1.5px solid #DDE0EC;border-radius:12px;background:#F7F8FC}.prf-m summary::after{font-size:22px}.prf-m[open] summary{margin-bottom:6px}
 .prf-save{margin-top:4px;border:0;border-radius:14px;background:#17123F;color:#FFD24A;font:800 17px Heebo,sans-serif;padding:14px;cursor:pointer}
 .prf-del{border:0;background:none;color:#B3261E;font:600 14px Heebo,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
-html.app .pbtn.has{background:#fff;overflow:hidden;border-width:2px}
+html.app .pbtn.has{background:#fff;border-width:2px}
 html.app .pbtn img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .prf-x[hidden]{display:none}
 /* פורום בעלי עסקים – עיצוב מחודש */
@@ -1162,10 +1162,14 @@ html.app .chatpop .chath .mbtn{grid-column:4;grid-row:1;justify-self:end;margin:
 html.app .chatpop .chath b{font-size:15px;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.app .chatpop .chath small{font-size:12.5px;margin-top:1px}
 /* כפתור הפורום משמאל: אייקון קבוצה + בועה */
-html.app .mbtn.fobtn{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;border:1.5px solid #FFD24A;background:rgba(255,210,74,.14)}
-html.app .fobtn svg{width:25px;height:25px}
-html.app .fobtn .fb-t{display:none}
-html.app .fobtn .fb-b{fill:#FFD24A;stroke:#FFD24A}
+html.app .mbtn.fobtn{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;border:2px solid #FFD24A;background:#fff;position:relative;overflow:visible}
+html.app .fobtn svg{width:27px;height:27px}
+/* תווית קטנה מתחת לשני הכפתורים בצדדים */
+html.app .chatpop .chath{padding-bottom:16px}
+html.app .chatpop .chath .pbtn,html.app .chatpop .chath .fobtn{position:relative;overflow:visible}
+html.app .chatpop .chath .pbtn::after,html.app .chatpop .chath .fobtn::after{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 11px/1 Heebo,sans-serif;color:#fff;white-space:nowrap;opacity:.9}
+html.app .chatpop .chath .pbtn::after{content:"הפרופיל"}
+html.app .chatpop .chath .fobtn::after{content:"פורום"}
 /* ציטי בכותרת: רק העט, בלי עיגול */
 html.app .chatpop .chatav{width:18px;height:46px;border-radius:0;background:none;box-shadow:none;overflow:visible}
 html.app .chatpop .chatav::after{display:none}
