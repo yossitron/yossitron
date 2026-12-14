@@ -391,6 +391,7 @@ function offReply(raw){var g=cg;
 window.addEventListener('online',function(){AI=!!CITI_API;offSave(true)});
 function reply(raw){var q=norm(raw);
  if(!navigator.onLine)return offReply(raw);
+ if(PMG&&raw.trim()!=='יצירת קשר'){st=null;return AI?askAI(raw):offReply(raw)} /* במאגר ובשת"פ: תמיד ציטי החכם (לא סלוגנים מקומיים) */
  if(AI&&!st&&!KEEP.test(q)&&DEF.indexOf(raw.trim())<0&&NOTNAME.indexOf(raw.trim())<0)return askAI(raw);
  localReply(raw)}
 var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,COLLAB=!!(APP&&(function(){try{return localStorage.getItem('citi-app-mode')==='co'}catch(e){return false}})()),TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי';
