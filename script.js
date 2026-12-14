@@ -147,7 +147,7 @@ addEventListener('pointermove',function(e){if(!dg)return;ry+=(e.clientX-lx)*.6;r
 var bc=$('#bc');function fl(){bc.classList.toggle('flip')}
 bc.onclick=function(e){if(!e.target.closest('a'))fl()};$('.bc-fb').onclick=fl;
 $('.skip').onclick=function(){var pg=[].filter.call(document.querySelectorAll('.pg'),function(p){return !p.hidden})[0],h=pg&&pg.querySelector('h1,h2');if(!h)return;if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus();h.scrollIntoView({block:'start'})};
-function PROF(){try{var p=JSON.parse(localStorage.getItem('citi-prof')||'null');if(p&&p.f==='נדל״ן, בנייה ותחזוקה')p.f='בנייה, שיפוצים ותחזוקה';return p&&typeof p==='object'&&!Array.isArray(p)?p:null}catch(e){return null}}
+function PROF(){try{var p=JSON.parse(localStorage.getItem('citi-prof')||'null');if(p&&p.f&&PMCAT.names.indexOf(p.f)<0){var nf=PMCAT.field(p.f);if(nf!==PMCAT.OTHER)p.f=nf;else if(/^(חינוך והדרכה|מסחר ושירותים)/.test(p.f))p.f='אחר'}return p&&typeof p==='object'&&!Array.isArray(p)?p:null}catch(e){return null}}
 var DEF=['מי זה יוסי?','מה הוא עושה?','איך מקדמים עסק?','איך מתמחרים?','סלוגן לעסק שלי','יצירת קשר'];
 var clog=$('#chatlog'),cqs=$('#chatq'),lastSl='',lastName='',st=null,chain=Promise.resolve(),cg=0;
 var LINKS=[{l:'שלח הודעה בוואטסאפ',h:'https://wa.me/972585671970?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C'},{l:'חיוג: 058-5671970',h:'tel:0585671970'},{l:'שלח מייל',h:'mailto:yossitron@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8&body=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%0A%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%9B%D7%AA%D7%99%D7%91%D7%94%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%9F.%0A%D7%A9%D7%9E%D7%99%3A%20%0A%D7%94%D7%A2%D7%A1%D7%A7%3A%20%0A%D7%91%D7%9E%D7%94%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%96%D7%95%D7%A8%3A%20%0A'}];
@@ -468,8 +468,8 @@ if(window.CITI_APP)(function(){
   if(b.classList.contains('hd')){hStore(hLoad().filter(function(x){return x.id!==b.dataset.id}));if(cur&&cur.id===b.dataset.id)cur=null;return hDraw()}
   if(b.classList.contains('hall')&&confirm('למחוק את כל השיחות השמורות?')){try{localStorage.removeItem(HK)}catch(er){}cur=null;hDraw()}});
  /* הפרופיל שלי: נשמר רק בטלפון, וציטי מתאים אליו את התשובות */
- var PK='citi-prof',FIELDS=[['o1','אירועים, צילום ומוזיקה'],['p12','בריאות, טיפוח וטיפול'],['o11','חינוך והדרכה'],['o2','טכנולוגיה ודיגיטל'],['o3','מזון, קייטרינג ומתנות'],['o4','מסחר ושירותים'],['o5','משפטים וזכויות'],['o6','בנייה, שיפוצים ותחזוקה'],['o7','פיננסים וייעוץ עסקי'],['o8','שיווק, מיתוג ותוכן'],['o9','תיירות ונופש'],['o10','תכשיטים, אופנה ואופטיקה'],['o6','נדל״ן ותיווך'],['o7','משכנתאות ומימון'],['o12','אחר']],
-  GRP=[['g1','p1','m8','f1','p6','o1'],['m1','p12','p11'],['p10','p15','m7','o11'],['m6','g2','p2','f2','o2'],['g3','p4','p13','f3','o3'],['m2','g4','f4','o4'],['g5','p16','f5','o5'],['m9','g6','p7','f6','p14','o6'],['g7','p5','p8','f7','o7'],['p3','p9','m5','o8'],['m3','g8','f8','o9'],['g9','m4','f9','o10'],['p8','m3','o6'],['p5','g7','o7'],['o12']],
+ var PK='citi-prof',FIELDS=PMCAT.L.map(function(c,i){return [['o1','p12','o6','o2','o3','o10','o7','o6','o8','o9'][i],c[1]]}).concat([['o12','אחר']]),
+  GRP=[['g1','p1','m8','f1','p6','o1'],['m1','p12','p11','p10','p15','m7','o11'],['m9','g6','p7','f6','p14','o6'],['m6','g2','p2','f2','o2'],['g3','p4','p13','f3','o3'],['g9','m4','f9','o10','m2','g4','f4','o4'],['g7','p5','p8','f7','o7','g5','p16','f5','o5'],['p8','m3','o6','p5','g7','o7'],['p3','p9','m5','o8'],['m3','g8','f8','o9'],['o12']],
   ICONS=[].concat.apply([],GRP).filter(function(x,i,a){return a.indexOf(x)===i}),
   AV=function(p){var f=p&&FIELDS.filter(function(x){return x[1]===p.f})[0];return p&&/^[opfgm]\d{1,2}$/.test(p.ic||'')?p.ic:f?f[0]:'o12'},
   ICB=function(x,ic){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+x+'" aria-label="דמות">'+AVI(x)+'</button>'},
@@ -505,11 +505,10 @@ if(window.CITI_APP)(function(){
  function bizFind(ph,cb){var n=NPH(ph),hit=function(rows){return (rows||[]).filter(function(r){return n.length>=9&&NPH(r.phone)===n})[0]||null};
   var c=null;try{c=JSON.parse(localStorage.getItem(OFF_KEY)||'null')}catch(e){}var h=c&&hit(c.rows);if(h)return cb(h);
   fetch(BIZ_LIST).then(function(r){return r.json()}).then(function(d){cb(d&&d.ok?hit(d.rows):null)}).catch(function(){cb(null)})}
- var FMAP={'פיננסים':8,'ייעוץ':8,'משפטים':6,'שיווק':9,'עיצוב':9,'תקשורת':9,'טכנולוגיה':3,'דיגיטל':3,'צילום':0,'וידאו':0,'אירועים':0,'מזון':4,'מתנות':4,'טיפוח':1,'בריאות':1,'חינוך':2,'נדלן':12,'תיווך':12,'משכנתאות':13,'משכנתא':13,'בנייה':7,'שיפוצים':7,'ניקיון':7,'אבטחה':5,'הובלות':5,'מכירות':5,'עמותות':5,'מסחר':5,'תיירות':10,'יודאיקה':11,'תכשיטים':11,'אופטיקה':11,'מוזיקה':0,'הפקות':0,'קייטרינג':4,'אפייה':4,'טיפול':1,'כושר':1,'רפואה':1,'שיעורים':2,'גני':2,'הדרכה':2,'מחשבים':3,'כתיבה':9,'דפוס':9,'תרגום':9,'הנהלת':8,'ביטוח':8,'השמה':8,'חשמל':7,'אדריכלות':7,'גינון':7,'אופנה':11,'תפירה':11,'רכב':5,'חיות':5,'ייבוא':5};
- function fNorm(x){x=String(x||'').trim();if(x==='נדל״ן, בנייה ותחזוקה')x=FIELDS[7][1];if(!x||x==='אחר')return x;if(FL().some(function(y){return y[1]===x}))return x;var k=x.split(/[ ,]/)[0].replace(/["״׳']/g,'');if(x.indexOf('עיצוב פנים')===0)k='בנייה';return FMAP[k]!=null?FIELDS[FMAP[k]][1]:x}
- // שיוך עסק לתחום לפי מה שהוא עושה בפועל (שם + שירותים), ורק אחר כך לפי התחום שבחר בטופס
- var BRULE=[[/משכנת/,13],[/תיווך|נדל["״]?ן|נדלן|משקיעים|רוכשים/,12],[/רגש|פסיכו|תרפי|זוגי|הדרכת הורים|נפש/,1]];
- function bizField(r){var t=String((r&&r.name)||'')+' '+String((r&&r.services)||'');if(/עו["״]?ד|עורכ[יו]? דין|עורכת דין/.test(t))return fNorm(r.field);for(var i=0;i<BRULE.length;i++)if(BRULE[i][0].test(t))return FIELDS[BRULE[i][1]][1];return fNorm(r&&r.field)}
+ // התחומים והשיוך מגיעים מ־cats.js (משותף לאתר, למאגר ולפורום). שמות ישנים מתורגמים לחדשים
+ var FRET=['חינוך והדרכה','מסחר ושירותים','מסחר ושירותים נוספים'];
+ function fNorm(x){x=String(x||'').trim();if(!x||x==='אחר')return x;if(FRET.indexOf(x)>=0)return 'אחר';if(FL().some(function(y){return y[1]===x}))return x;var y=PMCAT.field(x);return y===PMCAT.OTHER?x:y}
+ function bizField(r){return PMCAT.of(r)}
  function pFill(B){var fm=pp.querySelector('.prf');if(!fm||!B)return;var E=fm.elements,set=function(k,v){v=String(v||'').replace(/\s+/g,' ').trim();if(v)E[k].value=v.slice(0,+E[k].getAttribute('maxlength')||200)};
   set('b',B.name);set('s',B.services);set('a',B.audience);
   var loc=String(B.contact||'').split(/[·|,\n]/).map(function(x){return x.trim()}).filter(function(x){return x&&!/@|www\.|https?:|\.co|\.com|\d{6}/i.test(x)})[0];set('r',loc);
@@ -579,7 +578,14 @@ if(window.CITI_APP)(function(){
  var fClosed=true;function fClose(){fClosed=true;fp.hidden=true}
  function fShow(h,keep){if(fClosed)return;var y=fp.scrollTop;fp.innerHTML=h+'<p class="fo-live" role="status" aria-live="polite"></p>';fp.hidden=false;fp.scrollTop=keep?y:0;if(!keep){var t=fp.querySelector('#fo-ttl');if(t)t.focus({preventScroll:true})}}
  function fSay(t,bad){var l=fp.querySelector('.fo-live');if(l){l.textContent=t;l.className='fo-live'+(bad?' bad':'')+(t?' on':'')}}
- function fLoad(force){if(fd&&!force)return Promise.resolve(fd);return fget('forum=1').then(function(j){if(!j||!j.ok)throw 0;fd=j;return j})}
+ function fLoad(force){if(fd&&!force)return Promise.resolve(fd);return fget('forum=1').then(function(j){if(!j||!j.ok)throw 0;fd=fFix(j);return fd})}
+ // קטגוריות שאוחדו: נושאים וחברים עם שם תחום ישן עוברים לחדש, ונושא ראשי שמופיע פעמיים באותו תחום מתאחד
+ function fFix(j){var T=j.topics||[],seen={},alias={};
+  T.forEach(function(t){t.f=fNorm(t.f)});
+  T.forEach(function(t){if(t.k!=='main')return;var k=t.f+'|'+String(t.t||'').trim();if(seen[k]){alias[t.id]=seen[k].id;seen[k].n=(seen[k].n||0)+(t.n||0);if((t.at||0)>(seen[k].at||0))seen[k].at=t.at}else seen[k]=t});
+  j.topics=T.filter(function(t){return !alias[t.id]});j.topics.forEach(function(t){if(alias[t.p])t.p=alias[t.p]});
+  var M={};Object.keys(j.members||{}).forEach(function(f){var g=fNorm(f),L=M[g]=M[g]||[],ids=L.map(function(m){return m&&m.id});(j.members[f]||[]).forEach(function(m){if(!m||ids.indexOf(m.id)<0)L.push(m)})});j.members=M;
+  Object.keys(j.pp||{}).forEach(function(u){if(j.pp[u]&&j.pp[u].f)j.pp[u].f=fNorm(j.pp[u].f)});return j}
  function fMe(){var o=FO();if(!o)return Promise.resolve(null);if(fme)return Promise.resolve(fme);
   return fpost({mode:'fme',token:o.token}).then(function(j){if(j&&j.ok){fme=j;o.adm=j.adm;o.n=j.n;FOset(o);return j}if(j&&j.error==='auth'){FOset(null);return null}return o}).catch(function(){return o})}
  function fGo(v,arg){fst.push([v,arg]);fRender()}
@@ -644,7 +650,7 @@ if(window.CITI_APP)(function(){
 
  // ===== מסך הבית: תחום, נושאים, בעלי עסקים =====
  // ===== עיצוב: סמל וצבע לכל תחום, סמל לכל נושא =====
- var FXM=[[/אירוע|צילום|מוזיק/,'camera','#E4497F'],[/בריאות|טיפוח|טיפול/,'leaf','#2E9E6A'],[/חינוך|הדרכה/,'books','#0E8A8A'],[/טכנולוג|דיגיטל/,'laptop','#4C5BD4'],[/מזון|קייטרינג|מתנות/,'cake','#D9822B'],[/מסחר|שירות/,'bag','#8C6A3F'],[/משפט|זכויות/,'scales','#B3361E'],[/בנייה|שיפוצ|תחזוק/,'helmet','#C2571A'],[/פיננס|ייעוץ עסקי/,'case','#2F6DB5'],[/שיווק|מיתוג|תוכן/,'mega','#7B4BC4'],[/תייר|נופש/,'plane','#0B8FB3'],[/תכשיט|אופנה|אופטי/,'ring','#A8456B'],[/נדל|תיווך/,'house','#B86E00'],[/משכנת|מימון/,'coins','#3F51B5']];
+ var FXM=[[/אירוע|צילום|מוזיק/,'camera','#E4497F'],[/בריאות|טיפוח|טיפול/,'leaf','#2E9E6A'],[/טכנולוג|דיגיטל/,'laptop','#4C5BD4'],[/מזון|קייטרינג|מתנות/,'cake','#D9822B'],[/מסחר|אופנה|יודאיקה/,'ring','#A8456B'],[/פיננס|ייעוץ עסקי/,'case','#2F6DB5'],[/בנייה|שיפוצ|תחזוק/,'helmet','#C2571A'],[/נדל|תיווך|משכנת/,'house','#B86E00'],[/שיווק|מיתוג|תוכן/,'mega','#7B4BC4'],[/תייר|נופש/,'plane','#0B8FB3'],[/משפט|זכויות/,'scales','#B3361E'],[/חינוך|הדרכה/,'books','#0E8A8A']];
  function FX(f){var m=['bulb','#5B3FE0'];for(var i=0;i<FXM.length;i++)if(FXM[i][0].test(f)){m=[FXM[i][1],FXM[i][2]];break}return {e:'<img src="img/fo/'+m[0]+'.webp" alt="" width="64" height="64" loading="lazy" decoding="async">',c:m[1]}}
  var TI={coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></svg>',
   target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',

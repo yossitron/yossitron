@@ -129,6 +129,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
 <script src="si.js"></script>
+<script src="cats.js?v=1"></script>
 </head>
 <body>
 <header class="hero">
@@ -170,23 +171,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 (function(){
 var API='https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec?list=1';
 var CACHE='pm-biz-v1';
-var G=[
- ['events','🎉','אירועים וצילום','#F8DDEB',['אירועים, צילום ומוזיקה','צילום','וידאו','אירועים','מוזיקה','הפקות']],
- ['health','💆','בריאות וטיפוח','#DDEFDD',['בריאות, טיפוח וטיפול','טיפוח','בריאות','טיפול רגשי','כושר ותזונה','רפואה משלימה']],
- ['edu','📚','חינוך והדרכה','#D6F2EE',['חינוך והדרכה','חינוך','שיעורים פרטיים','גני ילדים ומעונות','הדרכה וסדנאות']],
- ['tech','💻','טכנולוגיה ודיגיטל','#E2E2E8',['טכנולוגיה ודיגיטל','טכנולוגיה','דיגיטל','תקשורת','מחשבים ותיקונים']],
- ['food','🍰','מזון ומתנות','#FFF1CC',['מזון, קייטרינג ומתנות','מזון','מתנות','קייטרינג','אפייה וקונדיטוריה']],
- ['trade','🛒','מסחר ושירותים','#F3E9DC',['מסחר ושירותים נוספים','הובלות','יודאיקה','רכב','חיות מחמד','ייבוא ויצוא','אחר']],
- ['law','⚖️','משפטים וזכויות','#F8DADA',['משפטים וזכויות','משפטים']],
- ['build','🏗️','נדל״ן ובנייה','#FBE4CD',['נדל״ן, בנייה ותחזוקה','נדל"ן','נדל״ן','בנייה','עיצוב פנים','ניקיון','אבטחה','תיווך','שיפוצים','חשמל ואינסטלציה','אדריכלות','גינון']],
- ['fin','💰','פיננסים וייעוץ','#DCE8F7',['פיננסים וייעוץ עסקי','פיננסים','ייעוץ עסקי','ייעוץ','מכירות','עמותות','הנהלת חשבונות','ביטוח','משכנתאות','השמה וגיוס עובדים']],
- ['mkt','📣','שיווק ומיתוג','#CCEBFF',['שיווק, מיתוג ותוכן','שיווק','עיצוב','כתיבה ותוכן','דפוס והדפסה','תרגום']],
- ['travel','✈️','תיירות ונופש','#D9F1ED',['תיירות, נופש ואירוח','תיירות']],
- ['gems','💍','תכשיטים ואופטיקה','#E8DDF5',['תכשיטים, אופנה ואופטיקה','תכשיטים','אופטיקה','אופנה וביגוד','תפירה']]
-];
-var OTHER=['other','✨','עוד עסקים','#EEF0F7',[]];
-var byAlias={};G.forEach(function(g){g[4].forEach(function(a){byAlias[a.trim()]=g;});});
-function grp(f){return byAlias[String(f||'').trim()]||OTHER;}
+// הקטגוריות מגיעות מ־cats.js (משותף לאתר, לבוט ולפורום)
+var G=PMCAT.L.map(function(c){return [c[0],c[2],c[4],c[3],[c[1]]];});
+var OTHER=['other','✨','שונות','#EEF0F7',[]];
+var byName={};G.forEach(function(g){byName[g[4][0]]=g;});
+function grp(r){return byName[PMCAT.of(r)]||OTHER;}
 
 var $=function(id){return document.getElementById(id);};
 var all=[],cur='all',q='',lastRes=[];
@@ -272,7 +261,7 @@ function score(b,w){var n=norm(b.name),sv=norm(b.services),s=0;w.forEach(functio
 function load(rows){
   var order={};G.forEach(function(g,i){order[g[0]]=i;});order.other=99;
   all=rows.filter(function(r){return r.name&&!/^לא ידוע/.test(r.name)&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){
-    r.g=grp(r.field);r.hay=norm([r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));return r;
+    r.g=grp(r);r.hay=norm([r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));return r;
   }).sort(function(a,b){return (order[a.g[0]]-order[b.g[0]])||a.name.localeCompare(b.name,'he');});
   chips();render();
 }
@@ -372,7 +361,7 @@ $('collab').addEventListener('click',function(){collabMode=!collabMode;this.clas
   else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder='מה מחפשים? למשל: משכנתא, צלם';}});
 $('cmore').addEventListener('click',function(){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(e){}});
 $('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
-var p=new URLSearchParams(location.search);cur=p.get('c')||'all';q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
+var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={law:'fin',gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
 var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}
 try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length){load(c.rows);auto();}}catch(e){}
 fetch(API).then(function(r){return r.json();}).then(function(d){
