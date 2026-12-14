@@ -467,8 +467,11 @@ if(window.CITI_APP)(function(){
   ICONS=[].concat.apply([],GRP).filter(function(x,i,a){return a.indexOf(x)===i}),
   AV=function(p){var f=p&&FIELDS.filter(function(x){return x[1]===p.f})[0];return p&&/^[opf]\d{1,2}$/.test(p.ic||'')?p.ic:f?f[0]:'o12'},
   ICB=function(x,ic){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+x+'" aria-label="דמות">'+AVI(x)+'</button>'},
-  ICH=function(fv,ic){var i=FIELDS.map(function(x){return x[1]}).indexOf(fv),g=i>=0&&i<FIELDS.length-1?GRP[i]:[],r=ICONS.filter(function(x){return g.indexOf(x)<0});
-   return (g.length?'<div class="prf-s">מתאימות לתחום שלך</div><div class="prf-ic">'+g.map(function(x){return ICB(x,ic)}).join('')+'</div>':'')+(g.length?'<details class="prf-m"'+(g.indexOf(ic)<0&&ic?' open':'')+'><summary>עוד דמויות ('+r.length+')</summary>':'')+'<div class="prf-ic">'+r.map(function(x){return ICB(x,ic)}).join('')+'</div>'+(g.length?'</details>':'')},
+  FSH=function(i){return FIELDS[i][1].split(/[ ,]/)[0]},
+  ICR=function(i,ic){var g=GRP[i],x=g.indexOf(ic)>=0?ic:g[0];return '<button type="button" class="prf-g'+(g.indexOf(ic)>=0?' has':'')+'" data-g="'+i+'" aria-label="דמויות '+esc(FIELDS[i][1])+'">'+AVI(x)+'<span>'+esc(FSH(i))+'</span></button>'},
+  ICH=function(fv,ic){var k=FIELDS.map(function(x){return x[1]}).indexOf(fv);if(k===FIELDS.length-1)k=-1;
+   var o=[];GRP.forEach(function(g,i){if(i!==k&&i<GRP.length-1)o.push(ICR(i,ic))});
+   return (k>=0?'<div class="prf-s">מתאימות לתחום שלך</div><div class="prf-ic">'+GRP[k].map(function(x){return ICB(x,ic)}).join('')+'</div><div class="prf-s">דמויות מתחומים אחרים (לחיצה לבחירה)</div>':'<div class="prf-s">לחיצה על תחום תפתח את הדמויות שלו</div>')+'<div class="prf-ic prf-gs">'+o.join('')+'</div><div class="prf-sub" hidden></div>'},
   AVI=function(id){return '<img src="img/av/'+id+'.webp" alt="" width="96" height="96" loading="lazy" decoding="async">'},
   STAGES=['רק מתחיל/ה','פעיל/ה עד שנתיים','עסק ותיק'];
  /* תחומים חדשים: מי שכותב תחום שאין ברשימה נספר בגיליון. תחום מבוקש (3 משתמשים) נכנס לרשימה כאן */
@@ -501,11 +504,14 @@ if(window.CITI_APP)(function(){
   pp.hidden=false;pp.scrollTop=0}
  pp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('hx'))return pClose();
-  if(b.dataset.ic){[].forEach.call(pp.querySelectorAll('.prf-av button'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});return}
+  if(b.dataset.g){var sb=pp.querySelector('.prf-sub'),gi=+b.dataset.g,op=sb.dataset.g===String(gi)&&!sb.hidden,cur=pp.querySelector('.prf-av [data-ic].on');[].forEach.call(pp.querySelectorAll('.prf-g'),function(x){x.classList.toggle('open',!op&&x===b)});
+   sb.hidden=op;sb.dataset.g=gi;if(!op){sb.innerHTML='<div class="prf-ic">'+GRP[gi].map(function(x){return ICB(x,cur?cur.dataset.ic:'')}).join('')+'</div>'}return}
+  if(b.dataset.ic){[].forEach.call(pp.querySelectorAll('.prf-av [data-ic]'),function(x){var on=x.dataset.ic===b.dataset.ic;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+   [].forEach.call(pp.querySelectorAll('.prf-g'),function(x){var g=GRP[+x.dataset.g],h=g.indexOf(b.dataset.ic)>=0;x.classList.toggle('has',h);x.querySelector('img').src='img/av/'+(h?b.dataset.ic:g[0])+'.webp'});return}
   if(b.classList.contains('prf-del')&&confirm('למחוק את הפרופיל?')){try{localStorage.removeItem(PK)}catch(er){}pDrawBtn();pClose()}});
- pp.addEventListener('change',function(e){if(e.target.name==='f'){var x=pp.querySelector('.prf-x');x.hidden=e.target.value!=='אחר';if(!x.hidden)x.querySelector('input').focus()}if(e.target.name!=='f')return;var on=pp.querySelector('.prf-ic .on');pp.querySelector('.prf-av').innerHTML=ICH(e.target.value,on?on.dataset.ic:'')});
+ pp.addEventListener('change',function(e){if(e.target.name==='f'){var x=pp.querySelector('.prf-x');x.hidden=e.target.value!=='אחר';if(!x.hidden)x.querySelector('input').focus()}if(e.target.name!=='f')return;var on=pp.querySelector('.prf-av [data-ic].on');pp.querySelector('.prf-av').innerHTML=ICH(e.target.value,on?on.dataset.ic:'')});
  pp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,p={};['n','b','f','s','a','r','g','o'].forEach(function(k){var v=String(fm.elements[k].value||'').trim();if(v)p[k]=v});var fx=String(fm.elements.fx.value||'').replace(/\s+/g,' ').trim().slice(0,40);if(p.f==='אחר'&&fx.length>1){p.f=fx;catSend(fx)}
-  var on=pp.querySelector('.prf-ic .on');p.ic=on?on.dataset.ic:AV(p);
+  var on=pp.querySelector('.prf-av [data-ic].on');p.ic=on?on.dataset.ic:AV(p);
   try{localStorage.setItem(PK,JSON.stringify(p))}catch(er){}pDrawBtn();pClose();
   if(!clog.querySelector('.cbub.user')){resetChat()}});
 })();
