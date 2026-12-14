@@ -377,7 +377,7 @@
 - PUBLISHED gh-pages 84b9878: gender choice in profile (p.x = m/w). Men see men + objects, women see women + objects, none chosen = all. SXF/GF in script.js.
 - Profile auto-fill (NOT published): join.html saves localStorage 'citi-biz' on successful submit. Profile has "מילוי אוטומטי מפרטי העסק שלי": uses citi-biz, or asks for the business phone and matches the public list (?list=1 / citi-biz-cache). New profile + citi-biz → filled on open. Short join fields mapped to FIELDS via FMAP/fNorm.
 
-## פורום בעלי עסקים (14.12, NOT published, part6 not pasted)
+## פורום בעלי עסקים (14.12) – PUBLISHED gh-pages a5cb33d with profile auto-fill; Yossi pasted part5+part6, verified GET routes
 - sheet/parts/part6.gs: tabs 'פורום – נושאים' / 'פורום – הודעות' / 'פורום – חברים' (created automatically). Main topics: Yossi approves via email link (?fok=…&t=sig); members request with mode=freq. Sub-topics: any member (mode=fsub); similar title (Dice ≥0.6 on cleaned words, same field subs) → returns similar unless force=1; Yossi emailed on every sub, ⚠️ email when forced despite similar. Join: mode=fjoin (6-digit email code) → fver → token (stored signed in sheet). Reads: ?forum=1 (topics+members, cache 120s), ?ft=id. Hide: set status 'מוסתר' in sheet. part6 doPost/doGet include all routes (needs part5 too).
 - Client (script.js): menu "פורום בעלי עסקים", chip TO_FO in greeting when profile has field, panel .fpan; invite same-field directory businesses (fNorm) via wa.me prefilled message with app.html link.
 - Tested with node VM harness of parts 1,2,3,5,6 (scratchpad fo/gas.js) + Playwright end to end.
