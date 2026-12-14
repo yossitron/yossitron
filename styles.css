@@ -1279,3 +1279,32 @@ html.app .appsw .appsw-fo{flex:.78}
 .fo-shli{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;text-align:start;cursor:pointer;font:inherit;color:inherit}
 .fo-shli .fo-cb{flex:1;display:grid}.fo-shli b{font:700 15px Heebo,sans-serif}.fo-shli small{font:400 12.5px Heebo,sans-serif;color:var(--fm)}
 .fo-shli .fo-cic{width:36px;height:36px}
+.fo-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin-top:6px;padding-top:12px;border-top:1px solid var(--fl);font:400 13px Heebo,sans-serif;color:var(--fm)}
+.fo-foot .fo-link{font-size:13px;min-height:36px}
+/* בית הפורום: מראה מקצועי */
+.fpan .fo-chip{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px 0 16px;border:1px solid color-mix(in srgb,var(--fc,#5B3FE0) 22%,#fff);background:color-mix(in srgb,var(--fc,#5B3FE0) 7%,#fff);color:#2B2750;font:600 14.5px Heebo,sans-serif;transition:background .15s,transform .15s}
+.fpan .fo-chip .fo-che{font-size:16px;line-height:1}
+.fpan .fo-chip.on{background:var(--fc,#5B3FE0);border-color:var(--fc,#5B3FE0);color:#fff;box-shadow:0 6px 16px -6px var(--fc,#5B3FE0)}
+.fpan .fo-chip:active{transform:scale(.96)}
+.fpan .fo-chip-add{background:#fff;border:1.5px dashed #CFC8F3;color:var(--fb)}
+.fo-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,var(--fc) 0%,color-mix(in srgb,var(--fc) 55%,#17123F) 100%);box-shadow:0 10px 24px -12px var(--fc)}
+.fo-hero::after{content:"";position:absolute;inset-inline-start:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10)}
+.fo-hic{flex:none;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:30px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.fo-hero>div{position:relative;z-index:1;display:grid;gap:1px;min-width:0}
+.fo-hero small{font:600 12px Heebo,sans-serif;opacity:.8}
+.fo-hero b{font:800 19px/1.25 Heebo,sans-serif}
+.fo-hero p{margin:2px 0 0;font:500 13.5px Heebo,sans-serif;opacity:.92}
+.fo-tc{--tc:#5B3FE0;padding:14px 12px;border-color:#ECEAF4;box-shadow:0 1px 2px rgba(23,18,63,.05)}
+.fo-tc .fo-cic{background:color-mix(in srgb,var(--tc) 12%,#fff);color:var(--tc);border-radius:14px}
+.fo-tc .fo-cb b{font-size:16.5px}
+.fo-cnt{flex:none;display:grid;justify-items:center;min-width:48px;padding:4px 6px;border-radius:12px;background:#F4F2FB;font:500 11px Heebo,sans-serif;color:var(--fm)}
+.fo-cnt b{font:800 17px/1.1 Heebo,sans-serif;color:var(--fi)}
+.fpan .fo-tabs{background:#F1EFF8}
+.fpan .fo-tabs button[aria-selected=true] span{background:var(--fb);color:#fff}
+.fpan .fo-ghost{border-color:#D9D3F5;background:#FBFAFF}
+.fo-che img{width:22px;height:22px;display:block}
+.fo-hic{background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.fo-hic img{width:44px;height:44px}
+.fpan .fo-che img{display:block;width:24px;height:24px;object-fit:contain}
+.fpan .fo-chip.on .fo-che img{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.fo-hic{background:rgba(255,255,255,.92)}.fo-hic img{width:44px;height:44px;object-fit:contain}
