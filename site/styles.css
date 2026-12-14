@@ -1153,3 +1153,8 @@ html.app .pbtn img{width:100%;height:100%;object-fit:cover;display:block;border-
 .fpan [hidden]{display:none!important}
 .mmenu button[hidden]{display:none}
 .fo-sw{min-height:32px;padding:0;font-size:13px;text-decoration:underline}
+/* כותרת האפליקציה: פרופיל מימין, ציטי באמצע, תפריט משמאל */
+html.app .chatpop .chath .pbtn{order:-1;margin-inline-start:0;margin-inline-end:4px}
+html.app .chatpop .chath .chatav{margin-inline-start:auto}
+html.app .chatpop .chath>div:nth-child(2){flex:0 1 auto;margin-inline-end:auto}
+html.app .chatpop .chath .mbtn{order:10;margin-inline-start:4px}
