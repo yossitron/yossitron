@@ -462,20 +462,22 @@ if(window.CITI_APP)(function(){
   if(b.classList.contains('hd')){hStore(hLoad().filter(function(x){return x.id!==b.dataset.id}));if(cur&&cur.id===b.dataset.id)cur=null;return hDraw()}
   if(b.classList.contains('hall')&&confirm('למחוק את כל השיחות השמורות?')){try{localStorage.removeItem(HK)}catch(er){}cur=null;hDraw()}});
  /* הפרופיל שלי: נשמר רק בטלפון, וציטי מתאים אליו את התשובות */
- var PK='citi-prof',FIELDS=[['🎉','אירועים, צילום ומוזיקה'],['💆','בריאות, טיפוח וטיפול'],['📚','חינוך והדרכה'],['💻','טכנולוגיה ודיגיטל'],['🍰','מזון, קייטרינג ומתנות'],['🛒','מסחר ושירותים'],['⚖️','משפטים וזכויות'],['🏗️','נדל״ן, בנייה ותחזוקה'],['💰','פיננסים וייעוץ עסקי'],['📣','שיווק, מיתוג ותוכן'],['✈️','תיירות ונופש'],['💍','תכשיטים, אופנה ואופטיקה'],['✨','אחר']],
-  ICONS=['📷','🎨','✍','🎙','💡','🎯','🏆','💪','🌱','🚗','🤝','🧰'].concat(FIELDS.map(function(f){return f[0]})),
+ var PK='citi-prof',FIELDS=[['o1','אירועים, צילום ומוזיקה'],['p12','בריאות, טיפוח וטיפול'],['o11','חינוך והדרכה'],['o2','טכנולוגיה ודיגיטל'],['o3','מזון, קייטרינג ומתנות'],['o4','מסחר ושירותים'],['o5','משפטים וזכויות'],['o6','נדל״ן, בנייה ותחזוקה'],['o7','פיננסים וייעוץ עסקי'],['o8','שיווק, מיתוג ותוכן'],['o9','תיירות ונופש'],['o10','תכשיטים, אופנה ואופטיקה'],['o12','אחר']],
+  ICONS=[1,2,3,4,5,6,7,8,9,10,11,12].map(function(i){return 'p'+i}).concat([1,2,3,4,5,6,7,8,9,10,11,12].map(function(i){return 'o'+i})),
+  AV=function(p){var f=p&&FIELDS.filter(function(x){return x[1]===p.f})[0];return p&&/^[op]\d{1,2}$/.test(p.ic||'')?p.ic:f?f[0]:'o12'},
+  AVI=function(id){return '<img src="img/av/'+id+'.webp" alt="" width="96" height="96" loading="lazy" decoding="async">'},
   STAGES=['רק מתחיל/ה','פעיל/ה עד שנתיים','עסק ותיק'];
  var pb=document.createElement('button');pb.type='button';pb.className='pbtn';pb.setAttribute('aria-label','הפרופיל שלי');mb.parentNode.insertBefore(pb,mb);
- function pDrawBtn(){var p=PROF();pb.innerHTML=p&&p.ic?'<span>'+esc(p.ic)+'</span>':IC.u;pb.title=p&&p.n?p.n:'הפרופיל שלי'}
+ function pDrawBtn(){var p=PROF();pb.innerHTML=p?AVI(AV(p)):IC.u;pb.classList.toggle('has',!!p);pb.title=p&&p.n?p.n:'הפרופיל שלי'}
  pDrawBtn();pb.onclick=function(){pOpen()};
  var pp=document.createElement('div');pp.className='hpan ppan';pp.hidden=true;pp.setAttribute('role','dialog');pp.setAttribute('aria-label','הפרופיל שלי');$('#chatpop').appendChild(pp);
  function pClose(){pp.hidden=true}
- function pOpen(){var p=PROF()||{},ic=p.ic||'';hClose();
+ function pOpen(){var p=PROF()||{},ic=PROF()?AV(p):'';hClose();
   var opt=function(l,v){return l.map(function(x){var t=Array.isArray(x)?x[1]:x;return '<option'+(t===v?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
   pp.innerHTML='<div class="hph"><b>הפרופיל שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
    '<form class="prf" novalidate><p class="prf-i">ככה ציטי יכיר אותך, יפנה אליך בשם ויתאים את הרעיונות לעסק שלך.</p>'+
    '<label>איך לקרוא לך?<input name="n" maxlength="30" autocomplete="given-name" value="'+esc(p.n||'')+'"></label>'+
-   '<div class="prf-l">אייקון</div><div class="prf-ic" role="radiogroup">'+ICONS.map(function(x){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+esc(x)+'">'+x+'</button>'}).join('')+'</div>'+
+   '<div class="prf-l">הדמות שלי</div><div class="prf-ic" role="radiogroup">'+ICONS.map(function(x){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+x+'" aria-label="דמות">'+AVI(x)+'</button>'}).join('')+'</div>'+
    '<label>שם העסק<input name="b" maxlength="60" value="'+esc(p.b||'')+'"></label>'+
    '<label>תחום<select name="f"><option value="">בחירה…</option>'+opt(FIELDS,p.f)+'</select></label>'+
    '<label>מה העסק עושה?<textarea name="s" maxlength="200" rows="2" placeholder="למשל: צילום משפחות וילדים">'+esc(p.s||'')+'</textarea></label>'+
@@ -491,7 +493,7 @@ if(window.CITI_APP)(function(){
   if(b.classList.contains('prf-del')&&confirm('למחוק את הפרופיל?')){try{localStorage.removeItem(PK)}catch(er){}pDrawBtn();pClose()}});
  pp.addEventListener('change',function(e){if(e.target.name!=='f'||pp.querySelector('.prf-ic .on'))return;var f=FIELDS.filter(function(x){return x[1]===e.target.value})[0];var b=f&&pp.querySelector('.prf-ic [data-ic="'+f[0]+'"]');if(b)b.click()});
  pp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,p={};['n','b','f','s','a','r','g','o'].forEach(function(k){var v=String(fm.elements[k].value||'').trim();if(v)p[k]=v});
-  var on=pp.querySelector('.prf-ic .on');if(on)p.ic=on.dataset.ic;else{var f=FIELDS.filter(function(x){return x[1]===p.f})[0];p.ic=f?f[0]:'✨'}
+  var on=pp.querySelector('.prf-ic .on');p.ic=on?on.dataset.ic:AV(p);
   try{localStorage.setItem(PK,JSON.stringify(p))}catch(er){}pDrawBtn();pClose();
   if(!clog.querySelector('.cbub.user')){resetChat()}});
 })();
