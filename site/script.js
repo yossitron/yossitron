@@ -579,7 +579,7 @@ if(window.CITI_APP)(function(){
  // ===== מסך הבית: תחום, נושאים, בעלי עסקים =====
  function fHome(_,keep){var f=fcur.f,me=FO(),C=fCount(f),mem=(fd.members||{})[f]||[];
   var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+FF().map(function(x){var on=x===f;return '<button type="button" role="tab" aria-selected="'+on+'" class="fo-chip'+(on?' on':'')+'" data-f="'+esc(x)+'">'+esc(x.split(/[ ,]/)[0])+'</button>'}).join('')+'<button type="button" class="fo-chip fo-chip-add" data-go="'+(me?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
-  var who=me?'<div class="fo-me">'+fAv((fme||{}).ic||(PROF()||{}).ic,me.n)+'<div><b>שלום '+esc(me.n)+'</b><small>'+(me.adm?'מנהל הפורום':'חבר/ת פורום')+'</small></div>'+(me.adm?'<button type="button" class="fo-pill" data-go="admin">ניהול</button>':'')+'</div>'
+  var who=me?'<div class="fo-me">'+fAv((fme||{}).ic||(PROF()||{}).ic,me.n)+'<div><b>שלום '+esc(me.n)+'</b><small>'+(me.adm?'מנהל הפורום':'חבר/ת פורום')+' · <button type="button" class="fo-link fo-sw" data-go="switch">החלפת חשבון</button></small></div>'+(me.adm?'<button type="button" class="fo-pill" data-go="admin">ניהול</button>':'')+'</div>'
    :'<div class="fo-join"><img src="img/citi-write.webp" alt="" width="64" height="64"><div><b>מצטרפים בחינם, בדקה</b><p>שואלים, מתייעצים ומכירים בעלי עסקים מהתחום.</p></div><button type="button" class="fo-cta" data-go="join">הצטרפות</button></div>';
   var tabs='<div class="fo-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(ftab==='t')+'" data-tab="t">נושאים <span>'+C.M.length+'</span></button><button type="button" role="tab" aria-selected="'+(ftab==='p')+'" data-tab="p">בעלי עסקים <span>'+mem.length+'</span></button></div>';
   var body;
@@ -659,7 +659,7 @@ if(window.CITI_APP)(function(){
  function fCatLocal(n,how){try{var c=CATS(),h=CHIDE();c=c.filter(function(x){return x!==n});h=h.filter(function(x){return x!==n});if(how==='hide')h.push(n);else c.push(n);localStorage.setItem('citi-cats',JSON.stringify(c));localStorage.setItem('citi-cats-hide',JSON.stringify(h))}catch(e){}}
  // ===== מנהל: בקשות, תחומים וחברים =====
  var fatab='p';
- function fAdmin(_,keep){var me=FO();if(!me||!me.adm)return fBack();
+ function fAdmin(_,keep){var me=FO();if(!me||!me.adm)return fShow(fHead('ניהול הבוט','',1)+'<div class="fo"><div class="fo-empty"><img src="img/citi-write.webp" alt="" width="110" height="110"><b>הניהול פתוח רק למנהל</b><p>'+(me?'כרגע נכנסת לפורום עם מייל של חבר רגיל. כדי לנהל, צריך להתחבר עם המייל של חשבון הגוגל שמנהל את ציטי.':'כדי לנהל, צריך להתחבר לפורום עם המייל של חשבון הגוגל שמנהל את ציטי.')+'</p><button type="button" class="fo-cta" data-go="switch">התחברות עם מייל אחר</button></div></div>');
   var tabs='<div class="fo-tabs fo-tabs3" role="tablist">'+[['p','ממתינים'],['f','תחומים'],['m','חברים']].map(function(x){return '<button type="button" role="tab" aria-selected="'+(fatab===x[0])+'" data-atab="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
   var load='<div class="fo-ad"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div>';
   fShow(fHead('ניהול הבוט','בקשות, תחומים וחברי הפורום',1)+'<div class="fo">'+tabs+load+'</div>',keep);
@@ -689,6 +689,7 @@ if(window.CITI_APP)(function(){
   if(b.dataset.t){var t=fd.topics.filter(function(x){return x.id===b.dataset.t})[0];return fGo(t&&t.k==='main'?'topic':'disc',b.dataset.t)}
   var g=b.dataset.go;
   if(g==='retry')return fOpen();
+  if(g==='switch'){if(me&&!confirm('לצאת מהחשבון הנוכחי בפורום ולהתחבר עם מייל אחר?'))return;FOset(null);fme=null;fJoin.o=null;fst=[['home']];return fGo('join')}
   if(g==='join'){if(fst[fst.length-1][0]==='join')fst.pop();return fGo('join')}
   if(g==='newt')return fGo('newt');if(g==='newf')return fGo('newf');if(g==='pend'||g==='admin')return fGo('admin');
   if(b.dataset.atab){fatab=b.dataset.atab;return fAdmin(0,1)}
