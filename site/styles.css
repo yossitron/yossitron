@@ -1168,7 +1168,7 @@ html.app .fobtn svg{width:27px;height:27px}
 html.app .chatpop .chath{padding-bottom:16px}
 html.app .chatpop .chath .pbtn,html.app .chatpop .chath .fobtn{position:relative;overflow:visible}
 html.app .chatpop .chath .pbtn::after,html.app .chatpop .chath .fobtn::after{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 11px/1 Heebo,sans-serif;color:#fff;white-space:nowrap;opacity:.9}
-html.app .chatpop .chath .pbtn::after{content:"הפרופיל"}
+html.app .chatpop .chath .pbtn::after{content:none}
 html.app .chatpop .chath .fobtn::after{content:"פורום"}
 /* ציטי בכותרת: רק העט, בלי עיגול */
 html.app .chatpop .chatav{width:18px;height:46px;border-radius:0;background:none;box-shadow:none;overflow:visible}
