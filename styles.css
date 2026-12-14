@@ -1019,3 +1019,30 @@ html.appout .appbg,html.appout .appsite,html.appout .appsw{display:none!importan
 html.appout .appback{display:block;position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:9999;border:0;border-radius:999px;padding:12px 22px;background:#17123F;color:#FFD24A;font:800 16px Rubik,Heebo,sans-serif;box-shadow:0 8px 22px #17123F55;cursor:pointer}
 .cbub .cph{white-space:nowrap;unicode-bidi:isolate;direction:ltr;display:inline-block;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .cbub .ctx:empty{display:none}.cbub .ctx:empty+.clinks{margin-top:0}
+/* הפרופיל שלי */
+.pbtn{display:none}
+html.app .pbtn{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #FFD24A;background:rgba(255,210,74,.14);color:#fff;cursor:pointer;margin-inline-start:auto;font-size:21px;line-height:1;padding:0}
+html.app .pbtn svg{width:20px;height:20px}
+html.app .pbtn+.mbtn{margin-inline-start:0}
+.prf{display:grid;gap:12px;padding:4px 18px 8px}
+.prf-i{margin:0;color:#4A4570;font-size:14.5px;line-height:1.5}
+.prf label,.prf-l{display:grid;gap:5px;font:700 14px Heebo,sans-serif;color:#17123F}
+.prf input,.prf select,.prf textarea{font:500 16px Heebo,sans-serif;color:#17123F;border:1.5px solid #DDE0EC;border-radius:12px;padding:10px 12px;background:#F7F8FC;width:100%;box-sizing:border-box;resize:vertical}
+.prf input:focus,.prf select:focus,.prf textarea:focus{outline:none;border-color:#FFC21A;background:#fff;box-shadow:0 0 0 3px rgba(255,194,26,.25)}
+.prf-ic{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.prf-ic button{aspect-ratio:1;border-radius:50%;border:2px solid #E4E6F0;background:#fff;cursor:pointer;padding:0;overflow:hidden}
+.prf-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.prf-ic button.on{border-color:#FFC21A;box-shadow:0 0 0 3px #FFC21A}
+.prf-s{font-size:.8rem;color:#6B7088;margin:10px 0 6px}
+.prf-ic .prf-g{aspect-ratio:auto;border-radius:0;overflow:visible;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px Heebo,sans-serif;color:#17123F}
+.prf-ic .prf-g img{height:auto;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #E4E6F0;object-fit:cover;box-sizing:border-box}
+.prf-ic .prf-g.open img{border-color:#17123F}
+.prf-ic .prf-g.has img{border-color:#FFC21A;box-shadow:0 0 0 3px #FFC21A}
+.prf-sub{margin-top:10px;padding:10px;border-radius:14px;background:#F7F8FC}
+.prf-sub[hidden]{display:none}
+.prf-m{margin-top:10px}.prf-m summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font:700 15px Heebo,sans-serif;color:#17123F;padding:10px 14px;border:1.5px solid #DDE0EC;border-radius:12px;background:#F7F8FC}.prf-m summary::after{font-size:22px}.prf-m[open] summary{margin-bottom:6px}
+.prf-save{margin-top:4px;border:0;border-radius:14px;background:#17123F;color:#FFD24A;font:800 17px Heebo,sans-serif;padding:14px;cursor:pointer}
+.prf-del{border:0;background:none;color:#B3261E;font:600 14px Heebo,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+html.app .pbtn.has{background:#fff;overflow:hidden;border-width:2px}
+html.app .pbtn img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.prf-x[hidden]{display:none}
