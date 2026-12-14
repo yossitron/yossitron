@@ -334,3 +334,14 @@
 - 14.12 (01:55): APK v1.3 diagnostic build (versionCode 4). On screen: a black log strip at the bottom with Android/WebView version (Chrome/xx), main-frame result, page start/finish, ERROR/HTTP errors, JS console errors, and a probe 1.5s after finish (html class, body bg, #chatpop size). Strip hides itself 5s after a healthy load; tap hides it. WebView background is navy: navy screen = page never painted; white = page painted white. If no onPageFinished in 12s → fallback loadDataWithBaseURL with assets index.html. restoreState removed (always fresh load). Fonts now bundled as Hebrew+Latin subsets only (www/fonts/*-hebrew|latin.woff2, 840KB). The old keystore was lost, so v1.3 is signed with a NEW key: Yossi must uninstall the old app first. New key.jks was sent to Yossi to keep (alias citi, pass citi1234) — ask him to attach it for future updates.
   - JS check: all site JS parses as ES5/ES2015 (acorn), so old-WebView syntax errors are ruled out.
   - Next step: Yossi sends a screenshot of the log strip.
+- Next (requested 14.12, postponed to tomorrow): Citi user profiles. The plan below is not started; nothing changed yet.
+  - (1) Profile in the app, stored on the phone in localStorage 'citi-prof'.
+    - Fields: display name, icon (emoji, suggested by field), about me, business name, field, area, audience, stage, goals, email.
+    - Entry point: "הפרופיל שלי" in the menu (script.js mmenu). The listener currently sends any non-"new" item to hb.click(); change it to check data-a.
+    - A user chip with the icon in the header.
+  - (2) script.js sends `prof` with each question. The worker adds a short "פרטי המשתמש" note to the last user message, telling the model to tailor ideas, use the name, and never recommend the user's own business.
+  - (3) "שליחת סיכום למייל":
+    - Worker body.mode='sum' summarizes hist into plain Hebrew bullets.
+    - A new Apps Script file part4.gs, added last so it overrides doPost/doGet, with a copy of the part2 routing plus mode=user actions: act=code (rate-limited email code), act=verify (1-year token: b64(mail).exp.rmSign_('us|'+mail+'|'+exp)), act=send (token, max about 15 per day, MailApp with rmMail_).
+    - Yossi needs to paste part4 and deploy a new version.
+  - Approvals needed: site publish, worker deploy.
