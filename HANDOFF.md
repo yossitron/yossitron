@@ -374,4 +374,4 @@
 - חסרים גברים: סטטוסקופ (בריאות), שקיות קניות (מסחר), מזוודה (תיירות), קופסת טבעת (תכשיטים).
 - נוספו g1–g9 (נשים מגוונות) ו-m1–m9 (גברים מגוונים), חתוכים קרוב לפנים. f10–f18 נשארו כקבצים אבל לא בבחירה (דומות מדי ל-f1–f9). הדמות הראשונה בכל תחום מתחלפת בין גבר לאישה.
 - 14.12 PUBLISHED gh-pages 025d42d (profile + characters) and worker deployed (prof block; verified answer uses name/field).
-- After that (NOT published): gender choice in profile (p.x = m/w). Men see men + objects, women see women + objects, none chosen = all. SXF/GF in script.js.
+- PUBLISHED gh-pages 84b9878: gender choice in profile (p.x = m/w). Men see men + objects, women see women + objects, none chosen = all. SXF/GF in script.js.
