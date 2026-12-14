@@ -345,3 +345,7 @@
     - A new Apps Script file part4.gs, added last so it overrides doPost/doGet, with a copy of the part2 routing plus mode=user actions: act=code (rate-limited email code), act=verify (1-year token: b64(mail).exp.rmSign_('us|'+mail+'|'+exp)), act=send (token, max about 15 per day, MailApp with rmMail_).
     - Yossi needs to paste part4 and deploy a new version.
   - Approvals needed: site publish, worker deploy.
+- OPEN (night of 14.12): Yossi reports the "הצג על מוצרים" → back-to-Citi fix (gh-pages ee167f4) "לא עובד". Not yet checked which app he used.
+  - If he used the APK: it serves the site from its bundled assets, so none of today's site fixes are in it (JSON parsing, collab using the AI, the back button). The APK must be rebuilt with fresh assets from site/.
+  - If it is the installed web app: try closing and reopening it (the service worker is network-first).
+  - Ask for a screenshot of what happens.
