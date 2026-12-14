@@ -1144,3 +1144,10 @@ html.app .pbtn img{width:100%;height:100%;object-fit:cover;display:block;border-
 .fo-spin{width:16px;height:16px;border:2.5px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:fospin .7s linear infinite}
 @keyframes fospin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.fo-load span,.fo-spin{animation:none}}
+.fo-li{display:flex;align-items:center;gap:4px}.fo-li>.fo-card{flex:1;min-width:0}
+.fo-chip-add{display:inline-flex;align-items:center;gap:4px;border-style:dashed;border-color:#CFC8F3;color:var(--fb)}.fo-chip-add svg{width:16px;height:16px}
+.fo-chips-w{flex-wrap:wrap;margin:0;padding:0;overflow:visible}
+.fo-tabs3{grid-template-columns:1fr 1fr 1fr}
+.fo-tag{display:inline-block;padding:0 8px;border-radius:99px;background:#FFF0C2;color:#6B4E00;font-weight:700}
+.fo-ad{display:grid;gap:12px}
+.fpan [hidden]{display:none!important}

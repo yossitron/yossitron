@@ -147,7 +147,7 @@ addEventListener('pointermove',function(e){if(!dg)return;ry+=(e.clientX-lx)*.6;r
 var bc=$('#bc');function fl(){bc.classList.toggle('flip')}
 bc.onclick=function(e){if(!e.target.closest('a'))fl()};$('.bc-fb').onclick=fl;
 $('.skip').onclick=function(){var pg=[].filter.call(document.querySelectorAll('.pg'),function(p){return !p.hidden})[0],h=pg&&pg.querySelector('h1,h2');if(!h)return;if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus();h.scrollIntoView({block:'start'})};
-function PROF(){try{var p=JSON.parse(localStorage.getItem('citi-prof')||'null');return p&&typeof p==='object'&&!Array.isArray(p)?p:null}catch(e){return null}}
+function PROF(){try{var p=JSON.parse(localStorage.getItem('citi-prof')||'null');if(p&&p.f==='נדל״ן, בנייה ותחזוקה')p.f='בנייה, שיפוצים ותחזוקה';return p&&typeof p==='object'&&!Array.isArray(p)?p:null}catch(e){return null}}
 var DEF=['מי זה יוסי?','מה הוא עושה?','איך מקדמים עסק?','איך מתמחרים?','סלוגן לעסק שלי','יצירת קשר'];
 var clog=$('#chatlog'),cqs=$('#chatq'),lastSl='',lastName='',st=null,chain=Promise.resolve(),cg=0;
 var LINKS=[{l:'שלח הודעה בוואטסאפ',h:'https://wa.me/972585671970?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C'},{l:'חיוג: 058-5671970',h:'tel:0585671970'},{l:'שלח מייל',h:'mailto:yossitron@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8&body=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%95%D7%A1%D7%99%2C%0A%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%9B%D7%AA%D7%99%D7%91%D7%94%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%9F.%0A%D7%A9%D7%9E%D7%99%3A%20%0A%D7%94%D7%A2%D7%A1%D7%A7%3A%20%0A%D7%91%D7%9E%D7%94%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%A2%D7%96%D7%95%D7%A8%3A%20%0A'}];
@@ -440,11 +440,11 @@ if(window.CITI_APP)(function(){
  mb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
  rs.parentNode.insertBefore(mb,hb);
  var mn=document.createElement('div');mn.className='mmenu';mn.hidden=true;mn.setAttribute('role','menu');
- mn.innerHTML='<button type="button" role="menuitem" data-a="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>שיחה חדשה</button><button type="button" role="menuitem" data-a="hist">'+IC.h+'השיחות שלי</button><button type="button" role="menuitem" data-a="prof">'+IC.u+'הפרופיל שלי</button><button type="button" role="menuitem" data-a="forum">'+IC.fo+'פורום בעלי עסקים</button>';
+ mn.innerHTML='<button type="button" role="menuitem" data-a="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>שיחה חדשה</button><button type="button" role="menuitem" data-a="hist">'+IC.h+'השיחות שלי</button><button type="button" role="menuitem" data-a="prof">'+IC.u+'הפרופיל שלי</button><button type="button" role="menuitem" data-a="forum">'+IC.fo+'פורום בעלי עסקים</button><button type="button" role="menuitem" data-a="adm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>ניהול הבוט</button>';
  $('#chatpop').appendChild(mn);
  function mClose(){mn.hidden=true;mb.setAttribute('aria-expanded','false')}
- mb.onclick=function(e){e.stopPropagation();var o=mn.hidden;mn.hidden=!o;mb.setAttribute('aria-expanded',String(o))};
- mn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mClose();if(b.dataset.a==='new')resetChat();else if(b.dataset.a==='prof')pOpen();else if(b.dataset.a==='forum')window.__foOpen();else hb.click()});
+ mb.onclick=function(e){e.stopPropagation();var o=mn.hidden;try{mn.querySelector('[data-a=adm]').hidden=!(JSON.parse(localStorage.getItem('citi-forum')||'{}')||{}).adm}catch(er){}mn.hidden=!o;mb.setAttribute('aria-expanded',String(o))};
+ mn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mClose();if(b.dataset.a==='new')resetChat();else if(b.dataset.a==='prof')pOpen();else if(b.dataset.a==='forum')window.__foOpen();else if(b.dataset.a==='adm')window.__foOpen('admin');else hb.click()});
  document.addEventListener('click',function(e){if(!mn.hidden&&!mn.contains(e.target))mClose()});
  var pan=document.createElement('div');pan.className='hpan';pan.hidden=true;pan.setAttribute('role','dialog');pan.setAttribute('aria-label','השיחות שלי');
  $('#chatpop').appendChild(pan);
@@ -463,8 +463,8 @@ if(window.CITI_APP)(function(){
   if(b.classList.contains('hd')){hStore(hLoad().filter(function(x){return x.id!==b.dataset.id}));if(cur&&cur.id===b.dataset.id)cur=null;return hDraw()}
   if(b.classList.contains('hall')&&confirm('למחוק את כל השיחות השמורות?')){try{localStorage.removeItem(HK)}catch(er){}cur=null;hDraw()}});
  /* הפרופיל שלי: נשמר רק בטלפון, וציטי מתאים אליו את התשובות */
- var PK='citi-prof',FIELDS=[['o1','אירועים, צילום ומוזיקה'],['p12','בריאות, טיפוח וטיפול'],['o11','חינוך והדרכה'],['o2','טכנולוגיה ודיגיטל'],['o3','מזון, קייטרינג ומתנות'],['o4','מסחר ושירותים'],['o5','משפטים וזכויות'],['o6','נדל״ן, בנייה ותחזוקה'],['o7','פיננסים וייעוץ עסקי'],['o8','שיווק, מיתוג ותוכן'],['o9','תיירות ונופש'],['o10','תכשיטים, אופנה ואופטיקה'],['o12','אחר']],
-  GRP=[['g1','p1','m8','f1','p6','o1'],['m1','p12','p11'],['p10','p15','m7','o11'],['m6','g2','p2','f2','o2'],['g3','p4','p13','f3','o3'],['m2','g4','f4','o4'],['g5','p16','f5','o5'],['m9','g6','p7','f6','p14','o6'],['g7','p5','p8','f7','o7'],['p3','p9','m5','o8'],['m3','g8','f8','o9'],['g9','m4','f9','o10'],['o12']],
+ var PK='citi-prof',FIELDS=[['o1','אירועים, צילום ומוזיקה'],['p12','בריאות, טיפוח וטיפול'],['o11','חינוך והדרכה'],['o2','טכנולוגיה ודיגיטל'],['o3','מזון, קייטרינג ומתנות'],['o4','מסחר ושירותים'],['o5','משפטים וזכויות'],['o6','בנייה, שיפוצים ותחזוקה'],['o7','פיננסים וייעוץ עסקי'],['o8','שיווק, מיתוג ותוכן'],['o9','תיירות ונופש'],['o10','תכשיטים, אופנה ואופטיקה'],['o6','נדל״ן ותיווך'],['o7','משכנתאות ומימון'],['o12','אחר']],
+  GRP=[['g1','p1','m8','f1','p6','o1'],['m1','p12','p11'],['p10','p15','m7','o11'],['m6','g2','p2','f2','o2'],['g3','p4','p13','f3','o3'],['m2','g4','f4','o4'],['g5','p16','f5','o5'],['m9','g6','p7','f6','p14','o6'],['g7','p5','p8','f7','o7'],['p3','p9','m5','o8'],['m3','g8','f8','o9'],['g9','m4','f9','o10'],['p8','m3','o6'],['p5','g7','o7'],['o12']],
   ICONS=[].concat.apply([],GRP).filter(function(x,i,a){return a.indexOf(x)===i}),
   AV=function(p){var f=p&&FIELDS.filter(function(x){return x[1]===p.f})[0];return p&&/^[opfgm]\d{1,2}$/.test(p.ic||'')?p.ic:f?f[0]:'o12'},
   ICB=function(x,ic){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+x+'" aria-label="דמות">'+AVI(x)+'</button>'},
@@ -480,8 +480,9 @@ if(window.CITI_APP)(function(){
  /* תחומים חדשים: מי שכותב תחום שאין ברשימה נספר בגיליון. תחום מבוקש (3 משתמשים) נכנס לרשימה כאן */
  var CAT_URL=BIZ_LIST.replace('?list=1','');
  function CATS(){try{var a=JSON.parse(localStorage.getItem('citi-cats')||'[]');return Array.isArray(a)?a.filter(function(x){return typeof x==='string'}).slice(0,30):[]}catch(e){return []}}
- function FL(){var o=FIELDS.slice(0,-1),have=o.map(function(x){return x[1]});CATS().forEach(function(c){if(have.indexOf(c)<0)o.push(['o12',c])});return o.concat([FIELDS[FIELDS.length-1]])}
- function catLoad(){fetch(CAT_URL+'?cats=1').then(function(r){return r.json()}).then(function(j){if(j&&Array.isArray(j.cats))try{localStorage.setItem('citi-cats',JSON.stringify(j.cats.slice(0,30)))}catch(e){}}).catch(function(){})}
+ function CHIDE(){try{var a=JSON.parse(localStorage.getItem('citi-cats-hide')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+ function FL(){var hd=CHIDE(),o=FIELDS.slice(0,-1).filter(function(x){return hd.indexOf(x[1])<0}),have=o.map(function(x){return x[1]});CATS().forEach(function(c){if(have.indexOf(c)<0&&hd.indexOf(c)<0){o.push(['o12',c]);have.push(c)}});return o.concat([FIELDS[FIELDS.length-1]])}
+ function catLoad(){return fetch(CAT_URL+'?cats=1').then(function(r){return r.json()}).then(function(j){if(j&&Array.isArray(j.cats))try{localStorage.setItem('citi-cats',JSON.stringify(j.cats.slice(0,30)));localStorage.setItem('citi-cats-hide',JSON.stringify((j.hide||[]).slice(0,40)))}catch(e){}}).catch(function(){})}
  function catSend(t){var k='citi-cat-sent';if(localStorage.getItem(k)===t||FL().some(function(x){return x[1]===t}))return;try{localStorage.setItem(k,t)}catch(e){}
   try{fetch(CAT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({mode:'cat',name:t})})}catch(e){}}
  /* מילוי אוטומטי: מהטופס של הוספת העסק (נשמר בטלפון), או לפי מספר הטלפון מהמאגר הציבורי */
@@ -490,12 +491,15 @@ if(window.CITI_APP)(function(){
  function bizFind(ph,cb){var n=NPH(ph),hit=function(rows){return (rows||[]).filter(function(r){return n.length>=9&&NPH(r.phone)===n})[0]||null};
   var c=null;try{c=JSON.parse(localStorage.getItem(OFF_KEY)||'null')}catch(e){}var h=c&&hit(c.rows);if(h)return cb(h);
   fetch(BIZ_LIST).then(function(r){return r.json()}).then(function(d){cb(d&&d.ok?hit(d.rows):null)}).catch(function(){cb(null)})}
- var FMAP={'פיננסים':8,'ייעוץ':8,'משפטים':6,'שיווק':9,'עיצוב':9,'תקשורת':9,'טכנולוגיה':3,'דיגיטל':3,'צילום':0,'וידאו':0,'אירועים':0,'מזון':4,'מתנות':4,'טיפוח':1,'בריאות':1,'חינוך':2,'נדלן':7,'בנייה':7,'ניקיון':7,'אבטחה':5,'הובלות':5,'מכירות':5,'עמותות':5,'מסחר':5,'תיירות':10,'יודאיקה':11,'תכשיטים':11,'אופטיקה':11};
- function fNorm(x){x=String(x||'').trim();if(!x||x==='אחר')return x;if(FL().some(function(y){return y[1]===x}))return x;var k=x.split(/[ ,]/)[0].replace(/["״׳']/g,'');if(x.indexOf('עיצוב פנים')===0)k='בנייה';return FMAP[k]!=null?FIELDS[FMAP[k]][1]:x}
+ var FMAP={'פיננסים':8,'ייעוץ':8,'משפטים':6,'שיווק':9,'עיצוב':9,'תקשורת':9,'טכנולוגיה':3,'דיגיטל':3,'צילום':0,'וידאו':0,'אירועים':0,'מזון':4,'מתנות':4,'טיפוח':1,'בריאות':1,'חינוך':2,'נדלן':12,'תיווך':12,'משכנתאות':13,'משכנתא':13,'בנייה':7,'שיפוצים':7,'ניקיון':7,'אבטחה':5,'הובלות':5,'מכירות':5,'עמותות':5,'מסחר':5,'תיירות':10,'יודאיקה':11,'תכשיטים':11,'אופטיקה':11};
+ function fNorm(x){x=String(x||'').trim();if(x==='נדל״ן, בנייה ותחזוקה')x=FIELDS[7][1];if(!x||x==='אחר')return x;if(FL().some(function(y){return y[1]===x}))return x;var k=x.split(/[ ,]/)[0].replace(/["״׳']/g,'');if(x.indexOf('עיצוב פנים')===0)k='בנייה';return FMAP[k]!=null?FIELDS[FMAP[k]][1]:x}
+ // שיוך עסק לתחום לפי מה שהוא עושה בפועל (שם + שירותים), ורק אחר כך לפי התחום שבחר בטופס
+ var BRULE=[[/משכנת/,13],[/תיווך|נדל["״]?ן|נדלן|משקיעים|רוכשים/,12],[/רגש|פסיכו|תרפי|זוגי|הדרכת הורים|נפש/,1]];
+ function bizField(r){var t=String((r&&r.name)||'')+' '+String((r&&r.services)||'');if(/עו["״]?ד|עורכ[יו]? דין|עורכת דין/.test(t))return fNorm(r.field);for(var i=0;i<BRULE.length;i++)if(BRULE[i][0].test(t))return FIELDS[BRULE[i][1]][1];return fNorm(r&&r.field)}
  function pFill(B){var fm=pp.querySelector('.prf');if(!fm||!B)return;var E=fm.elements,set=function(k,v){v=String(v||'').replace(/\s+/g,' ').trim();if(v)E[k].value=v.slice(0,+E[k].getAttribute('maxlength')||200)};
   set('b',B.name);set('s',B.services);set('a',B.audience);
   var loc=String(B.contact||'').split(/[·|,\n]/).map(function(x){return x.trim()}).filter(function(x){return x&&!/@|www\.|https?:|\.co|\.com|\d{6}/i.test(x)})[0];set('r',loc);
-  var bf=fNorm(B.field);if(bf){var ok=bf==='אחר'||FL().some(function(x){return x[1]===bf});E.f.value=ok?bf:'אחר';if(!ok){fm.querySelector('.prf-x').hidden=false;set('fx',bf)}E.f.dispatchEvent(new Event('change',{bubbles:true}))}}
+  var bf=bizField(B);if(bf){var ok=bf==='אחר'||FL().some(function(x){return x[1]===bf});E.f.value=ok?bf:'אחר';if(!ok){fm.querySelector('.prf-x').hidden=false;set('fx',bf)}E.f.dispatchEvent(new Event('change',{bubbles:true}))}}
  var pb=document.createElement('button');pb.type='button';pb.className='pbtn';pb.setAttribute('aria-label','הפרופיל שלי');mb.parentNode.insertBefore(pb,mb);
  function pDrawBtn(){var p=PROF();pb.innerHTML=p?AVI(AV(p)):IC.u;pb.classList.toggle('has',!!p);pb.title=p&&p.n?p.n:'הפרופיל שלי'}
  pDrawBtn();pb.onclick=function(){pOpen()};
@@ -565,17 +569,17 @@ if(window.CITI_APP)(function(){
   return fpost({mode:'fme',token:o.token}).then(function(j){if(j&&j.ok){fme=j;o.adm=j.adm;o.n=j.n;FOset(o);return j}if(j&&j.error==='auth'){FOset(null);return null}return o}).catch(function(){return o})}
  function fGo(v,arg){fst.push([v,arg]);fRender()}
  function fBack(){fst.pop();if(!fst.length)fst=[['home']];fRender()}
- function fRender(keep){var v=fst[fst.length-1]||['home'];({home:fHome,topic:fTopic,disc:fDisc,join:fJoin,newd:fNewD,newt:fNewT,pend:fPend})[v[0]](v[1],keep)}
- function fOpen(){if(typeof hClose==='function')hClose();pClose();fcur.f=fcur.f||fDef();fst=[['home']];fShow(fHead('פורום בעלי עסקים')+'<div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div>');
-  Promise.all([fLoad(true),fMe()]).then(function(){fRender()}).catch(function(){fShow(fHead('פורום בעלי עסקים')+fErrBox())})}
+ function fRender(keep){var v=fst[fst.length-1]||['home'];({home:fHome,topic:fTopic,disc:fDisc,join:fJoin,newd:fNewD,newt:fNewT,newf:fNewF,pend:fAdmin,admin:fAdmin})[v[0]](v[1],keep)}
+ function fOpen(v){if(typeof hClose==='function')hClose();pClose();fcur.f=fcur.f||fDef();fst=[['home']];fShow(fHead('פורום בעלי עסקים')+'<div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div>');
+  Promise.all([fLoad(true),fMe(),catLoad()]).then(function(){if(v==='admin'&&(FO()||{}).adm)fst.push(['admin']);fRender()}).catch(function(){fShow(fHead('פורום בעלי עסקים')+fErrBox())})}
  window.__foOpen=fOpen;
  function fErrBox(){return '<div class="fo-empty"><img src="img/citi-oops.webp" alt="" width="120" height="120"><b>אין חיבור כרגע</b><p>בדקו את האינטרנט ונסו שוב.</p><button type="button" class="fo-cta" data-go="retry">ניסיון חוזר</button></div>'}
  function fCount(f){var T=fd.topics.filter(function(x){return x.f===f});return {T:T,M:T.filter(function(x){return x.k==='main'}),S:T.filter(function(x){return x.k==='sub'})}}
 
  // ===== מסך הבית: תחום, נושאים, בעלי עסקים =====
  function fHome(_,keep){var f=fcur.f,me=FO(),C=fCount(f),mem=(fd.members||{})[f]||[];
-  var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+FF().map(function(x){var on=x===f;return '<button type="button" role="tab" aria-selected="'+on+'" class="fo-chip'+(on?' on':'')+'" data-f="'+esc(x)+'">'+esc(x.split(/[ ,]/)[0])+'</button>'}).join('')+'</div>';
-  var who=me?'<div class="fo-me">'+fAv((fme||{}).ic||(PROF()||{}).ic,me.n)+'<div><b>שלום '+esc(me.n)+'</b><small>'+(me.adm?'מנהל הפורום':'חבר/ת פורום')+'</small></div>'+(me.adm?'<button type="button" class="fo-pill" data-go="pend">בקשות ממתינות</button>':'')+'</div>'
+  var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+FF().map(function(x){var on=x===f;return '<button type="button" role="tab" aria-selected="'+on+'" class="fo-chip'+(on?' on':'')+'" data-f="'+esc(x)+'">'+esc(x.split(/[ ,]/)[0])+'</button>'}).join('')+'<button type="button" class="fo-chip fo-chip-add" data-go="'+(me?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
+  var who=me?'<div class="fo-me">'+fAv((fme||{}).ic||(PROF()||{}).ic,me.n)+'<div><b>שלום '+esc(me.n)+'</b><small>'+(me.adm?'מנהל הפורום':'חבר/ת פורום')+'</small></div>'+(me.adm?'<button type="button" class="fo-pill" data-go="admin">ניהול</button>':'')+'</div>'
    :'<div class="fo-join"><img src="img/citi-write.webp" alt="" width="64" height="64"><div><b>מצטרפים בחינם, בדקה</b><p>שואלים, מתייעצים ומכירים בעלי עסקים מהתחום.</p></div><button type="button" class="fo-cta" data-go="join">הצטרפות</button></div>';
   var tabs='<div class="fo-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(ftab==='t')+'" data-tab="t">נושאים <span>'+C.M.length+'</span></button><button type="button" role="tab" aria-selected="'+(ftab==='p')+'" data-tab="p">בעלי עסקים <span>'+mem.length+'</span></button></div>';
   var body;
@@ -583,17 +587,18 @@ if(window.CITI_APP)(function(){
    body='<label class="fo-search">'+FI.search+'<span class="sr">חיפוש דיון</span><input type="search" class="fo-q" placeholder="חיפוש דיון בתחום…" value="'+esc(fq)+'"></label>'+
     (q?'<h3 class="fo-h">תוצאות חיפוש</h3>'+(hits.length?'<ul class="fo-list">'+hits.map(fDiscItem).join('')+'</ul>':'<p class="fo-e">לא נמצא דיון כזה. אפשר לפתוח אחד בתוך הנושא המתאים.</p>'):'')+
     (C.M.length?'<ul class="fo-list">'+C.M.sort(function(a,b){return b.at-a.at}).map(function(t){var S=C.S.filter(function(x){return x.p===t.id}),n=S.reduce(function(a,x){return a+x.n},0),last=S.reduce(function(a,x){return Math.max(a,x.at)},0);
-      return '<li><button type="button" class="fo-card" data-t="'+esc(t.id)+'"><span class="fo-cic">'+FI.chat+'</span><span class="fo-cb"><b>'+esc(t.t)+'</b><small>'+(S.length?PL(S.length,'דיון','דיונים')+' · '+PL(n,'תגובה','תגובות')+(last?' · '+ago(last):''):'עוד אין דיונים – פתחו את הראשון')+'</small></span><span class="fo-go">'+FI.back+'</span></button></li>'}).join('')+'</ul>'
+      return '<li class="fo-li"><button type="button" class="fo-card" data-t="'+esc(t.id)+'"><span class="fo-cic">'+FI.chat+'</span><span class="fo-cb"><b>'+esc(t.t)+'</b><small>'+(S.length?PL(S.length,'דיון','דיונים')+' · '+PL(n,'תגובה','תגובות')+(last?' · '+ago(last):''):'עוד אין דיונים – פתחו את הראשון')+'</small></span><span class="fo-go">'+FI.back+'</span></button>'+fDelT(t)+'</li>'}).join('')+'</ul>'
      :'<div class="fo-empty"><img src="img/citi-write.webp" alt="" width="110" height="110"><b>עוד אין נושאים בתחום הזה</b></div>')+
     (me?'<button type="button" class="fo-ghost" data-go="newt">'+FI.plus+(me.adm?'פתיחת נושא חדש':'הצעת נושא חדש')+'</button>':'');
   }else body='<div class="fo-ppl" aria-live="polite"></div>';
   fShow(fHead('פורום בעלי עסקים','שאלות, טיפים ושיתופי פעולה בין בעלי עסקים')+'<div class="fo">'+chips+who+tabs+body+'</div>',keep);
   var ch=fp.querySelector('.fo-chip.on');if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'center'});
   if(ftab==='p')fPeople(f,mem)}
- function fDiscItem(x){return '<li><button type="button" class="fo-card fo-dc" data-t="'+esc(x.id)+'">'+fAv(fd.ics&&fd.ics[x.u],x.by)+'<span class="fo-cb"><b>'+esc(x.t)+'</b><small>'+esc(String(x.by||'').split(' – ')[0])+' · '+PL(x.n,'תגובה','תגובות')+' · '+ago(x.at)+'</small></span><span class="fo-go">'+FI.back+'</span></button></li>'}
+ function fDelT(t){var me=FO();return me&&me.adm?'<button type="button" class="fo-ic fo-xdel" data-hide="t" data-id="'+esc(t.id)+'" aria-label="מחיקת '+esc(t.t)+'">'+FI.trash+'</button>':''}
+ function fDiscItem(x){return '<li class="fo-li"><button type="button" class="fo-card fo-dc" data-t="'+esc(x.id)+'">'+fAv(fd.ics&&fd.ics[x.u],x.by)+'<span class="fo-cb"><b>'+esc(x.t)+'</b><small>'+esc(String(x.by||'').split(' – ')[0])+' · '+PL(x.n,'תגובה','תגובות')+' · '+ago(x.at)+'</small></span><span class="fo-go">'+FI.back+'</span></button>'+fDelT(x)+'</li>'}
  // חברי הפורום מהתחום, ועסקים מהמאגר באותו תחום שעוד לא הצטרפו – עם הזמנה בוואטסאפ
  function fPeople(f,mem){var box=fp.querySelector('.fo-ppl');if(!box)return;var have={};mem.forEach(function(m){have[NB(m.b)]=1;have[NB(m.n)]=1});
-  var draw=function(rows){var me=FO()||{},inv=rows.filter(function(r){return fNorm(r.field)===f&&!have[NB(r.name)]&&r.phone}).slice(0,40);
+  var draw=function(rows){var me=FO()||{},inv=rows.filter(function(r){return bizField(r)===f&&!have[NB(r.name)]&&r.phone}).slice(0,40);
    var link=location.origin+location.pathname.replace(/[^/]*$/,'')+'app.html';
    var wa=function(r){var ph=String(r.phone).replace(/\D/g,'');if(ph.indexOf('0')===0)ph='972'+ph.slice(1);return 'https://wa.me/'+ph+'?text='+encodeURIComponent('שלום'+(r.name?' '+String(r.name).split(/[–-]/)[0].trim():'')+', '+(me.n?'כאן '+me.n+'. ':'')+'פתחנו בציטי פורום לבעלי עסקים בתחום '+f+', ואשמח שתצטרפו: '+link)};
    box.innerHTML='<h3 class="fo-h">בפורום</h3>'+(mem.length?'<ul class="fo-pl">'+mem.map(function(m){return '<li class="fo-p">'+fAv(m.ic,m.n)+'<span class="fo-cb"><b>'+esc(m.n)+'</b>'+(m.b?'<small>'+esc(m.b)+'</small>':'')+'</span></li>'}).join('')+'</ul>':'<p class="fo-e">עוד אין חברים מהתחום הזה. הזמינו את הראשונים:</p>')+
@@ -607,11 +612,11 @@ if(window.CITI_APP)(function(){
   fShow(fHead(t.t,t.f,1)+'<div class="fo">'+
    '<button type="button" class="fo-cta fo-wide" data-go="'+(me?'newd':'join')+'">'+FI.plus+(me?'דיון חדש':'הצטרפות כדי לפתוח דיון')+'</button>'+
    (S.length?'<ul class="fo-list">'+S.map(fDiscItem).join('')+'</ul>':'<div class="fo-empty"><img src="img/citi-write.webp" alt="" width="110" height="110"><b>עוד אין כאן דיונים</b><p>שאלו שאלה או שתפו טיפ, והחברים מהתחום יענו.</p></div>')+
-   (me&&me.adm?'<button type="button" class="fo-del" data-hide="t" data-id="'+esc(id)+'">הסתרת הנושא</button>':'')+'</div>',keep)}
+   (me&&me.adm?'<button type="button" class="fo-del" data-hide="t" data-id="'+esc(id)+'">מחיקת הנושא מהפורום</button>':'')+'</div>',keep)}
 
  // ===== דיון: הודעות ותגובה =====
  function fDisc(id,keep){var t=fd.topics.filter(function(x){return x.id===id})[0];if(!t)return fBack();var me=FO(),par=fd.topics.filter(function(x){return x.id===t.p})[0];
-  fShow(fHead(t.t,par?par.t:t.f,1)+'<div class="fo fo-dv"><div class="fo-msgs"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div></div>'+
+  fShow(fHead(t.t,par?par.t:t.f,1)+'<div class="fo fo-dv"><div class="fo-msgs"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div>'+(me&&me.adm?'<button type="button" class="fo-del" data-hide="t" data-id="'+esc(id)+'">מחיקת הדיון</button>':'')+'</div>'+
    (me?'<form class="fo-comp"><label class="sr" for="fo-rep">תגובה</label><textarea id="fo-rep" name="text" maxlength="1500" rows="1" placeholder="כתיבת תגובה…" required></textarea><button class="fo-send" aria-label="שליחה">'+FI.send+'</button></form>'
      :'<div class="fo-comp fo-comp-j"><button type="button" class="fo-cta fo-wide" data-go="join">הצטרפות כדי להגיב</button></div>'),keep);
   fget('ft='+encodeURIComponent(id)).then(function(j){var b=fp.querySelector('.fo-msgs');if(!b)return;if(!j.ok){b.innerHTML='<p class="fo-e">הדיון לא נמצא</p>';return}
@@ -644,14 +649,31 @@ if(window.CITI_APP)(function(){
  // ===== נושא כללי חדש (מנהל: נפתח מיד, חבר: בקשה ליוסי) =====
  function fNewT(){var me=FO()||{};
   fShow(fHead(me.adm?'נושא כללי חדש':'הצעת נושא חדש',fcur.f,1)+'<form class="fo fo-rq" novalidate>'+(me.adm?'':'<p class="fo-hint">יוסי יקבל את ההצעה, ואחרי אישור הנושא יופיע בפורום.</p>')+
-   '<label class="fo-l">שם הנושא<input name="title" maxlength="80" required placeholder="למשל: מחירים ותמחור"></label>'+(me.adm?'':'<label class="fo-l">למה כדאי לפתוח אותו? <i>(לא חובה)</i><textarea name="text" maxlength="600" rows="3"></textarea></label>')+
+   '<label class="fo-l">שם הנושא<input name="title" maxlength="80" required placeholder="למשל: מחירים ותמחור"></label>'+(me.adm?'':'<label class="fo-l">למה כדאי לפתוח אותו? <i>(לא חובה)</i><textarea name="text" maxlength="600" rows="3"></textarea></label>')+'<div class="fo-sim"></div>'+
    '<button class="fo-cta fo-wide">'+(me.adm?'פתיחת הנושא':'שליחה ליוסי')+'</button></form>')}
- // ===== מנהל: בקשות ממתינות =====
- function fPend(){var me=FO();fShow(fHead('בקשות ממתינות','נושאים שבעלי עסקים הציעו',1)+'<div class="fo fo-pd"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div>');
-  fpost({mode:'fpend',token:me.token}).then(function(j){var b=fp.querySelector('.fo-pd');if(!b)return;if(!j.ok){b.innerHTML='<p class="fo-e">'+fErr(j)+'</p>';return}
-   b.innerHTML=j.items.length?'<ul class="fo-list">'+j.items.map(function(x){return '<li class="fo-pi"><span class="fo-cb"><b>'+esc(x.t)+'</b><small>'+esc(x.f)+' · '+esc(x.by)+'</small></span><span class="fo-row"><button type="button" class="fo-pill ok" data-app="1" data-id="'+esc(x.id)+'">אישור</button><button type="button" class="fo-pill" data-app="0" data-id="'+esc(x.id)+'">דחייה</button></span></li>'}).join('')+'</ul>'
-    :'<div class="fo-empty"><img src="img/citi-yay.webp" alt="" width="110" height="110"><b>אין בקשות ממתינות</b></div>'}).catch(function(){var b=fp.querySelector('.fo-pd');if(b)b.innerHTML=fErrBox()})}
+ // ===== תחום חדש (בעל עסק מציע, יוסי מאשר) =====
+ function fNewF(){var me=FO()||{};
+  fShow(fHead(me.adm?'הוספת תחום':'הצעת תחום חדש','',1)+'<form class="fo fo-nf" novalidate>'+(me.adm?'':'<p class="fo-hint">ציטי תבדוק שאין כבר תחום כזה. אחרי שיוסי יאשר, התחום יופיע בפורום.</p>')+
+   '<label class="fo-l">שם התחום<input name="name" maxlength="40" required placeholder="למשל: מוזיקה לאירועים"></label><div class="fo-sim"></div>'+
+   '<button class="fo-cta fo-wide">'+(me.adm?'הוספת התחום':'שליחה ליוסי')+'</button></form>')}
+ function fCatLocal(n,how){try{var c=CATS(),h=CHIDE();c=c.filter(function(x){return x!==n});h=h.filter(function(x){return x!==n});if(how==='hide')h.push(n);else c.push(n);localStorage.setItem('citi-cats',JSON.stringify(c));localStorage.setItem('citi-cats-hide',JSON.stringify(h))}catch(e){}}
+ // ===== מנהל: בקשות, תחומים וחברים =====
+ var fatab='p';
+ function fAdmin(_,keep){var me=FO();if(!me||!me.adm)return fBack();
+  var tabs='<div class="fo-tabs fo-tabs3" role="tablist">'+[['p','ממתינים'],['f','תחומים'],['m','חברים']].map(function(x){return '<button type="button" role="tab" aria-selected="'+(fatab===x[0])+'" data-atab="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+  var load='<div class="fo-ad"><div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div></div>';
+  fShow(fHead('ניהול הבוט','בקשות, תחומים וחברי הפורום',1)+'<div class="fo">'+tabs+load+'</div>',keep);
+  var box=function(){return fp.querySelector('.fo-ad')},fail=function(){var b=box();if(b)b.innerHTML=fErrBox()};
+  if(fatab==='f'){var hd=CHIDE();box().innerHTML='<button type="button" class="fo-ghost" data-go="newf">'+FI.plus+'הוספת תחום</button><h3 class="fo-h">תחומים פעילים</h3><ul class="fo-list">'+FF().map(function(x){return '<li class="fo-pi"><span class="fo-cb"><b>'+esc(x)+'</b><small>'+((fd.members||{})[x]||[]).length+' חברים · '+fd.topics.filter(function(t){return t.f===x&&t.k==='main'}).length+' נושאים</small></span><button type="button" class="fo-pill" data-fh="'+esc(x)+'" data-on="1">הסתרה</button></li>'}).join('')+'</ul>'+
+    (hd.length?'<h3 class="fo-h">תחומים מוסתרים</h3><ul class="fo-list">'+hd.map(function(x){return '<li class="fo-pi"><span class="fo-cb"><b>'+esc(x)+'</b></span><button type="button" class="fo-pill ok" data-fh="'+esc(x)+'" data-on="0">החזרה</button></li>'}).join('')+'</ul>':'');return}
+  if(fatab==='m'){fpost({mode:'fmem',token:me.token}).then(function(j){var b=box();if(!b)return;if(!j.ok){b.innerHTML='<p class="fo-e">'+fErr(j)+'</p>';return}
+    b.innerHTML=j.items.length?'<p class="fo-hint">'+PL(j.items.length,'חבר','חברים')+' בפורום</p><ul class="fo-pl">'+j.items.sort(function(a,c){return c.at-a.at}).map(function(m){return '<li class="fo-p">'+fAv(m.ic,m.n)+'<span class="fo-cb"><b>'+esc(m.n)+(m.adm?' · מנהל':'')+'</b><small>'+esc([m.b,m.f].filter(Boolean).join(' · '))+'</small></span>'+(m.adm?'':'<button type="button" class="fo-pill" data-kick="'+esc(m.id)+'" data-n="'+esc(m.n)+'">הסרה</button>')+'</li>'}).join('')+'</ul>':'<div class="fo-empty"><b>עוד אין חברים</b></div>'}).catch(fail);return}
+  fpost({mode:'fpend',token:me.token}).then(function(j){var b=box();if(!b)return;if(!j.ok){b.innerHTML='<p class="fo-e">'+fErr(j)+'</p>';return}
+   b.innerHTML=j.items.length?'<ul class="fo-list">'+j.items.map(function(x){return '<li class="fo-pi"><span class="fo-cb"><b>'+esc(x.t)+'</b><small>'+(x.k==='c'?'<span class="fo-tag">תחום חדש</span> ':esc(x.f)+' · ')+esc(x.by)+'</small></span><span class="fo-row"><button type="button" class="fo-pill ok" data-app="1" data-id="'+esc(x.id)+'">אישור</button><button type="button" class="fo-pill" data-app="0" data-id="'+esc(x.id)+'">דחייה</button></span></li>'}).join('')+'</ul>'
+    :'<div class="fo-empty"><img src="img/citi-yay.webp" alt="" width="110" height="110"><b>אין בקשות ממתינות</b><p>כל הנושאים והתחומים מאושרים.</p></div>'}).catch(fail)}
 
+ function fSimBox(fm,html,force){fm.querySelector('.fo-sim').innerHTML=html+(force?'<button type="button" class="fo-ghost" data-force="1">'+force+'</button>':'');var bt=fm.querySelector('button:not([type=button])');if(bt)bt.hidden=true;var c=fm.querySelector('.fo-citi');if(c)c.scrollIntoView({block:'center'})}
+ function fCiti(t){return '<div class="fo-citi" role="alert"><img src="img/citi.webp" alt="" width="44" height="44"><div><b>ציטי:</b> '+t+'</div></div>'}
  var ERR={mail:'כתובת המייל לא תקינה',missing:'נא למלא שם',limit:'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',wrong:'הקוד לא נכון. נסו שוב.',expired:'הקוד פג. לחצו "שליחה מחדש".',auth:'צריך להצטרף מחדש לפורום',title:'נא לכתוב כותרת (לפחות 3 אותיות)',empty:'נא לכתוב הודעה',notfound:'לא נמצא'};
  function fErr(j){if(j&&j.error==='auth'){FOset(null);fme=null}return ERR[j&&j.error]||'משהו השתבש. נסו שוב.'}
  function fBusy(b,on,t){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.innerHTML;b.innerHTML='<span class="fo-spin" aria-hidden="true"></span>'+(t||'רגע…')}else if(b.dataset.t)b.innerHTML=b.dataset.t}
@@ -662,19 +684,24 @@ if(window.CITI_APP)(function(){
  fp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.type==='submit'&&b.form)return;var me=FO();
   if(b.classList.contains('hx')){fp.hidden=true;return}
   if(b.classList.contains('fo-bk'))return fBack();
-  if(b.dataset.f){fcur.f=b.dataset.f;fq='';return fHome()}
+  if(b.dataset.f){fcur.f=b.dataset.f;fq='';fst=[['home']];return fHome()}
   if(b.dataset.tab){ftab=b.dataset.tab;return fHome(0,1)}
   if(b.dataset.t){var t=fd.topics.filter(function(x){return x.id===b.dataset.t})[0];return fGo(t&&t.k==='main'?'topic':'disc',b.dataset.t)}
   var g=b.dataset.go;
   if(g==='retry')return fOpen();
   if(g==='join'){if(fst[fst.length-1][0]==='join')fst.pop();return fGo('join')}
-  if(g==='newt')return fGo('newt');if(g==='pend')return fGo('pend');
+  if(g==='newt')return fGo('newt');if(g==='newf')return fGo('newf');if(g==='pend'||g==='admin')return fGo('admin');
+  if(b.dataset.atab){fatab=b.dataset.atab;return fAdmin(0,1)}
+  if(b.dataset.fh&&me){if(b.dataset.on==='1'&&!confirm('להסתיר את התחום "'+b.dataset.fh+'"? הוא לא יופיע בפורום ובפרופיל.'))return;fBusy(b,true,'');
+   fpost({mode:'ffhide',token:me.token,name:b.dataset.fh,on:b.dataset.on}).then(function(j){if(!j.ok)return fSay(fErr(j),1);fCatLocal(b.dataset.fh,b.dataset.on==='1'?'hide':'show');fAdmin(0,1);fSay(b.dataset.on==='1'?'התחום הוסתר':'התחום חזר')}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
+  if(b.dataset.kick&&me){if(!confirm('להסיר את '+b.dataset.n+' מהפורום? ההודעות שלו יישארו.'))return;fBusy(b,true,'');
+   fpost({mode:'fkick',token:me.token,id:b.dataset.kick}).then(function(j){if(!j.ok)return fSay(fErr(j),1);fLoad(true).then(function(){fAdmin(0,1);fSay('הוסר מהפורום')})}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
   if(g==='newd')return fGo('newd',fst[fst.length-1][1]);
   if(g==='resend'){fBusy(b,true);fSendCode(fJoin.o).then(function(j){fBusy(b,false);fSay(j.ok?'שלחנו קוד חדש':fErr(j),!j.ok)}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
-  if(b.dataset.force){var fm=fp.querySelector('.fo-new');fm.dataset.force='1';return fm.requestSubmit?fm.requestSubmit():fm.dispatchEvent(new Event('submit',{cancelable:true}))}
-  if(b.dataset.hide&&me){if(!confirm(b.dataset.hide==='m'?'למחוק את ההודעה?':'להסתיר את הנושא מהפורום?'))return;fBusy(b,true,'');
-   fpost({mode:'fhide',token:me.token,kind:b.dataset.hide,id:b.dataset.id}).then(function(j){if(!j.ok){fBusy(b,false);return fSay(fErr(j),1)}fLoad(true).then(function(){if(b.dataset.hide==='t')fBack();else fRender(1);fSay('נמחק')})}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
-  if(b.dataset.app&&me){fBusy(b,true,'');fpost({mode:'fapp',token:me.token,id:b.dataset.id,ok:b.dataset.app}).then(function(j){if(!j.ok)return fSay(fErr(j),1);fLoad(true).then(function(){fPend();fSay(b.dataset.app==='1'?'הנושא נפתח':'הבקשה נדחתה')})}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)})}});
+  if(b.dataset.force){var fm=b.closest('form');fm.dataset.force='1';return fm.requestSubmit?fm.requestSubmit():fm.dispatchEvent(new Event('submit',{cancelable:true}))}
+  if(b.dataset.hide&&me){if(!confirm(b.dataset.hide==='m'?'למחוק את ההודעה?':'למחוק את הנושא מהפורום? הוא לא יוצג יותר.'))return;fBusy(b,true,'');
+   fpost({mode:'fhide',token:me.token,kind:b.dataset.hide,id:b.dataset.id}).then(function(j){if(!j.ok){fBusy(b,false);return fSay(fErr(j),1)}fLoad(true).then(function(){if(b.dataset.hide==='t'&&fst[fst.length-1][1]===b.dataset.id)fBack();else fRender(1);fSay('נמחק')})}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
+  if(b.dataset.app&&me){fBusy(b,true,'');fpost({mode:'fapp',token:me.token,id:b.dataset.id,ok:b.dataset.app}).then(function(j){if(!j.ok)return fSay(fErr(j),1);(/^c:/.test(b.dataset.id)?catLoad():fLoad(true)).then(function(){fAdmin(0,1);fSay(b.dataset.app==='1'?'אושר ✓':'הבקשה נדחתה')})}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)})}});
  fp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,E=fm.elements,bt=fm.querySelector('button:not([type=button])'),me=FO();
   var V=function(k){return String((E[k]||{}).value||'').trim()},need=function(k,msg){var x=E[k];if(x&&!V(k)){x.setAttribute('aria-invalid','true');x.focus();fSay(msg,1);return true}if(x)x.removeAttribute('aria-invalid')};
   var net=function(){fBusy(bt,false);fSay('אין חיבור כרגע. נסו שוב.',1)};
@@ -686,8 +713,17 @@ if(window.CITI_APP)(function(){
     FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});fme=null;fcur.f=fNorm(j.f)||fcur.f;fst=[['home']];Promise.all([fLoad(true),fMe()]).then(function(){fRender();fSay('ברוכים הבאים לפורום!')})}).catch(net);return}
   if(!me)return fGo('join');
   if(fm.classList.contains('fo-rq')){if(V('title').length<3){E.title.focus();return fSay(ERR.title,1)}fBusy(bt,true,'שולחים…');
-   fpost({mode:'freq',token:me.token,field:fcur.f,title:V('title'),text:V('text')}).then(function(j){fBusy(bt,false);if(!j.ok)return fSay(fErr(j),1);
+   fpost({mode:'freq',token:me.token,field:fcur.f,title:V('title'),text:V('text'),force:fm.dataset.force||''}).then(function(j){fBusy(bt,false);
+    if(j.similar){return fSimBox(fm,fCiti('כבר יש נושא דומה בתחום הזה. אולי הוא מתאים?')+'<ul class="fo-list">'+j.similar.map(function(x){return x.st==='open'?'<li><button type="button" class="fo-card" data-t="'+esc(x.id)+'"><span class="fo-cic">'+FI.chat+'</span><span class="fo-cb"><b>'+esc(x.t)+'</b><small>מעבר לנושא</small></span><span class="fo-go">'+FI.back+'</span></button></li>':'<li class="fo-pi"><span class="fo-cb"><b>'+esc(x.t)+'</b><small>כבר הוצע, ממתין לאישור</small></span></li>'}).join('')+'</ul>',me.adm?'בכל זאת לפתוח נושא חדש':'בכל זאת לשלוח הצעה')}
+    if(!j.ok)return fSay(fErr(j),1);
     if(j.pending){fm.innerHTML='<div class="fo-empty"><img src="img/citi-yay.webp" alt="" width="110" height="110"><b>ההצעה נשלחה ליוסי</b><p>אחרי אישור הנושא יופיע בפורום.</p></div>';fSay('ההצעה נשלחה')}else fLoad(true).then(function(){fst.pop();fGo('topic',j.id)})}).catch(net);return}
+  if(fm.classList.contains('fo-nf')){var nm=V('name').replace(/\s+/g,' ');if(nm.length<2){E.name.focus();return fSay('נא לכתוב שם תחום',1)}fBusy(bt,true,'בודקים…');
+   fpost({mode:'ffield',token:me.token,name:nm,have:FF().join('|'),force:fm.dataset.force||''}).then(function(j){fBusy(bt,false);
+    if(j.similar){var ex=FF().filter(function(x){return j.similar.some(function(y){return y.t===x})});
+     return fSimBox(fm,fCiti(j.exact?'התחום הזה כבר קיים בפורום.':'יש כבר תחום דומה. אולי הוא מתאים?')+(ex.length?'<div class="fo-chips fo-chips-w">'+ex.map(function(x){return '<button type="button" class="fo-chip" data-f="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>':'<p class="fo-hint">'+j.similar.map(function(y){return esc(y.t)}).join(' · ')+' (ממתין לאישור)</p>'),j.exact?'':(me.adm?'בכל זאת להוסיף':'בכל זאת לשלוח הצעה'))}
+    if(!j.ok)return fSay(fErr(j),1);
+    if(j.added){fCatLocal(nm,'show');fcur.f=nm;fst=[['home']];fRender();return fSay('התחום נוסף ✓')}
+    fm.innerHTML='<div class="fo-empty"><img src="img/citi-yay.webp" alt="" width="110" height="110"><b>ההצעה נשלחה ליוסי</b><p>אחרי האישור התחום יופיע בפורום.</p></div>';fSay('ההצעה נשלחה')}).catch(net);return}
   if(fm.classList.contains('fo-new')){if(V('title').length<3){E.title.focus();return fSay(ERR.title,1)}var pid=fst[fst.length-1][1];fBusy(bt,true,'מפרסמים…');
    fpost({mode:'fsub',token:me.token,parent:pid,title:V('title'),text:V('text'),force:fm.dataset.force||''}).then(function(j){fBusy(bt,false);
     if(j.similar){fm.querySelector('.fo-sim').innerHTML='<div class="fo-citi" role="alert"><img src="img/citi.webp" alt="" width="44" height="44"><div><b>ציטי:</b> נראה שכבר יש דיון דומה. אולי כדאי להמשיך שם?</div></div><ul class="fo-list">'+j.similar.map(function(x){return '<li><button type="button" class="fo-card" data-t="'+esc(x.id)+'"><span class="fo-cic">'+FI.chat+'</span><span class="fo-cb"><b>'+esc(x.t)+'</b><small>מעבר לדיון</small></span><span class="fo-go">'+FI.back+'</span></button></li>'}).join('')+'</ul><button type="button" class="fo-ghost" data-force="1">בכל זאת לפתוח דיון חדש</button>';bt.hidden=true;fm.querySelector('.fo-citi').scrollIntoView({block:'center'});return}
