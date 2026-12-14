@@ -20,15 +20,15 @@ function foCitiPost_(p) {
   return out({ ok: true });
 }
 
-// כמו בחלק 8, אבל כולל דיונים נעולים (lk) כדי שיישארו לקריאה
+// כמו בחלק 8, אבל כולל דיונים נעולים (lk), ופרטי חבר לכרטיס הפרופיל (pp: תחום ותאריך הצטרפות, בלי מייל)
 function foAll_() {
   const c = CacheService.getScriptCache(), hit = c.get('fo_all');
   if (hit) return JSON.parse(hit);
   const t = foRows_(FY_T).filter(r => r[0] && /^(פתוח|נעול)$/.test(String(r[5])))
     .map(r => ({ id: String(r[0]), f: String(r[1]), t: String(r[2]), k: String(r[3]) === 'תת' ? 'sub' : 'main', p: String(r[4] || ''), by: String(r[6] || ''), u: String(r[7] || ''), n: Number(r[9]) || 0, at: r[10] ? new Date(r[10]).getTime() : (r[8] ? new Date(r[8]).getTime() : 0), lk: String(r[5]) === 'נעול' ? 1 : 0 }));
-  const m = {}, ics = {};
-  foRows_(FY_U).forEach(r => { const f = String(r[3]); ics[String(r[0])] = foIc_(r[8]); if (r[0] && f && String(r[7]) !== 'הוסר') (m[f] = m[f] || []).push({ n: String(r[1]), b: String(r[4]), ic: foIc_(r[8]) }); });
-  const o = { topics: t, members: m, ics };
+  const m = {}, ics = {}, pp = {};
+  foRows_(FY_U).forEach(r => { const f = String(r[3]); ics[String(r[0])] = foIc_(r[8]); if (r[0] && f && String(r[7]) !== 'הוסר') { (m[f] = m[f] || []).push({ id: String(r[0]), n: String(r[1]), b: String(r[4]), ic: foIc_(r[8]) }); pp[String(r[0])] = { f, at: r[6] ? new Date(r[6]).getTime() : 0 }; } });
+  const o = { topics: t, members: m, ics, pp };
   try { c.put('fo_all', JSON.stringify(o), 120); } catch (e) {}
   return o;
 }

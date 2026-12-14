@@ -1238,3 +1238,29 @@ html.app .appsw .appsw-fo{flex:.78}
 .fo-adm{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
 .fo-lock{min-height:44px;border:0;background:none;color:#17123F;font:700 14px Heebo,sans-serif;cursor:pointer;text-decoration:underline}
 .fo-locked{justify-content:center;align-items:center;font:600 14.5px Heebo,sans-serif;color:#54656F;text-align:center}
+/* לכל חבר צבע בועה משלו */
+.fo-dv .fo-x[style] .fo-xb{background:var(--bb)}
+.fo-dv .fo-x[style]:not(.grp) .fo-xb::before{border-top-color:var(--bb)}
+.fo-dv .fo-x[style] .fo-av-t{background:var(--bb);filter:saturate(1.6) brightness(.95)}
+/* כרטיס פרופיל של חבר */
+.fo-avb,.fo-nmb{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;min-height:0;min-width:0;box-shadow:none}
+.fo-avb{align-self:flex-start;border-radius:50%}
+.fo-nmb{font:700 13.5px Heebo,sans-serif;text-align:start}
+.fo-pb{width:100%;text-align:start;cursor:pointer;font:inherit;color:inherit}
+.fo-pb .fo-cb{flex:1}
+.fo-shw{position:fixed;inset:0;z-index:2147483000;display:block!important;background:none;overflow:visible}
+.fo-shbg{position:absolute;inset:0;background:rgba(15,12,40,.45);animation:foFade .2s}
+.fo-sh{position:absolute;inset-inline:0;bottom:0;max-width:560px;margin:0 auto;max-height:86%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.2);animation:foUp .25s ease-out;color:var(--fi)}
+@keyframes foUp{from{transform:translateY(40px);opacity:0}}@keyframes foFade{from{opacity:0}}
+.fo-shx{position:absolute;top:10px;left:10px}
+.fo-shh{display:grid;justify-items:center;text-align:center;gap:4px;padding-top:6px}
+.fo-shav{width:84px!important;height:84px!important;font-size:34px;box-shadow:0 0 0 4px #FFD24A}
+.fo-shh h3{margin:8px 0 0;font:800 21px Heebo,sans-serif;outline:none}.fo-shh h3 small{font:400 13px Heebo,sans-serif;color:var(--fm)}
+.fo-shb{margin:0;font:600 15px Heebo,sans-serif;color:var(--fm)}
+.fo-shtags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.fo-shtags span{background:var(--fs);border:1px solid var(--fl);border-radius:99px;padding:3px 10px;font:500 12.5px Heebo,sans-serif;color:var(--fm)}
+.fo-sh h4{margin:18px 0 8px;font:800 15px Heebo,sans-serif}
+.fo-shr{background:var(--fs);border-radius:12px;padding:8px 12px;margin-bottom:6px}
+.fo-shr b{font:700 12.5px Heebo,sans-serif;color:var(--fm)}.fo-shr p{margin:2px 0 0;font:400 15px/1.5 Heebo,sans-serif}
+.fo-shwa{display:flex;justify-content:center;margin-top:10px;min-height:48px;font-size:16px}
+.fo-shl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
