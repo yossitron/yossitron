@@ -34,6 +34,16 @@ public class MainActivity extends Activity {
     final android.widget.FrameLayout box = new android.widget.FrameLayout(this);
     box.setBackgroundColor(Color.parseColor("#17123F"));
     box.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
+    // מסך טעינה, ואם הדף לא עולה – הסבר מה קרה (כדי שאפשר יהיה לשלוח צילום מסך)
+    diag = new android.widget.TextView(this);
+    diag.setBackgroundColor(Color.parseColor("#17123F"));
+    diag.setTextColor(Color.WHITE);
+    diag.setTextSize(17);
+    diag.setGravity(android.view.Gravity.CENTER);
+    diag.setPadding(40, 40, 40, 40);
+    diag.setText("טוען את ציטי…");
+    diag.setOnClickListener(new android.view.View.OnClickListener() { @Override public void onClick(android.view.View v) { v.setVisibility(android.view.View.GONE); } });
+    box.addView(diag, new android.widget.FrameLayout.LayoutParams(-1, -1));
     box.setOnApplyWindowInsetsListener(new android.view.View.OnApplyWindowInsetsListener() {
       @Override public android.view.WindowInsets onApplyWindowInsets(android.view.View v, android.view.WindowInsets w) {
         int l = w.getSystemWindowInsetLeft(), t = w.getSystemWindowInsetTop(), r = w.getSystemWindowInsetRight(), bt = w.getSystemWindowInsetBottom();
@@ -57,12 +67,48 @@ public class MainActivity extends Activity {
     s.setDatabaseEnabled(true);
     s.setMediaPlaybackRequiresUserGesture(false);
     s.setTextZoom(100);
-    web.setWebChromeClient(new WebChromeClient());
+    web.setWebChromeClient(new WebChromeClient() {
+      @Override public boolean onConsoleMessage(android.webkit.ConsoleMessage m) {
+        if (m.messageLevel() == android.webkit.ConsoleMessage.MessageLevel.ERROR) note("JS: " + m.message() + " (" + tail(m.sourceId()) + ":" + m.lineNumber() + ")");
+        return false;
+      }
+    });
     web.setWebViewClient(new WebViewClient() {
       @SuppressWarnings("deprecation") @Override public boolean shouldOverrideUrlLoading(WebView v, String u) { return go(u); }
+      @Override public void onPageFinished(WebView v, String u) { check(1500); }
+      @SuppressWarnings("deprecation") @Override public void onReceivedError(WebView v, int code, String d, String u) { note("שגיאה " + code + ": " + d + " " + tail(u)); }
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return serve(r.getUrl().toString(), r.getMethod()); }
     });
     if (b != null) web.restoreState(b); else web.loadUrl(BASE + "index.html?app=1");
+    check(12000);
+  }
+
+  android.widget.TextView diag;
+  final StringBuilder errs = new StringBuilder();
+  int nErr = 0, served = 0;
+  static String tail(String u) { if (u == null) return ""; int i = u.lastIndexOf('/'); return i >= 0 && i < u.length() - 1 ? u.substring(i + 1) : u; }
+  void note(String e) { synchronized (errs) { if (nErr++ < 6) errs.append("• ").append(e).append("\n"); } }
+
+  // בודק אם יש תוכן בדף; אם לא – מציג את פרטי התקלה במקום מסך לבן
+  void check(long ms) {
+    web.postDelayed(new Runnable() { @Override public void run() {
+      web.evaluateJavascript("(document.body?document.body.innerText.length:0)+'|'+document.readyState+'|'+innerWidth+'x'+innerHeight", new android.webkit.ValueCallback<String>() {
+        @Override public void onReceiveValue(String r) {
+          String[] a = (r == null ? "" : r.replace("\"", "")).split("\\|");
+          int len = 0; try { len = Integer.parseInt(a[0]); } catch (Exception e) {}
+          if (len > 40 && nErr == 0) { diag.setVisibility(android.view.View.GONE); return; }
+          if (len > 40) { diag.setVisibility(android.view.View.GONE); return; }
+          String ua = web.getSettings().getUserAgentString(); int c = ua.indexOf("Chrome/"); String cv = c >= 0 ? ua.substring(c, Math.min(ua.length(), c + 14)) : ua;
+          diag.setVisibility(android.view.View.VISIBLE);
+          diag.setGravity(android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.START);
+          diag.setTextSize(14);
+          synchronized (errs) {
+            diag.setText("ציטי לא נטען 😕\nצלמו את המסך ושלחו ליוסי.\n\nגרסה 1.3 · אנדרואיד " + android.os.Build.VERSION.RELEASE + " · " + cv
+              + "\nתוכן: " + r + " · קבצים: " + served + "\n\n" + (errs.length() > 0 ? errs.toString() : "אין שגיאות") + "\n\nלחיצה על המסך – סגירת ההודעה");
+          }
+        }
+      });
+    } }, ms);
   }
 
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
@@ -99,9 +145,11 @@ public class MainActivity extends Activity {
         if (p.equals("sw.js")) return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", cors(), new ByteArrayInputStream(new byte[0]));
         try {
           InputStream in = getAssets().open("www/" + p);
+          served++;
           String m = mime(p);
           return new WebResourceResponse(m, m.startsWith("text/") || m.contains("javascript") ? "utf-8" : null, 200, "OK", cors(), in);
         } catch (Exception e) { // קבצים כבדים שלא נכללו (סרטונים וכו'): לא טוענים
+          note("חסר בקובץ: " + p);
           return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", cors(), new ByteArrayInputStream(new byte[0]));
         }
       }

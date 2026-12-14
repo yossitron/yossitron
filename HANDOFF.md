@@ -331,3 +331,4 @@
   - Check whether the filter app blocks the WebView itself.
   - Keystore for updates: scratchpad apk/key.jks (alias citi). Ephemeral; if lost, users must uninstall and reinstall.
 - Live site (gh-pages 357de1c): the Google Fonts stylesheet no longer blocks rendering (media=print onload) in index/app/join/biz, so filtered phones no longer show a blank page because of fonts. Not yet confirmed on Yossi's phone.
+- 14.12: Yossi confirmed the live links now work (the non-blocking fonts fix). APK v1.3 adds a native loading overlay; if the page has no text after 12s it shows a diagnostics screen (Android/Chrome version, JS errors, missing assets).
