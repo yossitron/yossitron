@@ -463,9 +463,9 @@ if(window.CITI_APP)(function(){
   if(b.classList.contains('hall')&&confirm('למחוק את כל השיחות השמורות?')){try{localStorage.removeItem(HK)}catch(er){}cur=null;hDraw()}});
  /* הפרופיל שלי: נשמר רק בטלפון, וציטי מתאים אליו את התשובות */
  var PK='citi-prof',FIELDS=[['o1','אירועים, צילום ומוזיקה'],['p12','בריאות, טיפוח וטיפול'],['o11','חינוך והדרכה'],['o2','טכנולוגיה ודיגיטל'],['o3','מזון, קייטרינג ומתנות'],['o4','מסחר ושירותים'],['o5','משפטים וזכויות'],['o6','נדל״ן, בנייה ותחזוקה'],['o7','פיננסים וייעוץ עסקי'],['o8','שיווק, מיתוג ותוכן'],['o9','תיירות ונופש'],['o10','תכשיטים, אופנה ואופטיקה'],['o12','אחר']],
-  GRP=[['p1','p6','f1','f10','o1'],['p12','p11'],['p15','p10','o11'],['p2','f2','f11','o2'],['p4','p13','f3','f12','o3'],['f4','f13','o4'],['p16','f5','f14','o5'],['p7','p14','f6','f15','o6'],['p5','p8','f7','f16','o7'],['p3','p9','o8'],['f8','f17','o9'],['f9','f18','o10'],['o12']],
+  GRP=[['g1','p1','m8','f1','p6','o1'],['m1','p12','p11'],['p10','p15','m7','o11'],['m6','g2','p2','f2','o2'],['g3','p4','p13','f3','o3'],['m2','g4','f4','o4'],['g5','p16','f5','o5'],['m9','g6','p7','f6','p14','o6'],['g7','p5','p8','f7','o7'],['p3','p9','m5','o8'],['m3','g8','f8','o9'],['g9','m4','f9','o10'],['o12']],
   ICONS=[].concat.apply([],GRP).filter(function(x,i,a){return a.indexOf(x)===i}),
-  AV=function(p){var f=p&&FIELDS.filter(function(x){return x[1]===p.f})[0];return p&&/^[opf]\d{1,2}$/.test(p.ic||'')?p.ic:f?f[0]:'o12'},
+  AV=function(p){var f=p&&FIELDS.filter(function(x){return x[1]===p.f})[0];return p&&/^[opfgm]\d{1,2}$/.test(p.ic||'')?p.ic:f?f[0]:'o12'},
   ICB=function(x,ic){return '<button type="button" role="radio" aria-checked="'+(x===ic)+'" class="'+(x===ic?'on':'')+'" data-ic="'+x+'" aria-label="דמות">'+AVI(x)+'</button>'},
   FSH=function(i){return FIELDS[i][1].split(/[ ,]/)[0]},
   ICR=function(i,ic){var g=GRP[i],x=g.indexOf(ic)>=0?ic:g[0];return '<button type="button" class="prf-g'+(g.indexOf(ic)>=0?' has':'')+'" data-g="'+i+'" aria-label="דמויות '+esc(FIELDS[i][1])+'">'+AVI(x)+'<span>'+esc(FSH(i))+'</span></button>'},
