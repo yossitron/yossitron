@@ -1,5 +1,5 @@
 // ציטי כאפליקציה: קודם רשת (כדי שהכל יהיה עדכני), ואם אין חיבור – מהעותק השמור בטלפון.
-var C = 'citi-v2';
+var C = 'citi-v3';
 var SKIP = /\.(mp4|webm|mov|glb|hdr)(\?|$)|\.b64\.txt|script\.google|workers\.dev|googleusercontent/;
 function ok(u) { return (u.indexOf(self.location.origin) === 0 || /fonts\.(googleapis|gstatic)\.com/.test(u)) && !SKIP.test(u); }
 self.addEventListener('install', function () { self.skipWaiting(); });
