@@ -1314,3 +1314,39 @@ html.app .appsw .appsw-fo{flex:.78}
 .fo-vw .fo-shx{background:#ECEAF4!important;color:var(--fi)}
 .fo-vw .fo .fo-jhead{align-items:flex-start}.fo-vw h3{margin:0 0 4px;font-size:1.2rem}
 .fo-vw .fo-jhead p{margin:0}
+/* לוח ניהול + אימות בפרופיל (15.12) */
+.fo-admbar{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:12px 14px;border:0;border-radius:16px;background:linear-gradient(135deg,#17123F,#2A2366);color:#fff;text-align:right;cursor:pointer;font-family:Heebo,sans-serif}
+.fo-admbar .fo-cb b{color:#FFD24A;font-size:16px}.fo-admbar .fo-cb small{color:rgba(255,255,255,.78)}
+.fo-admic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,210,74,.16);color:#FFD24A;flex:none}.fo-admic svg{width:22px;height:22px}
+.fo-admbar .fo-go{color:#FFD24A;transform:scaleX(-1)}.fo-admbar .fo-go svg{width:18px;height:18px}
+.fo-badge{min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:#E5484D;color:#fff;font:800 13px/24px Heebo,sans-serif;text-align:center;flex:none}
+.fo-atabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.fo-atabs::-webkit-scrollbar{display:none}
+.fo-atabs button{flex:none;padding:0 14px;white-space:nowrap}
+.fo-sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fo-st{display:grid;gap:2px;align-content:start;padding:14px;border:1.5px solid #E6E8F2;border-radius:16px;background:#fff;text-align:right;cursor:pointer;font-family:Heebo,sans-serif;color:#17123F;text-decoration:none}
+.fo-st b{font-size:26px;line-height:1.1;color:var(--fi,#17123F)}.fo-st span{font-weight:700;font-size:14px}.fo-st small{color:#6B6790;font-size:12.5px}
+.fo-st.hot{border-color:#FFC21A;background:#FFF8E1}
+.fo-qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.fo-qa .fo-ghost{text-decoration:none;font-size:14px;min-height:46px}
+.fo-sel{min-height:40px;border:1.5px solid var(--fl,#DDE0EC);border-radius:99px;padding:0 10px;font:700 13.5px Heebo,sans-serif;color:#17123F;background:#fff}
+.fo-rmi.hot{border-inline-start:4px solid #FFC21A}
+.fo-diff{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;background:#F4F5FA;font-size:13px;color:#4A4570;line-height:1.5}
+.fo-ati .fo-row{flex-wrap:wrap;justify-content:flex-end}.fo-ati .fo-pill{min-height:36px;padding:0 11px;font-size:13px}
+.fo-ati{flex-wrap:wrap}.fo-tef{width:100%;display:grid;gap:10px}.fo-tef .fo-row{justify-content:flex-start;gap:12px}
+.fo-pi .fo-row a.fo-pill{display:inline-flex;align-items:center;text-decoration:none}
+.mmenu .mfo .mfo-ok{margin-inline-start:auto;font-style:normal;font:700 12px Heebo,sans-serif;color:#fff;background:#1FAF5A;padding:2px 8px;border-radius:99px}
+.mmenu .mfo.ok{background:#E8F8EE;color:#127A3E}.mmenu .mfo.ok svg{color:#1FAF5A}
+.cqr.cqr-fo.ok{background:#1FAF5A;border-color:#1FAF5A;color:#fff;font-weight:700}
+.cqr.cqr-fo.ok::before{content:"✓ "}
+html.app .pbtn{position:relative}
+.pver{position:absolute;bottom:-3px;inset-inline-end:-3px;width:17px;height:17px;border-radius:50%;background:#1FAF5A;color:#fff;font:800 11px/17px Heebo,sans-serif;font-style:normal;text-align:center;border:2px solid #17123F}
+.prf-vb{margin:4px 18px 6px;padding:14px;border-radius:16px;background:#FFF8E1;border:1.5px solid #FFD24A;display:grid;gap:12px}
+.prf-vb.on{background:#E8F8EE;border-color:#1FAF5A}
+.prf-vh{display:flex;gap:12px;align-items:flex-start}.prf-vh b{display:block;font:800 15.5px Heebo,sans-serif;color:#17123F}.prf-vh b i{font-weight:500;font-style:normal;color:#6B6790;font-size:13px}
+.prf-vh small{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:#4A4570}
+.prf-vi{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#FFC21A;color:#17123F;font:800 17px Heebo,sans-serif}
+.prf-vb.on .prf-vi{background:#1FAF5A;color:#fff}
+.prf-vbtn{display:flex;gap:8px}.prf-vbtn button{flex:1;min-height:46px;border:0;border-radius:13px;font:800 15px Heebo,sans-serif;cursor:pointer}
+.prf-ver{background:#17123F;color:#FFD24A}
+.prf-fo{background:#1FAF5A;color:#fff}.prf-fo.off{background:#E6E8F2;color:#6B6790}
+.prf-adm{background:#17123F;color:#FFD24A}
+.fo-ati{flex-direction:column;align-items:stretch;gap:10px}.fo-ati .fo-row{justify-content:flex-start}
