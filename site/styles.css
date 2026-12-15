@@ -1423,4 +1423,4 @@ html.app .appsw button[aria-selected=true] svg{color:#17123F}
 /* 16.12 01:45 – חותמת מאומת קטנה על התמונה (לא מקבלת את סגנון התמונה), צבעי שת"פ ופורום */
 html.app .chatpop .chath .pbtn .pver{position:absolute;bottom:-3px;inset-inline-end:auto;left:24px;width:16px;height:16px;padding:0;border:0;background:none;border-radius:50%}
 html.app .chatpop .chath .pbtn .pver svg{width:16px;height:16px;padding:0;border:0;background:none;border-radius:0;filter:drop-shadow(0 0 1.5px #17123F)}
-html.app .appsw [data-m=co]{--c:#3FD0B8}html.app .appsw .appsw-fo{--c:#FF9F6E}
+html.app .appsw [data-m=co]{--c:#5FAFA3}html.app .appsw .appsw-fo{--c:#FF9F6E}
