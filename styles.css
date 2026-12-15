@@ -1372,3 +1372,13 @@ html.app .pbtn .fo-nb{top:-4px;inset-inline-start:-4px;box-shadow:0 0 0 2px #171
 .fo-aw .fo-shcv{height:44px;background:none}.fo-aw .fo-shcv::after{display:none}.fo-aw .fo-shgrab{background:#D5D2E3}.fo-aw .fo-shx{background:#ECEAF4!important;color:var(--fi)}
 .fo-aw h3{margin:0 0 4px;font-size:1.2rem}.fo-af{display:grid;gap:12px}
 .appsw-fo{position:relative}
+.fo-inwait{background:#F1EEFF;color:#17123F}.fo-inwait span{background:#5B3FE0}
+/* כפתורי התחומים בבוט – צבע לכל אחד (16.12) */
+html.app .appsw button{--c:#FFD24A}
+html.app .appsw [data-m=yo]{--c:#6EA8FF}html.app .appsw [data-m=pm]{--c:#FFC21A}html.app .appsw [data-m=co]{--c:#FF7AA8}html.app .appsw .appsw-fo{--c:#B59BFF}
+html.app .appsw button{background:color-mix(in srgb,var(--c) 16%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent);color:#fff}
+html.app .appsw button svg{color:var(--c)}
+html.app .appsw button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#17123F}
+html.app .appsw button[aria-selected=true] svg{color:#17123F}
+/* הפורום בתפריט לא נצבע בירוק */
+.mmenu .mfo.ok{background:none;color:inherit}.mmenu .mfo.ok svg{color:inherit}
