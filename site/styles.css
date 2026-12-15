@@ -1420,3 +1420,7 @@ html.app .appsw button[aria-selected=true] svg{color:#17123F}
 .fo-sgai{display:inline-flex;align-items:center;gap:6px;border-style:dashed;border-color:#B9ADF2;color:#4B2FC9;font-weight:700}.fo-sgai img{border-radius:50%}
 .fo-sgn{border-color:#CFC4FA;background:#F6F2FF}
 .cfo-t{background:#EFEAFF;color:#3A22B0}
+/* 16.12 01:45 – חותמת מאומת קטנה על התמונה (לא מקבלת את סגנון התמונה), צבעי שת"פ ופורום */
+html.app .chatpop .chath .pbtn .pver{position:absolute;bottom:-3px;inset-inline-end:auto;left:24px;width:16px;height:16px;padding:0;border:0;background:none;border-radius:50%}
+html.app .chatpop .chath .pbtn .pver svg{width:16px;height:16px;padding:0;border:0;background:none;border-radius:0;filter:drop-shadow(0 0 1.5px #17123F)}
+html.app .appsw [data-m=co]{--c:#3FD0B8}html.app .appsw .appsw-fo{--c:#FF9F6E}
