@@ -1350,3 +1350,25 @@ html.app .pbtn{position:relative}
 .prf-fo{background:#1FAF5A;color:#fff}.prf-fo.off{background:#E6E8F2;color:#6B6790}
 .prf-adm{background:#17123F;color:#FFD24A}
 .fo-ati{flex-direction:column;align-items:stretch;gap:10px}.fo-ati .fo-row{justify-content:flex-start}
+/* ניהול בתוך הפורום + הודעות חדשות (15.12 לילה) */
+.fo-inbox{margin:0 0 12px;padding:12px;border-radius:16px;background:#FFF8E1;border:1.5px solid #FFD24A}
+.fo-inh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.fo-inh b{display:flex;align-items:center;gap:8px;font:800 16px Heebo,sans-serif;color:#17123F}
+.fo-inbox .fo-list{gap:8px}.fo-inbox .fo-pi{flex-direction:column;align-items:stretch;gap:8px;background:#fff}
+.fo-inbox .fo-row{justify-content:flex-start;flex-wrap:wrap}
+.fo-inok{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#E8F8EE;color:#127A3E;font:700 14.5px Heebo,sans-serif}
+.fo-inok span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1FAF5A;color:#fff;font-size:13px}.fo-inok .fo-link{margin-inline-start:auto}
+.fo-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+.fo-tools>*{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border:1.5px solid #E6E8F2;border-radius:14px;background:#fff;color:#17123F;font:700 14.5px Heebo,sans-serif;text-decoration:none;cursor:pointer}
+.fo-newsbtn{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border:0;border-radius:16px;background:#E8F8EE;color:#17123F;text-align:right;cursor:pointer;font-family:Heebo,sans-serif;box-shadow:inset 0 0 0 1.5px #1FAF5A}
+.fo-newsbtn .fo-badge{min-width:30px;height:30px;line-height:30px;font-size:15px}.fo-newsbtn .fo-cb b{font-size:16px}.fo-newsbtn .fo-go{color:#1FAF5A;transform:scaleX(-1)}.fo-newsbtn .fo-go svg{width:18px;height:18px}
+.fo-new{flex:none;padding:3px 9px;border-radius:99px;background:#E5484D;color:#fff;font:800 12px Heebo,sans-serif;white-space:nowrap}
+.cqr-fo,.mmenu .mfo{position:relative}
+.fo-nb{position:absolute;top:-6px;inset-inline-start:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#E5484D;color:#fff;font:800 12px/20px Heebo,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff;box-sizing:border-box}
+.mmenu .mfo .fo-nb{position:static;margin-inline-start:6px;box-shadow:none}
+html.app .pbtn .fo-nb{top:-4px;inset-inline-start:-4px;box-shadow:0 0 0 2px #17123F}
+.fo-notif{margin-top:14px;padding:14px;border-radius:16px;background:#F1EEFF;display:grid;gap:6px}.fo-notif b{font:800 15.5px Heebo,sans-serif}.fo-notif p{margin:0;color:#4A4570;font-size:14px}
+.fo-dots{color:#6B6790}.fo-dots svg{width:20px;height:20px}
+.fo-aact{display:flex;gap:8px;flex-wrap:wrap}.fo-aact .fo-pill{flex:1}.fo-pdel{color:#B3261E;border-color:#F3C5C2}
+.fo-aw .fo-shcv{height:44px;background:none}.fo-aw .fo-shcv::after{display:none}.fo-aw .fo-shgrab{background:#D5D2E3}.fo-aw .fo-shx{background:#ECEAF4!important;color:var(--fi)}
+.fo-aw h3{margin:0 0 4px;font-size:1.2rem}.fo-af{display:grid;gap:12px}
+.appsw-fo{position:relative}
