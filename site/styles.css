@@ -1372,3 +1372,4 @@ html.app .pbtn .fo-nb{top:-4px;inset-inline-start:-4px;box-shadow:0 0 0 2px #171
 .fo-aw .fo-shcv{height:44px;background:none}.fo-aw .fo-shcv::after{display:none}.fo-aw .fo-shgrab{background:#D5D2E3}.fo-aw .fo-shx{background:#ECEAF4!important;color:var(--fi)}
 .fo-aw h3{margin:0 0 4px;font-size:1.2rem}.fo-af{display:grid;gap:12px}
 .appsw-fo{position:relative}
+.fo-inwait{background:#F1EEFF;color:#17123F}.fo-inwait span{background:#5B3FE0}
