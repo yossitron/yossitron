@@ -570,3 +570,5 @@
 
 ### n7 (16.12) – לא פורסם
 - "להמשך שיחה עם ציטי" במאגר המוטמע (biz.html?embed=1): לא מנווט בתוך ה־iframe; שומר pm-citi-hand ושולח postMessage {citi:pmchat}; האפליקציה עוברת ל"המלצות מציטי" (citi-pm-view=chat) וקוראת __resetChat שממשיך את השיחה. iframe עם &v=n7. script.js?v=n7.
+
+### פורסם (16.12): n7 ל־gh-pages, קומיט c4ff183, הרצת Pages הצליחה.
