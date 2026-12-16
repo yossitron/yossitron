@@ -529,7 +529,7 @@ if(window.CITI_APP)(function(){
   var vm='';try{vm=localStorage.getItem('citi-fo-mail')||''}catch(e){}
   if(FOK()&&vm&&(isM?vm.toLowerCase()===v.toLowerCase():NPH(vm)===NPH(v)))return pLookGo(v);
   am.textContent='לפני המילוי נשלח קוד למייל של העסק, כדי שרק בעל העסק יוכל למלא את הפרטים שלו.';
-  fVerify(null,{em:v,name:String(E.n.value||'').trim(),done:function(){var w=v;try{w=localStorage.getItem('citi-fo-mail')||v}catch(e){}pVB();FOREF();fSync(PROF());pLookGo(w)}})}
+  fVerify(null,{fill:1,em:v,name:String(E.n.value||'').trim(),done:function(){var w=v;try{w=localStorage.getItem('citi-fo-mail')||v}catch(e){}pVB();FOREF();fSync(PROF());pLookGo(w)}})}
  function pLookGo(v){var am=pp.querySelector('.prf-afm'),isM=/@/.test(v),E=pp.querySelector('.prf').elements;
   am.textContent='מחפשים את העסק שלך במאגר…';var q=pLook.q=v;
   (isM?function(y,cb){bizByMail(y).then(cb)}:bizFind)(v,function(r){if(pLook.q!==q||pp.hidden)return;
@@ -998,10 +998,10 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   var say=function(t,bad){var l=w.querySelector('.fo-vl');l.textContent=t;l.className='fo-vl fo-live on'+(bad?' bad':'')};
   var draw=function(step){var sh=w.querySelector('.fo-sh');
    sh.innerHTML='<div class="fo-shcv"><span class="fo-shgrab" aria-hidden="true"></span><button type="button" class="fo-ic fo-shx" data-x="1" aria-label="סגירה">'+IC.x+'</button></div>'+
-   (step!=='code'?'<form class="fo fo-vform" novalidate><div class="fo-jhead">'+fJIc(p)+'<div><h3 id="fo-vt" tabindex="-1">'+(opt.done?'אימות החשבון':'רגע לפני שמפרסמים')+'</h3><p>פעם אחת בלבד: נשלח קוד למייל, כדי שאף אחד לא יוכל לכתוב בשמך. אפשר לכתוב מייל או את הטלפון של העסק במאגר.</p></div></div>'+
+   (step!=='code'?'<form class="fo fo-vform" novalidate><div class="fo-jhead">'+fJIc(p)+'<div><h3 id="fo-vt" tabindex="-1">'+(opt.fill?'אימות לפני מילוי':opt.done?'אימות החשבון':'רגע לפני שמפרסמים')+'</h3><p>'+(opt.fill?'נשלח קוד למייל של העסק, כדי שרק בעל העסק יוכל למלא את הפרטים שלו.':'פעם אחת בלבד: נשלח קוד למייל, כדי שאף אחד לא יוכל לכתוב בשמך. אפשר לכתוב מייל או את הטלפון של העסק במאגר.')+'</p></div></div>'+
      (p.n?'':'<label class="fo-l"><span class="lbt">איך לקרוא לך?<b class="rq" aria-hidden="true">*</b></span><input name="name" maxlength="40" required autocomplete="given-name"></label>')+
-     '<div class="fo-auto"><label class="fo-l"><span class="lbt">אימות הפרופיל<b class="rq" aria-hidden="true">*</b></span><input name="email" type="text" maxlength="120" required autocomplete="email" placeholder="טלפון או מייל" value="'+esc(o.email||o.phone||em)+'"><small>אם העסק שלך במאגר, נמלא את השאר לבד. לפי טלפון, הקוד יישלח למייל של העסק במאגר. לא מוצג לאף אחד.</small></label></div>'+
-     FANui()+'<button class="fo-cta fo-wide">שליחת קוד</button><p class="fo-vl fo-live" role="status" aria-live="polite"></p></form>'
+     '<div class="fo-auto"><label class="fo-l"><span class="lbt">'+(opt.fill?'טלפון או מייל של העסק':'אימות הפרופיל')+'<b class="rq" aria-hidden="true">*</b></span><input name="email" type="text" maxlength="120" required autocomplete="email" placeholder="טלפון או מייל" value="'+esc(o.email||o.phone||em)+'"><small>'+(opt.fill?'':'אם העסק שלך במאגר, נמלא את השאר לבד. ')+'לפי טלפון, הקוד יישלח למייל של העסק במאגר. לא מוצג לאף אחד.</small></label></div>'+
+     (opt.fill?'':FANui())+'<button class="fo-cta fo-wide">שליחת קוד</button><p class="fo-vl fo-live" role="status" aria-live="polite"></p></form>'
    :'<form class="fo fo-vc" novalidate><h3 id="fo-vt" tabindex="-1">הקוד שקיבלת במייל</h3><p class="fo-hint">נשלח אל <span dir="ltr">'+esc(fTo(o))+'</span></p>'+
      '<label class="fo-l fo-codel">קוד בן 6 ספרות<input class="fo-code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required dir="ltr"></label>'+
      '<button class="fo-cta fo-wide">'+(opt.done?'אישור':'אישור ופרסום')+'</button><p class="fo-hint">לא הגיע? כדאי לבדוק בספאם.</p>'+

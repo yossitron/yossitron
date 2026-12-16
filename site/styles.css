@@ -1460,3 +1460,5 @@ html.app .appsw button[aria-selected=true] svg{color:#fff}
 .fo-vis .prf-sx input:focus-visible+span{outline:3px solid #6E56CF;outline-offset:2px}
 /* 16.12 09:25 – הפס הצהוב בכותרת הפורום באמצע, בין הכותרת לשורה שמתחתיה */
 .fo-tt h2::after{margin:6px 0 6px}
+.fo-vw h3:focus{outline:none}
+.fo-vw .fo-shcv{height:22px}.fo-vw .fo-shx{top:26px;left:22px}.fo-vw .fo-vform .fo-jhead{padding-left:64px}
