@@ -192,7 +192,7 @@ function say(msgs,chips){
    return p.then(function(){if(g!==cg)return;typing(true);return wait(rm?0:450+Math.min(800,(m.t||m).length*7))})
     .then(function(){if(g!==cg)return;typing(false);bub('bot',m)})},Promise.resolve())
  }).then(function(){if(g===cg)setQ(chips||DEF)})}
-function ask(text){if(text===TO_FO&&window.__foOpen)return __foOpen();if(text===TO_PM)return setPM(true);if(text===TO_YO)return setPM(false);if(window.__citiHush)window.__citiHush();bub('user',text);reply(text)}
+function ask(text){if(text===TO_FO&&window.__foOpen)return __foOpen();if(text===TO_PM)return setPM(true);if(text===TO_YO)return setPM(false);LQ=String(text||'');if(window.__citiHush)window.__citiHush();bub('user',text);reply(text)}
 function slog(name){
  name=name.replace(/\s+/g,' ').slice(0,40);lastName=name;
  var l=pickSlogans(name,detect(name),'all',3);lastSl=l.length?l[0].s:'';
@@ -291,10 +291,16 @@ function fixq(q){var V=voc();return q.split(' ').map(function(w){
  var best=null,bd=9,lim;core=unsof(w);var cands=[[ '',core]];if(/^[והבלמשכ]/.test(core)&&core.length>4)cands.push([w.charAt(0),core.slice(1)]);
  cands.forEach(function(c){lim=c[1].length>=7?2:1;for(var v in V){var dd=lev(c[1],v);if(dd<=lim&&dd<bd){bd=dd;best=c[0]+V[v]}}});
  return best||w}).join(' ')}
-var told=false;
+var told=false,LQ='';
+/* וואטסאפ ליוסי עם הודעת פתיחה לפי השאלה שעלתה בשיחה */
+function YWA(q){q=String(q||'').replace(/\s+/g,' ').trim().slice(0,160);if(q.length<3||/^(יצירת קשר|צור קשר|קשר|טלפון|וואטסאפ|מה יוסי עושה|בדיקה)$/.test(q.replace(/[?!.]/g,'')))return LINKS[0].h;
+ var t=typeof COLLAB!=='undefined'&&COLLAB?'שלום יוסי, הגעתי מציטי באתר שלך. דיברתי איתו על שיתוף פעולה עסקי: "'+q+'". אשמח לדבר איתך על זה.':
+  typeof PMG!=='undefined'&&PMG?'שלום יוסי, הגעתי מציטי באתר שלך. חיפשתי המלצה על איש מקצוע: "'+q+'". אשמח אם תוכל לעזור.':
+  'שלום יוסי, הגעתי מציטי באתר שלך. שאלתי אותו: "'+q+'". אשמח להתייעץ איתך על זה.';
+ return 'https://wa.me/972585671970?text='+encodeURIComponent(t)}
 /* סיום לכל תשובה עניינית: דפים רלוונטיים באתר, הפניה ליוסי, ותזכורת שזה לא ייעוץ */
 function tail(pages,ans,raw){var l=(pages||[]).filter(function(x){return PG[x]}).slice(0,2).map(function(x){return {l:'← '+PG[x],h:'#'+x}});
- l.push({l:'וואטסאפ ליוסי',h:LINKS[0].h});
+ l.push({l:'וואטסאפ ליוסי',h:YWA(raw||LQ)});
  var t=/5671970|יוסי ציטרון|צור קשר/.test(ans||'')||/קשר|טלפון|לפנות|להשיג|לדבר עם יוסי/.test(raw||'')?'':told?'לתשובה מדויקת שמותאמת לעסק שלכם, כדאי לדבר עם יוסי.':'זה מידע כללי, ולא תחליף לייעוץ מקצועי. לתשובה מדויקת שמותאמת לעסק שלכם, כדאי לדבר עם יוסי.';if(t)told=true;
  return {t:t,links:l}}
 var GREET=[
@@ -1167,6 +1173,10 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   rec.onend=function(){ui(false);var t=(heard||'').trim();if(t){inp.value='';voice=true;ask(t.slice(0,200))}};
   try{rec.start();ui(true)}catch(e){ui(false)}
  };
+ // שליחה בזמן הקלטה: עוצרים את המיקרופון ולא שולחים שוב את מה שנשמע
+ function micOff(){if(!listening&&!rec)return;heard='';var r=rec;rec=null;if(r){r.onresult=null;r.onend=null;r.onerror=null;try{r.abort()}catch(e){try{r.stop()}catch(e2){}}}ui(false)}
+ inp.form.addEventListener('submit',micOff,true);
+ document.addEventListener('visibilitychange',function(){if(document.hidden)micOff()});
 })();
 
 resetChat();
