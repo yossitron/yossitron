@@ -1500,12 +1500,10 @@ html.a11y-hc{filter:contrast(1.35) saturate(1.15)}
 html.a11y-ln a{text-decoration:underline!important;text-underline-offset:3px}html.a11y-ln a:not(.btn){outline:1px dashed currentColor;outline-offset:2px}
 html.a11y-na *,html.a11y-na *::before,html.a11y-na *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.01em}
-/* 16.12 – חיפוש במאגר בלשונית אנשי מקצוע */
-.pmsr{display:flex;gap:6px;padding:0 0 10px;background:none}.pmsr[hidden]{display:none}
-.pmsr input{flex:1;min-height:44px;padding:0 14px;border:1.5px solid #DCD6F3;border-radius:12px;background:#F7F6FB;font:500 16px Heebo,sans-serif;color:#17123F}
-.pmsr input:focus{outline:none;border-color:#A9842A;background:#fff}
-.pmsr button{flex:none;width:46px;min-height:44px;border:0;border-radius:12px;background:#A9842A;color:#fff;display:grid;place-items:center;cursor:pointer}
-.pmsh{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;background:#fff}
-.pmsh-h{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#17123F;color:#FFD24A;font:800 17px Heebo,sans-serif}
-.pmsh-h button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
-.pmsh iframe{flex:1;width:100%;border:0}
+/* 16.12 – לשונית אנשי מקצוע: מאגר (כמו biz.html) או שיחה עם ציטי */
+.pmv{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:14px;background:rgba(255,255,255,.12)}.pmv[hidden]{display:none}
+.pmv button{min-height:44px;border:0;border-radius:11px;background:none;color:#fff;font:700 14.5px Heebo,sans-serif;cursor:pointer;line-height:1.2;padding:4px 6px}
+.pmv button[aria-selected=true]{background:#fff;color:#17123F}
+.pmdir{flex:1;min-height:0;display:flex;border-radius:22px;overflow:hidden;border:3px solid #FFD24A;background:#F4F5FA}.pmdir[hidden]{display:none}
+.pmdir iframe{flex:1;width:100%;border:0}
+.chatpop.pm-dir #chatlog,.chatpop.pm-dir #chatq,.chatpop.pm-dir #chatform{display:none!important}
