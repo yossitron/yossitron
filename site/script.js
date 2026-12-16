@@ -1167,6 +1167,10 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   rec.onend=function(){ui(false);var t=(heard||'').trim();if(t){inp.value='';voice=true;ask(t.slice(0,200))}};
   try{rec.start();ui(true)}catch(e){ui(false)}
  };
+ // שליחה בזמן הקלטה: עוצרים את המיקרופון ולא שולחים שוב את מה שנשמע
+ function micOff(){if(!listening&&!rec)return;heard='';var r=rec;rec=null;if(r){r.onresult=null;r.onend=null;r.onerror=null;try{r.abort()}catch(e){try{r.stop()}catch(e2){}}}ui(false)}
+ inp.form.addEventListener('submit',micOff,true);
+ document.addEventListener('visibilitychange',function(){if(document.hidden)micOff()});
 })();
 
 resetChat();
