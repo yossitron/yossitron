@@ -556,7 +556,7 @@ if(window.CITI_APP)(function(){
   c.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}})}
  // הדבקת קוד מהלוח (אם הדפדפן מאפשר); אחרת הסבר קצר
  function vcPaste(c,go){var am=function(t){var l=c.closest('.prf-cd')?pp.querySelector('.prf-afm'):c.closest('form').querySelector('.fo-vl');if(l){l.textContent=t;l.className=l.className.replace(/ ?bad/,'')+' bad'}};
-  try{navigator.clipboard.readText().then(function(t){var d=String(t||'').replace(/\D/g,'').slice(0,6);if(d.length===6){c.value=d;go()}else{am('לא נמצא קוד בהעתקה. העתיקו את 6 הספרות מהמייל ונסו שוב.');c.focus()}}).catch(function(){am('לחיצה ארוכה על השדה ← הדבקה');c.focus()})}catch(e){am('לחיצה ארוכה על השדה ← הדבקה');c.focus()}}
+  try{navigator.clipboard.readText().then(function(t){var x=String(t||'').replace(/(\d)[\s\u200e\u200f-]+(?=\d)/g,'$1'),m=x.match(/(^|\D)(\d{6})(?!\d)/),d=m?m[2]:'';if(d){c.value=d;go()}else{am('בהעתקה אין קוד של 6 ספרות. העתיקו את הקוד מהמייל האחרון ונסו שוב.');c.focus()}}).catch(function(){am('לחיצה ארוכה על השדה ← הדבקה');c.focus()})}catch(e){am('לחיצה ארוכה על השדה ← הדבקה');c.focus()}}
  // כפתור "לאישור בלחיצה" מהמייל: ?vc=קוד. באותו דפדפן שבו ביקשו את הקוד – מאמתים לבד; אחרת מציגים את הקוד עם כפתור העתקה
  function vcLand(){var m=/[?&]vc=(\d{6})/.exec(location.search);if(!m)return;var code=m[1];
   try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]vc=\d{6}/,'').replace(/^&/,'?')+location.hash)}catch(e){}
