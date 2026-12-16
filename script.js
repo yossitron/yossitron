@@ -531,6 +531,8 @@ if(window.CITI_APP)(function(){
  function pLook(x){var v=String(x.value||'').trim(),am=pp.querySelector('.prf-afm'),isM=/@/.test(v),E=pp.querySelector('.prf').elements;if(!v){am.textContent='כתבו טלפון או מייל של העסק';x.focus();return}if(isM?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):NPH(v).length<9){am.textContent=isM?'המייל לא נראה תקין':'נא לכתוב מספר טלפון מלא';return}
   var vm='';try{vm=localStorage.getItem('citi-fo-mail')||''}catch(e){}
   if(FOK()&&vm&&(isM?vm.toLowerCase()===v.toLowerCase():NPH(vm)===NPH(v)))return pLookGo(v);
+  var o0={};fId(v,o0);if(!x.rs){try{var pd=JSON.parse(localStorage.getItem('citi-vc-pend')||'null');if(pd&&pd.x==='fill'&&Date.now()-pd.t<54e4&&pd.e===o0.email&&pd.p===o0.phone){o0.mask=pd.m||'';o0.ctx='fill';o0.name=String(E.n.value||'').trim();o0.field=fNorm(String(E.f.value||''))||'אחר';am.className='prf-afm';am.textContent='הקוד כבר נשלח. הזינו את הקוד מהמייל האחרון.';return pCode(o0,pLook.q=v)}}catch(e){}}
+  if(pLook.busy)return;pLook.busy=1;setTimeout(function(){pLook.busy=0},8000);
   am.className='prf-afm';am.textContent='מחפשים את העסק שלך במאגר…';var q=pLook.q=v,bt=pp.querySelector('.prf-afb');
   (isM?function(y,cb){bizByMail(y).then(cb)}:bizFind)(v,function(B){if(pLook.q!==q||pp.hidden)return;
    if(!B){am.textContent='לא מצאנו את העסק במאגר. אפשר למלא את הפרטים ידנית.';return}
@@ -543,18 +545,18 @@ if(window.CITI_APP)(function(){
  // קוד האימות בתוך קופסת המילוי (בלי חלון נפרד)
  function pCode(o,q){var bx=pp.querySelector('.prf-auto'),am=pp.querySelector('.prf-afm'),old=bx.querySelector('.prf-cd');if(old)old.remove();
   var d=document.createElement('div');d.className='prf-cd';
-  d.innerHTML='<label>הקוד שנשלח אל <span dir="ltr">'+esc(fTo(o))+'</span><input name="cd" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="6 ספרות"></label><button type="button" class="prf-cdb">אישור</button><small>במייל יש גם כפתור "לאישור בלחיצה". לא הגיע? כדאי לבדוק בספאם. <button type="button" class="vc-paste">הדבקת הקוד</button></small>';
+  d.innerHTML='<label>הקוד שנשלח אל <span dir="ltr">'+esc(fTo(o))+'</span><input name="cd" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="6 ספרות"></label><button type="button" class="prf-cdb">אישור</button><small>במייל יש גם כפתור "לאישור בלחיצה". לא הגיע? כדאי לבדוק בספאם. <button type="button" class="vc-paste">הדבקת הקוד</button> · <button type="button" class="vc-paste prf-rs">שליחה מחדש</button></small>';
   bx.appendChild(d);var c=d.querySelector('input'),b=d.querySelector('button');setTimeout(function(){c.focus()},40);
   var go=function(){var code=c.value.replace(/\D/g,'');if(code.length!==6){am.className='prf-afm bad';am.textContent='הקוד הוא 6 ספרות';c.focus();return}
    b.disabled=true;am.className='prf-afm';am.textContent='בודקים…';
    fpost({mode:'fver',email:o.email,phone:o.phone,code:code}).then(function(j){b.disabled=false;if(!j.ok){am.className='prf-afm bad';am.textContent=fErr(j);c.value='';c.focus();return}
     fVerOk(o,j);FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});d.remove();pVB();FOREF();fSync(PROF());pLookGo(o.email||o.phone)})
    .catch(function(){b.disabled=false;am.className='prf-afm bad';am.textContent='אין חיבור כרגע. נסו שוב.'})};
-  d.querySelector('.vc-paste').onclick=function(){vcPaste(c,go)};b.onclick=go;c.addEventListener('input',function(){c.value=c.value.replace(/\D/g,'').slice(0,6);if(c.value.length===6)go()});
+  d.querySelector('.vc-paste').onclick=function(){vcPaste(c,go)};d.querySelector('.prf-rs').onclick=function(){var x=pp.querySelector('[name=af]');x.rs=1;pLook.busy=0;try{localStorage.removeItem('citi-vc-pend')}catch(e){}d.remove();pLook(x);x.rs=0};b.onclick=go;c.addEventListener('input',function(){c.value=c.value.replace(/\D/g,'').slice(0,6);if(c.value.length===6)go()});
   c.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}})}
  // הדבקת קוד מהלוח (אם הדפדפן מאפשר); אחרת הסבר קצר
  function vcPaste(c,go){var am=function(t){var l=c.closest('.prf-cd')?pp.querySelector('.prf-afm'):c.closest('form').querySelector('.fo-vl');if(l){l.textContent=t;l.className=l.className.replace(/ ?bad/,'')+' bad'}};
-  try{navigator.clipboard.readText().then(function(t){var d=String(t||'').replace(/\D/g,'').slice(0,6);if(d.length===6){c.value=d;go()}else{am('לא נמצא קוד בהעתקה. העתיקו את 6 הספרות מהמייל ונסו שוב.');c.focus()}}).catch(function(){am('לחיצה ארוכה על השדה ← הדבקה');c.focus()})}catch(e){am('לחיצה ארוכה על השדה ← הדבקה');c.focus()}}
+  try{navigator.clipboard.readText().then(function(t){var x=String(t||'').replace(/(\d)[\s\u200e\u200f-]+(?=\d)/g,'$1'),m=x.match(/(^|\D)(\d{6})(?!\d)/),d=m?m[2]:'';if(d){c.value=d;go()}else{am('בהעתקה אין קוד של 6 ספרות. העתיקו את הקוד מהמייל האחרון ונסו שוב.');c.focus()}}).catch(function(){am('לחיצה ארוכה על השדה ← הדבקה');c.focus()})}catch(e){am('לחיצה ארוכה על השדה ← הדבקה');c.focus()}}
  // כפתור "לאישור בלחיצה" מהמייל: ?vc=קוד. באותו דפדפן שבו ביקשו את הקוד – מאמתים לבד; אחרת מציגים את הקוד עם כפתור העתקה
  function vcLand(){var m=/[?&]vc=(\d{6})/.exec(location.search);if(!m)return;var code=m[1];
   try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]vc=\d{6}/,'').replace(/^&/,'?')+location.hash)}catch(e){}
@@ -566,6 +568,7 @@ if(window.CITI_APP)(function(){
     try{navigator.clipboard.writeText(code).then(ok).catch(function(){st.textContent='לחיצה ארוכה על הקוד ← העתקה'})}catch(e){st.textContent='לחיצה ארוכה על הקוד ← העתקה'}};
    w.querySelector('.vc-x').onclick=close};
   if(/[?&]vk=1/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]vk=1/,'').replace(/^&/,'?')+location.hash)}catch(e){}showCode('מעתיקים, חוזרים למסך של הקוד ומדביקים.');return}
+  if(P&&P.x==='join'){showCode('מעתיקים את הקוד, חוזרים לטופס ההצטרפות ומדביקים אותו בתיבת האימות.');return}
   if(!P){showCode('נראה שביקשת את הקוד במכשיר או באפליקציה אחרת. אפשר להעתיק אותו ולהדביק שם.');return}
   w.innerHTML='<div class="vc-card"><h3>מאמתים…</h3></div>';var o={email:P.e,phone:P.p};
   fpost({mode:'fver',email:o.email,phone:o.phone,code:code}).then(function(j){if(!j.ok){showCode(j.error==='expired'?'הקוד כבר לא בתוקף או שכבר השתמשו בו. אפשר לבקש קוד חדש.':'לא הצלחנו לאמת אוטומטית. אפשר להעתיק את הקוד ולהדביק אותו.');return}
@@ -647,7 +650,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  function fJIc(p){return p.ic||p.n?fAv(p.ic,p.n):'<span class="fo-av fo-av-t fo-av-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></svg></span>'}
  function fAv(ic,n){return ic?'<span class="fo-av">'+AVI(ic)+'</span>':'<span class="fo-av fo-av-t" aria-hidden="true">'+esc(String(n||'?').replace(/^[\s'"=+\-@]+/,'').charAt(0)||'?')+'</span>'}
  var NB=function(x){return String(x||'').replace(/["'׳״`–—-]/g,' ').replace(/\s+/g,' ').trim().toLowerCase()};
- var FI={back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+ var FI={q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 4H5a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h1.2V18l3.6-3.5h5.7a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M17.5 8.2H19a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2.6l-2.9-2.6h-4.4a2 2 0 0 1-1.6-.8"/></svg>',ppl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16" cy="8.6" r="2.7"/><path d="M2.8 19.5c.5-3.4 2.9-5.4 5.7-5.4s5.2 2 5.7 5.4"/><path d="M14.6 14.3c.5-.2 1-.3 1.5-.3 2.4 0 4.4 1.8 4.9 4.8"/></svg>',back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
   chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 3 9-3 9 19-9z"/><path d="M6 12h16"/></svg>',
@@ -779,7 +782,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   var who=me||PROF()?'':'<div class="fo-join"><img src="img/citi-write.webp" alt="" width="64" height="64"><div><b>מצטרפים בחינם, בדקה</b><p>שואלים, מתייעצים ומכירים בעלי עסקים מהתחום.</p></div><button type="button" class="fo-cta" data-go="join">הצטרפות</button></div>';
   var NN=C.S.reduce(function(a,x){return a+(fNewN(x)||0)},0);
   var fx=FX(f),hero='<div class="fo-hero" style="--fc:'+fx.c+'"><span class="fo-hic" aria-hidden="true">'+fx.e+'</span><div><small>התחום שנבחר</small><b>'+esc(f)+'</b>'+(NN?'<p><span class="fo-new fo-new-h">'+PL(NN,'הודעה חדשה','הודעות חדשות')+'</span></p>':'')+'</div></div>';
-  var tabs='<div class="fo-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(ftab==='t')+'" data-tab="t">דיונים'+(NN?' <span class="fo-tn">'+NN+'</span>':'')+'</button><button type="button" role="tab" aria-selected="'+(ftab==='p')+'" data-tab="p">בעלי עסקים</button></div>';
+  var tabs='<div class="fo-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(ftab==='t')+'" data-tab="t"><span class="fo-ti" aria-hidden="true">'+FI.q+'</span>דיונים'+(NN?' <span class="fo-tn">'+NN+'</span>':'')+'</button><button type="button" role="tab" aria-selected="'+(ftab==='p')+'" data-tab="p"><span class="fo-ti" aria-hidden="true">'+FI.ppl+'</span>בעלי עסקים</button></div>';
   var body;
   if(ftab==='t'){var D=C.S.slice().sort(function(a,b){return b.at-a.at}),can=me||PROF();
    body='<form class="fo-sform" role="search"><label class="fo-search">'+FI.search+'<span class="sr">חיפוש דיון</span><input type="search" class="fo-q" placeholder="על מה רצית לשאול?" value="'+esc(fq)+'"></label>'+(CITI_API&&D.length?'<button type="button" class="fo-ai" data-go="aisearch" aria-label="חיפוש חכם עם ציטי"><img src="img/citi.webp" alt="" width="24" height="24"><span>חיפוש חכם</span></button>':'')+'</form><div class="fo-air" aria-live="polite"></div>'+
@@ -841,19 +844,32 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  // ===== הצטרפות: מסך אחד, ואז קוד =====
  function fJoin(step){var p=PROF()||{},o=fJoin.o||{};
   if(step!=='code'){fShow(fHead('הצטרפות לפורום','חינם · לוקח דקה',1)+'<form class="fo fo-jf" novalidate>'+
-    '<div class="fo-auto"><label class="fo-l"><span class="lbt">אימות הפרופיל<b class="rq" aria-hidden="true">*</b></span><input name="email" type="text" maxlength="120" required autocomplete="email" placeholder="טלפון או מייל" value="'+esc(o.email||o.phone||p.e||p.p||'')+'"><small>אם העסק שלך במאגר, נמלא את השאר לבד. לפי טלפון, הקוד יישלח למייל של העסק במאגר. לא מוצג לאף אחד.</small></label></div>'+
+    '<div class="fo-auto fo-jv"><label class="fo-l"><span class="lbt">אימות הפרופיל<b class="rq" aria-hidden="true">*</b></span><span class="fo-jvr"><input name="email" type="text" maxlength="120" autocomplete="email" placeholder="טלפון או מייל" value="'+esc(o.email||o.phone||p.e||p.p||'')+'"><button type="button" class="fo-jsend">שליחת קוד</button></span><small><b class="vwhy">האימות נועד לוודא שהפרופיל באמת שלך, כדי שאף אחד אחר לא יוכל לכתוב בשמך או בשם העסק שלך. </b>נשלח קוד חד־פעמי למייל (לפי טלפון: למייל של העסק במאגר). לא מוצג לאף אחד.</small></label><div class="fo-jcode" hidden></div><p class="fo-jmsg" role="status"></p></div>'+
     '<label class="fo-l"><span class="lbt">איך לקרוא לך?<b class="rq" aria-hidden="true">*</b></span><input name="name" maxlength="40" required autocomplete="given-name" value="'+esc(o.name||p.n||'')+'"></label>'+
     '<label class="fo-l"><span class="lbt">שם העסק <i class="opt">(רשות)</i></span><input name="biz" maxlength="60" autocomplete="organization" value="'+esc(o.biz||p.b||(BIZ()||{}).name||'')+'"></label>'+
     '<label class="fo-l">תחום<select name="field">'+FF().map(function(x){return '<option'+(x===(o.field||fcur.f)?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label>'+
 
-    FANui()+'<button class="fo-cta fo-wide">שליחת קוד</button></form>');return}
+    FANui()+'<button class="fo-cta fo-wide">הרשמה</button></form>');fJoinBind();return}
   fShow(fHead('הקוד שקיבלת במייל','נשלח אל '+fTo(o),1)+'<form class="fo fo-cf" novalidate><img class="fo-mail" src="img/citi-write.webp" alt="" width="96" height="96">'+
    '<label class="fo-l fo-codel">קוד בן 6 ספרות<input class="fo-code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required dir="ltr"></label>'+
    '<button class="fo-cta fo-wide">כניסה לפורום</button>'+
    '<p class="fo-hint">לא הגיע? כדאי לבדוק בספאם או ב"קידומי מכירות".</p><div class="fo-row"><button type="button" class="fo-link" data-go="resend" disabled>שליחה מחדש (30)</button><button type="button" class="fo-link" data-go="join">שינוי מייל או טלפון</button></div></form>');
   var b=fp.querySelector('[data-go=resend]'),n=30,ti=setInterval(function(){if(!b.isConnected)return clearInterval(ti);n--;if(n<=0){clearInterval(ti);b.disabled=false;b.textContent='שליחה מחדש'}else b.textContent='שליחה מחדש ('+n+')'},1000);
   setTimeout(function(){var c=fp.querySelector('.fo-code');if(c)c.focus()},50)}
- function fSendCode(o){var p=PROF()||{};return fpost({mode:'fjoin',name:o.name,biz:FAN()?'':o.biz,field:o.field,email:o.email||'',phone:o.phone||p.p||'',ic:p.ic||'',ctx:o.ctx||''}).then(function(j){if(j&&j.ok){o.mask=j.mail||'';try{localStorage.setItem('citi-vc-pend',JSON.stringify({e:o.email||'',p:o.phone||'',x:o.ctx||'fo',t:Date.now()}))}catch(e){}}return j})}
+ // שליחת קוד בתוך תיבת האימות (צמוד לאימות), והקוד נכנס באותה תיבה
+ function fJoinBind(){var fm=fp.querySelector('.fo-jf');if(!fm)return;var E=fm.elements,bx=fm.querySelector('.fo-jcode'),jm=fm.querySelector('.fo-jmsg'),sb=fm.querySelector('.fo-jsend');fJoin.sent=0;
+  var say=function(t,bad){jm.textContent=t;jm.className='fo-jmsg'+(bad?' bad':'')};
+  var send=function(){FANread(fm);var jo={name:String(E.name.value||'').trim()||'חבר/ה',biz:String(E.biz.value||'').trim(),field:String(E.field.value||'')},ie=fId(E.email.value,jo);
+   if(ie){E.email.setAttribute('aria-invalid','true');E.email.focus();return say(ie,1)}E.email.removeAttribute('aria-invalid');
+   jo.ctx='join';fJoin.o=jo;sb.disabled=true;sb.textContent='שולחים…';say('');
+   fSendCode(jo).then(function(j){sb.disabled=false;if(!j.ok){sb.textContent='שליחת קוד';return say(fErr(j),1)}
+    fJoin.sent=1;sb.textContent='שליחה מחדש';bx.hidden=false;
+    bx.innerHTML='<label class="fo-l">הקוד שנשלח אל <span dir="ltr">'+esc(fTo(jo))+'</span><input class="fo-code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="6 ספרות"></label><small>במייל יש גם כפתור "לאישור בלחיצה". לא הגיע? כדאי לבדוק בספאם. <button type="button" class="vc-paste">הדבקת הקוד</button></small>';
+    var c=bx.querySelector('.fo-code');c.addEventListener('input',function(){c.value=c.value.replace(/\D/g,'').slice(0,6);if(c.value.length===6)say('✓ עכשיו לוחצים "הרשמה" למטה')});
+    bx.querySelector('.vc-paste').onclick=function(){vcPaste(c,function(){say('✓ עכשיו לוחצים "הרשמה" למטה')})};
+    setTimeout(function(){c.focus()},40);say('שלחנו קוד. מזינים אותו כאן, ואז "הרשמה".')}).catch(function(){sb.disabled=false;sb.textContent='שליחת קוד';say('אין חיבור כרגע. נסו שוב.',1)})};
+  sb.onclick=send;E.email.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send()}})}
+ function fSendCode(o){var p=PROF()||{};return fpost({mode:'fjoin',name:o.name,biz:FAN()?'':o.biz,field:o.field,email:o.email||'',phone:o.phone||p.p||'',ic:p.ic||'',ctx:o.ctx||''}).then(function(j){if(j&&j.ok){o.mask=j.mail||'';try{localStorage.setItem('citi-vc-pend',JSON.stringify({e:o.email||'',p:o.phone||'',m:o.mask||'',x:o.ctx||'fo',t:Date.now()}))}catch(e){}}return j})}
  // מייל או טלפון (טלפון: הקוד נשלח למייל של העסק במאגר)
  function fId(v,o){v=String(v||'').trim();o.email='';o.phone='';o.mask='';if(/@/.test(v)){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'נא לכתוב מייל תקין';o.email=v;return ''}var d=NPH(v);if(d.length<9)return 'נא לכתוב מייל או מספר טלפון מלא';o.phone=d;return ''}
  function fTo(o){return o.email||o.mask||o.phone}
@@ -863,22 +879,22 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
 
  // ===== דיון חדש (עם בדיקת נושא דומה) =====
  var TS={events:['כמה לגבות על אירוע קטן מול גדול?','איך מתמודדים עם ביטול ברגע האחרון?','מקדמה: כמה ומתי?','איך מקבלים יותר הפניות מאולמות?','עונת חתונות: איך לא להישחק?'],
-  health:['איך מסבירים ללקוח את מחיר הטיפול?','סדרת טיפולים או טיפול בודד?','איך מקבלים הפניות מרופאים?','ביטוח אחריות מקצועית: מה מומלץ?','איך שומרים על מטופלים לאורך זמן?'],
-  beauty:['כמה לגבות על טיפול ביתי?','מאיפה כדאי לקנות חומרים?','איך ממלאים חורים ביומן?','אינסטגרם או וואטסאפ: מה מביא יותר לקוחות?','מה עושים עם לקוחה שלא מגיעה?'],
-  build:['איך מתמחרים עבודה לפני שרואים אותה?','קבלן משנה אמין: איך בוחרים?','מקדמה וחוזה בשיפוץ קטן','לקוח שלא משלם: מה עושים?','איפה הכי משתלם לקנות חומרים?'],
-  tech:['תמחור פרויקט: שעתי או קבוע?','איך מגדירים דרישות כדי שהפרויקט לא יתפוצץ?','ריטיינר חודשי: איך מציעים?','כלים ותוכנות שחוסכים זמן','איך משיגים לקוחות בלי פרסום ממומן?'],
-  food:['איך מתמחרים מגש אירוח?','כשרות: מה צריך לעסק ביתי?','משלוחים: עצמאי או חברה?','איך מתמודדים עם ימים שקטים?','רעיונות למתנות לחגים'],
-  trade:['מלאי: כמה להחזיק?','חנות פיזית או אונליין?','החזרות והחלפות: איזו מדיניות?','איך מוכרים יותר לפני חגים?','ספקים מחו״ל: המלצות'],
+  health:['איך מסבירים ללקוח את מחיר הטיפול?','איך שומרים על מטופלים לאורך זמן?','סדרת טיפולים או טיפול בודד?','איך מקבלים הפניות מרופאים?','ביטוח אחריות מקצועית: מה מומלץ?'],
+  beauty:['כמה לגבות על טיפול ביתי?','איך ממלאים חורים ביומן?','מאיפה כדאי לקנות חומרים?','אינסטגרם או וואטסאפ: מה מביא יותר לקוחות?','מה עושים עם לקוחה שלא מגיעה?'],
+  build:['איך מתמחרים עבודה לפני שרואים אותה?','לקוח שלא משלם: מה עושים?','קבלן משנה אמין: איך בוחרים?','מקדמה וחוזה בשיפוץ קטן','איפה הכי משתלם לקנות חומרים?'],
+  tech:['תמחור פרויקט: שעתי או קבוע?','איך משיגים לקוחות בלי פרסום ממומן?','איך מגדירים דרישות כדי שהפרויקט לא יתפוצץ?','ריטיינר חודשי: איך מציעים?','כלים ותוכנות שחוסכים זמן'],
+  food:['איך מתמחרים מגש אירוח?','איך מתמודדים עם ימים שקטים?','כשרות: מה צריך לעסק ביתי?','משלוחים: עצמאי או חברה?','רעיונות למתנות לחגים'],
+  trade:['איך מוכרים יותר לפני חגים?','חנות פיזית או אונליין?','מלאי: כמה להחזיק?','החזרות והחלפות: איזו מדיניות?','ספקים מחו״ל: המלצות'],
   fin:['איך מסבירים ללקוח את שכר הטרחה?','איך משיגים לקוחות בלי להישמע מוכר?','שיתופי פעולה עם מתווכים ורואי חשבון','כלים לניהול תיקי לקוחות','שאלות נפוצות של לקוחות על משכנתא'],
-  biz:['כמה לגבות על פגישת ייעוץ?','חבילת ליווי: איך בונים?','איך מראים ללקוח תוצאות?','לקוחות מהקהילה: איך מגיעים?','כלים לניהול פגישות ותזכורות'],
-  law:['איך מתמחרים שירות משפטי לעסקים קטנים?','תוכן מקצועי ברשתות: כמה לחשוף?','הפניות הדדיות בין בעלי מקצוע','פגישת ייעוץ ראשונה: חינם או בתשלום?','שאלות שחוזרות אצל לקוחות'],
-  re:['בלעדיות: איך משכנעים בעל נכס?','עמלה: כמה ומתי מבקשים?','איך משיגים נכסים לשיווק?','שיתופי פעולה בין מתווכים','צילום נכס: עושים לבד או מזמינים?'],
-  mkt:['כמה לגבות על ניהול רשתות?','איך מציגים ללקוח תוצאות?','כלי AI שבאמת עוזרים בעבודה','ריטיינר או פרויקט?','איך מוצאים לקוחות קבועים?'],
-  travel:['איך ממלאים את העונה השקטה?','מדיניות ביטולים שעובדת','Booking מול הזמנות ישירות','איך מקבלים ביקורות טובות?','שיתופי פעולה עם מסעדות ואטרקציות'],
+  biz:['כמה לגבות על פגישת ייעוץ?','איך מראים ללקוח תוצאות?','חבילת ליווי: איך בונים?','לקוחות מהקהילה: איך מגיעים?','כלים לניהול פגישות ותזכורות'],
+  law:['איך מתמחרים שירות משפטי לעסקים קטנים?','פגישת ייעוץ ראשונה: חינם או בתשלום?','תוכן מקצועי ברשתות: כמה לחשוף?','הפניות הדדיות בין בעלי מקצוע','שאלות שחוזרות אצל לקוחות'],
+  re:['עמלה: כמה ומתי מבקשים?','איך משיגים נכסים לשיווק?','בלעדיות: איך משכנעים בעל נכס?','שיתופי פעולה בין מתווכים','צילום נכס: עושים לבד או מזמינים?'],
+  mkt:['כמה לגבות על ניהול רשתות?','איך מוצאים לקוחות קבועים?','איך מציגים ללקוח תוצאות?','כלי AI שבאמת עוזרים בעבודה','ריטיינר או פרויקט?'],
+  travel:['איך ממלאים את העונה השקטה?','Booking מול הזמנות ישירות','מדיניות ביטולים שעובדת','איך מקבלים ביקורות טובות?','שיתופי פעולה עם מסעדות ואטרקציות'],
   other:['כמה לגבות על השירות שלי?','איך משיגים לקוחות חדשים?','המלצה על רואה חשבון לעסק קטן','שיתוף פעולה: מי מחפש?','כלים שחוסכים לי זמן']};
  function fSug(f){return TS[PMCAT.id(f)]||TS.other}
  function fNewD(pid){var t=pid?fd.topics.filter(function(x){return x.id===pid})[0]:null,f=t?t.f:fcur.f,pr=fNewD.pre||{};fNewD.pre=null;
-  fShow(fHead('דיון חדש',t?t.t:f,1)+'<form class="fo fo-nd" novalidate>'+(pr.title?'':'<div class="fo-sug"><p>רעיונות לדיון ב'+esc(f.split(/[ ,]/)[0])+':</p><div class="fo-sgl">'+fSug(f).map(function(x){return '<button type="button" class="fo-sg" data-sg="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+(CITI_API?'<button type="button" class="fo-sg fo-sgai" data-go="aisug"><img src="img/citi.webp" alt="" width="20" height="20">עוד רעיונות מציטי</button>':'')+'</div></div>')+
+  fShow(fHead('דיון חדש',t?t.t:f,1)+'<form class="fo fo-nd" novalidate>'+(pr.title?'':'<div class="fo-sug"><p>רעיונות לדיון ב'+esc(f.split(/[ ,]/)[0])+':</p><div class="fo-sgl">'+fSug(f).slice(0,2).map(function(x){return '<button type="button" class="fo-sg" data-sg="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+(CITI_API?'<button type="button" class="fo-sg fo-sgai" data-go="aisug"><img src="img/citi.webp" alt="" width="20" height="20">עוד רעיונות מציטי</button>':'')+'</div></div>')+
    '<label class="fo-l">על מה הדיון?<input name="title" maxlength="80" required placeholder="למשל: כמה לגבות על חבילת צילום חתונה?" value="'+esc(pr.title||'')+'"></label>'+
    '<label class="fo-l">ההודעה הראשונה<textarea name="text" maxlength="1500" rows="5" placeholder="פרטו קצת, כדי שיהיה קל לענות">'+esc(pr.text||'')+'</textarea></label>'+(pr.title?'<p class="fo-hint">השאלה שלך מהצ׳אט עם ציטי. אפשר לערוך לפני הפרסום.</p>':'')+'<div class="fo-sim"></div><button class="fo-cta fo-wide">פרסום הדיון</button></form>')}
  // ===== ציטי בפורום: בקשה קצרה לשרת, והתשובה כטקסט =====
@@ -1020,6 +1036,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
    fpost({mode:'ffhide',token:me.token,name:b.dataset.fh,on:b.dataset.on}).then(function(j){if(!j.ok)return fSay(fErr(j),1);fCatLocal(b.dataset.fh,b.dataset.on==='1'?'hide':'show');fAdmin(0,1);fSay(b.dataset.on==='1'?'התחום הוסתר':'התחום חזר')}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
   if(b.dataset.kick&&me){if(!confirm('להסיר את '+b.dataset.n+' מהפורום? ההודעות שלו יישארו.'))return;fBusy(b,true,'');
    fpost({mode:'fkick',token:me.token,id:b.dataset.kick}).then(function(j){if(!j.ok)return fSay(fErr(j),1);fLoad(true).then(function(){fAdmin(0,1);fSay('הוסר מהפורום')})}).catch(function(){fBusy(b,false);fSay('אין חיבור כרגע',1)});return}
+  if(b.classList.contains('fo-sgm')){var L2=b.parentNode;[].forEach.call(L2.querySelectorAll('.fo-sgx'),function(x){x.hidden=false});b.remove();return}
   if(b.dataset.sg){var fm2=b.closest('form'),ti=fm2&&fm2.elements.title;if(ti){ti.value=b.dataset.sg;[].forEach.call(fm2.querySelectorAll('.fo-sg'),function(x){x.classList.toggle('on',x===b)});fm2.elements.text.focus()}return}
   if(g==='aisug')return fAISug(b);
   if(g==='aisearch')return fAISearch();
@@ -1046,7 +1063,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
    sh.innerHTML='<div class="fo-shcv"><span class="fo-shgrab" aria-hidden="true"></span><button type="button" class="fo-ic fo-shx" data-x="1" aria-label="סגירה">'+IC.x+'</button></div>'+
    (step!=='code'?'<form class="fo fo-vform" novalidate><div class="fo-jhead">'+fJIc(p)+'<div><h3 id="fo-vt" tabindex="-1">'+(opt.fill?'אימות לפני מילוי':opt.done?'אימות החשבון':'רגע לפני שמפרסמים')+'</h3><p>'+(opt.fill?'נשלח קוד למייל של העסק, כדי שרק בעל העסק יוכל למלא את הפרטים שלו.':'פעם אחת בלבד: נשלח קוד למייל, כדי שאף אחד לא יוכל לכתוב בשמך. אפשר לכתוב מייל או את הטלפון של העסק במאגר.')+'</p></div></div>'+
      (p.n?'':'<label class="fo-l"><span class="lbt">איך לקרוא לך?<b class="rq" aria-hidden="true">*</b></span><input name="name" maxlength="40" required autocomplete="given-name"></label>')+
-     '<div class="fo-auto"><label class="fo-l"><span class="lbt">'+(opt.fill?'טלפון או מייל של העסק':'אימות הפרופיל')+'<b class="rq" aria-hidden="true">*</b></span><input name="email" type="text" maxlength="120" required autocomplete="email" placeholder="טלפון או מייל" value="'+esc(o.email||o.phone||em)+'"><small>'+(opt.fill?'':'אם העסק שלך במאגר, נמלא את השאר לבד. ')+'לפי טלפון, הקוד יישלח למייל של העסק במאגר. לא מוצג לאף אחד.</small></label></div>'+
+     '<div class="fo-auto"><label class="fo-l"><span class="lbt">'+(opt.fill?'טלפון או מייל של העסק':'אימות הפרופיל')+'<b class="rq" aria-hidden="true">*</b></span><input name="email" type="text" maxlength="120" required autocomplete="email" placeholder="טלפון או מייל" value="'+esc(o.email||o.phone||em)+'"><small>'+(opt.fill?'':'<b class="vwhy">האימות נועד לוודא שהפרופיל באמת שלך, כדי שאף אחד אחר לא יוכל לכתוב בשמך או בשם העסק שלך. </b>')+'נשלח קוד חד־פעמי למייל (לפי טלפון: למייל של העסק במאגר). '+(opt.fill?'':'אם העסק שלך במאגר, נמלא את השאר לבד. ')+'לא מוצג לאף אחד.</small></label></div>'+
      (opt.fill?'':FANui())+'<button class="fo-cta fo-wide">שליחת קוד</button><p class="fo-vl fo-live" role="status" aria-live="polite"></p></form>'
    :'<form class="fo fo-vc" novalidate><h3 id="fo-vt" tabindex="-1">הקוד שקיבלת במייל</h3><p class="fo-hint">נשלח אל <span dir="ltr">'+esc(fTo(o))+'</span></p>'+
      '<label class="fo-l fo-codel">קוד בן 6 ספרות<input class="fo-code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required dir="ltr"></label>'+
@@ -1077,9 +1094,15 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  fp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,E=fm.elements,bt=fm.querySelector('button:not([type=button])'),me=FO();
   var V=function(k){return String((E[k]||{}).value||'').trim()},need=function(k,msg){var x=E[k];if(x&&!V(k)){x.setAttribute('aria-invalid','true');x.focus();fSay(msg,1);return true}if(x)x.removeAttribute('aria-invalid')};
   var net=function(){fBusy(bt,false);fSay('אין חיבור כרגע. נסו שוב.',1)};
-  if(fm.classList.contains('fo-jf')){if(need('name','נא לכתוב שם'))return;FANread(fm);var jo={name:V('name'),biz:V('biz'),field:V('field')},ie=fId(V('email'),jo);if(ie){E.email.setAttribute('aria-invalid','true');E.email.focus();return fSay(ie,1)}
-   fJoin.o=jo;fBusy(bt,true,'שולחים קוד…');
-   fSendCode(fJoin.o).then(function(j){fBusy(bt,false);if(!j.ok)return fSay(fErr(j),1);fst[fst.length-1]=['join','code'];fRender()}).catch(net);return}
+  if(fm.classList.contains('fo-jf')){if(need('name','נא לכתוב שם'))return;FANread(fm);
+   var jm=fm.querySelector('.fo-jmsg'),say2=function(t){jm.textContent=t;jm.className='fo-jmsg bad';fm.querySelector('.fo-jv').scrollIntoView({block:'center',behavior:'smooth'})};
+   if(!fJoin.sent){E.email.focus();return say2('קודם מאמתים את הפרופיל: לוחצים "שליחת קוד" ומזינים את הקוד מהמייל.')}
+   var cd=String((E.code||{}).value||'').replace(/\D/g,'');if(cd.length!==6){if(E.code)E.code.focus();return say2('הקוד הוא 6 ספרות')}
+   var jo=fJoin.o;jo.name=V('name');jo.biz=V('biz');jo.field=V('field');fBusy(bt,true,'נרשמים…');
+   fpost({mode:'fver',email:jo.email,phone:jo.phone,code:cd}).then(function(j){if(!j.ok){fBusy(bt,false);E.code.value='';E.code.focus();return say2(fErr(j))}
+    fVerOk(jo,j);FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});
+    return fpost({mode:'fupd',token:j.token,name:jo.name,biz:FAN()?'':jo.biz,field:jo.field,phone:'',ic:(PROF()||{}).ic||''}).catch(function(){return {}}).then(function(u){fBusy(bt,false);var m=FO()||{};if(u&&u.ok){m.n=u.n;m.f=u.f;FOset(m)}
+     fme=null;FOREF();fJoin.sent=0;fcur.f=fNorm(m.f||jo.field)||fcur.f;fst=[['home']];Promise.all([fLoad(true),fMe()]).then(function(){fRender();fSay('ברוכים הבאים לפורום!')})})}).catch(net);return}
   if(fm.classList.contains('fo-cf')){if(V('code').length!==6){E.code.focus();return fSay('הקוד הוא 6 ספרות',1)}fBusy(bt,true,'בודקים…');
    fpost({mode:'fver',email:fJoin.o.email,phone:fJoin.o.phone,code:V('code')}).then(function(j){fBusy(bt,false);if(!j.ok){E.code.value='';E.code.focus();return fSay(fErr(j),1)}
     fVerOk(fJoin.o,j);FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});fme=null;FOREF();fcur.f=fNorm(j.f)||fcur.f;fst=[['home']];Promise.all([fLoad(true),fMe()]).then(function(){fRender();fSay('ברוכים הבאים לפורום!')})}).catch(net);return}
