@@ -1429,3 +1429,13 @@ html.app .appsw [data-m=yo]{--c:#93B5E6}html.app .appsw [data-m=pm]{--c:#DCC27A}
 html.app .appsw button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.88)}
 html.app .appsw button[aria-selected=true]{background:color-mix(in srgb,var(--c) 26%,transparent);border-color:color-mix(in srgb,var(--c) 75%,transparent);color:#fff}
 html.app .appsw button[aria-selected=true] svg{color:var(--c)}
+/* 16.12 08:40 – כפתור המצב שנבחר בצבע כהה וברור; מונה "חדשות" בלבד; מילוי אוטומטי בפרופיל; אייקון מייל במקום "?" */
+html.app .appsw [data-m=yo]{--d:#3D6BC0}html.app .appsw [data-m=pm]{--d:#A9842A}html.app .appsw [data-m=co]{--d:#2E8174}html.app .appsw .appsw-fo{--d:#B3633F}
+html.app .appsw button[aria-selected=true]{background:var(--d);border-color:var(--d);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+html.app .appsw button[aria-selected=true] svg{color:#fff}
+.fo-tabs .fo-tn,.fpan .fo-tabs button[aria-selected=true] .fo-tn{background:#E5484D;color:#fff;font-weight:800}
+.fo-new-h{display:inline-block;margin-top:4px;background:#fff;color:#C7353A}
+.prf-auto{display:grid;grid-template-columns:1fr auto;gap:8px 8px;align-items:end;padding:14px;margin:0 0 6px;border-radius:16px;background:#F3F1FB;border:1.5px solid #DCD6F3}
+.prf-auto label{margin:0}.prf-auto small{grid-column:1/-1;font-size:13px;color:#5B5680}
+.prf-auto .prf-afb{height:46px;padding:0 18px;border:0;border-radius:12px;background:#17123F;color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}
+.fo-av-ic{background:#EFEBFF;color:#5B3FE0}.fo-av-ic svg{width:26px;height:26px}
