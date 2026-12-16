@@ -1,4 +1,4 @@
-// ===== חלק 14: נושא ונוסח כללי למייל עם קוד האימות =====
+// ===== חלק 14: מייל קוד האימות – נוסח כללי, כפתור "לאישור בלחיצה" והעתקת הקוד =====
 // קובץ קטן שנוסף אחרון: foJoin_ כאן מחליף את זה שבחלק 8 (אותה פעולה, רק הנוסח של המייל).
 // הקוד משמש גם לפורום וגם למילוי אוטומטי בפרופיל, ולכן הנוסח לא מזכיר את הפורום.
 // בלי const ברמת הקובץ, כדי שלא יתנגש עם הקבצים הקודמים.
@@ -15,8 +15,12 @@ function foJoin_(p) {
   MailApp.sendEmail({
     to: mail, name: 'ציטי – קהילת פלוס מינוס', subject: 'קוד האימות שלך בציטי: ' + code,
     htmlBody: rmMail_('אימות החשבון', 'שלום ' + rmEsc_(n) + ',<br><br>זה קוד האימות שלך בציטי:' +
-      '<div style="margin:14px 0;padding:14px;background:#FFF8E6;border-radius:10px;text-align:center;font-size:30px;font-weight:800;letter-spacing:6px">' + code + '</div>' +
-      'הקוד בתוקף ל־10 דקות. אם לא ביקשת, אפשר להתעלם מהמייל.', [])
+      '<div style="margin:14px 0 4px;padding:14px;background:#FFF8E6;border-radius:10px;text-align:center;font-size:30px;font-weight:800;letter-spacing:6px;-webkit-user-select:all;user-select:all" dir="ltr">' + code + '</div>' +
+      '<div style="text-align:center;font-size:13px;color:#6B6790">להעתקה: לחיצה ארוכה על הקוד</div><br>' +
+      'הכי פשוט: לוחצים על הכפתור, והאימות נעשה לבד. אם הכפתור פותח מסך אחר, שם יופיע הקוד עם כפתור העתקה.<br>' +
+      'הקוד בתוקף ל־10 דקות. אם לא ביקשת, אפשר להתעלם מהמייל.',
+      [['לאישור בלחיצה', 'https://yossitron.github.io/yossitron/index.html?app=1&vc=' + code],
+       ['להעתקת הקוד', 'https://yossitron.github.io/yossitron/index.html?app=1&vc=' + code + '&vk=1']])
   });
   return out({ ok: true });
 }

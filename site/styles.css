@@ -1463,3 +1463,12 @@ html.app .appsw button[aria-selected=true] svg{color:#fff}
 .fo-vw h3:focus{outline:none}
 .fo-vw .fo-shcv{height:22px}.fo-vw .fo-shx{top:26px;left:22px}.fo-vw .fo-vform .fo-jhead{padding-left:64px}
 .prf-cd{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;padding-top:10px;border-top:1px dashed #DCD6F3}.prf-cd label{margin:0}.prf-cd input{text-align:center;letter-spacing:6px;font-weight:700}.prf-cd input::placeholder{letter-spacing:0;font-weight:400}.prf-cdb{height:46px;padding:0 18px;border:0;border-radius:12px;background:#1FAF5A;color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}.prf-cdb:disabled{opacity:.6}
+/* 16.12 – קוד מהמייל: הדבקה, ומסך "לאישור בלחיצה" */
+.vc-paste{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#5B3FE0;text-decoration:underline;cursor:pointer}
+.vc-land{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:rgba(23,18,63,.55)}
+.vc-card{width:min(380px,100%);display:grid;gap:12px;padding:22px;border-radius:20px;background:#fff;color:#17123F;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.vc-card h3{margin:0;font:800 20px Heebo,sans-serif}.vc-card p{margin:0;font-size:15px;line-height:1.5;color:#4A4570;max-width:none}
+.vc-num{font:800 34px/1 Heebo,sans-serif;letter-spacing:8px;padding:14px;border-radius:12px;background:#FFF8E1;user-select:all;-webkit-user-select:all}
+.vc-copy,.vc-x{min-height:48px;border:0;border-radius:13px;font:800 16px Heebo,sans-serif;cursor:pointer}
+.vc-copy{background:#17123F;color:#FFD24A}.vc-x{background:#ECEAF4;color:#17123F}
+.vc-st{min-height:1.4em;font-weight:700;color:#1F8A4C!important}
