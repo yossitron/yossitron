@@ -1509,3 +1509,4 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .pmdir{flex:1;min-height:0;display:flex;border-radius:22px;overflow:hidden;border:3px solid #FFD24A;background:#F4F5FA;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}.pmdir[hidden]{display:none}
 .pmdir iframe{flex:1;width:100%;border:0}
 .chatpop.pm-dir #chatlog,.chatpop.pm-dir #chatq,.chatpop.pm-dir #chatform{display:none!important}
+.vwhy{display:block;font-weight:600;color:#2A2366;margin-bottom:4px}
