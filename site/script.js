@@ -566,6 +566,7 @@ if(window.CITI_APP)(function(){
     try{navigator.clipboard.writeText(code).then(ok).catch(function(){st.textContent='לחיצה ארוכה על הקוד ← העתקה'})}catch(e){st.textContent='לחיצה ארוכה על הקוד ← העתקה'}};
    w.querySelector('.vc-x').onclick=close};
   if(/[?&]vk=1/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]vk=1/,'').replace(/^&/,'?')+location.hash)}catch(e){}showCode('מעתיקים, חוזרים למסך של הקוד ומדביקים.');return}
+  if(P&&P.x==='join'){showCode('מעתיקים את הקוד, חוזרים לטופס ההצטרפות ומדביקים אותו בתיבת האימות.');return}
   if(!P){showCode('נראה שביקשת את הקוד במכשיר או באפליקציה אחרת. אפשר להעתיק אותו ולהדביק שם.');return}
   w.innerHTML='<div class="vc-card"><h3>מאמתים…</h3></div>';var o={email:P.e,phone:P.p};
   fpost({mode:'fver',email:o.email,phone:o.phone,code:code}).then(function(j){if(!j.ok){showCode(j.error==='expired'?'הקוד כבר לא בתוקף או שכבר השתמשו בו. אפשר לבקש קוד חדש.':'לא הצלחנו לאמת אוטומטית. אפשר להעתיק את הקוד ולהדביק אותו.');return}
@@ -841,18 +842,31 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  // ===== הצטרפות: מסך אחד, ואז קוד =====
  function fJoin(step){var p=PROF()||{},o=fJoin.o||{};
   if(step!=='code'){fShow(fHead('הצטרפות לפורום','חינם · לוקח דקה',1)+'<form class="fo fo-jf" novalidate>'+
-    '<div class="fo-auto"><label class="fo-l"><span class="lbt">אימות הפרופיל<b class="rq" aria-hidden="true">*</b></span><input name="email" type="text" maxlength="120" required autocomplete="email" placeholder="טלפון או מייל" value="'+esc(o.email||o.phone||p.e||p.p||'')+'"><small><b class="vwhy">האימות נועד לוודא שהפרופיל באמת שלך, כדי שאף אחד אחר לא יוכל לכתוב בשמך או בשם העסק שלך. </b>נשלח קוד חד־פעמי למייל (לפי טלפון: למייל של העסק במאגר). אם העסק שלך במאגר, נמלא את השאר לבד. לא מוצג לאף אחד.</small></label></div>'+
+    '<div class="fo-auto fo-jv"><label class="fo-l"><span class="lbt">אימות הפרופיל<b class="rq" aria-hidden="true">*</b></span><span class="fo-jvr"><input name="email" type="text" maxlength="120" autocomplete="email" placeholder="טלפון או מייל" value="'+esc(o.email||o.phone||p.e||p.p||'')+'"><button type="button" class="fo-jsend">שליחת קוד</button></span><small><b class="vwhy">האימות נועד לוודא שהפרופיל באמת שלך, כדי שאף אחד אחר לא יוכל לכתוב בשמך או בשם העסק שלך. </b>נשלח קוד חד־פעמי למייל (לפי טלפון: למייל של העסק במאגר). לא מוצג לאף אחד.</small></label><div class="fo-jcode" hidden></div><p class="fo-jmsg" role="status"></p></div>'+
     '<label class="fo-l"><span class="lbt">איך לקרוא לך?<b class="rq" aria-hidden="true">*</b></span><input name="name" maxlength="40" required autocomplete="given-name" value="'+esc(o.name||p.n||'')+'"></label>'+
     '<label class="fo-l"><span class="lbt">שם העסק <i class="opt">(רשות)</i></span><input name="biz" maxlength="60" autocomplete="organization" value="'+esc(o.biz||p.b||(BIZ()||{}).name||'')+'"></label>'+
     '<label class="fo-l">תחום<select name="field">'+FF().map(function(x){return '<option'+(x===(o.field||fcur.f)?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label>'+
 
-    FANui()+'<button class="fo-cta fo-wide">שליחת קוד</button></form>');return}
+    FANui()+'<button class="fo-cta fo-wide">הרשמה</button></form>');fJoinBind();return}
   fShow(fHead('הקוד שקיבלת במייל','נשלח אל '+fTo(o),1)+'<form class="fo fo-cf" novalidate><img class="fo-mail" src="img/citi-write.webp" alt="" width="96" height="96">'+
    '<label class="fo-l fo-codel">קוד בן 6 ספרות<input class="fo-code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required dir="ltr"></label>'+
    '<button class="fo-cta fo-wide">כניסה לפורום</button>'+
    '<p class="fo-hint">לא הגיע? כדאי לבדוק בספאם או ב"קידומי מכירות".</p><div class="fo-row"><button type="button" class="fo-link" data-go="resend" disabled>שליחה מחדש (30)</button><button type="button" class="fo-link" data-go="join">שינוי מייל או טלפון</button></div></form>');
   var b=fp.querySelector('[data-go=resend]'),n=30,ti=setInterval(function(){if(!b.isConnected)return clearInterval(ti);n--;if(n<=0){clearInterval(ti);b.disabled=false;b.textContent='שליחה מחדש'}else b.textContent='שליחה מחדש ('+n+')'},1000);
   setTimeout(function(){var c=fp.querySelector('.fo-code');if(c)c.focus()},50)}
+ // שליחת קוד בתוך תיבת האימות (צמוד לאימות), והקוד נכנס באותה תיבה
+ function fJoinBind(){var fm=fp.querySelector('.fo-jf');if(!fm)return;var E=fm.elements,bx=fm.querySelector('.fo-jcode'),jm=fm.querySelector('.fo-jmsg'),sb=fm.querySelector('.fo-jsend');fJoin.sent=0;
+  var say=function(t,bad){jm.textContent=t;jm.className='fo-jmsg'+(bad?' bad':'')};
+  var send=function(){FANread(fm);var jo={name:String(E.name.value||'').trim()||'חבר/ה',biz:String(E.biz.value||'').trim(),field:String(E.field.value||'')},ie=fId(E.email.value,jo);
+   if(ie){E.email.setAttribute('aria-invalid','true');E.email.focus();return say(ie,1)}E.email.removeAttribute('aria-invalid');
+   jo.ctx='join';fJoin.o=jo;sb.disabled=true;sb.textContent='שולחים…';say('');
+   fSendCode(jo).then(function(j){sb.disabled=false;if(!j.ok){sb.textContent='שליחת קוד';return say(fErr(j),1)}
+    fJoin.sent=1;sb.textContent='שליחה מחדש';bx.hidden=false;
+    bx.innerHTML='<label class="fo-l">הקוד שנשלח אל <span dir="ltr">'+esc(fTo(jo))+'</span><input class="fo-code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="6 ספרות"></label><small>במייל יש גם כפתור "לאישור בלחיצה". לא הגיע? כדאי לבדוק בספאם. <button type="button" class="vc-paste">הדבקת הקוד</button></small>';
+    var c=bx.querySelector('.fo-code');c.addEventListener('input',function(){c.value=c.value.replace(/\D/g,'').slice(0,6);if(c.value.length===6)say('✓ עכשיו לוחצים "הרשמה" למטה')});
+    bx.querySelector('.vc-paste').onclick=function(){vcPaste(c,function(){say('✓ עכשיו לוחצים "הרשמה" למטה')})};
+    setTimeout(function(){c.focus()},40);say('שלחנו קוד. מזינים אותו כאן, ואז "הרשמה".')}).catch(function(){sb.disabled=false;sb.textContent='שליחת קוד';say('אין חיבור כרגע. נסו שוב.',1)})};
+  sb.onclick=send;E.email.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send()}})}
  function fSendCode(o){var p=PROF()||{};return fpost({mode:'fjoin',name:o.name,biz:FAN()?'':o.biz,field:o.field,email:o.email||'',phone:o.phone||p.p||'',ic:p.ic||'',ctx:o.ctx||''}).then(function(j){if(j&&j.ok){o.mask=j.mail||'';try{localStorage.setItem('citi-vc-pend',JSON.stringify({e:o.email||'',p:o.phone||'',x:o.ctx||'fo',t:Date.now()}))}catch(e){}}return j})}
  // מייל או טלפון (טלפון: הקוד נשלח למייל של העסק במאגר)
  function fId(v,o){v=String(v||'').trim();o.email='';o.phone='';o.mask='';if(/@/.test(v)){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'נא לכתוב מייל תקין';o.email=v;return ''}var d=NPH(v);if(d.length<9)return 'נא לכתוב מייל או מספר טלפון מלא';o.phone=d;return ''}
@@ -1077,9 +1091,15 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  fp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,E=fm.elements,bt=fm.querySelector('button:not([type=button])'),me=FO();
   var V=function(k){return String((E[k]||{}).value||'').trim()},need=function(k,msg){var x=E[k];if(x&&!V(k)){x.setAttribute('aria-invalid','true');x.focus();fSay(msg,1);return true}if(x)x.removeAttribute('aria-invalid')};
   var net=function(){fBusy(bt,false);fSay('אין חיבור כרגע. נסו שוב.',1)};
-  if(fm.classList.contains('fo-jf')){if(need('name','נא לכתוב שם'))return;FANread(fm);var jo={name:V('name'),biz:V('biz'),field:V('field')},ie=fId(V('email'),jo);if(ie){E.email.setAttribute('aria-invalid','true');E.email.focus();return fSay(ie,1)}
-   fJoin.o=jo;fBusy(bt,true,'שולחים קוד…');
-   fSendCode(fJoin.o).then(function(j){fBusy(bt,false);if(!j.ok)return fSay(fErr(j),1);fst[fst.length-1]=['join','code'];fRender()}).catch(net);return}
+  if(fm.classList.contains('fo-jf')){if(need('name','נא לכתוב שם'))return;FANread(fm);
+   var jm=fm.querySelector('.fo-jmsg'),say2=function(t){jm.textContent=t;jm.className='fo-jmsg bad';fm.querySelector('.fo-jv').scrollIntoView({block:'center',behavior:'smooth'})};
+   if(!fJoin.sent){E.email.focus();return say2('קודם מאמתים את הפרופיל: לוחצים "שליחת קוד" ומזינים את הקוד מהמייל.')}
+   var cd=String((E.code||{}).value||'').replace(/\D/g,'');if(cd.length!==6){if(E.code)E.code.focus();return say2('הקוד הוא 6 ספרות')}
+   var jo=fJoin.o;jo.name=V('name');jo.biz=V('biz');jo.field=V('field');fBusy(bt,true,'נרשמים…');
+   fpost({mode:'fver',email:jo.email,phone:jo.phone,code:cd}).then(function(j){if(!j.ok){fBusy(bt,false);E.code.value='';E.code.focus();return say2(fErr(j))}
+    fVerOk(jo,j);FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});
+    return fpost({mode:'fupd',token:j.token,name:jo.name,biz:FAN()?'':jo.biz,field:jo.field,phone:'',ic:(PROF()||{}).ic||''}).catch(function(){return {}}).then(function(u){fBusy(bt,false);var m=FO()||{};if(u&&u.ok){m.n=u.n;m.f=u.f;FOset(m)}
+     fme=null;FOREF();fJoin.sent=0;fcur.f=fNorm(m.f||jo.field)||fcur.f;fst=[['home']];Promise.all([fLoad(true),fMe()]).then(function(){fRender();fSay('ברוכים הבאים לפורום!')})})}).catch(net);return}
   if(fm.classList.contains('fo-cf')){if(V('code').length!==6){E.code.focus();return fSay('הקוד הוא 6 ספרות',1)}fBusy(bt,true,'בודקים…');
    fpost({mode:'fver',email:fJoin.o.email,phone:fJoin.o.phone,code:V('code')}).then(function(j){fBusy(bt,false);if(!j.ok){E.code.value='';E.code.focus();return fSay(fErr(j),1)}
     fVerOk(fJoin.o,j);FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});fme=null;FOREF();fcur.f=fNorm(j.f)||fcur.f;fst=[['home']];Promise.all([fLoad(true),fMe()]).then(function(){fRender();fSay('ברוכים הבאים לפורום!')})}).catch(net);return}

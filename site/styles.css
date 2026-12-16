@@ -1510,3 +1510,11 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .pmdir iframe{flex:1;width:100%;border:0}
 .chatpop.pm-dir #chatlog,.chatpop.pm-dir #chatq,.chatpop.pm-dir #chatform{display:none!important}
 .vwhy{display:block;font-weight:600;color:#2A2366;margin-bottom:4px}
+/* 16.12 – הצטרפות לפורום: שליחת קוד צמודה לאימות */
+.fo-jvr{display:flex;gap:8px}.fo-jvr input{flex:1;min-width:0}
+.fo-jsend{flex:none;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:#17123F;color:#FFD24A;font:800 14.5px Heebo,sans-serif;cursor:pointer;white-space:nowrap}.fo-jsend:disabled{opacity:.6}
+.fo-jcode{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed #DCD6F3}.fo-jcode[hidden]{display:none}
+.fo-jcode .fo-code{text-align:center!important;letter-spacing:6px;font-weight:700}.fo-jcode .fo-code::placeholder{letter-spacing:0;font-weight:400}
+.fo-jcode small{font-size:13px;color:#5B5680}
+.fo-jmsg{margin:6px 0 0;min-height:1.2em;font:600 13.5px Heebo,sans-serif;color:#1F8A4C}.fo-jmsg.bad{color:#C7353A}.fo-jmsg:empty{display:none}
+.fo-jcode small{line-height:1.6}.fo-jcode .vc-paste{display:inline}
