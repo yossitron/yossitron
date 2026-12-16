@@ -526,6 +526,11 @@ if(window.CITI_APP)(function(){
   var bf=bizField(B);if(bf&&!(only&&E.f.value)){var ok=bf==='אחר'||FL().some(function(x){return x[1]===bf});E.f.value=ok?bf:'אחר';if(!ok){fm.querySelector('.prf-x').hidden=false;set('fx',bf)}E.f.dispatchEvent(new Event('change',{bubbles:true}))}}
  // טלפון או מייל בפרופיל: מחפשים את העסק במאגר וממלאים שדות ריקים
  function pLook(x){var v=String(x.value||'').trim(),am=pp.querySelector('.prf-afm'),isM=/@/.test(v),E=pp.querySelector('.prf').elements;if(!v){am.textContent='כתבו טלפון או מייל של העסק';x.focus();return}if(isM?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):NPH(v).length<9){am.textContent=isM?'המייל לא נראה תקין':'נא לכתוב מספר טלפון מלא';return}
+  var vm='';try{vm=localStorage.getItem('citi-fo-mail')||''}catch(e){}
+  if(FOK()&&vm&&(isM?vm.toLowerCase()===v.toLowerCase():NPH(vm)===NPH(v)))return pLookGo(v);
+  am.textContent='לפני המילוי נשלח קוד למייל של העסק, כדי שרק בעל העסק יוכל למלא את הפרטים שלו.';
+  fVerify(null,{em:v,name:String(E.n.value||'').trim(),done:function(){var w=v;try{w=localStorage.getItem('citi-fo-mail')||v}catch(e){}pVB();FOREF();fSync(PROF());pLookGo(w)}})}
+ function pLookGo(v){var am=pp.querySelector('.prf-afm'),isM=/@/.test(v),E=pp.querySelector('.prf').elements;
   am.textContent='מחפשים את העסק שלך במאגר…';var q=pLook.q=v;
   (isM?function(y,cb){bizByMail(y).then(cb)}:bizFind)(v,function(r){if(pLook.q!==q||pp.hidden)return;
    if(isM)E.e.value=v;else E.p.value=NPH(v);
@@ -547,7 +552,7 @@ if(window.CITI_APP)(function(){
   var opt=function(l,v){return l.map(function(x){var t=Array.isArray(x)?x[1]:x;return '<option'+(t===v?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
   pp.innerHTML='<div class="hph"><b>הפרופיל שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
    '<p class="prf-i prf-top">ככה ציטי יכיר אותך, יפנה אליך בשם ויתאים את הרעיונות לעסק שלך.</p><div class="prf-vb"></div><form class="prf" novalidate>'+
-   '<div class="prf-auto"><label>למילוי אוטומטי<input name="af" type="text" maxlength="120" inputmode="email" autocomplete="off" placeholder="טלפון או מייל"></label><button type="button" class="prf-afb">מילוי</button><small>אם העסק שלך במאגר, נמלא את השאר לבד. לא מוצג לאף אחד.</small></div>'+
+   '<div class="prf-auto"><label>למילוי אוטומטי<input name="af" type="text" maxlength="120" inputmode="email" autocomplete="off" placeholder="טלפון או מייל"></label><button type="button" class="prf-afb">מילוי</button><small>אם העסק שלך במאגר, נשלח קוד למייל של העסק ונמלא את השאר לבד. לא מוצג לאף אחד.</small></div>'+
    '<p class="prf-afm" role="status"></p>'+
    '<label><span class="lbt">איך לקרוא לך?<b class="rq" aria-hidden="true">*</b></span><input name="n" required aria-describedby="prf-ne" maxlength="30" autocomplete="given-name" value="'+esc(p.n||'')+'"><small class="prf-err" id="prf-ne" role="alert"></small></label>'+
    '<label><span class="lbt">שם העסק <i class="opt">(רשות)</i></span><input name="b" maxlength="60" value="'+esc(p.b||'')+'"></label>'+
