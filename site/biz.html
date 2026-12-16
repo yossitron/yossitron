@@ -383,7 +383,7 @@ var collabMode=false;
 $('collab').addEventListener('click',function(){collabMode=!collabMode;this.classList.toggle('on',collabMode);
   if(collabMode){this.textContent='🤝 כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
   else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder='מה מחפשים? למשל: משכנתא, צלם';}});
-$('cmore').addEventListener('click',function(){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(e){}});
+$('cmore').addEventListener('click',function(e){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(x){}if(document.documentElement.classList.contains('emb')&&window.parent!==window){e.preventDefault();window.parent.postMessage({citi:'pmchat'},location.origin);}});
 $('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
 var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}

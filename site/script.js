@@ -420,6 +420,7 @@ function reply(raw){var q=norm(raw);
  localReply(raw)}
 var APP=window.CITI_APP,PMG=/[?&]pm(=|&|$)/.test(location.search)||(APP&&(function(){try{return localStorage.getItem('citi-app-mode')!=='yo'}catch(e){return true}})()),PMSW=false,COLLAB=!!(APP&&(function(){try{return localStorage.getItem('citi-app-mode')==='co'}catch(e){return false}})()),TO_PM='🤝 עסקים מהקהילה ושת"פ',TO_YO='חזרה לעוזר של יוסי',TO_FO='פורום בעלי העסקים בתחום שלי';
 function setPM(on){PMG=on;PMSW=on;if(window.__appMode)window.__appMode(on);var h=document.querySelector('.chath b');if(h)h.textContent=on?'ציטי, העוזר של עסקי פלוס מינוס':'ציטי, העוזר של יוסי';var pp=document.getElementById('chatpop'),ff=document.getElementById('chatfs');if(on&&pp&&ff&&!pp.classList.contains('full')&&!window.CITI_APP)ff.click();resetChat()}window.__setPM=setPM;window.__getPM=function(){return PMG};window.__getMode=function(){return PMG?(COLLAB?'co':'pm'):'yo'};window.__setMode=function(m){if(window.__histFlush)window.__histFlush();COLLAB=m==='co';setPM(m!=='yo')};
+window.__resetChat=function(){resetChat()};
 function resetChat(){var NM=String((PROF()||{}).n||'').slice(0,30);
  cg++;chain=Promise.resolve();st=null;lastName='';HIST=[];told=false;clog.innerHTML='';typing(false);setQ([]);
  if(PMG){var hf=null;try{hf=JSON.parse(localStorage.getItem('pm-citi-hand')||'null');localStorage.removeItem('pm-citi-hand')}catch(e){}
@@ -1351,7 +1352,9 @@ if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');v
  function pmView(){try{return localStorage.getItem('citi-pm-view')||'dir'}catch(e){return 'dir'}}
  function pmShow(on,v){var cp=document.getElementById('chatpop');v=v||pmView();var dir=on&&v==='dir';pmv.hidden=!on;pmd.hidden=!dir;if(cp)cp.classList.toggle('pm-dir',dir);
   [].forEach.call(pmv.children,function(b){b.setAttribute('aria-selected',String(on&&b.dataset.v===v))});
-  if(dir&&!pmd.firstChild)pmd.innerHTML='<iframe title="מאגר אנשי המקצוע" src="biz.html?embed=1"></iframe>'}
+  if(dir&&!pmd.firstChild)pmd.innerHTML='<iframe title="מאגר אנשי המקצוע" src="biz.html?embed=1&v=n7"></iframe>'}
+ // "להמשך שיחה עם ציטי" מתוך המאגר: עוברים ל"המלצות מציטי" וממשיכים שם את השיחה
+ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='pmchat')return;try{localStorage.setItem('citi-pm-view','chat')}catch(x){}pmShow(true,'chat');if(window.__resetChat)__resetChat();setTimeout(function(){var ci=document.getElementById('chatin');if(ci)ci.focus()},300)});
  pmv.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;try{localStorage.setItem('citi-pm-view',b.dataset.v)}catch(x){}pmShow(true,b.dataset.v);if(b.dataset.v==='chat'){var ci=document.getElementById('chatin');if(ci)ci.focus()}});
  window.__appMode=function(){var m=window.__getMode?__getMode():'pm';pmShow(m==='pm');[].forEach.call(sw.children,function(b){b.setAttribute('aria-selected',String(b.dataset.m===m))});try{localStorage.setItem('citi-app-mode',m)}catch(e){}};
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.fo){if(window.__foOpen)__foOpen();return}if(!b||b.getAttribute('aria-selected')==='true')return;window.__setMode&&__setMode(b.dataset.m)});
