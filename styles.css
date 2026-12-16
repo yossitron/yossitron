@@ -1341,6 +1341,7 @@ html.app .pbtn{position:relative}
 .pver{position:absolute;bottom:-3px;inset-inline-end:-3px;width:17px;height:17px;border-radius:50%;background:#1FAF5A;color:#fff;font:800 11px/17px Heebo,sans-serif;font-style:normal;text-align:center;border:2px solid #17123F}
 .prf-vb{margin:4px 18px 6px;padding:14px;border-radius:16px;background:#FFF8E1;border:1.5px solid #FFD24A;display:grid;gap:12px}
 .prf-vb.on{background:#E8F8EE;border-color:#1FAF5A}
+.prf-vb[hidden]{display:none}
 .prf-vh{display:flex;gap:12px;align-items:flex-start}.prf-vh b{display:block;font:800 15.5px Heebo,sans-serif;color:#17123F}.prf-vh b i{font-weight:500;font-style:normal;color:#6B6790;font-size:13px}
 .prf-vh small{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:#4A4570}
 .prf-vi{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#FFC21A;color:#17123F;font:800 17px Heebo,sans-serif}
