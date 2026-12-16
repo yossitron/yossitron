@@ -1312,7 +1312,7 @@ if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');v
  var hd=document.querySelector('.chath');if(hd)hd.parentNode.insertBefore(sw,hd.nextSibling);
  // לשונית "אנשי מקצוע": המאגר כמו בדף המקורי (biz.html), ומעבר לשיחה מורחבת עם ציטי על המלצות
  var pmv=document.createElement('div');pmv.className='pmv';pmv.setAttribute('role','tablist');pmv.setAttribute('aria-label','אנשי מקצוע');pmv.hidden=true;
- pmv.innerHTML='<button type="button" role="tab" data-v="dir">מאגר אנשי המקצוע</button><button type="button" role="tab" data-v="chat">שיחה עם ציטי על המלצות</button>';
+ pmv.innerHTML='<button type="button" role="tab" data-v="dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>מאגר אנשי מקצוע</button><button type="button" role="tab" data-v="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>המלצות מציטי</button>';
  var pmd=document.createElement('div');pmd.className='pmdir';pmd.hidden=true;
  (function(){var lg=document.getElementById('chatlog');if(lg){lg.parentNode.insertBefore(pmv,lg);lg.parentNode.insertBefore(pmd,lg)}})();
  function pmView(){try{return localStorage.getItem('citi-pm-view')||'dir'}catch(e){return 'dir'}}

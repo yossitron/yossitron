@@ -1501,9 +1501,11 @@ html.a11y-ln a{text-decoration:underline!important;text-underline-offset:3px}htm
 html.a11y-na *,html.a11y-na *::before,html.a11y-na *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.01em}
 /* 16.12 – לשונית אנשי מקצוע: מאגר (כמו biz.html) או שיחה עם ציטי */
-.pmv{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:14px;background:rgba(255,255,255,.12)}.pmv[hidden]{display:none}
-.pmv button{min-height:44px;border:0;border-radius:11px;background:none;color:#fff;font:700 14.5px Heebo,sans-serif;cursor:pointer;line-height:1.2;padding:4px 6px}
-.pmv button[aria-selected=true]{background:#fff;color:#17123F}
-.pmdir{flex:1;min-height:0;display:flex;border-radius:22px;overflow:hidden;border:3px solid #FFD24A;background:#F4F5FA}.pmdir[hidden]{display:none}
+.pmv{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}.pmv[hidden]{display:none}
+.pmv button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;border-radius:12px;background:none;color:rgba(255,255,255,.82);font:700 15px Heebo,sans-serif;cursor:pointer;line-height:1.2;padding:4px 8px;white-space:nowrap;transition:background .15s,color .15s}
+.pmv svg{width:18px;height:18px;flex:none}
+.pmv button[aria-selected=true]{background:#fff;color:#17123F;box-shadow:0 4px 14px rgba(0,0,0,.18)}.pmv button[aria-selected=true] svg{color:#A9842A}
+.pmv button:focus-visible{outline:3px solid #FFD24A;outline-offset:2px}
+.pmdir{flex:1;min-height:0;display:flex;border-radius:22px;overflow:hidden;border:3px solid #FFD24A;background:#F4F5FA;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}.pmdir[hidden]{display:none}
 .pmdir iframe{flex:1;width:100%;border:0}
 .chatpop.pm-dir #chatlog,.chatpop.pm-dir #chatq,.chatpop.pm-dir #chatform{display:none!important}
