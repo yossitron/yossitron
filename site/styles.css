@@ -1449,3 +1449,11 @@ html.app .appsw button[aria-selected=true] svg{color:#fff}
 .prf-afm.bad{color:#C7353A}
 [name=af],.fo-auto input{direction:rtl;text-align:right}
 [name=af]:not(:placeholder-shown),.fo-auto input:not(:placeholder-shown){direction:ltr;text-align:left}
+.prf-err{color:#C7353A;font:700 13px Heebo,sans-serif}.prf-err:empty{display:none}
+.prf input[aria-invalid=true]{border-color:#E5484D}
+.fo-vis{display:grid;gap:8px}.fo-visl{font:700 15px Heebo,sans-serif;color:#17123F}
+.fo-vis .prf-sx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fo-vis .prf-sx label{position:relative}.fo-vis .prf-sx input{position:absolute;opacity:0;pointer-events:none}
+.fo-vis .prf-sx span{display:block;text-align:center;padding:11px 6px;border:1.5px solid #E3E0F0;border-radius:12px;font:700 14px Heebo,sans-serif;color:#17123F;cursor:pointer;background:#fff}
+.fo-vis .prf-sx input:checked+span{background:#17123F;border-color:#17123F;color:#FFD24A}
+.fo-vis .prf-sx input:focus-visible+span{outline:3px solid #6E56CF;outline-offset:2px}
