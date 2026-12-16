@@ -1457,5 +1457,5 @@ html.app .appsw button[aria-selected=true] svg{color:#fff}
 .fo-vis .prf-sx span{display:block;text-align:center;padding:11px 6px;border:1.5px solid #E3E0F0;border-radius:12px;font:700 14px Heebo,sans-serif;color:#17123F;cursor:pointer;background:#fff}
 .fo-vis .prf-sx input:checked+span{background:#17123F;border-color:#17123F;color:#FFD24A}
 .fo-vis .prf-sx input:focus-visible+span{outline:3px solid #6E56CF;outline-offset:2px}
-/* 16.12 09:30 – פרטים ואימות מופיעים רק כשבוחרים "עם פרטי העסק" */
-.fo-det{display:grid;gap:14px}.fo-det[hidden]{display:none}
+/* 16.12 09:25 – הפס הצהוב בכותרת הפורום באמצע, בין הכותרת לשורה שמתחתיה */
+.fo-tt h2::after{margin:6px 0 6px}
