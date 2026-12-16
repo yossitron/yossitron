@@ -1460,3 +1460,6 @@ html.app .appsw button[aria-selected=true] svg{color:#fff}
 .fo-vis .prf-sx input:focus-visible+span{outline:3px solid #6E56CF;outline-offset:2px}
 /* 16.12 09:25 – הפס הצהוב בכותרת הפורום באמצע, בין הכותרת לשורה שמתחתיה */
 .fo-tt h2::after{margin:6px 0 6px}
+.fo-vw h3:focus{outline:none}
+.fo-vw .fo-shcv{height:22px}.fo-vw .fo-shx{top:26px;left:22px}.fo-vw .fo-vform .fo-jhead{padding-left:64px}
+.prf-cd{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;padding-top:10px;border-top:1px dashed #DCD6F3}.prf-cd label{margin:0}.prf-cd input{text-align:center;letter-spacing:6px;font-weight:700}.prf-cd input::placeholder{letter-spacing:0;font-weight:400}.prf-cdb{height:46px;padding:0 18px;border:0;border-radius:12px;background:#1FAF5A;color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}.prf-cdb:disabled{opacity:.6}
