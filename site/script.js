@@ -528,8 +528,27 @@ if(window.CITI_APP)(function(){
  function pLook(x){var v=String(x.value||'').trim(),am=pp.querySelector('.prf-afm'),isM=/@/.test(v),E=pp.querySelector('.prf').elements;if(!v){am.textContent='כתבו טלפון או מייל של העסק';x.focus();return}if(isM?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):NPH(v).length<9){am.textContent=isM?'המייל לא נראה תקין':'נא לכתוב מספר טלפון מלא';return}
   var vm='';try{vm=localStorage.getItem('citi-fo-mail')||''}catch(e){}
   if(FOK()&&vm&&(isM?vm.toLowerCase()===v.toLowerCase():NPH(vm)===NPH(v)))return pLookGo(v);
-  am.textContent='לפני המילוי נשלח קוד למייל של העסק, כדי שרק בעל העסק יוכל למלא את הפרטים שלו.';
-  fVerify(null,{fill:1,em:v,name:String(E.n.value||'').trim(),done:function(){var w=v;try{w=localStorage.getItem('citi-fo-mail')||v}catch(e){}pVB();FOREF();fSync(PROF());pLookGo(w)}})}
+  am.className='prf-afm';am.textContent='מחפשים את העסק שלך במאגר…';var q=pLook.q=v,bt=pp.querySelector('.prf-afb');
+  (isM?function(y,cb){bizByMail(y).then(cb)}:bizFind)(v,function(B){if(pLook.q!==q||pp.hidden)return;
+   if(!B){am.textContent='לא מצאנו את העסק במאגר. אפשר למלא את הפרטים ידנית.';return}
+   var o={};fId(v,o);o.name=String(E.n.value||'').trim()||String(B.name||'').split(/ [–-] /)[0].trim().slice(0,40);
+   var f=fNorm(String(E.f.value||bizField(B)||''));o.field=f||'אחר';o.biz=B.name||'';
+   am.textContent='שולחים קוד למייל של העסק…';
+   fSendCode(o).then(function(j){if(pLook.q!==q)return;if(!j.ok){am.className='prf-afm bad';am.textContent=fErr(j);return}
+    try{localStorage.setItem('citi-fo-mail',o.email||o.phone)}catch(e){}
+    am.textContent='';pCode(o,q)}).catch(function(){am.className='prf-afm bad';am.textContent='אין חיבור כרגע. נסו שוב.'})})}
+ // קוד האימות בתוך קופסת המילוי (בלי חלון נפרד)
+ function pCode(o,q){var bx=pp.querySelector('.prf-auto'),am=pp.querySelector('.prf-afm'),old=bx.querySelector('.prf-cd');if(old)old.remove();
+  var d=document.createElement('div');d.className='prf-cd';
+  d.innerHTML='<label>הקוד שנשלח אל <span dir="ltr">'+esc(fTo(o))+'</span><input name="cd" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="6 ספרות"></label><button type="button" class="prf-cdb">אישור</button><small>לא הגיע? כדאי לבדוק בספאם.</small>';
+  bx.appendChild(d);var c=d.querySelector('input'),b=d.querySelector('button');setTimeout(function(){c.focus()},40);
+  var go=function(){var code=c.value.replace(/\D/g,'');if(code.length!==6){am.className='prf-afm bad';am.textContent='הקוד הוא 6 ספרות';c.focus();return}
+   b.disabled=true;am.className='prf-afm';am.textContent='בודקים…';
+   fpost({mode:'fver',email:o.email,phone:o.phone,code:code}).then(function(j){b.disabled=false;if(!j.ok){am.className='prf-afm bad';am.textContent=fErr(j);c.value='';c.focus();return}
+    fVerOk(o,j);FOset({token:j.token,id:j.id,n:j.n,f:j.f,adm:!!j.adm});d.remove();pVB();FOREF();fSync(PROF());pLookGo(o.email||o.phone)})
+   .catch(function(){b.disabled=false;am.className='prf-afm bad';am.textContent='אין חיבור כרגע. נסו שוב.'})};
+  b.onclick=go;c.addEventListener('input',function(){c.value=c.value.replace(/\D/g,'').slice(0,6);if(c.value.length===6)go()});
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}})}
  function pLookGo(v){var am=pp.querySelector('.prf-afm'),isM=/@/.test(v),E=pp.querySelector('.prf').elements;
   am.textContent='מחפשים את העסק שלך במאגר…';var q=pLook.q=v;
   (isM?function(y,cb){bizByMail(y).then(cb)}:bizFind)(v,function(r){if(pLook.q!==q||pp.hidden)return;
@@ -582,7 +601,7 @@ if(window.CITI_APP)(function(){
    [].forEach.call(pp.querySelectorAll('.prf-g'),function(x){var g=GF(+x.dataset.g,(pp.querySelector('[name=x]:checked')||{}).value),h=g.indexOf(b.dataset.ic)>=0;x.classList.toggle('has',h);x.querySelector('img').src='img/av/'+(h?b.dataset.ic:g[0])+'.webp'});return}
   if(b.classList.contains('prf-del')&&confirm('למחוק את הפרופיל? גם הכניסה לפורום תתנתק.')){try{['citi-prof','citi-forum','citi-fo-seen','citi-fo-mail'].forEach(function(k){localStorage.removeItem(k)})}catch(er){}if(window.__foOut)window.__foOut();FOREF();pDrawBtn();pClose()}});
  pp.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.name==='af'){e.preventDefault();pLook(e.target)}});
- pp.addEventListener('change',function(e){if(e.target.name==='af')return pLook(e.target);if(e.target.name==='f'){var x=pp.querySelector('.prf-x');x.hidden=e.target.value!=='אחר';if(!x.hidden)x.querySelector('input').focus()}if(e.target.name!=='f'&&e.target.name!=='x')return;var fm=pp.querySelector('.prf'),on=pp.querySelector('.prf-av [data-ic].on');pp.querySelector('.prf-av').innerHTML=ICH(fm.elements.f.value,on?on.dataset.ic:'',(fm.querySelector('[name=x]:checked')||{}).value)});
+ pp.addEventListener('change',function(e){if(e.target.name==='af')return;if(e.target.name==='f'){var x=pp.querySelector('.prf-x');x.hidden=e.target.value!=='אחר';if(!x.hidden)x.querySelector('input').focus()}if(e.target.name!=='f'&&e.target.name!=='x')return;var fm=pp.querySelector('.prf'),on=pp.querySelector('.prf-av [data-ic].on');pp.querySelector('.prf-av').innerHTML=ICH(fm.elements.f.value,on?on.dataset.ic:'',(fm.querySelector('[name=x]:checked')||{}).value)});
  pp.addEventListener('submit',function(e){e.preventDefault();var fm=e.target,p={};var miss=['n'].filter(function(k){return !String(fm.elements[k].value||'').trim()})[0];var ne=pp.querySelector('.prf-err');if(miss){ne.textContent='נא למלא שם';fm.elements[miss].setAttribute('aria-invalid','true');fm.elements[miss].focus();return}ne.textContent='';fm.elements.n.removeAttribute('aria-invalid');['n','b','f','s','a','r','g','o','p','e'].forEach(function(k){var v=String(fm.elements[k].value||'').trim();if(v)p[k]=v});if(p.p)p.p=NPH(p.p).length>=9?NPH(p.p):'';if(p.e&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.e))delete p.e;if(!p.p)delete p.p;var sx=fm.querySelector('[name=x]:checked');if(sx)p.x=sx.value;var fx=String(fm.elements.fx.value||'').replace(/\s+/g,' ').trim().slice(0,40);if(p.f==='אחר'&&fx.length>1){p.f=fx;catSend(fx)}
   var on=pp.querySelector('.prf-av [data-ic].on');p.ic=on?on.dataset.ic:AV(p);
   try{localStorage.setItem(PK,JSON.stringify(p));if(p.e)localStorage.setItem(VM,p.e)}catch(er){}pDrawBtn();pClose();fSync(p);
