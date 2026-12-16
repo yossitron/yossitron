@@ -536,19 +536,19 @@ if(window.CITI_APP)(function(){
  // אימות בפרופיל (לא חובה): אחרי קוד מהמייל המשתמש מחובר לפורום, ומנהל מקבל גישה ללוח הניהול
  function pVB(){var v=pp.querySelector('.prf-vb');if(!v)return;var fo=null;try{fo=JSON.parse(localStorage.getItem('citi-forum')||'null')}catch(e){}
   if(fo&&fo.token){v.className='prf-vb on';v.innerHTML='<div class="prf-vh"><span class="prf-vi" aria-hidden="true">✓</span><div><b>'+(fo.adm?'מאומת · מנהל':'החשבון מאומת')+'</b><small>'+(fo.adm?'יש לך גישה מלאה לניהול הפורום והאפליקציה.':'אפשר לכתוב בפורום בלי אימות נוסף.')+'</small></div></div><div class="prf-vbtn"><button type="button" class="prf-fo">כניסה לפורום</button>'+(fo.adm?'<button type="button" class="prf-adm">לוח ניהול</button>':'')+'</div>'}
-  else{v.className='prf-vb';v.innerHTML='<div class="prf-vh"><span class="prf-vi" aria-hidden="true">!</span><div><b>אימות החשבון <i>(לא חובה)</i></b><small>קוד חד־פעמי למייל. לאחר האימות אפשר להצטרף לפורום בעלי העסקים ולקבל למייל, לפי בקשתך, סיכום של השיחות עם ציטי.</small></div></div><div class="prf-vbtn"><button type="button" class="prf-ver">אימות עכשיו</button><button type="button" class="prf-fo off">כניסה לפורום</button></div>'}}
+  else{v.className='prf-vb';v.innerHTML='<div class="prf-vh"><span class="prf-vi" aria-hidden="true">!</span><div><b>אימות החשבון <i>(לא חובה)</i></b><small>קוד חד־פעמי למייל. לאחר האימות אפשר להצטרף לפורום בעלי העסקים, וכמו כן תוכל לקבל למייל, לפי בקשתך, סיכום של השיחות עם ציטי.</small></div></div><div class="prf-vbtn"><button type="button" class="prf-ver">אימות עכשיו</button><button type="button" class="prf-fo off">כניסה לפורום</button></div>'}}
  function pVerify(){var E=pp.querySelector('.prf').elements,em=String(E.e.value||'').trim()||String(E.p.value||'').trim();
   fVerify(null,{em:em,name:String(E.n.value||'').trim(),done:function(){pVB();FOREF();fSync(PROF());var l=pp.querySelector('.prf-afm');if(l)l.textContent=(FO()||{}).adm?'✓ אומת. נכנסת כמנהל.':'✓ החשבון אומת.'}})}
  function pOpen(){var p=PROF()||{},ic=PROF()?AV(p):'',cust=!!(p.f&&FL().every(function(x){return x[1]!==p.f}));hClose();catLoad();
   var opt=function(l,v){return l.map(function(x){var t=Array.isArray(x)?x[1]:x;return '<option'+(t===v?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
   pp.innerHTML='<div class="hph"><b>הפרופיל שלי</b><button type="button" class="hx" aria-label="סגירה">'+IC.x+'</button></div>'+
-   '<div class="prf-vb"></div><form class="prf" novalidate><p class="prf-i">ככה ציטי יכיר אותך, יפנה אליך בשם ויתאים את הרעיונות לעסק שלך.</p>'+
-   '<div class="prf-auto"><label>מילוי פרטים אוטומטי<input name="af" type="text" dir="ltr" maxlength="120" inputmode="email" autocomplete="off" placeholder="טלפון או מייל של העסק"></label><button type="button" class="prf-afb">מילוי</button><small>אם העסק שלך במאגר, כל הפרטים יתמלאו לבד.</small></div>'+
+   '<p class="prf-i prf-top">ככה ציטי יכיר אותך, יפנה אליך בשם ויתאים את הרעיונות לעסק שלך.</p><div class="prf-vb"></div><form class="prf" novalidate>'+
+   '<div class="prf-auto"><label>מייל או טלפון<input name="af" type="text" dir="ltr" maxlength="120" inputmode="email" autocomplete="off" placeholder="טלפון או מייל של העסק"></label><button type="button" class="prf-afb">מילוי</button><small>אם העסק שלך במאגר, נמלא את כל הפרטים לבד. לא מוצג לאף אחד.</small></div>'+
    '<p class="prf-afm" role="status"></p>'+
-   '<label>טלפון<input name="p" type="tel" dir="ltr" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="050-1234567" value="'+esc(p.p||'')+'"></label>'+
-   '<label>מייל<input name="e" type="email" dir="ltr" maxlength="120" autocomplete="email" inputmode="email" placeholder="name@gmail.com" value="'+esc(p.e||'')+'"><small class="prf-sm">הטלפון והמייל לא מוצגים לאף אחד.</small></label>'+
    '<label>איך לקרוא לך?<input name="n" maxlength="30" autocomplete="given-name" value="'+esc(p.n||'')+'"></label>'+
    '<label>שם העסק<input name="b" maxlength="60" value="'+esc(p.b||'')+'"></label>'+
+   '<label>טלפון<input name="p" type="tel" dir="ltr" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="050-1234567" value="'+esc(p.p||'')+'"></label>'+
+   '<label>מייל<input name="e" type="email" dir="ltr" maxlength="120" autocomplete="email" inputmode="email" placeholder="name@gmail.com" value="'+esc(p.e||'')+'"><small class="prf-sm">הטלפון והמייל לא מוצגים לאף אחד.</small></label>'+
    '<div class="prf-l">אני</div><div class="prf-sx" role="radiogroup">'+[['m','גבר'],['w','אישה']].map(function(x){return '<label><input type="radio" name="x" value="'+x[0]+'"'+(p.x===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div>'+
    '<label>תחום<select name="f"><option value="">בחירה…</option>'+opt(FL(),cust?'אחר':p.f)+'</select></label>'+
    '<label class="prf-x"'+(cust?'':' hidden')+'>איזה תחום?<input name="fx" maxlength="40" placeholder="למשל: מוזיקה לאירועים" value="'+esc(cust?p.f:'')+'"></label>'+
