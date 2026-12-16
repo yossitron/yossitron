@@ -1472,3 +1472,9 @@ html.app .appsw button[aria-selected=true] svg{color:#fff}
 .vc-copy,.vc-x{min-height:48px;border:0;border-radius:13px;font:800 16px Heebo,sans-serif;cursor:pointer}
 .vc-copy{background:#17123F;color:#FFD24A}.vc-x{background:#ECEAF4;color:#17123F}
 .vc-st{min-height:1.4em;font-weight:700;color:#1F8A4C!important}
+/* 16.12 – גודל תצוגה בתפריט ☰ */
+.mzs{display:grid;gap:6px;padding:10px 12px 8px;margin-top:4px;border-top:1px solid #ECEAF4}
+.mzs span{font:700 13px Heebo,sans-serif;color:#6B6790}
+.mzs div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#F4F5FA;border-radius:11px;padding:3px}
+.mmenu .mzs button{justify-content:center;padding:8px 4px;font:700 14px Heebo,sans-serif;border-radius:9px}
+.mmenu .mzs button[aria-pressed=true]{background:#17123F;color:#FFD24A}
