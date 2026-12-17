@@ -635,3 +635,8 @@
 - After joining the forum (code or Google), return to the discussion and focus the reply box (fJoinBack).
 - Search covers the whole forum: field results first, then other fields; smart search sends all topics with field names (fAll).
 - Empty search boxes hidden to remove the gap above recent discussions.
+
+## n24 – published (0db7dca)
+- Smart search: word matches always shown first, then Citi picks; context fits the 1500-char limit (short field names).
+- Search shows matching fields as chips.
+- Field chip row (scroll) ordered per business: own field + 2 related (FREL map), then by forum activity.
