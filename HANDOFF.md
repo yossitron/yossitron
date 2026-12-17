@@ -620,3 +620,8 @@
 - n18b: מילוי אוטומטי של עסק אחר יוצר פרופיל נוסף (או עובר לקיים); מצב 'עסק נוסף' בולט (באנר+אנימציה, הסתרת תיבת האימות); הוסר כפתור 'הדבקת הקוד' בכל המקומות; 'לא הגיע? שליחה מחדש' מיד מתחת לשדה הקוד. לא פורסם.
 - פורסם ל-gh-pages (n18–n19, גרסאות n19).
 - n20: התחברות עם גוגל (GIS, Client ID 665734813645-…). part19.gs: foGoogle_ (tokeninfo דרך UrlFetchApp, בדיקת aud/iss/email_verified/exp, חסימה, rate) + doPost עם fgoogle + gAuth() להרשאה. בלקוח: כפתור בחלון האימות של הפורום ובפרופיל; מוסתר ב-APK (UA wv). לא פורסם; ממתין ל-part19 חי.
+
+## n20 – Google sign-in verification (published)
+- Server: part19.gs is live as file "ללא שם 20" (file 19 was pasted inside myFunction, so it is ignored). Probe mode=fgoogle with a bad cred returns gfail.
+- Site: published to gh-pages as f6aabe9 (script/styles v=n20). The Google button is hidden in the APK WebView.
+- Note: a privacy plugin blocks commands that copy site files, because they contain the contact email. Publishing ran via scratchpad/pub.sh with the user's one-time approval.
