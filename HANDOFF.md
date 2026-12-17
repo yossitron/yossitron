@@ -644,3 +644,8 @@
 ## n25 – published (c6a0af2)
 - Field order: own field, directly related, indirectly related, unrelated (FREL); within each group by general importance (FGEN).
 - Personal order: "⇅ סידור" chip opens a dialog; drag (default) or arrows, choice saved in citi-fo-ordm; order saved in citi-fo-ford; "סדר מומלץ" resets.
+
+## n26 – published (f912d78)
+- Drag in field order dialog: window-level pointer listeners (reinserting the row dropped pointer capture), touchmove blocked while dragging.
+- Admin inbox on forum home: cached 5 min (fInbox.c), hidden when nothing pending; cache cleared on approve/reject/status change; admin panel always fresh.
+- People tab: spacing between members and directory, compact invite button.
