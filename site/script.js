@@ -830,12 +830,14 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   var M='d';try{M=localStorage.getItem('citi-fo-ordm')==='a'?'a':'d'}catch(e){}
   var syncL=function(){var o=[].map.call(w.querySelectorAll('ol li'),function(li){return L[+li.dataset.i]});L=o};
   w.addEventListener('keydown',function(e){var h=e.target.closest('.fo-drg');if(!h||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();var i=+h.dataset.g,j=i+(e.key==='ArrowUp'?-1:1);if(j<0||j>=L.length)return;L.splice(j,0,L.splice(i,1)[0]);draw('[data-g="'+j+'"]')});
-  w.addEventListener('pointerdown',function(e){var h=e.target.closest('.fo-drg');if(!h)return;e.preventDefault();var li=h.closest('li'),ol=li.parentNode,box=w.querySelector('.fo-ordb'),y0=e.clientY;li.classList.add('drag');try{h.setPointerCapture(e.pointerId)}catch(x){}
-   var mv=function(ev){var y=ev.clientY;li.style.transform='translateY('+(y-y0)+'px)';
+  w.addEventListener('pointerdown',function(e){var h=e.target.closest('.fo-drg');if(!h)return;e.preventDefault();var li=h.closest('li'),ol=li.parentNode,box=w.querySelector('.fo-ordb'),y0=e.clientY;li.classList.add('drag');var pid=e.pointerId;
+   var mv=function(ev){if(ev.pointerId!==pid)return;ev.preventDefault();var y=ev.clientY;li.style.transform='translateY('+(y-y0)+'px)';
      var sib=[].filter.call(ol.children,function(x){return x!==li});for(var k=0;k<sib.length;k++){var r=sib[k].getBoundingClientRect();if(y<r.top+r.height/2){if(sib[k]!==li.nextSibling||true){var b0=li.getBoundingClientRect().top;ol.insertBefore(li,sib[k]);y0+=li.getBoundingClientRect().top-b0}break}if(k===sib.length-1){var b1=li.getBoundingClientRect().top;ol.appendChild(li);y0+=li.getBoundingClientRect().top-b1}}
      li.style.transform='translateY('+(y-y0)+'px)';var br=box.getBoundingClientRect();if(y<br.top+60)box.scrollTop-=8;else if(y>br.bottom-110)box.scrollTop+=8},
-    up=function(){h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);li.classList.remove('drag');li.style.transform='';var k=[].indexOf.call(ol.children,li);syncL();draw('[data-g="'+k+'"]')};
-   h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
+    up=function(ev){if(ev&&ev.pointerId!==pid)return;window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);li.classList.remove('drag');li.style.transform='';var k=[].indexOf.call(ol.children,li);syncL();draw('[data-g="'+k+'"]')};
+   window.addEventListener('pointermove',mv,{passive:false});window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)});
+  // בזמן גרירה במגע: לא לתת לדף/לרשימה להיגלל במקום הגרירה
+  w.addEventListener('touchmove',function(e){if(w.querySelector('li.drag'))e.preventDefault()},{passive:false});
   w.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===w)return close();if(!b)return;
    if(b.dataset.m){M=b.dataset.m;try{localStorage.setItem('citi-fo-ordm',M)}catch(x){}return draw('[data-m="'+M+'"]')}
    if(b.dataset.up){var i=+b.dataset.up;L.splice(i-1,0,L.splice(i,1)[0]);return draw('[data-up="'+(i-1)+'"]')}
@@ -853,7 +855,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   var UO=fOrdGet();if(UO.length)TOP=TOP.map(function(x,i){var j=UO.indexOf(fk(x));return [x,j<0?100+i:j]}).sort(function(a,b){return a[1]-b[1]}).map(function(a){return a[0]});fHome.top=TOP;
   var chp=function(x){var on=x===f;return '<button type="button" role="tab" aria-selected="'+on+'" class="fo-chip'+(on?' on':'')+'" data-f="'+esc(x)+'" style="--fc:'+FX(x).c+'"><span class="fo-che" aria-hidden="true">'+FX(x).e+'</span>'+esc(x.split(/[ ,]/)[0])+'</button>'};
   var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+TOP.map(chp).join('')+'<button type="button" class="fo-chip fo-chip-ord" data-go="ford"><span aria-hidden="true">⇅</span>סידור</button><button type="button" class="fo-chip fo-chip-add" data-go="'+(me||PROF()?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
-  chips=(me&&me.adm?'<div class="fo-inb fo-inb-home"><div class="fo-inok fo-inwait"><span aria-hidden="true">…</span><b>בודק מה מחכה לך</b><button type="button" class="fo-link" data-go="admin">לוח ניהול</button></div></div>':'')+fMtBtn()+fNewsBtn()+chips;
+  chips=(me&&me.adm?'<div class="fo-inb fo-inb-home"></div>':'')+fMtBtn()+fNewsBtn()+chips;
   var foot=me?'<div class="fo-foot">'+(me.adm?'<button type="button" class="fo-link" data-go="admin">לוח ניהול</button><span aria-hidden="true">·</span>':'')+'<span>מחובר/ת: '+esc(me.n)+'</span><span aria-hidden="true">·</span><button type="button" class="fo-link fo-sw" data-go="switch">החלפת חשבון</button></div>':'';
   var who=me||PROF()?'':'<div class="fo-join"><img src="img/citi-write.webp" alt="" width="64" height="64"><div><b>מצטרפים בחינם, בדקה</b><p>שואלים, מתייעצים ומכירים בעלי עסקים מהתחום.</p></div><button type="button" class="fo-cta" data-go="join">הצטרפות</button></div>';
   var NN=C.S.reduce(function(a,x){return a+(fNewN(x)||0)},0);
@@ -1122,16 +1124,20 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
    b.innerHTML=j.items.length?'<ul class="fo-list">'+j.items.map(function(x){return '<li class="fo-pi"><span class="fo-cb"><b>'+esc(x.t)+'</b><small>'+(x.k==='c'?'<span class="fo-tag">תחום חדש</span> ':esc(x.f)+' · ')+esc(x.by)+'</small></span><span class="fo-row"><button type="button" class="fo-pill ok" data-app="1" data-id="'+esc(x.id)+'">אישור</button><button type="button" class="fo-pill" data-app="0" data-id="'+esc(x.id)+'">דחייה</button></span></li>'}).join('')+'</ul>'
     :'<div class="fo-empty"><img src="img/citi-yay.webp" alt="" width="110" height="110"><b>אין בקשות ממתינות</b><p>כל הנושאים והתחומים מאושרים.</p></div>'})}
  // תיבת "מה מחכה לך": אישורים, לקוחות שמחכים ועדכוני עסקים, עם כפתורים ישירים (גם בראש הפורום)
- function fInbox(el,full){var me=FO();if(!el||!me||!me.adm)return;
-  Promise.all([fpost({mode:'fpend',token:me.token}),fpost({mode:'farem',token:me.token}).catch(function(){return {}}),fpost({mode:'faed',token:me.token}).catch(function(){return {}})]).then(function(R){if(!el.isConnected)return;
-   if(!R[0]||!R[0].ok)return fInboxBar(el,full);
+ // בדף הבית: בודקים את המשימות לכל היותר פעם ב-5 דקות (שמור בזיכרון), ומציגים רק כשיש משהו. בלוח הניהול: תמיד בדיקה טרייה.
+ var FINB_T=5*60e3;
+ function fInbox(el,full){var me=FO();if(!el||!me||!me.adm)return;var c=fInbox.c;
+  var go=c&&!full&&Date.now()-c.t<FINB_T?Promise.resolve(c.R):Promise.all([fpost({mode:'fpend',token:me.token}),fpost({mode:'farem',token:me.token}).catch(function(){return {}}),fpost({mode:'faed',token:me.token}).catch(function(){return {}})]).then(function(R){if(R[0]&&R[0].ok)fInbox.c={t:Date.now(),R:R};return R});
+  go.then(function(R){if(!el.isConnected)return;
+   if(!R[0]||!R[0].ok)return full?fInboxBar(el,full):(el.innerHTML='');
    var P=(R[0]&&R[0].items)||[],M=((R[1]&&R[1].items)||[]).filter(function(x){return x.st==='ממתין'}),E=(R[2]&&R[2].items)||[],n=P.length+M.length+E.length,RS=['ממתין','נשלחה הודעה','סגור'];
+   if(!n&&!full){el.innerHTML='';return}
    if(!n){el.innerHTML='<div class="fo-inok"><span aria-hidden="true">✓</span><b>הכל מטופל</b>'+(full?'':'<button type="button" class="fo-link" data-go="admin">לוח ניהול</button>')+'</div>';return}
    var lim=full?99:3,h='<div class="fo-inbox"><div class="fo-inh"><b>מחכים לך <span class="fo-badge">'+n+'</span></b>'+(full?'':'<button type="button" class="fo-link" data-go="admin">לוח ניהול</button>')+'</div><ul class="fo-list">';
    P.slice(0,lim).forEach(function(x){h+='<li class="fo-pi"><span class="fo-cb"><b>'+esc(x.t)+'</b><small>'+(x.k==='c'?'תחום חדש':'נושא חדש ב'+esc(x.f))+' · '+esc(x.by)+'</small></span><span class="fo-row"><button type="button" class="fo-pill ok" data-app="1" data-id="'+esc(x.id)+'">אישור</button><button type="button" class="fo-pill" data-app="0" data-id="'+esc(x.id)+'">דחייה</button></span></li>'});
    M.slice(0,lim).forEach(function(x){var wa=NPH(x.ph);h+='<li class="fo-pi fo-rmi hot"><span class="fo-cb"><b>'+esc(x.q||'—')+'</b><small>לקוח מחכה לאיש מקצוע · '+esc([x.n,fDT(x.at)].filter(Boolean).join(' · '))+'</small></span><span class="fo-row">'+(wa.length>=9?'<a class="fo-pill ok" href="https://wa.me/972'+wa.replace(/^0/,'')+'" target="_blank" rel="noopener">וואטסאפ</a>':x.m?'<a class="fo-pill ok" href="mailto:'+esc(x.m)+'">מייל</a>':'')+'<select class="fo-sel" data-rst="'+x.row+'" aria-label="סטטוס">'+RS.map(function(s){return '<option'+(s===x.st?' selected':'')+'>'+s+'</option>'}).join('')+'</select></span></li>'});
    E.slice(0,lim).forEach(function(x){h+='<li class="fo-pi"><span class="fo-cb"><b>'+esc(x.n)+'</b><small>עדכון פרטי עסק · '+esc(x.at)+'</small>'+(x.d?'<span class="fo-diff">'+esc(x.d).replace(/\n/g,'<br>')+'</span>':'')+'</span><span class="fo-row"><button type="button" class="fo-pill ok" data-eds="1" data-row="'+x.row+'">אישור</button><button type="button" class="fo-pill" data-eds="0" data-row="'+x.row+'">דחייה</button></span></li>'});
-   h+='</ul>'+(!full&&n>lim*3?'':'')+'</div>';el.innerHTML=h}).catch(function(){fInboxBar(el,full)})}
+   h+='</ul>'+(!full&&n>lim*3?'':'')+'</div>';el.innerHTML=h}).catch(function(){if(full)fInboxBar(el,full);else el.innerHTML=''})}
  // אם הבדיקה נכשלה (רשת איטית/שרת מתעורר) – עדיין מציגים כניסה ללוח, עם ניסיון חוזר
  function fInboxBar(el,full){if(!el||!el.isConnected)return;el.innerHTML='<div class="fo-inok fo-inwait"><span aria-hidden="true">⟳</span><b>לא הצלחתי לבדוק מה מחכה</b><button type="button" class="fo-link" data-inre="1">לנסות שוב</button>'+(full?'':'<button type="button" class="fo-link" data-go="admin">לוח ניהול</button>')+'</div>'}
  function fAdmTopics(b){var q=NB(faq),L=(fAdmin.tp||[]).filter(function(t){return t.st!=='מוסתר'&&(!q||NB(t.t+' '+t.f).indexOf(q)>=0)}),byId={};(fAdmin.tp||[]).forEach(function(t){byId[t.id]=t});
@@ -1165,7 +1171,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  fp.addEventListener('input',function(e){if(e.target.classList.contains('fo-q')){fq=e.target.value;clearTimeout(fp._q);fp._q=setTimeout(function(){var r=fp.querySelector('.fo-res');if(r){r.innerHTML=fRes();var ai=fp.querySelector('.fo-air');if(ai)ai.innerHTML='';return}fHome(0,1);var q=fp.querySelector('.fo-q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}
   if(e.target.classList.contains('fo-code')){e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)e.target.form.requestSubmit?e.target.form.requestSubmit():e.target.form.dispatchEvent(new Event('submit',{cancelable:true}))}
   if(e.target.id==='fo-rep'){fMnSug(e.target);e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'}});
- fp.addEventListener('change',function(e){var me=FO();if(e.target.dataset.rst&&me){var sl=e.target;sl.disabled=true;fpost({mode:'faremset',token:me.token,row:sl.dataset.rst,st:sl.value}).then(function(j){sl.disabled=false;if(!j.ok)return fSay(fErr(j),1);sl.closest('li').classList.toggle('hot',sl.value==='ממתין');fStatLoad();fSay('הסטטוס עודכן')}).catch(function(){sl.disabled=false;fSay('אין חיבור כרגע',1)})}});
+ fp.addEventListener('change',function(e){var me=FO();if(e.target.dataset.rst&&me){fInbox.c=null;var sl=e.target;sl.disabled=true;fpost({mode:'faremset',token:me.token,row:sl.dataset.rst,st:sl.value}).then(function(j){sl.disabled=false;if(!j.ok)return fSay(fErr(j),1);sl.closest('li').classList.toggle('hot',sl.value==='ממתין');fStatLoad();fSay('הסטטוס עודכן')}).catch(function(){sl.disabled=false;fSay('אין חיבור כרגע',1)})}});
  fp.addEventListener('input',function(e){if(!e.target.classList.contains('fo-aq'))return;faq=e.target.value;clearTimeout(fp._aq);fp._aq=setTimeout(function(){var b=fp.querySelector('.fo-ad');if(!b)return;fAdmTopics(b);var q=fp.querySelector('.fo-aq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)});
  fp.addEventListener('submit',function(e){if(e.target.classList.contains('fo-sform')){e.preventDefault();e.stopImmediatePropagation();if(CITI_API&&fCount(fcur.f).S.length)fAISearch();return}},true);
  fp.addEventListener('submit',function(e){var fm=e.target;if(!fm.classList.contains('fo-tef'))return;e.preventDefault();e.stopImmediatePropagation();var me=FO(),E=fm.elements,bt=fm.querySelector('button:not([type=button])'),t=String(E.title.value||'').trim();if(t.length<3){E.title.focus();return fSay('נא לכתוב שם (לפחות 3 אותיות)',1)}fBusy(bt,true,'שומרים…');
@@ -1175,7 +1181,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
    if(!E.name.value.trim()&&nm.length<=40)E.name.value=nm;if(!E.biz.value.trim())E.biz.value=String(B.name).slice(0,60);var bf=bizField(B);if(FF().indexOf(bf)>=0)E.field.value=bf;
    profMerge(B);fSay('✓ מצאנו את "'+B.name+'" במאגר ומילאנו את הפרטים. אפשר לשנות.')})});
  fp.addEventListener('keydown',function(e){if(e.key==='Escape'){if(document.querySelector('.fo-shw'))return fProfClose();fClose()}});
- fp.addEventListener('click',function(e){if(e.target.classList.contains('fo-shbg'))return fProfClose();var b=e.target.closest('button');if(!b||b.type==='submit'&&b.form)return;var me=FO();
+ fp.addEventListener('click',function(e){if(e.target.classList.contains('fo-shbg'))return fProfClose();var b0=e.target.closest('[data-app],[data-eds],[data-inre]');if(b0)fInbox.c=null;var b=e.target.closest('button');if(!b||b.type==='submit'&&b.form)return;var me=FO();
   if(b.classList.contains('hx')){fClose();return}
   if(b.classList.contains('fo-bk'))return fBack();
   if(b.dataset.f){fcur.f=b.dataset.f;fq='';fst=[['home']];return fHome()}
