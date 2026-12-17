@@ -1620,3 +1620,6 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .fo-chips.all{flex-wrap:wrap;overflow:visible}
 .fo-chip-all{font-weight:700}
 .fo-fm{display:flex;flex-wrap:wrap;gap:8px}
+.fo-more{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}.fo-more[hidden]{display:none}
+.fo-chip-more{font-weight:700;background:#fff}
+.fo-chips:has(.fo-chip-more){flex-wrap:wrap;overflow:visible}
