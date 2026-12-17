@@ -1532,3 +1532,43 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .pmdir:not(.ld)::after{content:"טוענים את המאגר…";position:absolute;left:0;right:0;top:calc(38% + 34px);text-align:center;color:#4A4570;font-weight:700}
 .pmdir:not(.ld) iframe{opacity:0}.pmdir iframe{transition:opacity .2s}
 @keyframes apb{to{transform:rotate(360deg)}}
+/* n10: תגובה, עריכה, אזכורים, ניהול */
+.fo-qt{display:block;width:100%;text-align:right;border:0;border-inline-start:3px solid #0d9488;background:rgba(13,148,136,.08);border-radius:8px;padding:6px 10px;margin:0 0 6px;font:inherit;font-size:.85em;color:inherit;cursor:pointer}
+.fo-qt b{display:block;font-size:.92em;color:#0f766e}.fo-qt span{display:block;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo-mn{color:#0f766e;background:rgba(13,148,136,.12);border-radius:4px;padding:0 3px;font-weight:700}
+.fo-ed{font-style:normal;font-size:.75em;opacity:.65;margin-inline-end:6px}
+.fo-x.fo-hl{animation:fohl 1.6s ease}@keyframes fohl{0%,40%{box-shadow:0 0 0 3px #f59e0b}100%{box-shadow:none}}
+.fo-x footer .fo-ic svg{width:16px;height:16px}
+.fo-cbar{display:flex;align-items:center;gap:8px;width:100%;background:#f1f5f9;border-inline-start:3px solid #0d9488;border-radius:10px;padding:6px 10px;margin-bottom:6px;box-sizing:border-box}
+.fo-cbar[hidden]{display:none}.fo-cbi svg{width:18px;height:18px;color:#0d9488}
+.fo-cbt{flex:1;min-width:0}.fo-cbt b{display:block;font-size:.85em}.fo-cbt small{display:block;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo-cbx{border:0;background:none;cursor:pointer;padding:4px;color:inherit}.fo-cbx svg{width:16px;height:16px}
+.fo-comp{flex-wrap:wrap}
+.fo-mnl{position:absolute;bottom:100%;inset-inline:0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 -6px 20px rgba(0,0,0,.12);max-height:240px;overflow:auto;z-index:5;margin-bottom:4px}
+.fo-mnl[hidden]{display:none}
+.fo-mni{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:8px 10px;text-align:right;font:inherit;cursor:pointer;color:inherit}
+.fo-mni:hover,.fo-mni:focus{background:#f1f5f9}.fo-mni b{display:block;font-size:.9em}.fo-mni small{display:block;opacity:.65;font-size:.78em}
+.fo-mni .fo-av{width:28px;height:28px;flex:none}
+.fo-badge.fo-b0{background:#94a3b8}
+.fo-warnx{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;line-height:1.6}
+.fo-modi{font-size:.9em;background:#f8fafc;border-radius:10px;padding:8px 10px}.fo-warnd{color:#b45309}.fo-bad{color:#b91c1c}
+/* n10: מעבר בין עסקים */
+.psw{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 0 6px;scrollbar-width:none}
+.psw::-webkit-scrollbar{display:none}
+.psw-b{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:74px;border:1.5px solid #e2e8f0;background:#fff;border-radius:14px;padding:8px 4px;font:inherit;font-size:.74rem;color:inherit;cursor:pointer}
+.psw-b img{width:38px;height:38px;border-radius:50%}
+.psw-b span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psw-b.on{border-color:#0d9488;background:#f0fdfa;font-weight:700}
+.psw-add b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f1f5f9;font-size:1.4rem;color:#0d9488}
+.msw{border-bottom:1px solid #e2e8f0;padding:4px 0 6px;margin-bottom:4px}
+.msw small{display:block;padding:2px 14px;opacity:.6;font-size:.72rem}
+.msw button img{width:24px;height:24px;border-radius:50%}
+.msw button.on{font-weight:700}
+.psw-t{position:absolute;bottom:84px;inset-inline:16px;z-index:50;background:#0f172a;color:#fff;border-radius:12px;padding:10px 14px;font-size:.88rem;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fo-x.fo-pend{opacity:.75}.fo-x.fo-pend .fo-pst{font-size:.75em}.fo-x.fo-fail{opacity:1;outline:1.5px solid #ef4444}.fo-x.fo-fail .fo-pst{color:#b91c1c;font-weight:700}
+.fo-x.fo-gone{background:#f8fafc!important;border:1px dashed #cbd5e1;box-shadow:none}.fo-x.fo-gone p{font-style:italic;opacity:.6;font-size:.9em}
+.fo-undo{border:1.5px solid #0d9488;background:#fff;color:#0f766e;border-radius:999px;padding:3px 12px;font:inherit;font-size:.8em;font-weight:700;cursor:pointer;margin-inline-end:auto}
+.ppan .psw{flex:none;margin:2px 14px 8px}
+.fo-comp{flex-wrap:nowrap}
+.fo-cbar{position:absolute;bottom:100%;inset-inline:10px;width:auto;margin:0 0 -2px;z-index:3;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.fo-mnl{z-index:6;inset-inline:10px}
