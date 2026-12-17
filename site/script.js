@@ -696,6 +696,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
    :'<div class="fo-empty"><img src="img/citi-yay.webp" alt="" width="110" height="110"><b>אין הודעות חדשות</b><p>כשמישהו יכתוב בתחום שלך או בדיון שהשתתפת בו, זה יופיע כאן.</p></div>')+
    (perm==='default'?'<div class="fo-notif"><b>🔔 לקבל התראה בטלפון?</b><p>כשיש הודעה חדשה בתחום שלך, תקפוץ התראה.</p><button type="button" class="fo-cta fo-wide" data-go="notif">הפעלת התראות</button></div>':perm==='denied'?'<p class="fo-hint">ההתראות חסומות בהגדרות הטלפון לאפליקציה הזו.</p>':'')+'</div>',keep)}
  function fBadges(){var n=fNewTotal()+(typeof fMtN==='function'?fMtN():0),t=n>99?'99+':String(n);
+  var hasAt=typeof fAtN==='function'&&fMt.items.some(function(x){return fAtN(x.t)>0});[].forEach.call(document.querySelectorAll('.cqr-fo,.mmenu .mfo,.pbtn,.appsw-fo'),function(b){var a=b.querySelector('.fo-atb');if(!hasAt){if(a)a.remove();return}if(!a){a=document.createElement('i');a.className='fo-atb';a.textContent='@';a.setAttribute('aria-label','הזכירו אותך בפורום');b.appendChild(a)}});
   [].forEach.call(document.querySelectorAll('.cqr-fo,.mmenu .mfo,.pbtn,.appsw-fo'),function(b){var i=b.querySelector('.fo-nb');if(!n){if(i)i.remove();return}if(!i){i=document.createElement('i');i.className='fo-nb';i.setAttribute('aria-label',t+' הודעות חדשות');b.appendChild(i)}i.textContent=t});
   fStateSW()}
  // שומר לשירות הרקע מה כבר נקרא, כדי שיוכל לבדוק הודעות חדשות גם כשהאפליקציה ברקע
@@ -704,10 +705,12 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  function fPoll(){if(!PROF()&&!FO())return;fMtLoad();fLoad(true).then(function(){var n=fNewTotal();fBadges();if(!fClosed&&(fst[fst.length-1]||[])[0]==='home'&&n!==fPollLast&&fPollLast>=0)fRender(1);
    if(n>fPollLast&&fPollLast>=0&&document.hidden&&'Notification' in window&&Notification.permission==='granted'){var L=fNews()[0];navigator.serviceWorker&&navigator.serviceWorker.ready.then(function(r){r.showNotification('הודעה חדשה בפורום',{body:L?L.t:'יש הודעות חדשות',icon:'img/citi.webp',badge:'img/citi.webp',tag:'fo-news',data:{u:'index.html?app=1#forum'}})}).catch(function(){})}
    fPollLast=n}).catch(function(){})}
- setTimeout(fPoll,2500);if(location.hash==='#forum')setTimeout(function(){fOpen();setTimeout(function(){if(fNews().length)fGo('news')},1500)},400);if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.fo==='news'){fOpen();setTimeout(function(){fGo('news')},1500)}});setInterval(function(){fPoll()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)fPoll()});
+ setTimeout(fPoll,2500);if(location.hash==='#forum')setTimeout(function(){fOpen();setTimeout(function(){if(fNews().length)fGo('news')},1500)},400);if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.fo==='news'){fOpen();setTimeout(function(){fGo('news')},1500)}});setInterval(function(){fPoll()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)fPoll();else fPosSave()});addEventListener('pagehide',fPosSave);
+ // כניסה לאפליקציה: אם בפעם שעברה יצאתי מהפורום – נפתח שוב בפורום, באותו מקום
+ if(window.CITI_APP&&location.hash!=='#forum'){var wasFo='';try{wasFo=localStorage.getItem('citi-app-fo')}catch(e){}if(wasFo==='1'&&(FO()||PROF()))setTimeout(function(){fOpen()},350)}
  function fAfter(){var e=fp&&fp.querySelector('.fo-inb-home');if(e&&!e.dataset.l){e.dataset.l=1;fInbox(e,0)}fBadges()}
  function fHead(t,sub,back){return '<div class="fo-top">'+(back?'<button type="button" class="fo-ic fo-bk" aria-label="חזרה">'+FI.back+'</button>':'')+'<div class="fo-tt"><h2 id="fo-ttl" tabindex="-1">'+esc(t)+'</h2>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div><button type="button" class="fo-ic hx" aria-label="סגירת הפורום">'+IC.x+'</button></div>'}
- var fClosed=true;function fClose(){fPosSave();fClosed=true;fp.hidden=true}
+ var fClosed=true;function fClose(){fPosSave();fClosed=true;fp.hidden=true;try{localStorage.setItem('citi-app-fo','0')}catch(e){}}
  function fShow(h,keep){if(fClosed)return;var y=fp.scrollTop;fp.innerHTML=h+'<p class="fo-live" role="status" aria-live="polite"></p>';fp.hidden=false;fp.scrollTop=keep?y:0;if(!keep){var t=fp.querySelector('#fo-ttl');if(t)t.focus({preventScroll:true})}}
  function fSay(t,bad){var l=fp.querySelector('.fo-live');if(l){l.textContent=t;l.className='fo-live'+(bad?' bad':'')+(t?' on':'')}}
  function fLoad(force){if(fd&&!force)return Promise.resolve(fd);return fget('forum=1').then(function(j){if(!j||!j.ok)throw 0;fd=fFix(j);return fd})}
@@ -723,7 +726,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  function fGo(v,arg){fst.push([v,arg]);fRender();fPosSave()}
  function fBack(){fst.pop();if(!fst.length)fst=[['home']];fRender();fPosSave()}
  function fRender(keep){var v=fst[fst.length-1]||['home'];({home:fHome,topic:fTopic,disc:fDisc,join:fJoin,newd:fNewD,newt:fNewT,newf:fNewF,pend:fAdmin,admin:fAdmin,news:fNewsView,ment:fMtView,mydel:fMyDel})[v[0]](v[1],keep);fAfter()}
- function fOpen(v){fClosed=false;if(typeof hClose==='function')hClose();pClose();fcur.f=fcur.f||fDef();fst=[['home']];fShow(fHead('פורום בעלי עסקים')+'<div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div>');
+ function fOpen(v){fClosed=false;try{localStorage.setItem('citi-app-fo','1')}catch(e){}if(typeof hClose==='function')hClose();pClose();fcur.f=fcur.f||fDef();fst=[['home']];fShow(fHead('פורום בעלי עסקים')+'<div class="fo-load" aria-busy="true"><span></span><span></span><span></span></div>');
   Promise.all([fLoad(true),fMe(),catLoad()]).then(function(){if((FO()||{}).adm)fStatLoad().then(function(){if(!fClosed&&(fst[fst.length-1]||[])[0]==='home')fRender(1)});if(v==='admin'&&(FO()||{}).adm)fst.push(['admin']);else if(!v){var ps=fPosGet().st;if(ps&&ps.length&&ps.every(function(x){return !/^(topic|disc)$/.test(x[0])||fd.topics.some(function(t){return t.id===x[1]})})){fst=ps;fDisc.restore=1}}fRender();fMtLoad(true)}).catch(function(){fShow(fHead('פורום בעלי עסקים')+fErrBox())})}
  window.__foOpen=fOpen;window.__foOut=function(){FOset(null);fme=null;try{fBadges()}catch(e){}};
  // ===== מהצ׳אט לפורום: מוצאים את הנושא הכי קרוב לשאלה ופותחים דיון חדש עם השאלה =====
@@ -810,7 +813,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
     (C.M.length?'<h3 class="fo-h">נושאים</h3><ul class="fo-tl">'+C.M.map(function(t){t._l=C.S.filter(function(x){return x.p===t.id}).reduce(function(a,x){return Math.max(a,x.at)},0);return t}).sort(function(a,b){return (b._l-a._l)||(b.at-a.at)}).map(fTopicCard).join('')+'</ul>':'')+
     '<h3 class="fo-h">'+(D.length?'דיונים אחרונים':'דיונים')+'</h3>'+(D.length?'<ul class="fo-dl">'+D.slice(0,30).map(fDiscItem).join('')+'</ul>'
      :'<div class="fo-empty"><img src="img/citi-write.webp" alt="" width="110" height="110"><b>עוד אין דיונים בתחום הזה</b><p>'+(can?'פתחו את הדיון הראשון: שאלה, טיפ או בקשה להמלצה.':'הצטרפו ופתחו את הדיון הראשון.')+'</p>'+(can?'':'<button type="button" class="fo-cta" data-go="join">הצטרפות</button>')+'</div>')+
-    (can?'<button type="button" class="fo-cta fo-wide fo-ndb" data-go="newd">'+FI.plus+'דיון חדש ב'+esc(f.split(/[ ,]/)[0])+'</button>':'');
+    (can?'<button type="button" class="fo-fab" data-go="newd" aria-label="דיון חדש">'+FI.plus+'</button>':'');
   }else body='<div class="fo-ppl" aria-live="polite"></div>';
   fShow(fHead('פורום בעלי עסקים','שאלות, טיפים ושיתופי פעולה בין בעלי עסקים')+'<div class="fo">'+chips+hero+who+tabs+body+foot+'</div>',keep);
   var ch=fp.querySelector('.fo-chip.on');if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'center'});
@@ -838,9 +841,9 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  function fTopic(id,keep){var t=fd.topics.filter(function(x){return x.id===id})[0];if(!t)return fBack();var me=FO();
   var S=fd.topics.filter(function(x){return x.p===id}).sort(function(a,b){return b.at-a.at});
   fShow(fHead(t.t,t.f,1)+'<div class="fo">'+
-   '<button type="button" class="fo-cta fo-wide" data-go="'+(me||PROF()?'newd':'join')+'">'+FI.plus+(me||PROF()?'דיון חדש':'הצטרפות כדי לפתוח דיון')+'</button>'+
+   (me||PROF()?'':'<button type="button" class="fo-cta fo-wide" data-go="join">'+FI.plus+'הצטרפות כדי לפתוח דיון</button>')+
    (S.length?'<ul class="fo-list">'+S.map(fDiscItem).join('')+'</ul>':'<div class="fo-empty"><img src="img/citi-write.webp" alt="" width="110" height="110"><b>עוד אין כאן דיונים</b><p>שאלו שאלה או שתפו טיפ, והחברים מהתחום יענו.</p></div>')+
-   (me&&me.adm?'<div class="fo-adm"><button type="button" class="fo-lock" data-act="'+esc(id)+'">✏️ שינוי שם / תחום</button><button type="button" class="fo-del" data-hide="t" data-id="'+esc(id)+'">מחיקת הנושא</button></div>':'')+'</div>',keep)}
+   (me&&me.adm?'<div class="fo-adm"><button type="button" class="fo-lock" data-act="'+esc(id)+'">✏️ שינוי שם / תחום</button><button type="button" class="fo-del" data-hide="t" data-id="'+esc(id)+'">מחיקת הנושא</button></div>':'')+(me||PROF()?'<button type="button" class="fo-fab" data-go="newd" aria-label="דיון חדש">'+FI.plus+'</button>':'')+'</div>',keep)}
 
  // ===== דיון: הודעות ותגובה =====
  // ===== חלק 17: תגובה להודעה, עריכה עד 5 דקות, אזכורים (@), אזהרות וחסימה =====
@@ -862,8 +865,8 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
  var fMt={items:[],warn:[],t:0};function fMtSeen(){try{return +localStorage.getItem('citi-fo-mseen')||0}catch(e){return 0}}
  function fMtN(){var s=fMtSeen();return fMt.items.filter(function(x){return x.at>s}).length}
  function fMtLoad(force){var me=FO();if(!me||(!force&&Date.now()-fMt.t<45e3))return Promise.resolve();fMt.t=Date.now();
-  return fpost({mode:'fment',token:me.token}).then(function(j){if(!j||!j.ok)return;var old=fMtN();fMt.items=j.items||[];fMt.warn=j.warn||[];fBadges();
-   if(fMt.warn.length)fWarnShow();if(fMtN()>old&&old>=0&&fMt.ok0&&document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker){var L0=fMt.items[0];navigator.serviceWorker.ready.then(function(r){r.showNotification('@ '+L0.n+' הזכיר/ה אותך',{body:L0.tt+': '+L0.x,icon:'img/citi.webp',badge:'img/citi.webp',tag:'fo-ment',data:{u:'index.html?app=1#forum'}})}).catch(function(){})}fMt.ok0=1;if(fMtN()>old&&!fClosed&&(fst[fst.length-1]||[])[0]==='home')fRender(1)}).catch(function(){})}
+  return fpost({mode:'fment',token:me.token}).then(function(j){if(!j||!j.ok)return;var old=fMtN(),oldK=fMt.items.map(function(x){return x.id}).join();fMt.items=j.items||[];fMt.warn=j.warn||[];fBadges();
+   if(fMt.warn.length)fWarnShow();if(fMtN()>old&&old>=0&&fMt.ok0&&document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker){var L0=fMt.items[0];navigator.serviceWorker.ready.then(function(r){r.showNotification('@ '+L0.n+' הזכיר/ה אותך',{body:L0.tt+': '+L0.x,icon:'img/citi.webp',badge:'img/citi.webp',tag:'fo-ment',data:{u:'index.html?app=1#forum'}})}).catch(function(){})}fMt.ok0=1;if(oldK!==fMt.items.map(function(x){return x.id}).join()&&!fClosed&&/^(home|topic|news)$/.test((fst[fst.length-1]||[])[0]))fRender(1)}).catch(function(){})}
  function fMtBtn(){if(!fMt.items.length)return '';var n=fMtN();return '<button type="button" class="fo-newsbtn fo-mtbtn" data-go="ment"><span class="fo-badge'+(n?'':' fo-b0')+'">'+(n||'@')+'</span><span class="fo-cb"><b>אזכורים</b><small>'+(n?PL(n,'אזכור חדש','אזכורים חדשים'):'הודעות שהזכירו אותך')+'</small></span><span class="fo-go">'+FI.back+'</span></button>'}
  function fMtView(){var L=fMt.items,s=fMtSeen();try{localStorage.setItem('citi-fo-mseen',String(Date.now()))}catch(e){}
   fShow(fHead('אזכורים','הודעות שהזכירו אותך',1)+'<div class="fo">'+(L.length?'<ul class="fo-list">'+L.map(function(x){return '<li><button type="button" class="fo-card'+(x.at>s?' fo-new':'')+'" data-mt="'+esc(x.t)+'" data-mid="'+esc(x.id)+'"><span class="fo-cic">@</span><span class="fo-cb"><b>'+esc(x.n)+' · '+esc(x.tt)+'</b><small>'+esc(x.x)+'</small></span><span class="fo-go">'+FI.back+'</span></button></li>'}).join('')+'</ul>':'<div class="fo-empty"><b>עוד אין אזכורים</b><p>כשמישהו יכתוב @ והשם שלך בדיון, זה יופיע כאן.</p></div>')+'</div>');setTimeout(fBadges,50)}
