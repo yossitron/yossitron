@@ -1617,3 +1617,6 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .prf-auto .g-box{grid-column:1/-1}
 .fo>.fo-air:empty,.fo>.fo-res:empty{display:none}
 .fo-lr .fo-h{margin:10px 2px 8px}.fo-lr .fo-h:first-child{margin-top:0}
+.fo-chips.all{flex-wrap:wrap;overflow:visible}
+.fo-chip-all{font-weight:700}
+.fo-fm{display:flex;flex-wrap:wrap;gap:8px}
