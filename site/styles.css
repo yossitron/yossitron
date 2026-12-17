@@ -1662,3 +1662,5 @@ html.app .fpan .fo-fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bot
 html.app:has(.chatpop.pm-dir.on):not(:has(.fpan:not([hidden]))) .add-fab{display:grid;place-items:center;position:fixed;z-index:99991;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#17123F;color:#FFD24A;box-shadow:0 8px 22px rgba(23,18,63,.35)}
 .a11y-fab{position:fixed;z-index:99992;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px;min-height:0;padding:0;justify-content:center;border:0;border-radius:50%;background:#fff;color:#17123F;box-shadow:0 3px 12px rgba(23,18,63,.22)}
 .a11y-fab span{display:none}
+/* כשיש תיבת תגובה בתחתית: כפתור הנגישות עולה מעליה */
+html.app:has(#fo-rep) .a11y-fab{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
