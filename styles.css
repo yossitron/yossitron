@@ -1608,3 +1608,10 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .prf-cdr{grid-column:1/-1;margin-top:-2px}
 .prf-rs{border:0;background:none;padding:2px 0;color:#5B3FD6;font:700 13px Heebo,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .prf-cd small .prf-rs{display:inline;font:inherit;font-weight:700;color:#5B3FE0;padding:0}
+/* n20: התחברות עם גוגל */
+.g-box{margin:10px 0 4px;min-height:0}
+.g-box:empty{display:none}
+.g-or{display:flex;align-items:center;gap:10px;margin:4px 0 10px;color:#6B6890;font:500 13px Heebo,sans-serif}
+.g-or::before,.g-or::after{content:"";flex:1;height:1px;background:#E2DEF3}
+.g-slot{display:flex;justify-content:center;min-height:44px}
+.prf-auto .g-box{grid-column:1/-1}
