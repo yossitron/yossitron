@@ -649,3 +649,9 @@
 - Drag in field order dialog: window-level pointer listeners (reinserting the row dropped pointer capture), touchmove blocked while dragging.
 - Admin inbox on forum home: cached 5 min (fInbox.c), hidden when nothing pending; cache cleared on approve/reject/status change; admin panel always fresh.
 - People tab: spacing between members and directory, compact invite button.
+
+## n27 (פורסם, gh-pages 7b3c0c9)
+- אפליקציה: מאגר ופורום במסך מלא; השורה התחתונה מוסתרת כשהם פתוחים.
+- `.add-fab` (+ צף, שמאל למטה) להוספת עסק – רק במאגר.
+- נגישות: `.a11y-fab` עגול קטן עם זכוכית מגדלת, ימין למטה, בכל מסך באפליקציה (a11y.js?v=3, לא בתוך iframe).
+- תחתית הפורום: רק קישור לאתר (`.fo-site`). pub.sh מעתיק עכשיו גם את a11y.js.
