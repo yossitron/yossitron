@@ -1637,3 +1637,7 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .fo-ordf .fo-cta{flex:1}
 .fo-ordf [data-ok]{flex:1;min-height:48px;border:0;border-radius:14px;background:#5B3FE0;color:#fff;font:700 16px Heebo,sans-serif;cursor:pointer}
 .fo-ordf [data-def],.fo-ordf [data-x]{background:none;border:0;color:#5B3FE0;font:600 15px Heebo,sans-serif;cursor:pointer;padding:8px 4px}
+.fo-ordb li .fo-drg{width:44px;height:44px;border:0;background:none;color:#8A86A6;cursor:grab;touch-action:none;display:grid;place-items:center}
+.fo-ordb li.drag{position:relative;z-index:2;box-shadow:0 8px 24px rgba(23,18,63,.18);background:#fff;border-color:#5B3FE0}
+.fo-ordb li.drag .fo-drg{cursor:grabbing;color:#5B3FE0}
+.fo-ordb li{user-select:none;-webkit-user-select:none}
