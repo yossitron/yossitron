@@ -281,14 +281,12 @@ async function getDir(ctx, force) {
   if (force || !SY.n) return SY.run;
   if (ctx && ctx.waitUntil) ctx.waitUntil(SY.run);
 }
-export default {
-  async fetch(req, env, ctx) {
+async function top(req, env, ctx) {
     // כל תקלה בשרת חוזרת כהודעה מסודרת, כדי שהדפדפן יראה את הסיבה ולא "net"
     const o = req.headers.get('Origin') || '';
     try { return await handle(req, env, ctx, o); }
     catch (e) { let ok = false; try { ok = allowed(o, env); } catch (x) {} return out({ error: 'crash', msg: String(e && e.message || e).slice(0, 200) }, 500, ok ? o : ''); }
-  }
-};
+}
 async function handle(req, env, ctx, o) {
   {
     // בדיקה עצמית: פותחים בדפדפן את כתובת השרת עם ?test בסוף
@@ -300,7 +298,7 @@ async function handle(req, env, ctx, o) {
       const g = await gemini(env, [{ role: 'user', content: BIZ_RULES + '\n\nמאגר העסקים:\n' + BIZ + '\n\nשאלת המשתמש: ' + tq }], false, SYS_DIR, true);
       let ans = g.text || '';
       try { ans = JSON.parse((ans.match(/\{[\s\S]*\}/) || [''])[0]).answer; } catch (e) {}
-      return out({ ver: 'גרסה 24', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
+      return out({ ver: 'גרסה 25', question: tq, sheet: { businesses: SY.n, phones: Object.keys(PH).length, from: SY.src, err: SY.err }, test: g.ok ? 'עובד ✓' : 'לא עובד', model: g.model, answer: String(ans || '').slice(0, 1500), tries: g.tries }, 200, '');
     }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(allowed(o, env) ? o : '') });
     if (req.method !== 'POST') return out({ error: 'method' }, 405, o);
@@ -377,4 +375,21 @@ async function handle(req, env, ctx, o) {
     let wa = [];
     if (DIR) try { const j = JSON.parse((text.match(/\{[\s\S]*\}/) || [''])[0]); wa = waFor(j.answer, COLL); } catch (e) {}
     return out({ text, wa, biz: askBiz }, 200, o);
-  }}
+  }
+}
+
+// חתימה על התשובה: שרת הפורום מקבל הודעה בשם ציטי רק עם חתימה תקפה (הסוד CITI_SIGN משותף לשני השרתים)
+async function signRes(res, env) {
+  if (!env.CITI_SIGN || res.status !== 200) return res;
+  let j; try { j = await res.clone().json(); } catch (e) { return res; }
+  if (!j || typeof j.text !== 'string' || !j.text) return res;
+  const ts = String(Date.now());
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.CITI_SIGN), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const b = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(ts + '|' + j.text)));
+  j.ts = ts; j.sig = btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return new Response(JSON.stringify(j), { status: 200, headers: res.headers });
+}
+
+export default {
+  async fetch(req, env, ctx) { return signRes(await top(req, env, ctx), env); }
+};

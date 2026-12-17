@@ -787,7 +787,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
     var a=String(o.answer||'').replace(/\*\*|__|^#+\s*/gm,'').trim();
     if(!a||/^\W*SKIP\W*$/i.test(a)||(!force&&o.scope==='out')){w.remove();if(O.upd)return fpost({mode:'fciti',token:me.token,topic:id,upd:O.upd,text:''}).then(function(){return fLoad(true).then(function(){fDisc(id,1)})});if(force)fSay('לציטי אין תשובה טובה לזה. חברי הפורום יעזרו',1);return}
     a=a.replace(/\s*\(?SKIP\)?\s*/g,' ').trim().slice(0,2400);
-    return fpost({mode:'fciti',token:me.token,topic:id,text:a,re:O.re||'',upd:O.upd||''}).then(function(j){if(!j.ok){w.remove();return j.error==='late'?0:fSay(fErr(j),1)}return fLoad(true).then(function(){fDisc(id,1)})})})
+    return fpost({mode:'fciti',token:me.token,topic:id,text:a,raw:txt,ts:r.ts||'',sig:r.sig||'',re:O.re||'',upd:O.upd||''}).then(function(j){if(!j.ok){w.remove();return j.error==='late'?0:fSay(fErr(j),1)}return fLoad(true).then(function(){fDisc(id,1)})})})
    .catch(function(){w.remove();if(force)fSay('ציטי לא זמין כרגע. נסו שוב עוד מעט',1)})}
  function fErrBox(){return '<div class="fo-empty"><img src="img/citi-oops.webp" alt="" width="120" height="120"><b>אין חיבור כרגע</b><p>בדקו את האינטרנט ונסו שוב.</p><button type="button" class="fo-cta" data-go="retry">ניסיון חוזר</button></div>'}
  function fCount(f){var T=fd.topics.filter(function(x){return x.f===f});return {T:T,M:T.filter(function(x){return x.k==='main'}),S:T.filter(function(x){return x.k==='sub'})}}
