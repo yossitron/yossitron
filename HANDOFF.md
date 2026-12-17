@@ -664,3 +664,4 @@
 - worker v25 פרוס (Cloudflare API): כל תשובה עם text מקבלת ts+sig (HMAC-SHA256 עם הסוד CITI_SIGN, שמור כסוד ב-worker). נבדק: החתימה נכונה.
 - sheet/parts/part22.gs: foCitiPost_ מקבל הודעת ציטי רק עם raw+ts+sig תקפים (עד 10 דק', חד-פעמי) ומחלץ את הטקסט בשרת; foWho_ + foLoginMark_: התחברות מחדש מבטלת מיד את הטוקן הקודם (focur_). בריפו citiKey_ = PUT_KEY; הערך האמיתי רק בדף ההעתקה הפרטי 1bbXs7y6XoXd86UvaHtBVu.
 - script.js (n28): fciti שולח raw/ts/sig. סדר: לפרסם את האתר ← יוסי מדביק את חלק 22 ופורס.
+- 17.12: פורסם gh-pages bf9b5f4 (n28). part22 מודבק בפרויקט כ"ללא שם 22" (נבדק בייצוא מ-Drive: הקובץ האחרון, עם הסוד; doPost/foWho_/foCitiPost_ ממנו). השרת עונה תקין. בדיקת הודעת ציטי אמיתית בפורום – אצל יוסי.
