@@ -131,6 +131,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
 #q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .collab{display:block;width:100%;margin:8px 0 2px;padding:9px 12px;border:1.5px dashed #b9a7e8;border-radius:12px;background:#F5F1FF;color:var(--navy);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;text-align:center}
 .collab.on{border-style:solid;border-color:#1E8E3E;background:#EAF7EE}
+.also{margin:18px 0 10px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#F1ECFF,#FFF8E6);border:1px solid #E4DCFA;display:flex;flex-direction:column;gap:12px;grid-column:1/-1}
+.also-t b{display:block;font-size:17px;color:#17123F}.also-t small{color:#4A4570;font-size:14px}
+.also-b{border:0;border-radius:14px;background:#17123F;color:#FFD24A;font-family:inherit;font-weight:800;font-size:16px;padding:13px;cursor:pointer}
+.card.xc[hidden]{display:none}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
 <script src="si.js"></script>
@@ -262,6 +266,17 @@ function render(){
     res=lastRes=all.filter(function(b){return (cur==='all'||b.g[0]===cur)&&hit(b)>0;}).sort(function(a,b){return hit(b)-hit(a);});
   }
   if(words.length&&res.length){res.sort(function(a,b){return score(b,words)-score(a,words);});}
+  // תוצאות מדויקות: רק מי שהמקצוע בשם שלו או בתחילת השירותים. השאר מאותו תחום – בסוף, בלחיצה
+  var also=[];
+  if(words.length&&res.length){
+    var cv=function(w){var f=w.replace(/^(ו|ה|ל|ב|מ|ש)(?=[א-ת]{3})/,'').charAt(0);return vars(w).map(norm).filter(function(v){return v.length>=2&&(v.charAt(0)===f||v.charAt(0)===w.charAt(0));});};
+    var core=function(b){var n=norm(b.name),sv=norm(b.services);var ok=function(w){return cv(w).some(function(v){var i=sv.indexOf(v);return n.indexOf(v)>-1||(i>-1&&i<=12&&(i===0||sv.charAt(i-1)===' '));});};return words.length>1?words.some(ok):words.every(ok);};
+    var prim=res.filter(core);
+    if(prim.length){var gs={};prim.forEach(function(b){gs[b.g[0]]=1;});
+      var rel=res.filter(function(b){return prim.indexOf(b)<0&&gs[b.g[0]];});
+      also=rel.concat(all.filter(function(b){return gs[b.g[0]]&&prim.indexOf(b)<0&&rel.indexOf(b)<0&&(cur==='all'||b.g[0]===cur);}));
+      res=lastRes=prim;}
+  }
   var h='';
   if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם <img class="cb s" src="img/citi-badge.webp" alt=""></a><br>או <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+q)+'" target="_blank" rel="noopener">כתבו ליוסי בוואטסאפ</a>, והוא יעזור עם רעיון או חיבור לאיש מקצוע.</div>';}
   else if(cur==='all'&&!words.length){
@@ -270,6 +285,9 @@ function render(){
     var sc=words.length?res.map(function(b){return score(b,words);}):[],split=sc.length&&sc[0]>0?sc.findIndex(function(x){return x===0;}):-1;
     res.forEach(function(b,i){if(i===split)h+='<div class="sec more">✨ עוד עסקים שיכולים להיות רלוונטיים בשבילכם</div>';h+=card(b,i);});
   }
+  if(also.length){var gn=also[0].g[2];
+    h+='<div class="also"><div class="also-t"><b>מי שחיפשו "'+esc(q.trim())+'" חיפשו גם</b><small>אנשי מקצוע נוספים מתחום '+esc(gn)+'</small></div><button type="button" class="also-b">להצגת עוד '+also.length+' עסקים</button></div>';
+    also.forEach(function(b,i){h+=card(b,res.length+i).replace('<article class="card"','<article class="card xc" hidden');});}
   $('grid').innerHTML=h;secApply();
   $('ask2').hidden=!words.length||citiOn;
   $('cnt').innerHTML=res.length?'מוצגים <b>'+res.length+'</b> עסקים'+(words.length?' עבור "'+esc(q)+'"':''):'';
@@ -279,6 +297,7 @@ function render(){
 // סגירה ופתיחה של קבוצות (תחומים) בתוצאות; נשמר במכשיר
 var SHUT={};try{SHUT=JSON.parse(localStorage.getItem('biz-shut')||'{}')||{};}catch(e){}
 function secApply(){[].forEach.call($('grid').querySelectorAll('.sec.tg'),function(x){var k=x.getAttribute('data-g'),o=!SHUT[k];x.setAttribute('aria-expanded',String(o));[].forEach.call($('grid').querySelectorAll('.card[data-g="'+k+'"]'),function(c){c.hidden=!o;});});}
+$('grid').addEventListener('click',function(e){var y=e.target.closest('.also-b');if(y){[].forEach.call($('grid').querySelectorAll('.card.xc'),function(c){c.hidden=false;});y.remove();return;}});
 $('grid').addEventListener('click',function(e){var x=e.target.closest('.sec.tg');if(!x)return;var k=x.getAttribute('data-g');if(SHUT[k])delete SHUT[k];else SHUT[k]=1;try{localStorage.setItem('biz-shut',JSON.stringify(SHUT));}catch(er){}secApply();});
 function score(b,w){var n=norm(b.name),sv=norm(b.services),s=0;w.forEach(function(x){var v=vars(x);if(v.some(function(y){return n.indexOf(y)>-1;}))s+=3;if(v.some(function(y){return sv.indexOf(y)>-1;}))s+=2;});return s;}
 

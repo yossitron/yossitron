@@ -1352,7 +1352,7 @@ if(window.CITI_APP){var APP=true;document.documentElement.classList.add('app');v
  function pmView(){try{return localStorage.getItem('citi-pm-view')||'dir'}catch(e){return 'dir'}}
  function pmShow(on,v){var cp=document.getElementById('chatpop');v=v||pmView();var dir=on&&v==='dir';pmv.hidden=!on;pmd.hidden=!dir;if(cp)cp.classList.toggle('pm-dir',dir);
   [].forEach.call(pmv.children,function(b){b.setAttribute('aria-selected',String(on&&b.dataset.v===v))});
-  if(dir&&!pmd.firstChild){pmd.innerHTML='<iframe title="מאגר אנשי המקצוע" src="biz.html?embed=1&v=n7"></iframe>';pmd.firstChild.onload=function(){pmd.classList.add('ld')}}}
+  if(dir&&!pmd.firstChild){pmd.innerHTML='<iframe title="מאגר אנשי המקצוע" src="biz.html?embed=1&v=n9"></iframe>';pmd.firstChild.onload=function(){pmd.classList.add('ld')}}}
  // "להמשך שיחה עם ציטי" מתוך המאגר: עוברים ל"המלצות מציטי" וממשיכים שם את השיחה
  window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='pmchat')return;try{localStorage.setItem('citi-pm-view','chat')}catch(x){}pmShow(true,'chat');if(window.__resetChat)__resetChat();setTimeout(function(){var ci=document.getElementById('chatin');if(ci)ci.focus()},300)});
  pmv.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;try{localStorage.setItem('citi-pm-view',b.dataset.v)}catch(x){}pmShow(true,b.dataset.v);if(b.dataset.v==='chat'){var ci=document.getElementById('chatin');if(ci)ci.focus()}});
