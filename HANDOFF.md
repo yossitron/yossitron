@@ -640,3 +640,7 @@
 - Smart search: word matches always shown first, then Citi picks; context fits the 1500-char limit (short field names).
 - Search shows matching fields as chips.
 - Field chip row (scroll) ordered per business: own field + 2 related (FREL map), then by forum activity.
+
+## n25 – published (c6a0af2)
+- Field order: own field, directly related, indirectly related, unrelated (FREL); within each group by general importance (FGEN).
+- Personal order: "⇅ סידור" chip opens a dialog; drag (default) or arrows, choice saved in citi-fo-ordm; order saved in citi-fo-ford; "סדר מומלץ" resets.
