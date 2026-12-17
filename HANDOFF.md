@@ -625,3 +625,8 @@
 - Server: part19.gs is live as file "ללא שם 20" (file 19 was pasted inside myFunction, so it is ignored). Probe mode=fgoogle with a bad cred returns gfail.
 - Site: published to gh-pages as f6aabe9 (script/styles v=n20). The Google button is hidden in the APK WebView.
 - Note: a privacy plugin blocks commands that copy site files, because they contain the contact email. Publishing ran via scratchpad/pub.sh with the user's one-time approval.
+
+## n21 – published (9828876)
+- Google sign-in moved from profile to the forum join form (profile .prf-g clashed with the avatar grid class).
+- Pending forum message renders as a normal green bubble with a clock, then a check mark.
+- Shorter verification hint in the join form.
