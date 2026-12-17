@@ -1591,3 +1591,8 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .fo-gi{width:15px;height:15px;flex:none}
 .fo-undo{border:0;background:none;color:#0f766e;font:700 12px Heebo,sans-serif;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .fo-x.fo-gone .fo-xdel{width:24px;height:18px}
+.fo-x.fo-gone .fo-xb{padding:7px 11px 5px}
+.fo-x.fo-gone .fo-xb header{margin-bottom:3px}
+.fo-x.fo-gone .fo-xb p{line-height:1.5;margin:0 0 3px}
+.fo-x.fo-gone .fo-xb footer{margin-top:2px;gap:8px}
+.fo-x.fo-gone+.fo-x,.fo-x+.fo-x.fo-gone{margin-top:8px}
