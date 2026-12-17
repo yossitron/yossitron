@@ -552,7 +552,7 @@ if(window.CITI_APP)(function(){
  // קוד האימות בתוך קופסת המילוי (בלי חלון נפרד)
  function pCode(o,q){var bx=pp.querySelector('.prf-auto'),am=pp.querySelector('.prf-afm'),old=bx.querySelector('.prf-cd');if(old)old.remove();
   var d=document.createElement('div');d.className='prf-cd';
-  d.innerHTML='<label>הקוד שנשלח אל <span dir="ltr">'+esc(fTo(o))+'</span><input name="cd" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="6 ספרות"></label><button type="button" class="prf-cdb">אישור</button><div class="prf-cdr"><button type="button" class="prf-rs">↻ לא הגיע? שליחה מחדש</button></div><small>במייל יש גם כפתור "לאישור בלחיצה". כדאי לבדוק גם בספאם.</small>';
+  d.innerHTML='<label>הקוד שנשלח אל <span dir="ltr">'+esc(fTo(o))+'</span><input name="cd" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" dir="ltr" placeholder="6 ספרות"></label><button type="button" class="prf-cdb">אישור</button><small>במייל יש גם כפתור "לאישור בלחיצה". לא הגיע? כדאי לבדוק בספאם. <button type="button" class="prf-rs">שליחה מחדש</button></small>';
   bx.appendChild(d);var c=d.querySelector('input'),b=d.querySelector('button');setTimeout(function(){c.focus()},40);
   var go=function(){var code=c.value.replace(/\D/g,'');if(code.length!==6){am.className='prf-afm bad';am.textContent='הקוד הוא 6 ספרות';c.focus();return}
    b.disabled=true;am.className='prf-afm';am.textContent='בודקים…';

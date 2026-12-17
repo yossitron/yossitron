@@ -1607,3 +1607,4 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .prf-save.prf-pulse{animation:prfGlow 1.4s ease-out 3}
 .prf-cdr{grid-column:1/-1;margin-top:-2px}
 .prf-rs{border:0;background:none;padding:2px 0;color:#5B3FD6;font:700 13px Heebo,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.prf-cd small .prf-rs{display:inline;font:inherit;font-weight:700;color:#5B3FE0;padding:0}
