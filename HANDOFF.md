@@ -598,3 +598,4 @@
 - הפרויקט: "פרויקט ללא שם" (Drive id 1z8bLaRs4KA-s6m55R-zeXjfYSBzKz6r__0IRPfjMzfbxGAVMBITR2lIk), עצמאי (openById). ייצוא: download_file_content עם exportMimeType application/vnd.google-apps.script+json. החיבור ל־Drive: קריאה בלבד (canEdit=false), אין פריסה.
 - סדר הטעינה בפועל ושיוך לחלקים: ללא שם=2, 10=11, 11=12, 2=3, 3=5, 4=6, 5=4, 6=7, 7=8, 8=9, 9=10, קוד=1, 12=14, 13.html=עותק שגוי של 15 (למחוק), 14=15.
 - כפילויות: הכול נפתר לגרסה המתוכננת, חוץ מ: doPost – גובר של חלק 10 (לא 11) ⇒ לוח הניהול (fa…) לא עובד → part16. joinPost/listGet – גובר חלק 1 על חלק 4; כרגע בלי השפעה כי עמודת "מייל (מוצג במאגר)" היא האחרונה (N).
+- 17.12: חלק16 (doPost) מודבק כקובץ אחרון ("ללא שם 15") ונפרס. נבדק: faedit/fastat/fsub מחזירים auth (לא "missing name") – לוח הניהול מנותב נכון; fjoin, list, forum תקינים.
