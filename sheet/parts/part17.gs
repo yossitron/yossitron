@@ -2,16 +2,16 @@
 // קובץ אחרון בפרויקט: מה שכאן גובר על הגרסאות הקודמות של אותן פונקציות (כולל doPost, במקום חלק 16).
 // בלי const ברמת הקובץ, כדי שלא יתנגש עם הקבצים הקודמים.
 //
-// עמודות חדשות בלשונית "פורום – הודעות" (נוספות לבד): I נערכה (זמן), J תגובה ל (מזהה הודעה), K אזכורים (מזהי חברים), L ציטי ענה ל (מזהה הודעה), M נמחקה ב (זמן), N שוחזרה (זמן).
-// מחיקה של חבר משאירה "ההודעה נמחקה" ואפשר לשחזר עד 5 דקות. רק מנהל מוחק לגמרי.
+// עמודות חדשות בלשונית "פורום – הודעות" (נוספות לבד): I נערכה (זמן), J תגובה ל (מזהה הודעה), K אזכורים (מזהי חברים), L ציטי ענה ל (מזהה הודעה), M נמחקה ב (זמן), N שוחזרה (זמן), O נמחקה ע"י (self / adm).
+// מחיקה של חבר משאירה "ההודעה נמחקה", והוא יכול לשחזר מ"הודעות שמחקתי". מנהל בוחר: מחיקה לגמרי או עם הסימן.
 // לשונית חדשה "פורום – אזהרות": מזהה חבר, שם, נוסח, זמן, נקרא.
 // חסימה: המייל נשמר ברשימת החסומים (מאפייני הסקריפט), ומייל חסום לא מקבל קוד חדש.
 
 function fxM_() {
   const s = foSheet_(FY_M), l = s.getLastRow();
-  if (s.getMaxColumns() < 14) s.insertColumnsAfter(s.getMaxColumns(), 14 - s.getMaxColumns());
-  if (String(s.getRange(1, 13).getValue()) !== 'נמחקה ב') { try { s.getRange(1, 9, 1, 6).setValues([['נערכה', 'תגובה ל', 'אזכורים', 'ציטי ענה ל', 'נמחקה ב', 'שוחזרה']]).setFontWeight('bold'); } catch (e) {} }
-  return l < 2 ? [] : s.getRange(2, 1, l - 1, 14).getValues();
+  if (s.getMaxColumns() < 15) s.insertColumnsAfter(s.getMaxColumns(), 15 - s.getMaxColumns());
+  if (String(s.getRange(1, 15).getValue()) !== 'נמחקה ע"י') { try { s.getRange(1, 9, 1, 7).setValues([['נערכה', 'תגובה ל', 'אזכורים', 'ציטי ענה ל', 'נמחקה ב', 'שוחזרה', 'נמחקה ע"י']]).setFontWeight('bold'); } catch (e) {} }
+  return l < 2 ? [] : s.getRange(2, 1, l - 1, 15).getValues();
 }
 function fxT_(v) { return v ? new Date(v).getTime() : 0; }
 function fxShown_(r) { return String(r[7]) !== 'מוסתר'; }
@@ -31,7 +31,7 @@ function foGet_(p) {
     const id = String(p.ft), t = foAll_().topics.filter(x => x.id === id)[0];
     if (!t) return out({ ok: false, error: 'notfound' });
     const msgs = fxM_().filter(r => String(r[1]) === id && fxShown_(r))
-      .map(r => fxGone_(r) ? ({ id: String(r[0]), u: String(r[3]), n: String(r[2]), b: '', x: '', at: fxT_(r[6]), d: 1, dt: Number(r[12]) || 0 }) : ({ id: String(r[0]), u: String(r[3]), n: String(r[2]), b: String(r[4]), x: String(r[5]).replace(/^'/, ''), at: fxT_(r[6]), e: Number(r[8]) || 0, r: String(r[9] || ''), re: String(r[11] || ''), w: Number(r[13]) ? 1 : 0 })).slice(-150);
+      .map(r => fxGone_(r) ? ({ id: String(r[0]), u: String(r[3]), n: String(r[2]), b: '', x: '', at: fxT_(r[6]), d: 1, dt: Number(r[12]) || 0, da: String(r[14]) === 'adm' ? 1 : 0 }) : ({ id: String(r[0]), u: String(r[3]), n: String(r[2]), b: String(r[4]), x: String(r[5]).replace(/^'/, ''), at: fxT_(r[6]), e: Number(r[8]) || 0, r: String(r[9] || ''), re: String(r[11] || ''), w: Number(r[13]) ? 1 : 0 })).slice(-150);
     const ics = foAll_().ics || {};
     msgs.forEach(m => { m.ic = ics[m.u] || ''; });
     return out({ ok: true, topic: t, msgs });
@@ -194,6 +194,7 @@ function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.mode === 'fedit') return fxEdit_(p);
   if (p.mode === 'fundo') return fxUndo_(p);
+  if (p.mode === 'fmydel') return fxMyDel_(p);
   if (p.mode === 'fment') return fxMentions_(p);
   if (p.mode === 'fwseen') return fxWarnSeen_(p);
   if (/^fx(warn|winfo|unblock)$/.test(p.mode || '')) {
@@ -230,24 +231,35 @@ function foHide_(u, p) {
   const rows = foRows_(n), i = rows.findIndex(r => String(r[0]) === id);
   if (i < 0) return out({ ok: false, error: 'notfound' });
   if (!u.adm && !(isMsg && String(rows[i][3]) === u.id)) return out({ ok: false, error: 'auth' });
-  if (isMsg && !u.adm) { fxM_(); foSheet_(n).getRange(i + 2, col).setValue('נמחקה'); foSheet_(n).getRange(i + 2, 13).setValue(Date.now()); foBust_(); return out({ ok: true, soft: true }); }
+  if (isMsg && (!u.adm || String(p.soft) === '1')) { fxM_(); const sh = foSheet_(n); sh.getRange(i + 2, col).setValue('נמחקה'); sh.getRange(i + 2, 13).setValue(Date.now()); sh.getRange(i + 2, 15).setValue(String(rows[i][3]) === u.id ? 'self' : 'adm'); foBust_(); return out({ ok: true, soft: true }); }
   foSheet_(n).getRange(i + 2, col).setValue('מוסתר');
   if (isMsg && String(rows[i][7]) !== 'נמחקה') { const ts = foSheet_(FY_T), tr = foRows_(FY_T), k = tr.findIndex(r => String(r[0]) === String(rows[i][1])); if (k >= 0) ts.getRange(k + 2, 10).setValue(Math.max(0, (Number(tr[k][9]) || 0) - 1)); }
   foBust_();
   return out({ ok: true });
 }
 
-// שחזור הודעה שמחקתי – עד 5 דקות מהמחיקה. מסומנת "שוחזרה"
+// שחזור הודעה שמחקתי (לא הודעה שמנהל מחק). מסומנת "שוחזרה"
 function fxUndo_(p) {
   const u = foWho_(p.token);
   if (!u) return out({ ok: false, error: 'auth' });
   const M = fxM_(), i = M.findIndex(r => String(r[0]) === String(p.id || '') && fxGone_(r));
   if (i < 0) return out({ ok: false, error: 'notfound' });
   if (String(M[i][3]) !== u.id && !u.adm) return out({ ok: false, error: 'auth' });
-  if (!u.adm && Date.now() - (Number(M[i][12]) || 0) > 5.5 * 60000) return out({ ok: false, error: 'late' });
+  if (!u.adm && String(M[i][14]) === 'adm') return out({ ok: false, error: 'auth' });
   const sh = foSheet_(FY_M);
   sh.getRange(i + 2, 8).setValue('מוצג');
   sh.getRange(i + 2, 14).setValue(Date.now());
   foBust_();
   return out({ ok: true });
+}
+
+// "הודעות שמחקתי": ההודעות שהחבר מחק בעצמו, כדי שיוכל לשחזר
+function fxMyDel_(p) {
+  const u = foWho_(p.token);
+  if (!u) return out({ ok: false, error: 'auth' });
+  const T = {}; foAll_().topics.forEach(t => { T[t.id] = t.t; });
+  const items = fxM_().filter(r => fxGone_(r) && String(r[3]) === u.id && String(r[14]) !== 'adm' && T[String(r[1])])
+    .map(r => ({ id: String(r[0]), t: String(r[1]), tt: T[String(r[1])], x: String(r[5]).replace(/^'/, '').slice(0, 300), at: fxT_(r[6]), dt: Number(r[12]) || 0 }))
+    .sort((a, b) => b.dt - a.dt).slice(0, 50);
+  return out({ ok: true, items });
 }

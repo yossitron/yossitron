@@ -1572,3 +1572,7 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .fo-comp{flex-wrap:nowrap}
 .fo-cbar{position:absolute;bottom:100%;inset-inline:10px;width:auto;margin:0 0 -2px;z-index:3;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
 .fo-mnl{z-index:6;inset-inline:10px}
+.fo-dhs{display:block;font-size:.75em;font-weight:500;opacity:.8}.fo-dhs2{margin-top:8px}
+.fo-mydl{display:block;margin:14px auto 4px}
+.fo-myd{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.fo-myd .fo-cb{flex:1;min-width:0}.fo-myd small{display:block;opacity:.75;overflow:hidden;text-overflow:ellipsis}.fo-mydt{font-size:.72em}
