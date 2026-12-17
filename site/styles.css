@@ -1565,7 +1565,7 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .msw button img{width:24px;height:24px;border-radius:50%}
 .msw button.on{font-weight:700}
 .psw-t{position:absolute;bottom:84px;inset-inline:16px;z-index:50;background:#0f172a;color:#fff;border-radius:12px;padding:10px 14px;font-size:.88rem;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.fo-x.fo-pend{opacity:.75}.fo-x.fo-pend .fo-pst{font-size:.75em}.fo-x.fo-fail{opacity:1;outline:1.5px solid #ef4444}.fo-x.fo-fail .fo-pst{color:#b91c1c;font-weight:700}
+.fo-x.fo-pend{opacity:1}.fo-x.fo-pend .fo-pst{font-size:.75em}.fo-x.fo-fail{opacity:1;outline:1.5px solid #ef4444}.fo-x.fo-fail .fo-pst{color:#b91c1c;font-weight:700}
 .ppan .psw{flex:none;margin:2px 14px 8px}
 .fo-comp{flex-wrap:nowrap}
 .fo-cbar{position:absolute;bottom:100%;inset-inline:10px;width:auto;margin:0 0 -2px;z-index:3;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
