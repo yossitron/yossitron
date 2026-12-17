@@ -1615,3 +1615,4 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .g-or::before,.g-or::after{content:"";flex:1;height:1px;background:#E2DEF3}
 .g-slot{display:flex;justify-content:center;min-height:44px}
 .prf-auto .g-box{grid-column:1/-1}
+.fo>.fo-air:empty,.fo>.fo-res:empty{display:none}
