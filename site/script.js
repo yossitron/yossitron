@@ -807,10 +807,10 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   if(ftab==='t'){var D=C.S.slice().sort(function(a,b){return b.at-a.at}),can=me||PROF();
    body='<form class="fo-sform" role="search"><label class="fo-search">'+FI.search+'<span class="sr">חיפוש דיון</span><input type="search" class="fo-q" placeholder="על מה רצית לשאול?" value="'+esc(fq)+'"></label>'+(CITI_API&&D.length?'<button type="button" class="fo-ai" data-go="aisearch" aria-label="חיפוש חכם עם ציטי"><img src="img/citi.webp" alt="" width="24" height="24"><span>חיפוש חכם</span></button>':'')+'</form><div class="fo-air" aria-live="polite"></div>'+
     '<div class="fo-res">'+fRes()+'</div>'+
-    (can?'<button type="button" class="fo-cta fo-wide fo-ndb" data-go="newd">'+FI.plus+'דיון חדש ב'+esc(f.split(/[ ,]/)[0])+'</button>':'')+
     (C.M.length?'<h3 class="fo-h">נושאים</h3><ul class="fo-tl">'+C.M.map(function(t){t._l=C.S.filter(function(x){return x.p===t.id}).reduce(function(a,x){return Math.max(a,x.at)},0);return t}).sort(function(a,b){return (b._l-a._l)||(b.at-a.at)}).map(fTopicCard).join('')+'</ul>':'')+
     '<h3 class="fo-h">'+(D.length?'דיונים אחרונים':'דיונים')+'</h3>'+(D.length?'<ul class="fo-dl">'+D.slice(0,30).map(fDiscItem).join('')+'</ul>'
-     :'<div class="fo-empty"><img src="img/citi-write.webp" alt="" width="110" height="110"><b>עוד אין דיונים בתחום הזה</b><p>'+(can?'פתחו את הדיון הראשון: שאלה, טיפ או בקשה להמלצה.':'הצטרפו ופתחו את הדיון הראשון.')+'</p>'+(can?'':'<button type="button" class="fo-cta" data-go="join">הצטרפות</button>')+'</div>');
+     :'<div class="fo-empty"><img src="img/citi-write.webp" alt="" width="110" height="110"><b>עוד אין דיונים בתחום הזה</b><p>'+(can?'פתחו את הדיון הראשון: שאלה, טיפ או בקשה להמלצה.':'הצטרפו ופתחו את הדיון הראשון.')+'</p>'+(can?'':'<button type="button" class="fo-cta" data-go="join">הצטרפות</button>')+'</div>')+
+    (can?'<button type="button" class="fo-cta fo-wide fo-ndb" data-go="newd">'+FI.plus+'דיון חדש ב'+esc(f.split(/[ ,]/)[0])+'</button>':'');
   }else body='<div class="fo-ppl" aria-live="polite"></div>';
   fShow(fHead('פורום בעלי עסקים','שאלות, טיפים ושיתופי פעולה בין בעלי עסקים')+'<div class="fo">'+chips+hero+who+tabs+body+foot+'</div>',keep);
   var ch=fp.querySelector('.fo-chip.on');if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:'nearest',inline:'center'});

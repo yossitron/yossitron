@@ -1580,3 +1580,4 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 /* n13: @ כמו בוואטסאפ */
 .fo-at{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;font-weight:800;font-size:13px;margin-inline-start:6px;flex:none}
 .fo-atj{position:sticky;bottom:86px;margin-inline-start:auto;margin-inline-end:14px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:#16a34a;color:#fff;font:800 22px/1 Heebo,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;z-index:4}
+.fo-dl+.fo-ndb,.fo-empty+.fo-ndb{margin:14px 0 18px}
