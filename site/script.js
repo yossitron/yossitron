@@ -819,13 +819,29 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   'תיירות':[['אירועים','מזון','שיווק'],['טכנולוגיה','מסחר']]};
  // חשיבות כללית לכל עסק (בסדר יורד)
  var FGEN=['שיווק','פיננסים','ייעוץ','טכנולוגיה','משפטים','מסחר','אירועים','נדלן','בנייה','מזון','תיירות','טיפוח','בריאות'];
+ var FOK_ORD='citi-fo-ford',fkey=function(x){return String(x||'').split(/[ ,]/)[0].replace(/["״']/g,'')};
+ function fOrdGet(){try{var a=JSON.parse(localStorage.getItem(FOK_ORD)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+ // חלון סידור התחומים: חצים למעלה/למטה, שמירה במכשיר, וחזרה לסדר המומלץ
+ function fOrdOpen(from){var L=(fHome.top||FF()).slice(),w=document.createElement('div');w.className='fo-ordw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','fo-ordt');
+  var close=function(){w.remove();document.removeEventListener('keydown',esc0);if(from&&from.isConnected)from.focus({preventScroll:true})},esc0=function(e){if(e.key==='Escape')close()};
+  var draw=function(fi){w.innerHTML='<div class="fo-ordb"><h2 id="fo-ordt">סידור התחומים</h2><p>מזיזים עם החצים. הסדר נשמר במכשיר הזה.</p><ol>'+L.map(function(x,i){var n=esc(x.split(/[ ,]/)[0]);return '<li><span class="fo-che" aria-hidden="true">'+FX(x).e+'</span><b>'+n+'</b><button type="button" data-up="'+i+'" aria-label="להזיז למעלה: '+n+'"'+(i?'':' disabled')+'>▲</button><button type="button" data-dn="'+i+'" aria-label="להזיז למטה: '+n+'"'+(i<L.length-1?'':' disabled')+'>▼</button></li>'}).join('')+'</ol><div class="fo-ordf"><button type="button" class="fo-cta" data-ok>שמירה</button><button type="button" class="fo-link" data-def>סדר מומלץ</button><button type="button" class="fo-link" data-x>ביטול</button></div></div>';
+   var t=fi&&w.querySelector(fi);(t&&!t.disabled?t:w.querySelector('[data-ok]')).focus()};
+  w.addEventListener('click',function(e){var b=e.target.closest('button');if(e.target===w)return close();if(!b)return;
+   if(b.dataset.up){var i=+b.dataset.up;L.splice(i-1,0,L.splice(i,1)[0]);return draw('[data-up="'+(i-1)+'"]')}
+   if(b.dataset.dn){var j=+b.dataset.dn;L.splice(j+1,0,L.splice(j,1)[0]);return draw('[data-dn="'+(j+1)+'"]')}
+   if(b.hasAttribute('data-def')){try{localStorage.removeItem(FOK_ORD)}catch(x){}close();fSay('חזרנו לסדר המומלץ');return fHome(0,1)}
+   if(b.hasAttribute('data-ok')){try{localStorage.setItem(FOK_ORD,JSON.stringify(L.map(fkey)))}catch(x){}close();fSay('הסדר נשמר ✓');return fHome(0,1)}
+   if(b.hasAttribute('data-x'))close()});
+  document.addEventListener('keydown',esc0);document.body.appendChild(w);draw()}
  function fHome(_,keep){var f=fcur.f,me=FO(),C=fCount(f),mem=(fd.members||{})[f]||[];
   // סדר התחומים לכל בעל עסק: התחום שלו, הקשורים ישירות, בעקיפין, ולא קשורים; בכל קבוצה לפי חשיבות כללית לעסקים
   var ALL=FF(),fk=function(x){return String(x||'').split(/[ ,]/)[0].replace(/["״']/g,'')};
   var mine=fNorm((me||{}).f||(PROF()||{}).f||''),R=FREL[fk(mine)]||[[],[]],tier=function(x){var k=fk(x);return x===mine?-1:R[0].indexOf(k)>=0?0:R[1].indexOf(k)>=0?1:2},gen=function(x){var i=FGEN.indexOf(fk(x));return i<0?99:i};
-  var TOP=ALL.slice().sort(function(a,b){return (tier(a)-tier(b))||(gen(a)-gen(b))||(ALL.indexOf(a)-ALL.indexOf(b))});
+  var TOP=ALL.slice().sort(function(a,b){return (tier(a)-tier(b))||(gen(a)-gen(b))||(ALL.indexOf(a)-ALL.indexOf(b))});fHome.def=TOP.slice();
+  // סדר אישי שבעל העסק קבע (נשמר במכשיר) גובר על הסדר המומלץ
+  var UO=fOrdGet();if(UO.length)TOP=TOP.map(function(x,i){var j=UO.indexOf(fk(x));return [x,j<0?100+i:j]}).sort(function(a,b){return a[1]-b[1]}).map(function(a){return a[0]});fHome.top=TOP;
   var chp=function(x){var on=x===f;return '<button type="button" role="tab" aria-selected="'+on+'" class="fo-chip'+(on?' on':'')+'" data-f="'+esc(x)+'" style="--fc:'+FX(x).c+'"><span class="fo-che" aria-hidden="true">'+FX(x).e+'</span>'+esc(x.split(/[ ,]/)[0])+'</button>'};
-  var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+TOP.map(chp).join('')+'<button type="button" class="fo-chip fo-chip-add" data-go="'+(me||PROF()?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
+  var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+TOP.map(chp).join('')+'<button type="button" class="fo-chip fo-chip-ord" data-go="ford"><span aria-hidden="true">⇅</span>סידור</button><button type="button" class="fo-chip fo-chip-add" data-go="'+(me||PROF()?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
   chips=(me&&me.adm?'<div class="fo-inb fo-inb-home"><div class="fo-inok fo-inwait"><span aria-hidden="true">…</span><b>בודק מה מחכה לך</b><button type="button" class="fo-link" data-go="admin">לוח ניהול</button></div></div>':'')+fMtBtn()+fNewsBtn()+chips;
   var foot=me?'<div class="fo-foot">'+(me.adm?'<button type="button" class="fo-link" data-go="admin">לוח ניהול</button><span aria-hidden="true">·</span>':'')+'<span>מחובר/ת: '+esc(me.n)+'</span><span aria-hidden="true">·</span><button type="button" class="fo-link fo-sw" data-go="switch">החלפת חשבון</button></div>':'';
   var who=me||PROF()?'':'<div class="fo-join"><img src="img/citi-write.webp" alt="" width="64" height="64"><div><b>מצטרפים בחינם, בדקה</b><p>שואלים, מתייעצים ומכירים בעלי עסקים מהתחום.</p></div><button type="button" class="fo-cta" data-go="join">הצטרפות</button></div>';
@@ -1157,6 +1173,7 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   if(b.dataset.pu){return fProf(b.dataset)}
   if(b.dataset.t){fProfClose();var t=fd.topics.filter(function(x){return x.id===b.dataset.t})[0];if(t&&t.f)fcur.f=t.f;return fGo(t&&t.k==='main'?'topic':'disc',b.dataset.t)}
   var g=b.dataset.go;
+   if(g==='ford')return fOrdOpen(b);
    if(g==='allf'){var mo=fp.querySelector('.fo-more');if(mo){mo.hidden=!mo.hidden;b.setAttribute('aria-expanded',!mo.hidden);b.querySelector('span').textContent=mo.hidden?'▾':'▴'}return}
    if(g==='news')return fGo('news');
    if(g==='ment')return fGo('ment');
