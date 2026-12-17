@@ -1651,3 +1651,14 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .fo-p .fo-cb{flex:1;min-width:0}
 .fo-p .fo-cb b{font-weight:700;font-size:15.5px;line-height:1.35;display:block}
 .fo-p .fo-inv{min-height:36px;padding:0 12px;font-size:13.5px}
+/* n27 אפליקציה: מאגר ופורום על כל המסך, + צף להוספת עסק, נגישות בפינה */
+html.app:has(.chatpop.pm-dir.on) .appsite,html.app:has(.fpan:not([hidden])) .appsite{display:none!important}
+html.app .chatpop.pm-dir.on{bottom:0!important}
+html.app .pmdir{border:0!important;border-radius:22px 22px 0 0!important;box-shadow:none!important;margin-bottom:0!important}
+html.app .hpan.fpan{position:fixed!important;inset:0!important;z-index:99990!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html.app .fpan .fo-fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:18px;margin:0}
+.fo-site{display:block;text-align:center;margin:26px 0 8px;font:600 14px Heebo,sans-serif;color:#6B6E85;text-decoration:none}
+.add-fab{display:none}
+html.app:has(.chatpop.pm-dir.on):not(:has(.fpan:not([hidden]))) .add-fab{display:grid;place-items:center;position:fixed;z-index:99991;left:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#17123F;color:#FFD24A;box-shadow:0 8px 22px rgba(23,18,63,.35)}
+.a11y-fab{position:fixed;z-index:99992;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px;min-height:0;padding:0;justify-content:center;border:0;border-radius:50%;background:#fff;color:#17123F;box-shadow:0 3px 12px rgba(23,18,63,.22)}
+.a11y-fab span{display:none}

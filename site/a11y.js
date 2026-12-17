@@ -41,6 +41,7 @@ window.__a11y=open;
 
 /* כפתור בתחתית: בפוטר של האתר ובשורה התחתונה של האפליקציה */
 function place(){var f=document.querySelector('footer .wrap');if(f&&!f.querySelector('.a11y-b'))f.appendChild(btn());
+ if(/[?&]app=1/.test(location.search)){if(window.top===window&&!document.querySelector('.a11y-fab')){var fb=btn();fb.className='a11y-b a11y-fab';fb.querySelector('span').textContent='';fb.setAttribute('aria-label','נגישות וגודל תצוגה');document.body.appendChild(fb)}return}
  var a=document.querySelector('.appsite');if(a&&!a.querySelector('.a11y-b')){var l=a.querySelector('a[href="index.html"]'),r=document.createElement('div');r.className='appsite-r';if(l){a.insertBefore(r,l);r.appendChild(l)}else a.appendChild(r);var b=btn();b.querySelector('span').textContent='נגישות';b.setAttribute('aria-label','נגישות וגודל תצוגה');r.appendChild(b)}}
 place();new MutationObserver(function(){place()}).observe(document.body,{childList:true});
 if(/[?&]a11y=1/.test(location.search))open(null,1);
