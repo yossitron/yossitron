@@ -1596,3 +1596,14 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .fo-x.fo-gone .fo-xb p{line-height:1.5;margin:0 0 3px}
 .fo-x.fo-gone .fo-xb footer{margin-top:2px;gap:8px}
 .fo-x.fo-gone+.fo-x,.fo-x+.fo-x.fo-gone{margin-top:8px}
+/* n18: פרופיל לעסק נוסף – בולט */
+.prf-new{display:flex;gap:12px;align-items:flex-start;margin:0 16px 12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#ECFDF5,#F0FDFA);border:2px solid #0d9488;flex:none}
+.prf-new.in{animation:prfIn .5s ease-out,prfGlow 1.6s ease-out .3s 2}
+.prf-newi{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#0d9488;color:#fff;font:800 22px/1 Heebo,sans-serif}
+.prf-new b{display:block;font:800 16px Heebo,sans-serif;color:#0f3d39}.prf-new small{display:block;font-size:13px;line-height:1.5;color:#335;margin-top:2px}
+@keyframes prfIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes prfGlow{0%{box-shadow:0 0 0 0 rgba(13,148,136,.45)}100%{box-shadow:0 0 0 14px rgba(13,148,136,0)}}
+.psw-add.on{border-color:#0d9488;background:#f0fdfa;font-weight:700}
+.prf-save.prf-pulse{animation:prfGlow 1.4s ease-out 3}
+.prf-cdr{grid-column:1/-1;margin-top:-2px}
+.prf-rs{border:0;background:none;padding:2px 0;color:#5B3FD6;font:700 13px Heebo,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
