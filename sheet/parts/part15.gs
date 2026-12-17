@@ -4,6 +4,8 @@
 // כי אם הבקשה לא אמיתית, המספר החדש הוא של מי שביקש). אם ביקשו להחליף טלפון – גם כפתור למספר החדש.
 // בנוסף: foSub_ מחלק 12 (דיון חדש ישר בתוך תחום, בלי נושא כללי) מועתק לכאן, כדי שיגבר בוודאות
 // גם אם חלק 12 לא אחרון ברשימת הקבצים.
+// וגם doPost של חלק 11 (כל המסלולים, כולל לוח הניהול fa…): ב־Apps Script הקבצים נטענים לפי סדר שמם,
+// וכך doPost ישן גבר עליו. כאן, בקובץ האחרון, הוא גובר בוודאות.
 // בלי const ברמת הקובץ, כדי שלא יתנגש עם הקבצים הקודמים.
 
 function edWaNum_(ph) {
@@ -88,4 +90,26 @@ function foSub_(u, p) {
         '<br><br>כדי להסתיר: בגיליון, לשונית "' + FY_T + '", לשנות את הסטטוס ל"מוסתר".', []) });
   } catch (e) {}
   return out({ ok: true, id });
+}
+
+function doPost(e) {
+  const p = (e && e.parameter) || {};
+  if (/^fa[a-z]+$/.test(p.mode || '')) return faPost_(p);
+  if (p.mode === 'fjoin') return foJoinAny_(p);
+  if (p.mode === 'fver') return foVerAny_(p);
+  if (p.mode === 'fupd') return foUpd_(p);
+  if (p.mode === 'fciti') return foLocked_(p.topic) ? out({ ok: false, error: 'locked' }) : foCitiPost_(p);
+  if (p.mode === 'flock') return foLock_(p);
+  if (p.mode === 'fpost' && foLocked_(p.topic)) return out({ ok: false, error: 'locked' });
+  if (/^f(post|sub|req|me|hide|pend|app|field|mem|kick|fhide)$/.test(p.mode || '')) return foPost_(p);
+  if (p.mode === 'cat') return catPost_(p);
+  if (p.mode === 'remind') return rmPost_(p);
+  if (p.mode === 'update') return edPost_(p);
+  if (!p.website && edExists_(p)) return out({ ok: false, exists: true });
+  const res = joinPost(e);
+  if (!p.website && p.name && p.phone && p.consent) {
+    try { edSetMail_(p.phone, p.email); } catch (err) {}
+    try { matchNew_(p); } catch (err) {}
+  }
+  return res;
 }
