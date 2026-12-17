@@ -1641,3 +1641,7 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .fo-ordb li.drag{position:relative;z-index:2;box-shadow:0 8px 24px rgba(23,18,63,.18);background:#fff;border-color:#5B3FE0}
 .fo-ordb li.drag .fo-drg{cursor:grabbing;color:#5B3FE0}
 .fo-ordb li{user-select:none;-webkit-user-select:none}
+.fo-ordm{display:inline-flex;background:#F0EEF8;border-radius:12px;padding:3px;margin:2px 0 8px}
+.fo-ordm button{border:0;background:none;padding:8px 18px;border-radius:10px;font:600 14.5px Heebo,sans-serif;color:#5B5876;cursor:pointer;min-height:38px}
+.fo-ordm button[aria-pressed=true]{background:#fff;color:#17123F;box-shadow:0 1px 4px rgba(23,18,63,.12)}
+.fo-ordm{direction:rtl;flex-direction:row}.fo-ordm button{order:0}
