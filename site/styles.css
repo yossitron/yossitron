@@ -1566,8 +1566,6 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .msw button.on{font-weight:700}
 .psw-t{position:absolute;bottom:84px;inset-inline:16px;z-index:50;background:#0f172a;color:#fff;border-radius:12px;padding:10px 14px;font-size:.88rem;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .fo-x.fo-pend{opacity:.75}.fo-x.fo-pend .fo-pst{font-size:.75em}.fo-x.fo-fail{opacity:1;outline:1.5px solid #ef4444}.fo-x.fo-fail .fo-pst{color:#b91c1c;font-weight:700}
-.fo-x.fo-gone{background:#f8fafc!important;border:1px dashed #cbd5e1;box-shadow:none}.fo-x.fo-gone p{font-style:italic;opacity:.6;font-size:.9em}
-.fo-undo{border:1.5px solid #0d9488;background:#fff;color:#0f766e;border-radius:999px;padding:3px 12px;font:inherit;font-size:.8em;font-weight:700;cursor:pointer;margin-inline-end:auto}
 .ppan .psw{flex:none;margin:2px 14px 8px}
 .fo-comp{flex-wrap:nowrap}
 .fo-cbar{position:absolute;bottom:100%;inset-inline:10px;width:auto;margin:0 0 -2px;z-index:3;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
@@ -1588,3 +1586,8 @@ html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helve
 .fo-fab{position:sticky;bottom:18px;margin:8px 0 0;margin-inline-start:auto;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:0;background:#17123F;color:#FFD24A;box-shadow:0 8px 22px rgba(23,18,63,.35);cursor:pointer;z-index:5}
 .fo-fab svg{width:28px;height:28px;stroke-width:2.6}
 .fo-fab:focus-visible{outline:3px solid #FFD24A;outline-offset:3px}
+/* n16: הודעה שנמחקה – כמו בוואטסאפ */
+.fo-x.fo-gone .fo-xb p{display:flex;align-items:center;gap:6px;font-style:italic;font-size:14px;color:#8696a0}
+.fo-gi{width:15px;height:15px;flex:none}
+.fo-undo{border:0;background:none;color:#0f766e;font:700 12px Heebo,sans-serif;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fo-x.fo-gone .fo-xdel{width:24px;height:18px}
