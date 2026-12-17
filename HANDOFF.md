@@ -630,3 +630,8 @@
 - Google sign-in moved from profile to the forum join form (profile .prf-g clashed with the avatar grid class).
 - Pending forum message renders as a normal green bubble with a clock, then a check mark.
 - Shorter verification hint in the join form.
+
+## n22-n23 – published (2030866)
+- After joining the forum (code or Google), return to the discussion and focus the reply box (fJoinBack).
+- Search covers the whole forum: field results first, then other fields; smart search sends all topics with field names (fAll).
+- Empty search boxes hidden to remove the gap above recent discussions.
