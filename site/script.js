@@ -803,13 +803,27 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   law:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg>'};
  var TM=[[/מחיר|תמחור|כסף|עלוי|הכנס/,'coin','#C98A00'],[/לקוח|שיווק|פרסום|משיג|מכיר/,'target','#D2386C'],[/ספק|אנשי מקצוע|עובד|צוות/,'users','#0E8A8A'],[/שיתופ|שת"?פ|הפני|נטוורק/,'hand','#2E9E6A'],[/כלים|תוכנ|ציוד|מערכ|טכנ/,'tool','#4C5BD4'],[/חוק|משפט|רישוי|מס|ביטוח|בנק|אישור/,'law','#B3361E'],[/טיפ|רעיון|השרא|התחל/,'bulb','#D9822B']];
  function TIc(t){for(var i=0;i<TM.length;i++)if(TM[i][0].test(t))return {s:TI[TM[i][1]]||PI[TM[i][1]],c:TM[i][2]};return {s:FI.chat,c:'#5B3FE0'}}
- // תחומים קרובים: לכל תחום, שני התחומים שהכי רלוונטיים לבעל עסק ממנו
- var FREL={'שיווק':['טכנולוגיה','מסחר'],'אירועים':['מזון','טיפוח'],'בריאות':['טיפוח','ייעוץ'],'טיפוח':['בריאות','אירועים'],'בנייה':['נדלן','משפטים'],'טכנולוגיה':['שיווק','ייעוץ'],'מזון':['אירועים','מסחר'],'מסחר':['שיווק','פיננסים'],'פיננסים':['משפטים','ייעוץ'],'ייעוץ':['שיווק','פיננסים'],'משפטים':['פיננסים','נדלן'],'נדלן':['בנייה','משפטים'],'תיירות':['אירועים','מזון']};
+ // לכל תחום: [קשורים ישירות, קשורים בעקיפין]. כל השאר: לא קשורים.
+ var FREL={'שיווק':[['טכנולוגיה','מסחר','ייעוץ'],['פיננסים','אירועים','תיירות','מזון','טיפוח']],
+  'פיננסים':[['משפטים','ייעוץ','נדלן'],['שיווק','טכנולוגיה','מסחר','בנייה']],
+  'ייעוץ':[['שיווק','פיננסים','משפטים'],['טכנולוגיה','מסחר']],
+  'טכנולוגיה':[['שיווק','ייעוץ','מסחר'],['פיננסים','משפטים']],
+  'משפטים':[['פיננסים','נדלן','ייעוץ'],['טכנולוגיה','מסחר','בנייה']],
+  'מסחר':[['שיווק','פיננסים','טכנולוגיה'],['ייעוץ','משפטים','מזון','טיפוח']],
+  'אירועים':[['מזון','טיפוח','תיירות'],['שיווק','מסחר']],
+  'בריאות':[['טיפוח','ייעוץ','מזון'],['שיווק','משפטים']],
+  'טיפוח':[['בריאות','אירועים','מסחר'],['שיווק']],
+  'בנייה':[['נדלן','משפטים','פיננסים'],['ייעוץ','מסחר']],
+  'מזון':[['אירועים','מסחר','תיירות'],['שיווק','בריאות']],
+  'נדלן':[['בנייה','משפטים','פיננסים'],['שיווק','ייעוץ']],
+  'תיירות':[['אירועים','מזון','שיווק'],['טכנולוגיה','מסחר']]};
+ // חשיבות כללית לכל עסק (בסדר יורד)
+ var FGEN=['שיווק','פיננסים','ייעוץ','טכנולוגיה','משפטים','מסחר','אירועים','נדלן','בנייה','מזון','תיירות','טיפוח','בריאות'];
  function fHome(_,keep){var f=fcur.f,me=FO(),C=fCount(f),mem=(fd.members||{})[f]||[];
-  // סדר התחומים לכל בעל עסק: התחום שלו ושני הקרובים אליו, ואז השאר לפי פעילות בפורום (מהפעיל לפחות)
-  var ALL=FF(),act={},fk=function(x){return String(x||'').split(/[ ,]/)[0].replace(/["״']/g,'')};(fd.topics||[]).forEach(function(t){act[t.f]=(act[t.f]||0)+(t.n||1)});
-  var mine=fNorm((me||{}).f||(PROF()||{}).f||''),rel=(FREL[fk(mine)]||[]).map(function(k){return ALL.filter(function(x){return fk(x)===k})[0]}),
-   TOP=[mine].concat(rel,ALL.slice().sort(function(a,b){return (act[b]||0)-(act[a]||0)})).filter(function(x,i,A){return x&&ALL.indexOf(x)>=0&&A.indexOf(x)===i});
+  // סדר התחומים לכל בעל עסק: התחום שלו, הקשורים ישירות, בעקיפין, ולא קשורים; בכל קבוצה לפי חשיבות כללית לעסקים
+  var ALL=FF(),fk=function(x){return String(x||'').split(/[ ,]/)[0].replace(/["״']/g,'')};
+  var mine=fNorm((me||{}).f||(PROF()||{}).f||''),R=FREL[fk(mine)]||[[],[]],tier=function(x){var k=fk(x);return x===mine?-1:R[0].indexOf(k)>=0?0:R[1].indexOf(k)>=0?1:2},gen=function(x){var i=FGEN.indexOf(fk(x));return i<0?99:i};
+  var TOP=ALL.slice().sort(function(a,b){return (tier(a)-tier(b))||(gen(a)-gen(b))||(ALL.indexOf(a)-ALL.indexOf(b))});
   var chp=function(x){var on=x===f;return '<button type="button" role="tab" aria-selected="'+on+'" class="fo-chip'+(on?' on':'')+'" data-f="'+esc(x)+'" style="--fc:'+FX(x).c+'"><span class="fo-che" aria-hidden="true">'+FX(x).e+'</span>'+esc(x.split(/[ ,]/)[0])+'</button>'};
   var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+TOP.map(chp).join('')+'<button type="button" class="fo-chip fo-chip-add" data-go="'+(me||PROF()?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
   chips=(me&&me.adm?'<div class="fo-inb fo-inb-home"><div class="fo-inok fo-inwait"><span aria-hidden="true">…</span><b>בודק מה מחכה לך</b><button type="button" class="fo-link" data-go="admin">לוח ניהול</button></div></div>':'')+fMtBtn()+fNewsBtn()+chips;
