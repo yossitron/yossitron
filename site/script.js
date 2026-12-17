@@ -803,14 +803,15 @@ var VB='<svg class="fo-vf" viewBox="0 0 24 24" role="img" aria-label="מאומת
   law:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg>'};
  var TM=[[/מחיר|תמחור|כסף|עלוי|הכנס/,'coin','#C98A00'],[/לקוח|שיווק|פרסום|משיג|מכיר/,'target','#D2386C'],[/ספק|אנשי מקצוע|עובד|צוות/,'users','#0E8A8A'],[/שיתופ|שת"?פ|הפני|נטוורק/,'hand','#2E9E6A'],[/כלים|תוכנ|ציוד|מערכ|טכנ/,'tool','#4C5BD4'],[/חוק|משפט|רישוי|מס|ביטוח|בנק|אישור/,'law','#B3361E'],[/טיפ|רעיון|השרא|התחל/,'bulb','#D9822B']];
  function TIc(t){for(var i=0;i<TM.length;i++)if(TM[i][0].test(t))return {s:TI[TM[i][1]]||PI[TM[i][1]],c:TM[i][2]};return {s:FI.chat,c:'#5B3FE0'}}
+ // תחומים קרובים: לכל תחום, שני התחומים שהכי רלוונטיים לבעל עסק ממנו
+ var FREL={'שיווק':['טכנולוגיה','מסחר'],'אירועים':['מזון','טיפוח'],'בריאות':['טיפוח','ייעוץ'],'טיפוח':['בריאות','אירועים'],'בנייה':['נדלן','משפטים'],'טכנולוגיה':['שיווק','ייעוץ'],'מזון':['אירועים','מסחר'],'מסחר':['שיווק','פיננסים'],'פיננסים':['משפטים','ייעוץ'],'ייעוץ':['שיווק','פיננסים'],'משפטים':['פיננסים','נדלן'],'נדלן':['בנייה','משפטים'],'תיירות':['אירועים','מזון']};
  function fHome(_,keep){var f=fcur.f,me=FO(),C=fCount(f),mem=(fd.members||{})[f]||[];
-  // 4 תחומים רלוונטיים (התחום של בעל העסק, הנבחר, והפעילים ביותר), והשאר תחת "עוד"
-  var ALL=FF(),act={};(fd.topics||[]).forEach(function(t){act[t.f]=(act[t.f]||0)+1});
-  var mine=fNorm((me||{}).f||(PROF()||{}).f||''),TOP=[mine].concat(ALL.slice().sort(function(a,b){return (act[b]||0)-(act[a]||0)})).filter(function(x,i,A){return x&&ALL.indexOf(x)>=0&&A.indexOf(x)===i}).slice(0,4);
-  if(TOP.indexOf(f)<0)TOP[TOP.length-1]=f;var REST=ALL.filter(function(x){return TOP.indexOf(x)<0});
+  // סדר התחומים לכל בעל עסק: התחום שלו ושני הקרובים אליו, ואז השאר לפי פעילות בפורום (מהפעיל לפחות)
+  var ALL=FF(),act={},fk=function(x){return String(x||'').split(/[ ,]/)[0].replace(/["״']/g,'')};(fd.topics||[]).forEach(function(t){act[t.f]=(act[t.f]||0)+(t.n||1)});
+  var mine=fNorm((me||{}).f||(PROF()||{}).f||''),rel=(FREL[fk(mine)]||[]).map(function(k){return ALL.filter(function(x){return fk(x)===k})[0]}),
+   TOP=[mine].concat(rel,ALL.slice().sort(function(a,b){return (act[b]||0)-(act[a]||0)})).filter(function(x,i,A){return x&&ALL.indexOf(x)>=0&&A.indexOf(x)===i});
   var chp=function(x){var on=x===f;return '<button type="button" role="tab" aria-selected="'+on+'" class="fo-chip'+(on?' on':'')+'" data-f="'+esc(x)+'" style="--fc:'+FX(x).c+'"><span class="fo-che" aria-hidden="true">'+FX(x).e+'</span>'+esc(x.split(/[ ,]/)[0])+'</button>'};
-  var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+TOP.map(chp).join('')+'<button type="button" class="fo-chip fo-chip-more" data-go="allf" aria-expanded="false">עוד '+REST.length+' <span aria-hidden="true">▾</span></button></div>'+
-   '<div class="fo-more" hidden>'+REST.map(chp).join('')+'<button type="button" class="fo-chip fo-chip-add" data-go="'+(me||PROF()?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
+  var chips='<div class="fo-chips" role="tablist" aria-label="בחירת תחום">'+TOP.map(chp).join('')+'<button type="button" class="fo-chip fo-chip-add" data-go="'+(me||PROF()?'newf':'join')+'">'+FI.plus+'תחום</button></div>';
   chips=(me&&me.adm?'<div class="fo-inb fo-inb-home"><div class="fo-inok fo-inwait"><span aria-hidden="true">…</span><b>בודק מה מחכה לך</b><button type="button" class="fo-link" data-go="admin">לוח ניהול</button></div></div>':'')+fMtBtn()+fNewsBtn()+chips;
   var foot=me?'<div class="fo-foot">'+(me.adm?'<button type="button" class="fo-link" data-go="admin">לוח ניהול</button><span aria-hidden="true">·</span>':'')+'<span>מחובר/ת: '+esc(me.n)+'</span><span aria-hidden="true">·</span><button type="button" class="fo-link fo-sw" data-go="switch">החלפת חשבון</button></div>':'';
   var who=me||PROF()?'':'<div class="fo-join"><img src="img/citi-write.webp" alt="" width="64" height="64"><div><b>מצטרפים בחינם, בדקה</b><p>שואלים, מתייעצים ומכירים בעלי עסקים מהתחום.</p></div><button type="button" class="fo-cta" data-go="join">הצטרפות</button></div>';
