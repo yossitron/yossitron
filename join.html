@@ -113,6 +113,7 @@ footer a{color:var(--navy2)}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #hoodq.hq-wait::placeholder{color:#3A2F8C;font-weight:700;animation:hqw 1.2s ease-in-out infinite}@keyframes hqw{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){#hoodq.hq-wait::placeholder{animation:none}}
+.jcs{margin:10px 0 0;text-align:center;font-size:13px;color:#6B6F86}.jcs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 <style>.arw{grid-column:1/-1}.arl{display:block;font-weight:700;margin-bottom:2px}.ars{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.arc{position:relative;cursor:pointer}.arc input{position:absolute;opacity:0;width:1px;height:1px}.arc span{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1px solid #DCDDEA;border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;color:#2B2860;transition:background .15s,border-color .15s}.arc:hover span{border-color:#B9B5D6}.arc input:checked+span{background:#1F1D4E;color:#fff;border-color:#1F1D4E}.arc input:checked+span::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}.arc.wide span{background:#F6F4FF;border-style:dashed;border-color:#C9C1F0}.arc.wide input:checked+span{background:#1F1D4E;border-style:solid}.arc.reg span{font-weight:700;background:#FFF8E1;border-color:#F0DFA6}.ars .sep{flex-basis:100%;height:0}
 #ars,.arg .ars{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}#ars .arc,.arg .arc{grid-column:span 2}#ars .arc.wide{grid-column:span 3}#ars .sep{display:none}#ars .arc span,.arg .arc span{width:100%;height:100%;box-sizing:border-box;justify-content:center;text-align:center;padding:7px 3px;white-space:nowrap;font-size:clamp(11.5px,3.5vw,13.5px)}@media (max-width:390px){#ars .arc input:checked+span::before,.arg .arc input:checked+span::before{display:none}}.hoodw{margin:10px 0 4px}.hoodw .cpl{position:relative}.hoodw #hoodq{padding-left:48px}.hoodw #argeo{position:absolute;left:7px;top:calc(50% + 4px);transform:translateY(-50%);margin:0;width:36px!important;height:36px;padding:0;border-radius:10px;justify-content:center;background:#F4F5FB}.hoodw #argeo.two{left:49px}.hoodw .cpl:has(#argeo.two) #hoodq{padding-left:92px}.hoodw #argeo[hidden],.hqp[hidden]{display:none!important}.hqp{position:absolute;left:7px;top:calc(50% + 4px);margin-top:0!important;transform:translateY(-50%);width:36px!important;height:36px;min-height:0;padding:0;border:0;border-radius:10px;background:#1F1D4E;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:none!important;cursor:pointer}
@@ -228,11 +229,12 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
   </div>
 
   <div style="margin-top:22px"><button type="submit" id="go">שליחה והצטרפות</button></div>
+  <p class="jcs">בשליחה מאשרים את <a href="terms.html" target="_blank">התנאים</a> ואת <a href="privacy.html" target="_blank">מדיניות הפרטיות</a></p>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
 </form>
 </div>
 </main>
-<footer>© יוסי ציטרון. כל הזכויות שמורות · <a href="terms.html">תנאי שימוש</a> · קהילת פלוס מינוס · <a href="./?pm">לשאול את ציטי, הבוט של הקהילה</a></footer>
+<footer>© יוסי ציטרון. כל הזכויות שמורות · <a href="terms.html">תנאי שימוש</a> · <a href="privacy.html">פרטיות</a> · קהילת פלוס מינוס · <a href="./?pm">לשאול את ציטי, הבוט של הקהילה</a></footer>
 
 <script>
 // כתובת אפליקציית האינטרנט של Apps Script (גיליון "עסקים")
