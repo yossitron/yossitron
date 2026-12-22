@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצטרפות למאגר העסקים | קהילת פלוס מינוס</title>
+<meta property="og:title" content="יש לכם עסק? שהקהילה תמצא אתכם">
+<meta property="og:description" content="כרטיס עסק במאגר של ציטי, והמלצה עליכם לחברי קהילת פלוס מינוס.">
+<meta property="og:image" content="https://yossitron.github.io/yossitron/img/app/og-join.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="טופס הצטרפות למאגר העסקים של קהילת פלוס מינוס. העסק שלכם יופיע במאגר ובהמלצות של ציטי.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{--navy:#17123F;--navy2:#2A2366;--mark:#FFD24A;--bg:#F5F6FB;--line:#DCDFEA;--ink:#22223A;--muted:#5C5F78;--ok:#1E9E5A;--err:#C62F3A}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:44px 20px 96px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+.tag{display:inline-block;background:var(--mark);color:var(--navy);font-weight:800;font-size:13px;padding:4px 14px;border-radius:99px;letter-spacing:.3px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.2;margin:14px 0 10px;font-weight:800}
+.hero p{max-width:560px;margin:0 auto;opacity:.88;font-size:16px}
+.perks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:14px}
+.perks span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:99px}
+main{max-width:720px;margin:-64px auto 40px;padding:0 16px;position:relative;z-index:1}
+.card{background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(23,18,63,.10);padding:28px 22px}
+@media(min-width:640px){.card{padding:36px 40px}}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font-weight:800;font-size:18px;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:0}
+legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mark);font-size:14px}
+.grid{display:grid;gap:16px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.req{color:var(--err)}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:-3px;margin-bottom:6px}
+.is-upd:not(.nom) #emreq{display:none}
+.shm{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-weight:500;font-size:15px;cursor:pointer}.shm input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--gold,#FFC21A)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FBFBFE;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 4px rgba(255,210,74,.45);background:#fff}
+input[type=tel]{direction:ltr;text-align:right}
+.bad{border-color:var(--err)!important}
+.consent{display:flex;gap:12px;align-items:flex-start;background:#FFF8E1;border:1.5px solid #F3DF9B;border-radius:14px;padding:14px;font-size:14px}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--navy)}
+.consent label{font-weight:500;margin:0;font-size:14px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+button{width:100%;font:inherit;font-weight:800;font-size:18px;border:0;border-radius:14px;padding:15px;background:var(--mark);color:var(--navy);cursor:pointer;box-shadow:0 6px 0 #D9A91F;transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #D9A91F}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:14px;font-size:14px;text-align:center;min-height:1em}
+.msg.e{color:var(--err)}
+.done{text-align:center;padding:20px 0}
+.done .ic{width:72px;height:72px;border-radius:50%;background:#E6F6EE;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:38px}
+.done h2{color:var(--navy);margin:0 0 8px}
+.done a{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.modes button{box-shadow:none;background:#EEF0F7;color:var(--navy);font-size:16px;padding:14px 8px;border:2px solid transparent;line-height:1.3}
+.modes button small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+.modes button.on{background:#FFF8E1;border-color:var(--mark)}
+.modes button:active{transform:none;box-shadow:none}
+.upd{display:none}.is-upd .upd{display:block}.is-upd .new-only{display:none}
+.upbox{background:#F1EEFF;border:1.5px solid #CFC5F5;border-radius:14px;padding:14px;margin-bottom:22px;font-size:14.5px}
+.qrow{display:flex;gap:8px;margin-top:12px}.qrow input{flex:1;min-width:0;direction:ltr;text-align:right}
+.qrow button,.sbtn{width:auto;flex:none;font-size:16px;padding:12px 18px;box-shadow:0 4px 0 #D9A91F}
+.sbtn{display:inline-block;margin-top:12px}.sbtn.nv{background:var(--navy);color:#fff;box-shadow:0 4px 0 #0B0826}
+.bcard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.bcard h3{margin:0 0 6px;color:var(--navy);font-size:18px}.bcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.bcard dt{color:var(--muted);font-weight:700}.bcard dd{margin:0;overflow-wrap:anywhere}
+.vbox{margin-top:12px;padding:12px;border-radius:12px;background:#FFF8E1;border:1.5px solid #F3DF9B}
+.vbox .qrow input{letter-spacing:4px;font-size:20px;text-align:center}
+.qerr{color:var(--err);margin-top:8px;font-size:14px}
+/* שם דומה לעסק שכבר במאגר: שאלה עם שתי תשובות */
+.dupq{margin:18px 0 0;padding:16px;border-radius:16px;background:#FFF8E6;border:1.5px solid #F2C94C;text-align:center}
+.dupq b{display:block;font-size:16px;margin-bottom:4px}.dupq p{margin:0 0 12px;color:#4A4560;font-size:15px}
+.dupb{display:flex;gap:8px;flex-wrap:wrap}.dupb button{flex:1 1 120px;min-height:46px;margin:0;padding:8px 10px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:none;transform:none;width:auto}
+.dupb .dy{background:#17123F;color:#FFD24A;border:0}.dupb .dn{background:#fff;color:#17123F;border:1.5px solid #D6D3E6}.qok{color:var(--ok);font-weight:700}
+/* רישום כפול / הסרה מהמאגר, אחרי אימות */
+.jrt{display:flex;width:fit-content!important;align-items:center;gap:6px;margin:12px 0 0;padding:4px 2px;background:none;border:0;box-shadow:none;font:inherit;font-size:13px;font-weight:600;color:#8C86A3;cursor:pointer;transition:color .15s}
+.jrt:hover,.jrt.on{color:#17123F}.jrt:active{transform:none;box-shadow:none}
+.jrt svg{width:15px;height:15px}.jrt .jc2{width:13px;height:13px;transition:transform .2s}.jrt.on .jc2{transform:rotate(180deg)}
+.jr{margin-top:8px;background:#fff;border:1px solid #E7E3F1;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(23,18,63,.05);animation:jrIn .18s ease}
+.jrh{display:none}
+.jro{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:13px 14px;border:0;border-radius:0;background:#fff;box-shadow:none;font:inherit;text-align:right;color:#17123F;cursor:pointer;transition:background .15s}
+.jro+.jro,.jrp+.jro{border-top:1px solid #EFEDF5}
+.jro:hover{background:#FAF9FD}.jro:active{transform:none;box-shadow:none}
+.jro .ji{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#F1EFF8;color:#4A4170}
+.jro .ji svg{width:18px;height:18px}
+.jro.rm .ji{background:#F3F2F6;color:#7A7494}
+.jro .jt{flex:1;min-width:0}.jro .jt b{display:block;font-size:14.5px;font-weight:700}.jro .jt small{display:block;font-size:12px;color:#8C86A3;margin-top:1px;line-height:1.4}
+.jro .jc{flex:none;width:16px;height:16px;color:#B8B3CC;transition:transform .2s}
+.jro.on{background:#FAF9FD}.jro.on .jc{transform:rotate(-90deg);color:#17123F}
+.jro:disabled{opacity:.5;cursor:default}
+.jrp{margin:0;padding:4px 14px 16px 14px;background:#FAF9FD;font-size:14px;color:#4A4560}
+@keyframes jrIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.jrp p{margin:0 0 12px;line-height:1.6}
+.jrp label{display:block;font-size:12.5px;font-weight:700;color:#17123F;margin:0 0 5px}
+.jrp input{width:100%;box-sizing:border-box;margin-bottom:12px;background:#fff}
+.jrp .go2{width:100%;margin:2px 0 0;padding:12px;border-radius:12px;font:inherit;font-size:15px;font-weight:800;background:#17123F;color:#FFD24A;border:0;box-shadow:none;cursor:pointer}
+.jrp .go2.rm{background:#fff;color:#B3261E;border:1.5px solid #E3B8B4}.jrp .go2:active{transform:translateY(1px)}.jrp .go2:disabled{opacity:.6}
+.jrp .jsec{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px;color:#6B6585}.jrp .jsec svg{flex:none;width:16px;height:16px;color:#2E8B57;margin-top:1px}
+.jrok{display:flex;gap:12px;align-items:flex-start;padding-top:12px}.jrok .ji{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#E3F5EA;color:#1E7B46}.jrok .ji svg{width:22px;height:22px}
+.jrok b{display:block;color:#17123F;font-size:16px;margin-bottom:3px}
+.is-upd:not(.unl) #f{display:none}
+.upnote:empty{display:none}.upnote{background:#E6F6EE;border:1.5px solid #B7E2C8;border-radius:14px;padding:12px 14px;margin-bottom:20px;font-size:14.5px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+footer a{color:var(--navy2)}
+/* טקסט האתר נעול להעתקה; פתוח רק בצ׳אט עם ציטי, בדיונים בפורום ובשדות כתיבה */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+</style>
+<style>.arw{grid-column:1/-1}.arl{display:block;font-weight:700;margin-bottom:2px}.ars{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.arc{position:relative;cursor:pointer}.arc input{position:absolute;opacity:0;width:1px;height:1px}.arc span{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1px solid #DCDDEA;border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;color:#2B2860;transition:background .15s,border-color .15s}.arc:hover span{border-color:#B9B5D6}.arc input:checked+span{background:#1F1D4E;color:#fff;border-color:#1F1D4E}.arc input:checked+span::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}.arc.wide span{background:#F6F4FF;border-style:dashed;border-color:#C9C1F0}.arc.wide input:checked+span{background:#1F1D4E;border-style:solid}.arc.reg span{font-weight:700;background:#FFF8E1;border-color:#F0DFA6}.ars .sep{flex-basis:100%;height:0}
+#ars,.arg .ars{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}#ars .arc,.arg .arc{grid-column:span 2}#ars .arc.wide{grid-column:span 3}#ars .sep{display:none}#ars .arc span,.arg .arc span{width:100%;height:100%;box-sizing:border-box;justify-content:center;text-align:center;padding:7px 3px;white-space:nowrap;font-size:clamp(11.5px,3.5vw,13.5px)}@media (max-width:390px){#ars .arc input:checked+span::before,.arg .arc input:checked+span::before{display:none}}.hoodw{margin:10px 0 4px}.hoodw .cpl{position:relative}.hoodw #hoodq{padding-left:48px}.hoodw #argeo{position:absolute;left:7px;top:calc(50% + 4px);transform:translateY(-50%);margin:0;width:36px!important;height:36px;padding:0;border-radius:10px;justify-content:center;background:#F4F5FB}.hoodw #argeo.two{left:49px}.hoodw .cpl:has(#argeo.two) #hoodq{padding-left:92px}.hoodw #argeo[hidden],.hqp[hidden]{display:none!important}.hqp{position:absolute;left:7px;top:calc(50% + 4px);margin-top:0!important;transform:translateY(-50%);width:36px!important;height:36px;min-height:0;padding:0;border:0;border-radius:10px;background:#1F1D4E;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:none!important;cursor:pointer}
+.armore{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;min-height:0;margin:10px 0 0;padding:4px 2px;border:0;background:none;box-shadow:none!important;color:#4A4170;font:700 13.5px inherit;font-family:inherit;cursor:pointer}.armore svg{width:15px;height:15px;transition:transform .2s}.armore[aria-expanded=true] svg{transform:rotate(180deg)}.arcnt{background:#1F1D4E;color:#fff;border-radius:999px;font-size:11.5px;padding:1px 7px}
+.arall{margin-top:8px;border:1px solid #E7E3F1;border-radius:14px;background:#FCFBFF;padding:4px 12px 12px}.arg{padding-top:10px}.arg+.arg{border-top:1px solid #EFEDF5;margin-top:10px}.arg h4{margin:0 0 6px;font-size:12.5px;color:#8C86A3;font-weight:800;letter-spacing:.2px}.arg .ars{margin-top:0}
+.arw .argeo{width:auto!important;display:inline-flex;align-items:center;gap:6px;box-shadow:none!important;min-height:0;margin-top:8px;border:1px solid #D5D7E6;background:#F4F5FB;color:#1F1D4E;border-radius:999px;padding:6px 13px;font:600 13.5px inherit;font-family:inherit;cursor:pointer}.arw .argeo.pulse{border-color:#C9A24A;background:#FFF8E1;animation:gpz 1.3s ease 4}@keyframes gpz{50%{outline:6px solid rgba(201,162,74,.3)}}.hch{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}.hch .hc{display:inline-flex;align-items:center;gap:4px;padding:5px 6px 5px 12px;border-radius:999px;background:#1F1D4E;color:#fff;font-size:14px}.hch .hc button{width:22px!important;height:22px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font:700 14px/1 inherit;font-family:inherit;box-shadow:none!important;cursor:pointer}.hoodw #hoodq{margin-top:8px}.hqk{display:flex;gap:7px;margin-top:8px}.hqk button{width:auto!important;min-height:0;margin:0;padding:6px 13px;border:1px dashed #C9C6DA;border-radius:999px;background:#fff;color:#1F1D4E;font:600 13.5px inherit;font-family:inherit;box-shadow:none!important;cursor:pointer}.hoodw.bad #hoodq{border-color:#D33;outline:2px solid #D33}.hoodw{margin-top:16px}.hoodw .opt{font-weight:400;color:#8C86A3;font-size:13px}.hoodw input{margin-top:8px}.arn{display:block;font-size:13px;color:#5B5876;margin-top:5px}.ars.bad{outline:2px solid #D33;outline-offset:4px;border-radius:12px}.arc input:focus-visible+span{outline:2px solid #C9A24A;outline-offset:2px}</style>
+<link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
+</head>
+<body>
+<header class="hero">
+  <span class="tag">קהילת פלוס מינוס</span>
+  <h1>הצטרפות למאגר העסקים</h1>
+  <p>ממלאים פעם אחת, והעסק שלכם נכנס למאגר הקהילה ולהמלצות של ציטי, הבוט של הקהילה.</p>
+  <div class="perks"><span>✓ חשיפה לחברי הקהילה</span><span>✓ פניות ישירות לוואטסאפ</span><span>✓ רעיונות לשיתופי פעולה</span></div>
+</header>
+
+<main>
+<div class="card" id="card">
+<div class="modes" role="tablist">
+  <button type="button" id="mNew" class="on" role="tab">➕ עסק חדש<small>הצטרפות ראשונה למאגר</small></button>
+  <button type="button" id="mUpd" role="tab">✏️ עדכון פרטים<small>העסק כבר במאגר</small></button>
+</div>
+<div class="upd upbox" id="look">
+  <b>מצאו את העסק שלכם</b><br>
+  הקלידו את מספר הטלפון או המייל של העסק, כמו שהם מופיעים במאגר.
+  <div class="qrow"><input id="q" type="text" inputmode="email" maxlength="80" placeholder="050-1234567 או mail@example.com" autocomplete="off"><button type="button" id="qgo">חיפוש</button></div>
+  <div id="qres" aria-live="polite"></div>
+</div>
+<form id="f" novalidate>
+  <input type="hidden" name="mode" id="mode" value="">
+  <input type="hidden" name="nodup" id="nodup" value="">
+  <input type="hidden" name="extra" id="extra" value="">
+  <input type="hidden" name="id" id="bid" value="">
+  <input type="hidden" name="token" id="btok" value="">
+  <div class="upd upnote" id="upnote"></div>
+  <fieldset>
+    <legend><b>1</b>פרטי העסק</legend>
+    <div class="grid two">
+      <div><label for="name">שם העסק / בעל העסק <span class="req">*</span></label>
+        <input id="name" name="name" required maxlength="80" placeholder="לדוגמה: דנה לוי – צילום מוצרים" autocomplete="organization"></div>
+      <div><label for="field">תחום <span class="req">*</span></label>
+        <select id="field" name="field" required>
+          <option value="">בחרו תחום</option>
+          <optgroup label="אירועים, צילום ומוזיקה"><option>צילום</option><option>וידאו</option><option>אירועים</option><option>מוזיקה</option><option>הפקות</option></optgroup>
+          <optgroup label="מזון וקייטרינג"><option>מזון</option><option>קייטרינג</option><option>אפייה וקונדיטוריה</option></optgroup>
+          <optgroup label="בריאות וטיפול"><option>בריאות</option><option>טיפול רגשי</option><option>כושר ותזונה</option><option>רפואה משלימה</option></optgroup>
+          <optgroup label="טיפוח ויופי"><option>טיפוח</option><option>איפור</option></optgroup>
+          <optgroup label="טכנולוגיה ודיגיטל"><option>טכנולוגיה</option><option>דיגיטל</option><option>תקשורת</option><option>מחשבים ותיקונים</option></optgroup>
+          <optgroup label="שיווק, מיתוג ותוכן"><option>שיווק</option><option>עיצוב</option><option>כתיבה ותוכן</option><option>דפוס והדפסה</option><option>תרגום</option></optgroup>
+          <optgroup label="פיננסים, משכנתאות וביטוח"><option>פיננסים</option><option>הנהלת חשבונות</option><option>ביטוח</option><option>משכנתאות</option></optgroup>
+          <optgroup label="ייעוץ עסקי ומכירות"><option>ייעוץ עסקי</option><option>ייעוץ</option><option>מכירות</option><option>השמה וגיוס עובדים</option><option>עמותות</option></optgroup>
+          <optgroup label="משפטים וזכויות"><option>משפטים</option></optgroup>
+          <optgroup label="נדל״ן ותיווך"><option>נדל"ן</option><option>תיווך</option></optgroup>
+          <optgroup label="בנייה, שיפוצים ובית"><option>בנייה</option><option>שיפוצים</option><option>חשמל ואינסטלציה</option><option>אדריכלות</option><option>עיצוב פנים</option><option>גינון</option><option>ניקיון</option><option>אבטחה</option><option>הובלות</option><option>ריהוט</option></optgroup>
+          <optgroup label="תיירות ונופש"><option>תיירות</option></optgroup>
+          <optgroup label="מסחר, מתנות, אופנה ויודאיקה"><option>מתנות</option><option>יודאיקה</option><option>תכשיטים</option><option>אופטיקה</option><option>אופנה וביגוד</option><option>תפירה</option><option>ייבוא ויצוא</option></optgroup>
+          <optgroup label="שונות"><option>חינוך</option><option>שיעורים פרטיים</option><option>גני ילדים ומעונות</option><option>הדרכה וסדנאות</option><option>רכב</option><option>חיות מחמד</option><option>אחר</option></optgroup>
+        </select></div>
+      <div><label for="phone">טלפון / וואטסאפ <span class="req">*</span><span class="upd hint" style="margin:2px 0 0">המספר הנכון, שאליו יפנו לקוחות</span></label>
+        <input id="phone" name="phone" type="tel" required maxlength="20" placeholder="050-1234567" autocomplete="tel" inputmode="tel"></div>
+      <div><label for="email">מייל <span class="req" id="emreq">*</span></label>
+        <span class="hint">לקבלת קוד אימות בעדכון פרטים.</span>
+        <input id="email" name="email" type="email" maxlength="120" placeholder="name@example.com" autocomplete="email" dir="ltr">
+        <label class="shm"><input type="checkbox" id="showmail"> להציג את המייל במאגר</label></div>
+      <div><label for="contact">אתר או טלפון נוסף</label>
+        <input id="contact" name="contact" maxlength="200" placeholder="www.example.co.il · 02-1234567"></div>
+      <div class="arw"><span class="arl" id="arl">איפה אתם נותנים שירות? <span class="req">*</span></span>
+        <span class="hint">כך ציטי יציע אתכם ללקוחות קרובים. אפשר לבחור כמה.</span>
+        <div class="hoodw">
+        <input id="hoodq" maxlength="60" aria-label="חיפוש עיר או שכונה" placeholder="חיפוש עיר או שכונה, למשל: רמות"><div class="hch" id="hch" role="list" aria-label="שכונות שנבחרו" hidden></div>
+        <button type="button" class="argeo" id="argeo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>לפי המיקום הנוכחי</button>
+        <span class="arn" id="hoodn" role="status"></span>
+        <input type="hidden" name="hood" id="hood"><input type="hidden" name="geo" id="geo" value=""></div>
+        <div class="ars" role="group" aria-labelledby="arl" id="ars"></div>
+        <button type="button" class="armore" id="armore" aria-expanded="false" aria-controls="arall"><span>כל הערים והאזורים</span><b class="arcnt" id="arcnt" hidden></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="arall" id="arall" hidden></div>
+        <span class="arn" id="arn" role="status"></span>
+</div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><b>2</b>מה אתם מציעים</legend>
+    <div class="grid">
+      <div><label for="services">שירותים <span class="req new-only" style="display:inline">*</span></label>
+        <span class="hint">מה בדיוק אתם עושים? כמה משפטים קצרים.</span>
+        <textarea id="services" name="services" required maxlength="600" placeholder="צילום מוצרים לחנויות אונליין, צילומי אווירה למסעדות..."></textarea></div>
+      <div class="grid two">
+        <div><label for="audience">קהל יעד</label>
+          <input id="audience" name="audience" maxlength="200" placeholder="חנויות אונליין, מסעדות"></div>
+        <div><label for="unique">מה מייחד אתכם?</label>
+          <input id="unique" name="unique" maxlength="200" placeholder="תוצאות תוך 48 שעות"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><b>3</b>שיתופי פעולה</legend>
+    <div class="grid">
+      <div><label for="collab">עם איזה עסקים הייתם שמחים לשתף פעולה?</label>
+        <input id="collab" name="collab" maxlength="200" placeholder="מעצבים גרפיים, בוני אתרים"></div>
+      <div><label for="notes">הערות</label>
+        <textarea id="notes" name="notes" maxlength="400" placeholder="כל דבר נוסף שכדאי לדעת" style="min-height:70px"></textarea></div>
+    </div>
+  </fieldset>
+
+  <div class="hp" aria-hidden="true"><label for="website">אתר</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+  <div class="consent">
+    <input type="checkbox" id="consent" name="consent" value="כן" required>
+    <label for="consent">אני מאשר/ת שפרטי העסק יופיעו במאגר העסקים של קהילת פלוס מינוס ובהמלצות של ציטי, כולל קישור לוואטסאפ במספר שמסרתי. <span class="req">*</span></label>
+  </div>
+
+  <div style="margin-top:22px"><button type="submit" id="go">שליחה והצטרפות</button></div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</form>
+</div>
+</main>
+<footer>קהילת פלוס מינוס · <a href="./?pm">לשאול את ציטי, הבוט של הקהילה</a></footer>
+
+<script>
+// כתובת אפליקציית האינטרנט של Apps Script (גיליון "עסקים")
+var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec';
+(function () {
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go'), card = document.getElementById('card');
+  var UPD = false, mNew = document.getElementById('mNew'), mUpd = document.getElementById('mUpd');
+  var q = document.getElementById('q'), qres = document.getElementById('qres'), upnote = document.getElementById('upnote');
+  var BIZ = null, ID = '';
+  function $e(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function api(params, post) {
+    var u = new URLSearchParams(params);
+    return (post ? fetch(SHEET_API, { method: 'POST', body: u }) : fetch(SHEET_API + '?' + u)).then(function (r) { return r.json(); });
+  }
+  function setMode(u) {
+    UPD = u; card.classList.toggle('is-upd', u); card.classList.remove('unl', 'nom');
+    mNew.classList.toggle('on', !u); mUpd.classList.toggle('on', u);
+    document.getElementById('mode').value = u ? 'update' : '';
+    go.textContent = u ? 'שמירת העדכון' : 'שליחה והצטרפות';
+    document.querySelector('h1').textContent = u ? 'עדכון פרטים במאגר העסקים' : 'הצטרפות למאגר העסקים';
+    document.querySelector('.hero p').textContent = u ? 'מוצאים את העסק, מאמתים שהוא שלכם, ומעדכנים את מה שצריך.' : 'ממלאים פעם אחת, והעסק שלכם נכנס למאגר הקהילה ולהמלצות של ציטי, הבוט של הקהילה.';
+    if (!u) { f.reset(); document.getElementById('bid').value = ''; document.getElementById('btok').value = ''; }
+    document.getElementById('geo').value = ''; if (!u && window.__hood) __hood.set([]);
+    say('');
+  }
+  mNew.onclick = function () { setMode(false); };
+  mUpd.onclick = function () { setMode(true); q.focus(); };
+  if (/[?&]update/.test(location.search)) setMode(true);
+  // מההתראה "עדכון מיקום העסק": מחפשים מיד את העסק לפי הטלפון שלו
+  // עסק נוסף של אותו בעל עסק (מהפרופיל באפליקציה): מותר אותו מייל, והפרטים מתמלאים מהפרופיל
+  if (/[?&]extra=1/.test(location.search)) (function () {
+    document.getElementById('extra').value = '1';
+    var P = {}; try { P = JSON.parse(localStorage.getItem('citi-join-pre') || '{}') || {}; } catch (e) {}
+    ['name', 'phone', 'email', 'services', 'audience'].forEach(function (k) { if (P[k] && f.elements[k] && !f.elements[k].value) f.elements[k].value = String(P[k]).slice(0, 600); });
+    if (P.field) { var sel = f.elements.field, o = [].filter.call(sel.options, function (x) { return x.value === P.field || x.text === P.field; })[0]; if (o) sel.value = o.value; }
+    var n = document.createElement('div'); n.className = 'upnote'; n.textContent = 'רישום עסק נוסף שלכם במאגר. מילאנו את מה שכתבתם בפרופיל – בודקים, משלימים את מה שחסר ושולחים. אפשר להשתמש באותו מייל.';
+    f.insertBefore(n, f.querySelector('fieldset'));
+  })();
+  var GEOQ = /[?&]geo=1/.test(location.search), Q0 = new URLSearchParams(location.search).get('q');
+  if (UPD && Q0) setTimeout(function () { q.value = Q0; find(); }, 0);
+  function say(t, e) { msg.textContent = t; msg.className = 'msg' + (e ? ' e' : ''); }
+  // שינוי שם העסק: בודקים שוב שם דומה, ומורידים שאלה ישנה
+  f.elements.name.addEventListener('input', function () { f.elements.nodup.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); });
+
+  // שלב 1: חיפוש העסק
+  function find() {
+    var v = q.value.trim();
+    if (v.indexOf('@') < 0 && v.replace(/\D/g, '').length < 9) { qres.innerHTML = '<div class="qerr">הקלידו מספר טלפון מלא או כתובת מייל.</div>'; return; }
+    qres.innerHTML = '<div style="margin-top:10px">מחפשים...</div>'; card.classList.remove('unl', 'nom');
+    api({ find: v }).then(function (d) {
+      if (!d.found) {
+        qres.innerHTML = '<div class="qerr">לא מצאנו עסק עם הפרטים האלה. בדקו שהקלדתם נכון, או הצטרפו כעסק חדש.</div><button type="button" class="sbtn nv" id="toNew">הצטרפות כעסק חדש</button>';
+        document.getElementById('toNew').onclick = function () { setMode(false); };
+        return;
+      }
+      BIZ = d.biz; ID = d.id;
+      var L = [['תחום', BIZ.field], ['טלפון', BIZ.phone], ['שירותים', BIZ.services], ['קהל יעד', BIZ.audience], ['פרטים', BIZ.contact], ['מה מייחד', BIZ.unique], ['שת"פ עם', BIZ.collab]];
+      var h = '<div class="bcard"><h3>' + $e(BIZ.name) + '</h3><dl>' + L.filter(function (x) { return String(x[1] || '').trim(); }).map(function (x) { return '<dt>' + x[0] + '</dt><dd' + (x[0] === 'טלפון' ? ' dir="ltr" style="text-align:right"' : '') + '>' + $e(x[1]) + '</dd>'; }).join('') + '</dl></div>';
+      if (d.mail) h += '<div class="vbox" id="vb">כדי לשמור על העסק שלכם, נשלח קוד אימות למייל <b dir="ltr">' + $e(d.mail) + '</b>.<br><button type="button" class="sbtn" id="send">שלחו לי קוד</button><div id="vstep"></div></div>';
+      else h += '<div class="vbox">לעסק הזה עוד אין מייל לאימות. כדי לעדכן פרטים צריך להזין מייל. אחרי אישור מנהל המאגר, המייל הזה ישמש לעדכונים בעתיד.<br><button type="button" class="sbtn" id="edit">לעריכת הפרטים</button></div>';
+      qres.innerHTML = h;
+      if (d.mail) document.getElementById('send').onclick = send;
+      else document.getElementById('edit').onclick = function () { card.classList.add('nom'); unlock('', 'חובה להזין מייל. העדכון יעבור לאישור מנהל המאגר, ואחרי האישור תוכלו לעדכן בעצמכם עם קוד למייל.'); };
+    }).catch(function () { qres.innerHTML = '<div class="qerr">החיפוש נכשל. בדקו את החיבור ונסו שוב.</div>'; });
+  }
+  document.getElementById('qgo').onclick = find;
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+
+  // שלב 2: קוד במייל
+  function send() {
+    var b = document.getElementById('send'), vs = document.getElementById('vstep');
+    b.disabled = true; b.textContent = 'שולחים...';
+    api({ sendcode: ID }).then(function (d) {
+      b.disabled = false; b.textContent = 'שליחת קוד חדש';
+      if (!d.ok) { vs.innerHTML = '<div class="qerr">' + (d.error === 'limit' ? 'נשלחו כבר כמה קודים. נסו שוב בעוד חצי שעה.' : 'לא הצלחנו לשלוח קוד. נסו שוב.') + '</div>'; return; }
+      vs.innerHTML = '<div style="margin-top:12px">שלחנו קוד בן 6 ספרות. לא הגיע? בדקו גם בתיקיית הספאם.</div><div class="qrow"><input id="code" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"><button type="button" id="vgo">אישור</button></div><div id="verr"></div>';
+      var c = document.getElementById('code'); c.focus();
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); verify(); } });
+      document.getElementById('vgo').onclick = verify;
+    }).catch(function () { b.disabled = false; b.textContent = 'שלחו לי קוד'; vs.innerHTML = '<div class="qerr">השליחה נכשלה. נסו שוב.</div>'; });
+  }
+  function verify() {
+    var c = document.getElementById('code'), er = document.getElementById('verr');
+    api({ verify: ID, code: c.value }).then(function (d) {
+      if (!d.ok) { er.innerHTML = '<div class="qerr">' + (d.error === 'wrong' ? 'הקוד לא נכון. נסו שוב.' : 'הקוד פג תוקף. שלחו קוד חדש.') + '</div>'; return; }
+      document.getElementById('vb').innerHTML = '<span class="qok">✓ אומת. ערכו את הפרטים למטה ולחצו "שמירת העדכון".</span>' +
+        '<button type="button" class="jrt" aria-expanded="false" onclick="var o=this.classList.toggle(\'on\');this.setAttribute(\'aria-expanded\',o);this.nextElementSibling.hidden=!o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>ניהול הרישום<svg class="jc2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="jr" hidden>' +
+        '<button type="button" class="jro" data-k="dup"><span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span><span class="jt"><b>איחוד רישום כפול</b><small>העסק מופיע פעמיים? מאחדים בלי לאבד פרטים</small></span><svg class="jc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+        '<button type="button" class="jro rm" data-k="rm"><span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 8l-4 4 4 4"/><path d="M5 12h10"/></svg></span><span class="jt"><b>הסרה מהמאגר</b><small>העסק לא יופיע יותר במאגר ובהמלצות</small></span><svg class="jc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+        '<div class="jrp" id="jrp" hidden></div></div>';
+      jrInit(d.token);
+      unlock(d.token, '');
+    }).catch(function () { er.innerHTML = '<div class="qerr">הבדיקה נכשלה. נסו שוב.</div>'; });
+  }
+
+  // אחרי אימות: בקשה לאיחוד רישום כפול או להסרה מהמאגר. רק מנהל המאגר מאשר, ובעל העסק מקבל מייל.
+  function jrInit(tok) {
+    var box = document.querySelector('.jr'), pn = document.getElementById('jrp');
+    [].forEach.call(box.querySelectorAll(':scope>button'), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-k'), was = b.classList.contains('on');
+        [].forEach.call(box.querySelectorAll(':scope>button'), function (x) { x.classList.remove('on'); });
+        if (was) { pn.hidden = true; return; }
+        b.classList.add('on'); b.after(pn); pn.hidden = false;
+        pn.innerHTML = k === 'dup'
+          ? '<p>הרישום של <b>' + $e(BIZ.name) + '</b> יישאר, והרישום הכפול יימחק. פרטים שחסרים אצלכם יעברו מהכפול.</p><label for="jro">איך קוראים לרישום הכפול?</label><input id="jro" placeholder="שם העסק או מספר טלפון (אפשר להשאיר ריק)"><label for="jrn">הערה <span style="font-weight:400;color:#8C86A3">(לא חובה)</span></label><input id="jrn" maxlength="300" placeholder="למשל: רישום ישן מלפני שנה"><button type="button" class="go2">שליחת בקשה לאיחוד</button><div id="jrm"></div>' + '<div class="jsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>כל בקשה נבדקת ומאושרת ידנית על ידי מנהל המאגר. תקבלו מייל כשהיא תבוצע.</span></div>'
+          : '<p>העסק <b>' + $e(BIZ.name) + '</b> יוסר מהמאגר ומההמלצות של ציטי. תמיד אפשר להצטרף מחדש.</p><label for="jrn">רוצים לספר למה? <span style="font-weight:400;color:#8C86A3">(לא חובה)</span></label><input id="jrn" maxlength="300" placeholder="זה עוזר לנו להשתפר"><button type="button" class="go2 rm">כן, להסיר את העסק</button><div id="jrm"></div>' + '<div class="jsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>כל בקשה נבדקת ומאושרת ידנית על ידי מנהל המאגר. תקבלו מייל כשהיא תבוצע.</span></div>';
+        var g = pn.querySelector('.go2'), m = document.getElementById('jrm'), o = document.getElementById('jro');
+        (o || document.getElementById('jrn')).focus();
+        g.onclick = function () {
+          g.disabled = true; m.innerHTML = '<div style="margin-top:8px">שולחים...</div>';
+          api({ mode: 'jrreq', kind: k, token: tok, other: o ? o.value.trim() : '', note: document.getElementById('jrn').value.trim() }, true).then(function (d) {
+            if (d.ok) {
+              pn.innerHTML = '<div class="jrok"><span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>הבקשה נשלחה</b>' + (k === 'dup' ? 'מצאנו את הרישום הכפול: <b style="display:inline;font-size:inherit">' + $e(d.dup) + '</b>. אחרי האישור הוא יימחק, ופרטים שחסרים אצלכם יעברו לרישום שלכם.' : 'אחרי האישור העסק יוסר מהמאגר.') + ' נעדכן אתכם במייל.</div></div>';
+              [].forEach.call(box.querySelectorAll(':scope>button'), function (x) { x.disabled = true; });
+              return;
+            }
+            g.disabled = false;
+            m.innerHTML = '<div class="qerr">' + ({ nodup: 'לא מצאנו רישום כזה. נסו את השם כמו שהוא מופיע במאגר, או מספר טלפון.', limit: 'נשלחו כבר כמה בקשות היום. נסו שוב מחר.', auth: 'האימות פג תוקף. חפשו את העסק שוב ואמתו עם קוד חדש.' }[d.error] || 'השליחה נכשלה. נסו שוב.') + '</div>';
+          }).catch(function () { g.disabled = false; m.innerHTML = '<div class="qerr">השליחה נכשלה. בדקו את החיבור ונסו שוב.</div>'; });
+        };
+      };
+    });
+  }
+
+  // שלב 3: הטופס, מלא בפרטים הקיימים
+  function unlock(token, note) {
+    document.getElementById('bid').value = ID; document.getElementById('btok').value = token;
+    ['name', 'phone', 'contact', 'services', 'audience', 'unique', 'collab'].forEach(function (k) { f.elements[k].value = BIZ[k] || ''; });
+    (function () { var c = f.elements.contact, m = String(c.value).match(/אזור(?:ים)?:\s*([^·]+)/); if (!m) return; var L = m[1].split(',').map(function (x) { return x.trim(); }); if (window.__areas) __areas.set(L); else [].forEach.call(f.querySelectorAll('input[name=ar]'), function (x) { x.checked = L.indexOf(x.value) > -1; }); c.value = c.value.replace(m[0], '').replace(/^[\s·]+|[\s·]+$/g, ''); })();
+    (function () { var c = f.elements.contact, m = String(c.value).match(/(?:שכונה|מיקום):\s*([^·]+)/); if (window.__hood) __hood.set(m ? m[1].split(';') : []); if (m) c.value = c.value.replace(m[0], '').replace(/\s*·\s*·\s*/g, ' · ').replace(/^[\s·]+|[\s·]+$/g, ''); })();
+    var fs = f.elements.field, v = String(BIZ.field || '').trim();
+    if (v && ![].some.call(fs.options, function (o) { return o.value === v; })) { var o = document.createElement('option'); o.textContent = v; fs.appendChild(o); }
+    fs.value = v;
+    upnote.textContent = note; card.classList.add('unl');
+    if (GEOQ) { var gb = document.getElementById('argeo'); setTimeout(function () { gb.scrollIntoView({ behavior: 'smooth', block: 'center' }); gb.classList.add('pulse'); gb.focus({ preventScroll: true }); document.getElementById('hoodn').textContent = 'לחצו כאן כדי לעדכן את מיקום העסק, ואחר כך "שמירת העדכון".'; }, 80); return; }
+    setTimeout(function () { upnote.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+  }
+
+  f.addEventListener('input', function (ev) { ev.target.classList.remove('bad'); });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    // המיקום שבשורה עוד נבדק במפה: מחכים לו (עד 4 שניות) ואז שולחים
+    if (window.__hoodWait && __hoodWait.busy()) { go.disabled = true; say('בודקים את המיקום…'); __hoodWait.wait().then(function () { go.disabled = false; say(''); f.requestSubmit ? f.requestSubmit(go) : go.click(); }); return; }
+    var bad = null;
+    (UPD ? ['name', 'field', 'phone'] : ['name', 'field', 'phone', 'services']).forEach(function (k) {
+      var el = f.elements[k]; if (!el.value.trim()) { el.classList.add('bad'); bad = bad || el; }
+    });
+    var ph = f.elements.phone, digits = ph.value.replace(/\D/g, '');
+    if (ph.value.trim() && (digits.length < 9 || digits.length > 12)) { ph.classList.add('bad'); bad = bad || ph; }
+    if (window.__hood) __hood.flush(); // מה שהוקלד בחיפוש ולא נבחר
+    var ars = f.querySelector('.ars');
+    if (!f.querySelector('input[name=ar]:checked') && !(window.__hood && __hood.flush())) { ars.classList.add('bad'); document.getElementById('arn').textContent = 'צריך לבחור לפחות עיר או שכונה, או "כל הארץ" / "אונליין".'; bad = bad || f.querySelector('input[name=ar]'); }
+    var em = f.elements.email;
+    if ((!UPD || card.classList.contains('nom')) && !em.value.trim()) { em.classList.add('bad'); bad = bad || em; }
+    if (em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { em.classList.add('bad'); bad = bad || em; }
+    if (bad) { say('נא למלא את השדות המסומנים', 1); bad.focus(); return; }
+    if (!f.elements.consent.checked) { say('נא לאשר את ההופעה במאגר', 1); f.elements.consent.focus(); return; }
+    if (!/^https:\/\/script\.google\.com\//.test(SHEET_API)) { say('הטופס עוד לא מחובר לגיליון. נסו שוב בקרוב.', 1); return; }
+    var data = new URLSearchParams(new FormData(f));
+    // סימון "להציג את המייל": המייל נוסף לפרטי ההתקשרות שמוצגים במאגר
+    var hv = String(document.getElementById('hood').value || '').replace(/[·|]/g, ' ').replace(/\s+/g, ' ').trim(); data.delete('hood');
+    if (hv) data.set('contact', 'מיקום: ' + hv + ((data.get('contact') || '').trim() ? ' · ' + data.get('contact').trim() : ''));
+    var arv = data.getAll('ar').filter(function (v, i, X) { return X.indexOf(v) === i; }); data.delete('ar'); if (arv.length) data.set('contact', ('אזורים: ' + arv.join(', ') + ((data.get('contact') || '').trim() ? ' · ' + data.get('contact').trim() : '')).slice(0, 200));
+    var mv = em.value.trim(), cv = (data.get('contact') || '').trim();
+    if (document.getElementById('showmail').checked && mv && cv.toLowerCase().indexOf(mv.toLowerCase()) < 0) data.set('contact', cv ? cv + ' · ' + mv : mv);
+    go.disabled = true; say('שולחים...');
+    api(data, true).then(function (d) {
+      go.disabled = false;
+      // שם דומה לעסק שכבר במאגר: שואלים אם זה אותו עסק (לא חוסמים, כי שם דומה הוא לא בהכרח אותו עסק)
+      if (d.exists && d.by === 'name') {
+        say('');
+        var dq = document.getElementById('dupq') || go.parentNode.insertAdjacentElement('beforebegin', document.createElement('div'));
+        dq.id = 'dupq'; dq.className = 'dupq'; dq.setAttribute('role', 'alert');
+        dq.innerHTML = '<b>יש כבר במאגר עסק בשם דומה</b><p></p><div class="dupb"><button type="button" class="dy">כן, זה העסק שלי</button><button type="button" class="dn">לא, זה עסק אחר</button></div>';
+        dq.querySelector('p').textContent = '"' + (d.name || '') + '". זה העסק שלכם?';
+        dq.querySelector('.dy').onclick = function () { dq.remove(); setMode(true); q.value = d.q || ph.value; find(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        dq.querySelector('.dn').onclick = function () { dq.remove(); f.elements.nodup.value = '1'; f.requestSubmit ? f.requestSubmit(go) : go.click(); };
+        dq.scrollIntoView({ block: 'center', behavior: 'smooth' }); dq.querySelector('.dy').focus({ preventScroll: true });
+        return;
+      }
+      if (d.exists) { // הטלפון או המייל כבר במאגר
+        var byMail = d.by === 'mail', p = byMail ? em.value.trim() : ph.value; setMode(true); q.value = p; find();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        var ex = document.getElementById('exm') || document.getElementById('look').insertAdjacentElement('afterbegin', document.createElement('div'));
+        ex.id = 'exm'; ex.className = 'qerr'; ex.style.cssText = 'margin:0 0 10px;font-weight:700'; ex.textContent = (byMail ? 'המייל הזה כבר רשום לעסק במאגר.' : 'המספר הזה כבר במאגר.') + ' כדי לעדכן את הפרטים צריך לאמת שזה העסק שלכם.';
+        return;
+      }
+      if (d.error === 'needcode') { say('צריך לאמת עם קוד מהמייל. חפשו שוב את העסק ושלחו קוד.', 1); return; }
+      if (!d.ok) { say('השליחה נכשלה. נסו שוב.', 1); return; }
+      // שומרים בטלפון את פרטי העסק, כדי שהפרופיל של ציטי יתמלא מהם אוטומטית
+      try { var B = {}; ['name', 'field', 'phone', 'services', 'audience', 'contact'].forEach(function (k) { var v = (data.get(k) || '').trim(); if (v) B[k] = v.slice(0, 600); }); localStorage.setItem('citi-biz', JSON.stringify(B)); } catch (er) {}
+      // נשלח מיקום (ולא מחכה לאישור): המשימה "עדכון מיקום העסק" יורדת מההתראות
+      try { if (data.get('geo') && !d.pending) { var gp = String(data.get('phone') || '').replace(/\D/g, ''); if (gp.indexOf('972') === 0) gp = '0' + gp.slice(3); localStorage.setItem('citi-geo-ok', gp); } } catch (er) {}
+      var t = d.pending ? ['תודה, הבקשה התקבלה!', 'העדכון יופיע במאגר אחרי אישור של מנהל המאגר.']
+        : UPD ? ['תודה, הפרטים עודכנו!', 'תוך כמה דקות הפרטים החדשים יופיעו במאגר ובהמלצות של ציטי.']
+        : ['תודה, העסק נוסף למאגר!', 'תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.'];
+      card.innerHTML = '<div class="done"><div class="ic">✓</div><h2>' + t[0] + '</h2><p>' + t[1] + '</p><a href="biz.html">למאגר העסקים</a></div>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function () { go.disabled = false; say('השליחה נכשלה. בדקו את החיבור ונסו שוב.', 1); });
+  });
+})();
+</script>
+<style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}</style>
+<script src="places.js?v=3"></script><script src="si.js?v=4"></script>
+<script>
+/* איפה העסק נמצא: כמה מקומות (לא חובה, משלים את אזורי השירות), עם רשימה שנפתחת בהקלדה */
+(function () {
+  var HC = document.getElementById('hch'), HQ = document.getElementById('hoodq'), HV = document.getElementById('hood'), HN = document.getElementById('hoodn'), W = document.querySelector('.hoodw'), H = [];
+  var es = function (x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  // מתחת לחיפוש רואים את כל מה שנבחר: מקומות שהוקלדו וגם ערים שסומנו בכפתורים
+  function draw() { HV.value = H.join('; '); var A = []; [].forEach.call(document.querySelectorAll('input[name=ar]:checked'), function (i) { if (A.indexOf(i.value) < 0 && H.indexOf(i.value) < 0) A.push(i.value); });
+    HC.innerHTML = H.map(function (x, i) { return '<span class="hc" role="listitem">' + es(x) + '<button type="button" data-hx="' + i + '" aria-label="הסרת ' + es(x) + '">×</button></span>'; }).join('')
+      + A.map(function (x) { return '<span class="hc" role="listitem">' + es(x) + '<button type="button" data-ax="' + es(x) + '" aria-label="הסרת ' + es(x) + '">×</button></span>'; }).join('');
+    HC.hidden = !(H.length + A.length); if (!HC.hidden) { var an = document.getElementById('arn'), as = document.getElementById('ars'); if (an) an.textContent = ''; if (as) as.classList.remove('bad'); } }
+  // עיר שיש לה כפתור: מסמנים את הכפתור. שכונה ("רמות, ירושלים"): נשמרת כמקום בלבד, בלי לסמן את כל העיר
+  function add(v, keep) { v = String(v || '').replace(/[·|;]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60); if (!v || H.indexOf(v) >= 0) return;
+    if (!keep && window.__areas) { var parts = v.split(','), cy = parts[parts.length - 1].trim(); if (parts.length === 1 && __areas.pick(cy) === cy) { HN.textContent = ''; return; } } if (H.length >= 6) { HN.textContent = 'אפשר עד 6 מקומות.'; return; } H.push(v); W.classList.remove('bad'); HN.textContent = ''; draw(); if (!keep) look(v); }
+  // מקום שלא ברשימה: מחפשים אותו במפה דרך השרת שלנו. נשמר רק מיקום מעוגל, ומסמנים את העיר הקרובה
+  var GV = {};
+  // העיר הקרובה שיש לה כפתור (לפי ערים ושכונות ידועות), עד 20 ק"מ
+  function city(la, lo) {
+    var CH = [].map.call(document.querySelectorAll('input[name=ar]'), function (i) { return i.value; }), b = '', bd = 20;
+    citiPlaces.geo.forEach(function (g) { var cy = String(g[0]).split(',').pop().trim(); if (CH.indexOf(cy) < 0) return; var dy = (g[1] - la) * 111, dx = (g[2] - lo) * 95, d = Math.sqrt(dx * dx + dy * dy); if (d < bd) { bd = d; b = cy; } });
+    return b;
+  }
+  var LK = {}, P = null, NF = 0;
+  function live(v) { return H.indexOf(v) >= 0 || HQ.value.trim() === v; }
+  function need(v) { return v && v.length > 1 && !LK[v] && window.citiPlaces && v !== 'כל הארץ' && v !== 'אונליין' && citiPlaces.list.indexOf(v) < 0; }
+  function look(v) {
+    if (!need(v)) return; LK[v] = 1;
+    HN.textContent = 'מחפשים את "' + v + '" במפה…';
+    P = fetch('https://square-dew-9161.a0503819577.workers.dev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'geoq', q: v }) })
+      .then(function (r) { return r.json(); }).then(function (a) {
+        if (!live(v)) return;
+        if (!a || !a.found) { HN.textContent = 'לא מצאנו את "' + v + '" במפה. מומלץ ללחוץ על הסיכה כדי לזהות את המיקום הנוכחי, או לסמן ידנית את העיר הקרובה אליכם.'; NF = 1; tog(); if (GB) { GB.classList.add('pulse'); setTimeout(function () { GB.classList.remove('pulse'); }, 5200); } return; }
+        var g = document.getElementById('geo'); if (!g.value) { g.value = (+a.lat).toFixed(2) + ',' + (+a.lon).toFixed(2); GV[v] = g.value; }
+        var c = city(+a.lat, +a.lon);
+        HN.textContent = '✓ זוהה: ' + v + (c && c !== v ? ', ליד ' + c : '') + '.';
+      }).catch(function () { if (live(v)) HN.textContent = ''; }).then(function () { P = null; });
+  }
+  // גם בלי "+": מה שכתוב בשורה נבדק כשמפסיקים להקליד. מיקום של טקסט שנמחק מהשורה מתבטל
+  var DT = null;
+  HQ.addEventListener('input', function () {
+    clearTimeout(DT); NF = 0; tog(); var gi = document.getElementById('geo'); if (/זוהה|במפה/.test(HN.textContent)) HN.textContent = '';
+    Object.keys(GV).forEach(function (k) { if (!live(k) && gi.value === GV[k]) { gi.value = ''; delete GV[k]; delete LK[k]; } });
+    DT = setTimeout(function () { look(HQ.value.trim()); }, 900);
+  });
+  window.__hoodWait = { busy: function () { return !!P || need(HQ.value.trim()); }, wait: function () { clearTimeout(DT); look(HQ.value.trim()); return Promise.race([P || Promise.resolve(), new Promise(function (ok) { setTimeout(ok, 4000); })]); } };
+  window.__hood = { draw: draw, add: add, set: function (L) { H = []; (L || []).forEach(function (x) { if (x !== 'כל הארץ' && x !== 'אונליין') add(x, 1); }); draw(); }, flush: function () { if (HQ.value.trim()) { add(HQ.value); HQ.value = ''; } return H.length; }, bad: function () { W.classList.add('bad'); HN.textContent = 'צריך לבחור לפחות מקום אחד, או לסמן למעלה "כל הארץ" או "אונליין".'; HQ.focus(); } };
+  // בחירה מהרשימה נכנסת לשורת החיפוש עצמה. "+" (או Enter) מוסיף אותה מתחת ומרוקן את השורה, כדי להוסיף עוד מקום
+  function put(v) { HQ.value = v; NF = 0; tog(); HN.textContent = ''; W.classList.remove('bad'); }
+  if (window.citiPlaces) citiPlaces.attach(HQ, { geo: false, onPick: put });
+  var PL = document.createElement('button'); PL.type = 'button'; PL.className = 'hqp'; PL.setAttribute('aria-label', 'הוספת מקום נוסף'); PL.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  HQ.parentNode.appendChild(PL);
+  // "המיקום הנוכחי" הופך לאייקון בתוך השורה: כשהשורה ריקה רואים את האייקון, כשיש בה מקום רואים "+"
+  var GB = document.getElementById('argeo'); if (GB) { GB.setAttribute('aria-label', 'לפי המיקום הנוכחי'); GB.title = 'לפי המיקום הנוכחי'; var gs = GB.querySelector('svg'); gs.setAttribute('width', '20'); gs.setAttribute('height', '20'); GB.innerHTML = gs.outerHTML; HQ.parentNode.appendChild(GB); }
+  function tog() { var f = !!HQ.value.trim(); PL.hidden = !f; if (GB) { GB.hidden = f && !NF; GB.classList.toggle('two', f && !!NF); } }
+  HQ.addEventListener('input', tog); tog();
+  PL.addEventListener('click', function () { if (HQ.value.trim()) { add(HQ.value); HQ.value = ''; } tog(); HQ.focus(); });
+  window.__hood.put = put;
+  HQ.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.defaultPrevented) { e.preventDefault(); if (HQ.value.trim()) { add(HQ.value); HQ.value = ''; } tog(); } });
+  HC.addEventListener('click', function (e) { var ax = e.target.closest('[data-ax]'); if (ax) { var i0 = [].filter.call(document.querySelectorAll('input[name=ar]'), function (i) { return i.value === ax.dataset.ax; })[0]; if (i0) { i0.checked = false; i0.dispatchEvent(new Event('change', { bubbles: true })); } return; } var b = e.target.closest('[data-hx]'); if (!b) return; var rv = H[+b.dataset.hx], gi = document.getElementById('geo'); if (GV[rv] && gi.value === GV[rv]) gi.value = ''; H.splice(+b.dataset.hx, 1); draw(); HQ.focus(); });
+})();
+/* מיקום נוכחי: האזור מחושב בטלפון. השכונה מגיעה מהשרת שלנו (מיקום מעוגל), ונשמר רק מיקום משוער לחישוב מרחק */
+(function () {
+  // אזורי שירות: ערים מרכזיות בשורה הראשית, וכל השאר בהרחבה לפי אזור. "כל האזור" = שמות האזורים הישנים (תואם למה שכבר שמור)
+  var MAIN = ['ירושלים', 'בני ברק', 'בית שמש', 'מודיעין עילית', 'ביתר עילית', 'אלעד'];
+  var GR = [['ירושלים והסביבה', ['ירושלים', 'ביתר עילית', 'בית שמש', 'מעלה אדומים', 'גבעת זאב', 'קרית יערים', 'אפרת', 'כוכב יעקב', 'קרית ארבע', 'מבשרת ציון', 'בית אל']],
+    ['בני ברק וגוש דן', ['בני ברק', 'תל אביב', 'רמת גן', 'גבעתיים', 'פתח תקווה', 'חולון', 'בת ים', 'ראש העין', 'אלעד', 'רמת השרון', 'כפר חבד', 'אור יהודה', 'קרית אונו', 'גני תקווה']],
+    ['מודיעין והסביבה', ['מודיעין עילית', 'מודיעין', 'אחיסמך', 'שעלבים', 'מתתיהו', 'גני מודיעין', 'לוד', 'רמלה', 'נוף איילון', 'חשמונאים', 'מבוא חורון']],
+    ['השרון', ['נתניה', 'הרצליה', 'כפר סבא', 'רעננה', 'הוד השרון', 'עמנואל', 'כפר יונה', 'אבן יהודה']],
+    ['השפלה', ['אשדוד', 'רחובות', 'ראשון לציון', 'נס ציונה', 'יבנה', 'בית חלקיה', 'קוממיות', 'יד בנימין', 'בני עיש', 'גדרה', 'קרית עקרון']],
+    ['צפון', ['חיפה', 'צפת', 'טבריה', 'רכסים', 'כפר חסידים', 'קרית אתא', 'כרמיאל', 'נהריה', 'עפולה', 'חדרה', 'חריש', 'חצור הגלילית', 'קרית שמונה', 'מגדל העמק']],
+    ['דרום', ['באר שבע', 'אשקלון', 'אופקים', 'נתיבות', 'קרית גת', 'קרית מלאכי', 'שדרות', 'דימונה', 'ערד', 'תפרח', 'אילת']]];
+  var ars = document.getElementById('ars'), all = document.getElementById('arall'), more = document.getElementById('armore'), cnt = document.getElementById('arcnt'), n = document.getElementById('arn');
+  var es = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var chip = function (v, cls, t) { return '<label class="arc' + (cls ? ' ' + cls : '') + '"><input type="checkbox" name="ar" value="' + es(v) + '"><span>' + es(t || v) + '</span></label>'; };
+  ars.innerHTML = chip('כל הארץ', 'wide') + chip('אונליין', 'wide') + '<i class="sep"></i>' + MAIN.map(function (c) { return chip(c); }).join('');
+  all.innerHTML = GR.map(function (g) { return '<div class="arg"><h4>' + es(g[0]) + '</h4><div class="ars">' + chip(g[0], 'reg', 'כל האזור') + g[1].map(function (c) { return chip(c); }).join('') + '</div></div>'; }).join('') + '<div class="arg" id="arx" hidden><h4>עוד</h4><div class="ars"></div></div>';
+  // עיר שמופיעה גם בשורה הראשית וגם ברשימה המלאה: מסומנת בשתיהן
+  function sync() { var on = {}; [].forEach.call(document.querySelectorAll('input[name=ar]:checked'), function (i) { on[i.value] = 1; }); [].forEach.call(document.querySelectorAll('input[name=ar]'), function (i) { i.checked = !!on[i.value]; }); }
+  // כל עיר שיש לה כפתור נמצאת גם בחיפוש
+  if (window.citiPlaces) GR.forEach(function (g) { g[1].forEach(function (c) { if (citiPlaces.list.indexOf(c) < 0) citiPlaces.list.push(c); }); });
+  function count() { var U = {}; [].forEach.call(document.querySelectorAll('input[name=ar]:checked'), function (i) { U[i.value] = 1; }); var k = Object.keys(U).length; cnt.hidden = !k; cnt.textContent = k ? 'נבחרו ' + k : ''; if (window.__hood && __hood.draw) __hood.draw(); }
+  function open(o) { all.hidden = !o; more.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  more.addEventListener('click', function () { open(all.hidden); });
+  document.querySelector('.arw').addEventListener('change', function (e) { if (e.target.name === 'ar') { var t = e.target; [].forEach.call(document.querySelectorAll('input[name=ar]'), function (i) { if (i.value === t.value) i.checked = t.checked; }); ars.classList.remove('bad'); n.textContent = ''; count(); } });
+  // סימון לפי רשימה (בעדכון פרטים): ערכים שלא קיימים נוספים תחת "עוד"
+  window.__areas = {
+    set: function (L) {
+      [].forEach.call(document.querySelectorAll('input[name=ar]'), function (x) { x.checked = false; });
+      (L || []).forEach(function (v) { v = String(v).trim(); if (!v) return; var x = [].filter.call(document.querySelectorAll('input[name=ar]'), function (i) { return i.value === v; })[0]; if (!x) { var bx = document.getElementById('arx'); bx.hidden = false; bx.querySelector('.ars').insertAdjacentHTML('beforeend', chip(v)); x = bx.querySelector('input[value="' + es(v) + '"]'); } x.checked = true; });
+      sync(); count(); if (all.querySelector('input:checked')) open(true);
+    },
+    pick: function (city) { // סימון לפי העיר שזוהתה: העיר עצמה, ואם אין, האזור שלה
+      var v = city, x = [].filter.call(document.querySelectorAll('input[name=ar]'), function (i) { return i.value === v; })[0];
+      if (!x) GR.forEach(function (g) { if (!x && g[1].indexOf(city) >= 0) { v = g[0]; x = [].filter.call(document.querySelectorAll('input[name=ar]'), function (i) { return i.value === v; })[0]; } });
+      if (!x) return '';
+      x.checked = true; sync(); count(); if (x.closest('.arg')) open(true); return v;
+    }
+  };
+  // "לפי המיקום הנוכחי": מחכים למיקום מדויק. שכונה רק כשהמיקום מדויק, אחרת רק העיר
+  var b = document.getElementById('argeo'), hn = document.getElementById('hoodn');
+  if (!b || !window.citiPlaces) return;
+  b.addEventListener('click', function () {
+    b.disabled = true; hn.textContent = 'מאתר מיקום מדויק…';
+    citiPlaces.best(function (la, lo, acc) {
+      var ok = acc <= 400, near = citiPlaces.near(la, lo), c0 = near.split(',').pop().trim();
+      if (acc <= 3000) document.getElementById('geo').value = la.toFixed(2) + ',' + lo.toFixed(2);
+      hn.textContent = 'מזהים את המקום…';
+      var done = 0, fin = function (hood, city) {
+        if (done++) return; b.disabled = false; city = city || c0;
+        var place = [ok ? hood : '', city].filter(function (z) { return z && String(z).trim(); }).filter(function (z, i, X) { return X.indexOf(z) === i; }).join(', ');
+        // זוהתה שכונה: נכנסת לשורה (בלי לסמן את כל העיר). זוהתה רק עיר עם כפתור: מסמנים את הכפתור
+        var ar = place && place.indexOf(',') < 0 && window.__areas && __areas.pick(place) === place ? place : '';
+        if (place && !ar && window.__hood) __hood.put(place);
+        hn.textContent = (place ? '✓ זוהה: ' + place + '.' : 'לא זוהה מקום. אפשר להקליד.') + (ok ? '' : ' המיקום בטלפון לא מדויק מספיק לזיהוי שכונה. הקלידו את השכונה ובחרו מהרשימה.') + (ar ? ' סימנו גם "' + ar + '".' : '') + ' המיקום המדויק לא נשמר.';
+      };
+      setTimeout(function () { fin('', ''); }, 7000);
+      fetch('https://square-dew-9161.a0503819577.workers.dev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'geo', lat: la, lon: lo }) }).then(function (r) { return r.json(); }).then(function (a) { fin(a.hood || a.road || '', a.city || ''); }).catch(function () { fin('', ''); });
+    }, function (m) { b.disabled = false; hn.textContent = m; });
+  });
+})();
+</script>
+</body>
+</html>

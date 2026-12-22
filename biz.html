@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מאגר העסקים | קהילת פלוס מינוס</title>
+<meta property="og:title" content="מאגר אנשי המקצוע של ציטי">
+<meta property="og:description" content="מאות עסקים מקהילת פלוס מינוס – לפי תחום ואזור, עם המלצות.">
+<meta property="og:image" content="https://yossitron.github.io/yossitron/img/app/og-pros.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="מאגר העסקים של קהילת פלוס מינוס: מחפשים לפי תחום או מילה, ופונים לבעל העסק ישירות בוואטסאפ.">
+<meta name="theme-color" content="#17123F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--navy:#17123F;--navy2:#2A2366;--mark:#FFD24A;--bg:#F4F5FA;--line:#E3E5EF;--ink:#1F1F35;--muted:#6B6E85;--wa:#15803D}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#3B2F8F 0%,transparent 60%),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:38px 18px 76px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -56px -10%;height:110px;background:var(--bg);border-radius:50% 50% 0 0}
+.tag{display:inline-block;background:var(--mark);color:var(--navy);font-weight:800;font-size:13px;padding:4px 14px;border-radius:99px}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.15;margin:14px 0 8px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--mark)}
+.hero p{max-width:560px;margin:0 auto;opacity:.9;font-size:16.5px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:14px}
+.stats span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:99px}
+.stats b{color:var(--mark)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(244,245,250,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);padding:10px 0 6px;margin-top:-44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 46px 14px 132px;box-shadow:0 8px 30px rgba(23,18,63,.08);transition:border-color .15s,box-shadow .15s}
+.search input:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 4px rgba(255,210,74,.5)}
+.search .ic{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:19px;opacity:.6;pointer-events:none}
+.search .clr{position:absolute;left:94px;top:50%;transform:translateY(-50%);border:0;background:#EEF0F7;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:none;color:var(--muted)}
+.search.has .clr{display:block}
+.ai{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:var(--navy);color:var(--mark);font:inherit;font-weight:800;font-size:14.5px;padding:5px 12px 5px 10px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.cb{border-radius:50%;vertical-align:middle;display:inline-block}.cb.s{width:26px;height:26px;margin-inline-end:6px}.cb.l{width:42px;height:42px;flex:none}
+.cta a{display:inline-flex;align-items:center}
+.ai{display:inline-flex;align-items:center}
+.ai:active{transform:translateY(-50%) scale(.96)}
+.citi{background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(23,18,63,.10);border:2px solid var(--mark);padding:16px 18px;margin:14px 0 0;animation:up .3s ease both}
+.citi[hidden]{display:none}
+.citi .hd{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--navy);margin-bottom:8px}
+.citi .hd span{width:36px;height:36px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:19px}
+.citi .hd button{margin-inline-start:auto;border:0;background:#EEF0F7;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--muted)}
+.citi .tx{font-size:15.5px;white-space:normal}
+.citi .tx b{color:var(--navy)}
+.citi .was{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.citi .was a{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:12px}
+.citi .more{display:inline-block;margin-top:12px;font-weight:700;color:var(--navy2);font-size:14px}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-inline-start:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--navy2);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:transform .12s,background .15s,border-color .15s}
+.chip small{font-weight:500;color:var(--muted);margin-inline-start:4px}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.on small{color:var(--mark)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);padding:4px 2px 0}
+.meta b{color:var(--ink)}
+.ask2{display:inline-flex;align-items:center;border:1.5px solid var(--mark);background:#FFF8E1;color:var(--navy);font:inherit;font-weight:800;font-size:14px;padding:3px 12px 3px 8px;border-radius:99px;cursor:pointer}
+.ask2[hidden]{display:none}.ask2 .cb.s{width:24px;height:24px}
+.grid{display:grid;gap:16px;padding:14px 0 30px}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.sec{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--navy);margin:14px 0 -4px}
+.sec:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--line))}
+.sec.tg{width:100%;border:0;background:none;font-family:inherit;cursor:pointer;text-align:right;padding:6px 2px;border-radius:12px}.sec.tg:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.sec .chev{order:9;flex:none;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.sec .chev::before{content:"";width:8px;height:8px;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:translateY(1px) rotate(-135deg);transition:transform .2s}
+.sec.tg[aria-expanded=false] .chev::before{transform:translateY(-2px) rotate(45deg)}
+.card[hidden]{display:none}
+.sec .n{font-size:13px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);padding:2px 10px;border-radius:99px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(23,18,63,.07);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;border-top:5px solid var(--c,#ccc);animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;gap:12px;align-items:flex-start}
+.av{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--c,#eee)}
+.nm{font-weight:800;font-size:18px;line-height:1.3;color:var(--navy)}
+.cat{font-size:13px;color:var(--muted);font-weight:500}
+.sv{font-size:15.5px}
+.row{font-size:14px;color:var(--muted)}
+.row b{color:var(--ink);font-weight:700}
+.uq{background:#FFF8E1;border-inline-start:4px solid var(--mark);border-radius:10px;padding:8px 12px;font-size:14.5px;font-weight:500}
+.ct{font-size:14px;color:var(--muted);word-break:break-word}
+.ct-m{display:flex;align-items:center;gap:6px;margin-top:4px}.ct-m svg{flex:none;color:#7A6FD0}.ct a{color:var(--navy2);font-weight:700;text-decoration:none;border-bottom:1px dashed currentColor}
+.btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:15.5px;padding:12px 10px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .12s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.tel{background:#EEF0F7;color:var(--navy);flex:.6}
+.btn svg{width:20px;height:20px}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border-radius:20px;padding:36px 20px;color:var(--muted)}
+.nm-box{margin-top:4px;text-align:right;background:linear-gradient(180deg,#FFFBF0,#FFF4D6);border:1px solid #F1D98F;border-radius:20px;padding:18px 16px 16px;color:#2A2366;font-size:15px;line-height:1.65;box-shadow:0 6px 18px rgba(23,18,63,.08)}
+.nm-h{display:block;color:var(--navy);font-size:18px;font-weight:800;margin-bottom:4px}
+.nm-p{margin:0 0 14px;color:#4A4570}
+.nm-opt{display:flex;flex-direction:column;gap:10px}
+.nm-o{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:right;background:#fff;border:1px solid #E7E2F3!important;border-radius:16px;padding:12px 14px;font:inherit;color:var(--navy);text-decoration:none;cursor:pointer;box-shadow:0 2px 6px rgba(23,18,63,.05);transition:transform .15s,box-shadow .15s}
+.nm-o:hover,.nm-o:focus-visible{transform:translateY(-1px);box-shadow:0 6px 14px rgba(23,18,63,.1)}
+.nm-i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.nm-i svg{width:22px;height:22px}
+.nm-wa .nm-i{background:#25D366;color:#fff}.nm-gr .nm-i{background:var(--navy);color:#FFD24A}.nm-rm .nm-i{background:#FFC21A;color:#17123F}
+.nm-t{display:flex;flex-direction:column;line-height:1.35}.nm-t b{font-size:15.5px}.nm-t small{font-size:13px;color:#6B6790;font-weight:400;margin-top:2px}
+.nm-form{display:grid;gap:10px;margin-top:12px;background:#fff;border:1px solid #E7E2F3;border-radius:16px;padding:14px}.nm-form[hidden],.nm-opt [hidden]{display:none!important}
+.nm-form label{font-size:13px;font-weight:700;color:var(--navy);display:grid;gap:4px}
+.nm-form input{font:inherit;font-weight:400;padding:11px 12px;border:1.5px solid #DAD5EC;border-radius:12px;width:100%;box-sizing:border-box;background:#FBFAFF}
+.nm-form input:focus{outline:none;border-color:var(--navy);background:#fff}
+.nm-via{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy)}.nm-via span{flex-basis:100%}.nm-via label{display:flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid #DAD5EC;border-radius:999px;background:#FBFAFF;cursor:pointer;font-weight:700}.nm-via label:has(input:checked){border-color:var(--navy);background:#17123F;color:#fff}.nm-via input{accent-color:#FFC21A;margin:0}.nm-form label[hidden]{display:none!important}
+.nm-form button{border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;background:#FFC21A;color:#17123F;cursor:pointer}
+.nm-msg{font-size:14px}.nm-ok{display:flex;gap:10px;align-items:center}.nm-ok .nm-i{background:#25D366;color:#fff}
+.empty b{display:block;font-size:20px;color:var(--navy);margin-bottom:6px}
+.sk{height:210px;background:linear-gradient(90deg,#fff 0%,#F0F1F7 50%,#fff 100%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:20px;box-shadow:0 6px 24px rgba(23,18,63,.05)}
+@keyframes sh{to{background-position:-200% 0}}
+.cta{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;padding:28px 22px;text-align:center;margin:10px 0 40px}
+.cta h2{margin:0 0 6px;font-size:24px;font-weight:900}
+.cta p{margin:0 0 16px;opacity:.88}
+.cta .go{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cta a{background:var(--mark);color:var(--navy);font-weight:800;text-decoration:none;padding:12px 22px;border-radius:14px}
+.cta a.alt{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+.up{position:fixed;left:16px;bottom:18px;z-index:6;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:var(--mark);font-size:22px;box-shadow:0 8px 24px rgba(23,18,63,.3);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.up.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sec.more{justify-content:center;text-align:center;font-size:17px;color:#5a5470;margin:18px 0 2px;padding:10px 0;border-top:2px dashed #e4dcc6}
+.ai .al{display:flex;flex-direction:column;line-height:1.05;align-items:center}
+.ai .al small{font-size:10.5px;font-weight:800;color:#b9b4cc;margin-top:2px;display:flex;align-items:center;gap:3px}
+.ai .al small::before{content:"";width:7px;height:7px;border-radius:50%;background:#8d88a3}
+.ai.on{background:linear-gradient(135deg,#1E8E3E,#15702f);color:#fff;box-shadow:0 0 0 3px rgba(30,142,62,.22)}
+.ai.on .al small{color:#d9ffe4}.ai.on .al small::before{background:#7CFF9E;box-shadow:0 0 6px #7CFF9E}
+.tip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:12px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.tip.show{opacity:1}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.collab{display:block;width:100%;margin:8px 0 2px;padding:9px 12px;border:1.5px dashed #b9a7e8;border-radius:12px;background:#F5F1FF;color:var(--navy);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;text-align:center}
+.collab.on{border-style:solid;border-color:#1E8E3E;background:#EAF7EE}
+.also{margin:18px 0 10px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#F1ECFF,#FFF8E6);border:1px solid #E4DCFA;display:flex;flex-direction:column;gap:12px;grid-column:1/-1}
+.also-t b{display:block;font-size:17px;color:#17123F}.also-t small{color:#4A4570;font-size:14px}
+.also-b{border:0;border-radius:14px;background:#17123F;color:#FFD24A;font-family:inherit;font-weight:800;font-size:16px;padding:13px;cursor:pointer}
+.card.xc[hidden]{display:none}
+
+/* n95: תמונות תלת־ממד במקום אייקונים */
+.si-img{display:inline-block;width:1.45em;height:1.45em;object-fit:contain;vertical-align:-.38em;flex:none;stroke:none}
+.av .si-img{width:74%;height:74%;vertical-align:middle}
+.chip .si-img{width:22px;height:22px;vertical-align:-6px}
+.sec .si-img{width:28px;height:28px;vertical-align:-8px}
+/* טקסט האתר נעול להעתקה; פתוח רק בצ׳אט עם ציטי, בדיונים בפורום ובשדות כתיבה */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+</style>
+<style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
+<script src="si.js?v=4"></script>
+<script src="cats.js?v=3"></script>
+<script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');
+/* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
+addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
+<style>/* באפליקציה הבקשות לא במאגר: שליחת בקשה מתפריט ה־+, בקשות מלקוחות מתפריט הפרופיל */
+html.emb #rqb,html.emb #opnr{display:none!important}
+/* באפליקציה: הסטטוסים למעלה, והחיפוש מתחתיהם */
+html.emb .bar .st-hd{margin-top:14px}
+/* הרקע של החיפוש הצמוד מתחיל 24px מעליו: מרווח כדי שלא יכסה את שמות הסטטוסים */
+html.emb #stStrip{margin-bottom:16px!important;padding-bottom:4px}</style>
+<style>html.emb .hero,html.emb .cta,html.emb body>footer,html.emb .up,html.emb .collab{display:none!important}
+html.emb body{background:#F4F5FA}
+html.emb .bar{position:sticky;top:0;margin-top:0!important;padding:12px 0 4px;background:rgba(244,245,250,.96);box-shadow:0 1px 0 #E6E3F0}
+html.emb .wrap{padding:0 12px}
+/* n76: באפליקציה רק החיפוש נשאר צמוד למעלה; התחומים והכפתורים נגללים עם התוכן */
+html.emb .bar,html.emb .bar>.wrap{display:contents}
+html.emb .bar .wrap>*{margin-left:12px;margin-right:12px}
+html.emb .bar .opnr,html.emb .bar .rqb,html.emb .bar .collab{width:calc(100% - 24px)}
+html.emb #sb{position:sticky;top:8px;z-index:6;margin-top:12px}
+/* n106: רקע מלא מאחורי החיפוש הצמוד (מלמעלה ועד קצת מתחתיו, עם מעבר רך) – שלא יציץ תוכן חתוך מעליו או מתחתיו בגלילה */
+html.emb #sb::before{content:"";position:absolute;z-index:-1;left:-12px;right:-12px;top:-24px;bottom:-18px;pointer-events:none;background:linear-gradient(to bottom,#F4F5FA 0,#F4F5FA calc(100% - 18px),rgba(244,245,250,0) 100%)}
+html.emb .bar .rqb{margin-bottom:6px}
+html.emb .search input{font-size:16px;padding:12px 42px 12px 124px;border-radius:14px;box-shadow:0 2px 10px rgba(23,18,63,.06)}
+html.emb .chips{gap:6px;padding:10px 0 4px}html.emb .chip{font-size:14px;padding:7px 12px;border-width:1px}
+html.emb .meta{font-size:13px;padding:2px 0 4px;min-height:28px}
+html.emb .grid{gap:12px;padding:10px 0 24px}
+html.emb .sec{font-size:15px;font-weight:800;margin:10px 0 -2px;color:#4A4570}html.emb .sec .n{font-size:12px;padding:1px 8px}
+html.emb .card{border-radius:16px;padding:14px 14px 12px;gap:8px;border-top:0;border-left:0;border-right:4px solid var(--c,#ccc);box-shadow:0 2px 12px rgba(23,18,63,.06)}
+html.emb .av{width:40px;height:40px;border-radius:12px;font-size:20px}
+html.emb .nm{font-size:16.5px}html.emb .sv{font-size:14.5px;line-height:1.5;color:#2A2366}html.emb .row,html.emb .ct{font-size:13.5px}
+html.emb .btn{font-size:15px;padding:10px 8px;border-radius:12px}html.emb .btn svg{width:18px;height:18px}
+html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
+<style>/* n78: "בקרוב" לבקשת זמינות ומחיר */
+#rqsoon{position:fixed;inset:0;z-index:999;background:rgba(17,12,48,.62);display:grid;place-items:center;padding:20px;backdrop-filter:blur(3px)}
+#rqsoon[hidden]{display:none}
+#rqsoon{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;place-items:normal}#rqsoon>.rqs-in{margin:auto}
+/* n91: נכנס במסך אחד */#rqsoon{padding:10px}#rqsoon .rqs-in{padding:16px 18px 14px}#rqsoon .rqs-art,#rqsoon .rqs-art img{height:clamp(70px,16vh,150px)}#rqsoon .rqs-in .rqs-k{margin:8px 0 4px}#rqsoon .rqs-in h3{margin:4px 0 6px;font-size:18px;line-height:1.3}#rqsoon .rqs-in p{margin:0 0 8px;font-size:14.5px;line-height:1.5}#rqsoon .rqs-in .rqs-q{margin:0 0 4px;font-size:14px}#rqsoon .ln-b{margin-top:12px;padding:12px 16px}#rqsoon .ln-sh{margin-top:8px;padding:9px 16px}
+.soon-b{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:4px;margin-inline-start:8px;padding:3px 10px 3px 9px;border-radius:99px;background:linear-gradient(135deg,#FFE58A 0%,#FFC83D 45%,#F5A524 100%);color:#2A1B00;font:800 11px/1.25 Heebo,sans-serif;letter-spacing:.2px;white-space:nowrap;vertical-align:middle;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.55) inset,0 2px 8px rgba(245,165,36,.45),0 0 0 3px rgba(255,210,74,.18);animation:soonGlow 2.8s ease-in-out infinite}
+.soon-b::before{content:"";width:9px;height:9px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E") center/contain no-repeat;animation:soonTw 2.8s ease-in-out infinite}
+.soon-b::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);transform:translateX(-120%);animation:soonSh 3.6s ease-in-out infinite}
+@keyframes soonSh{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@keyframes soonTw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(45deg)}}
+@keyframes soonGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.55) inset,0 2px 8px rgba(245,165,36,.4),0 0 0 3px rgba(255,210,74,.14)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.55) inset,0 3px 14px rgba(245,165,36,.6),0 0 0 5px rgba(255,210,74,.22)}}
+@media (prefers-reduced-motion:reduce){.soon-b,.soon-b::before,.soon-b::after{animation:none}}
+.rqs-in{position:relative;max-width:360px;width:100%;background:linear-gradient(165deg,#1E1650,#3A2C8C);color:#fff;border-radius:24px;padding:26px 22px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.rqs-x{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:16px;cursor:pointer}
+.rqs-art{position:relative;height:150px;display:grid;place-items:end center}
+.rqs-q .rqs-im{width:22px;height:22px;vertical-align:-5px;display:inline-block}.rqs-art img{height:150px;width:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));animation:rqsb 2.4s ease-in-out infinite}
+.rqs-art span{position:absolute;color:#FFD24A;font-size:18px;animation:rqst 1.8s ease-in-out infinite}
+.rqs-art span:nth-child(1){top:14px;right:28%}.rqs-art span:nth-child(2){top:50px;left:24%;animation-delay:.6s;font-size:13px}.rqs-art span:nth-child(3){top:4px;left:36%;animation-delay:1.1s;font-size:11px}
+.rqs-k{display:inline-block;margin:14px 0 6px;padding:4px 14px;border-radius:99px;background:#FFD24A;color:#17123F;font:800 14px Rubik,Heebo,sans-serif;letter-spacing:.5px}
+.rqs-in h3{margin:6px 0 8px;font:800 19px Rubik,Heebo,sans-serif}
+.rqs-in p{margin:0 0 14px;color:#DCD6FA;font-size:15px;line-height:1.6}
+.rqs-in .rqs-k{color:#17123F;margin:14px 0 6px}
+.rqs-in .rqs-q{margin:0 0 16px;color:#FFD24A;font-weight:700;font-size:14.5px}
+.rqs-ok{width:100%;border:0;border-radius:14px;padding:13px;background:#FFC21A;color:#17123F;font:700 16px Rubik,Heebo,sans-serif;cursor:pointer}
+@keyframes rqsb{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes rqst{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.rqs-art img,.rqs-art span{animation:none}}
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
+</head>
+<body>
+<header class="hero">
+  <span class="tag">קהילת פלוס מינוס</span>
+  <h1>מאגר <em>העסקים</em> של הקהילה</h1>
+  <p>מוצאים בעל מקצוע מהקהילה לפי תחום או מילה, ופונים אליו ישירות בוואטסאפ.</p>
+  <div class="stats"><span><b id="sN">…</b> עסקים</span><span><b id="sC">…</b> תחומים</span><span>מתעדכן אוטומטית</span></div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="search" id="sb">
+      <span class="ic">🔍</span>
+      <input id="q" type="search" placeholder="מה מחפשים? למשל: משכנתא, צלם" autocomplete="off" enterkeyhint="search" aria-label="חיפוש עסק">
+      <button class="clr" id="clr" aria-label="ניקוי החיפוש">✕</button>
+      <button class="ai" id="ai" type="button" role="switch" aria-checked="false" aria-label="סיוע ציטי בחיפוש"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128"><span class="al">ציטי<small id="togTxt">כבוי</small></span></button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="תחומים"></div>
+    <button class="collab" id="collab" type="button">🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ</button>
+    <div class="meta"><span id="cnt"></span><button class="ask2" id="ask2" type="button" hidden><img class="cb s" src="img/citi-badge.webp" alt="">מה ציטי ממליץ?</button></div>
+    <button class="rqb" id="rqb" type="button" hidden>📨 בקשת זמינות ומחיר מכמה אנשי מקצוע</button>
+    <button class="opnr" id="opnr" type="button" hidden><span id="opnT">בקשות פתוחות מלקוחות</span> <b id="opnN"></b><i aria-hidden="true">‹</i></button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="st-strip" id="stStrip" hidden></div>
+  <script>if(document.documentElement.classList.contains('emb')){var sb0=document.getElementById('sb');sb0.parentNode.insertBefore(document.getElementById('stStrip'),sb0)}</script>
+  <div class="citi" id="citi" hidden><div class="hd"><img class="cb l" src="img/citi-badge.webp" alt="" width="128" height="128">ציטי, הבוט של הקהילה<button id="cx" aria-label="סגירה">✕</button></div><div class="tx" id="ctx"></div><div class="was" id="cwa"></div><a class="more" id="cmore" href="index.html?pm">💬 להמשך שיחה עם ציטי ‹</a></div>
+  <div class="grid" id="grid">
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+  </div>
+  <section class="cta">
+    <h2>יש לכם עסק? הצטרפו למאגר</h2>
+    <p>ממלאים פעם אחת, והעסק מופיע כאן ובהמלצות של ציטי, הבוט של הקהילה.</p>
+    <div class="go"><a href="join.html">➕ הוספת העסק שלי</a><a class="alt" href="index.html?pm"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128">לשאול את ציטי</a></div>
+  </section>
+</main>
+<footer>המידע נמסר על ידי בעלי העסקים. מומלץ לבדוק התאמה לפני התקשרות.</footer>
+<button class="up" id="up" aria-label="חזרה למעלה">↑</button>
+
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec?list=1';
+var CACHE='pm-biz-v1';
+// הקטגוריות מגיעות מ־cats.js (משותף לאתר, לבוט ולפורום)
+var G=PMCAT.L.map(function(c){return [c[0],c[2],c[4],c[3],[c[1]]];});
+var OTHER=['other','💡','שונות','#EEF0F7',[]];
+var byName={};G.forEach(function(g){byName[g[4][0]]=g;});
+function grp(r){return byName[PMCAT.of(r)]||OTHER;}
+
+var $=function(id){return document.getElementById(id);};
+var all=[],cur='all',q='',lastRes=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function norm(s){return String(s||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[״"׳'`]/g,'').replace(/\s+/g,' ').trim();}
+function digits(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('972')===0)d='0'+d.slice(3);return d;}
+function wa(p){var d=digits(p);if(d.length<9)return '';return 'https://wa.me/972'+d.replace(/^0/,'')+'?text='+encodeURIComponent('שלום, הגעתי דרך מאגר העסקים של קהילת פלוס מינוס');}
+function linkify(t){
+  return esc(t).replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(https?:\/\/[^\s·,]+|www\.[^\s·,]+|[a-z0-9-]+\.(?:co\.il|org\.il|com|org|net|co|io|info)(?:\/[^\s·,]*)?)/gi,function(m,mail,u){
+    if(mail)return '<a href="mailto:'+mail+'">'+mail+'</a>';
+    var h=/^https?:/i.test(u)?u:'https://'+u;return '<a href="'+h+'" target="_blank" rel="noopener nofollow">'+u.replace(/^https?:\/\//,'')+'</a>';
+  });
+}
+var WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.2 1.3 15.2 0 12 0 5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>';
+
+function card(b,i){
+  var g=b.g,w=wa(b.phone),tel=digits(b.phone);
+  var h='<article class="card"'+(tel?' data-ph="'+tel+'"':'')+' style="--c:'+g[3]+';animation-delay:'+Math.min(i,12)*25+'ms">';
+  h+='<div class="top"><div class="av" aria-hidden="true">'+g[1]+'</div><div><div class="nm">'+esc(b.name.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u200D\uFE0F]/gu,'').replace(/\s{2,}/g,' ').trim())+'</div><div class="cat">'+esc(g[2])+'</div></div></div>';
+  if(b.services)h+='<div class="sv">'+esc(b.services)+'</div>';
+  if(b.audience)h+='<div class="row"><b>למי:</b> '+esc(b.audience)+'</div>';
+  if(b.unique)h+='<div class="uq">✨ '+esc(b.unique)+'</div>';
+  if(b.collab)h+='<div class="row"><b>🤝 מחפש שת״פ עם:</b> '+esc(b.collab)+'</div>';
+  if(b.contact){var ER=/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,ml=String(b.contact).match(ER)||[],rs=String(b.contact).replace(ER,' ').replace(/\s*[·,|]\s*(?=[·,|]|$)/g,'').replace(/^[\s·,|\-–]+|[\s·,|\-–]+$/g,'').replace(/\s{2,}/g,' ');
+   /* מייל לא מוצג כמיקום: אתר מקבל גלובוס, מייל מקבל מעטפה, ורק מקום אמיתי מקבל סיכה */
+   if(rs)h+='<div class="ct">'+(!/[\u0590-\u05FF]/.test(rs)&&/(https?:\/\/|www\.|\.(co\.il|org\.il|com|org|net|co|io|info)\b)/i.test(rs)?'🌐 ':'📍 ')+linkify(rs)+'</div>';
+   if(ml.length)h+='<div class="ct ct-m"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> '+linkify(ml.join(' · '))+'</div>';}
+  h+='<div class="btns">';
+  if(w)h+='<a class="btn wa" href="'+w+'" target="_blank" rel="noopener">'+WA+'וואטסאפ</a>';
+  if(tel.length>=9)h+='<a class="btn tel" href="tel:'+tel+'">📞 חיוג</a>';
+  return h+'</div></article>';
+}
+
+function chips(){
+  var c={};all.forEach(function(b){c[b.g[0]]=(c[b.g[0]]||0)+1;});
+  var list=G.concat([OTHER]).filter(function(g){return c[g[0]];});
+  var h='<button class="chip'+(cur==='all'?' on':'')+'" aria-pressed="'+(cur==='all')+'" data-k="all">הכול<small>'+all.length+'</small></button>';
+  list.forEach(function(g){h+='<button class="chip'+(cur===g[0]?' on':'')+'" aria-pressed="'+(cur===g[0])+'" data-k="'+g[0]+'">'+g[1]+' '+esc(g[2])+'<small>'+c[g[0]]+'</small></button>';});
+  $('chips').innerHTML=h;$('sC').textContent=list.length;$('sN').textContent=all.length;
+}
+
+var FILL=/^(אני|אנחנו|מחפש|מחפשת|מחפשים|צריך|צריכה|צריכים|רוצה|רוצים|לעשות|מישהו|מישהי|מי|יש|עם|של|את|על|בשביל|עבור|לי|לנו|טוב|טובה|הכי|ממליץ|ממליצים|המלצה|דחוף|איזה|איזו|אפשר|למצוא|לקנות|שעושה|שיודע|בבקשה|תודה|או|גם|כמו|כל|איש|אשת|מקצוע|גבר|אישה|אשה|דווקא|רק)$/;
+var SYN=[
+ [/^(זמר|זמרת|זמרים|שירה|שר|מוזיק|מוסיק|נגן|נגנים|להקה|תזמורת)/,['חזן','מוזיק','תקליט','dj','הגבר','קונצרט']],
+ [/^(צלם|צלמת|צלמים|צלמות|צילומים|מצלם)/,['צילום','צלם','וידאו']],
+ [/^(חתונה|חתונות|מתחתן|מתחתנת|חתן|כלה)/,['חתונ','כלה','כלות','חתנים','חופ','אירוע']],
+ [/^(רוח|רואה|רואת)$/,['רו״ח','רואה חשבון','רואת חשבון','חשבונאות']],
+ [/^(עוד|עורך|עורכת|עורכי)$/,['עו״ד','עורך דין','עורכת דין','משפט']],
+ [/^(אתר|אתרים)$/,['אתר','דפי נחיתה']],
+ [/^(אוכל|כיבוד|מגשים|אירוח)$/,['קייטרינג','מגש','אירוח','כיבוד']],
+ [/^(דירה|דירות|בית)$/,['נדל','דיר','תיווך','משכנת']],
+ [/^(משכנתא|משכנתה|משכנתאות)$/,['משכנת']],
+ [/^(מעצב|מעצבת|עיצוב)$/,['עיצוב','מעצב']],
+ [/^(מחשב|מחשבים|טכנאי)$/,['מחשב','מחשוב']],
+ [/^(שיפוץ|שיפוצים|שיפוצניק|הנדימן)$/,['שיפוצ','הנדימן','תיקונ']],
+ [/^(אינסטלטור|אינסטלטורים|שרברב|אינסטלציה|צנרת|נזילה|סתימה)$/,['אינסטל','צנרת','הנדימן','תחזוקה']],
+ [/^(חשמלאי|חשמלאים|חשמל)$/,['חשמל','הנדימן','תחזוקה']],
+ [/^(מנעולן|מנעולנים|מנעול)$/,['מנעול']]
+];
+function vars(w){var v=[w];SYN.forEach(function(x){if(x[0].test(w))v=v.concat(x[1]);});var x=w.replace(/^(ו|ה|ל|ב|מ|ש|וה|של|לה|בה|מה)(?=[א-ת]{3})/,'');if(x!==w)v.push(x);v.slice().forEach(function(y){var z=y.replace(/(ים|ות|ה|ית)$/,'');if(z.length>=2&&z!==y)v.push(z);});return v;}
+function render(){var F=find(q,cur),words=F.words,res=lastRes=F.res,also=F.also;
+  renderOut(words,res,also);}
+// החיפוש עצמו (משמש גם את "בקשה לאנשי מקצוע" לפי מה שהמשתמש כותב)
+function find(q,cur){
+  var raw=norm(q).replace(/[?!.,״"׳']/g,' ').split(' ').filter(Boolean);
+  var words=raw.filter(function(w){return !FILL.test(w);});if(!words.length&&raw.length)words=raw;
+  var res=all.filter(function(b){
+    if(cur!=='all'&&b.g[0]!==cur)return false;
+    return words.every(function(w){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});});
+  });
+  var loose=false;
+  if(!res.length&&words.length>1){loose=true;
+    var hit=function(b){return words.filter(function(w){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});}).length;};
+    res=all.filter(function(b){return (cur==='all'||b.g[0]===cur)&&hit(b)>0;}).sort(function(a,b){return hit(b)-hit(a);});
+  }
+  if(words.length&&res.length){res.sort(function(a,b){return score(b,words)-score(a,words);});}
+  // תוצאות מדויקות: רק מי שהמקצוע בשם שלו או בתחילת השירותים. השאר מאותו תחום – בסוף, בלחיצה
+  var also=[];
+  if(words.length&&res.length){
+    var cv=function(w){var f=w.replace(/^(ו|ה|ל|ב|מ|ש)(?=[א-ת]{3})/,'').charAt(0);return vars(w).map(norm).filter(function(v){return v.length>=2&&(v.charAt(0)===f||v.charAt(0)===w.charAt(0));});};
+    var core=function(b){var n=norm(b.name),sv=norm(b.services);var ok=function(w){return cv(w).some(function(v){var i=sv.indexOf(v);return n.indexOf(v)>-1||(i>-1&&i<=12&&(i===0||sv.charAt(i-1)===' '));});};return words.length>1?words.some(ok):words.every(ok);};
+    var prim=res.filter(core);
+    if(prim.length){var gs={};prim.forEach(function(b){gs[b.g[0]]=1;});
+      var rel=res.filter(function(b){return prim.indexOf(b)<0&&gs[b.g[0]];});
+      also=rel.concat(all.filter(function(b){return gs[b.g[0]]&&prim.indexOf(b)<0&&rel.indexOf(b)<0&&(cur==='all'||b.g[0]===cur);}));
+      res=prim;}
+  }
+  return {words:words,res:res,also:also,loose:loose};
+}
+window.__rqAll=function(){return all};
+window.__rqFind=function(t){var F=find(t,'all'),L0=!!F.loose;
+  // משפט חופשי שלא נמצא בשלמותו: לוקחים את המילה הראשונה שמזהה איש מקצוע (למשל "אינסטלטור הלך לי...")
+  if(F.loose)for(var k=0;k<F.words.length;k++){var G=find(F.words[k],'all');if(G.res.length){F=G;break;}}
+  var P=F.res.slice(),A=F.also.slice();
+  // מעט התאמות מדויקות: מוסיפים מי שמתאים לכל מילה בנפרד (למשל "שיפוץ מטבח" → גם קבלני שיפוצים)
+  if(P.length<3&&F.words.length>1)F.words.forEach(function(w){var G=find(w,'all');G.res.forEach(function(b){if(P.indexOf(b)<0&&P.length<10)P.push(b);});G.also.forEach(function(b){if(P.indexOf(b)<0&&A.indexOf(b)<0)A.push(b);});});
+  return {res:P.concat(A.filter(function(b){return P.indexOf(b)<0;})),n:P.length,loose:L0};};
+function renderOut(words,res,also){
+  var h='';
+  if(!res.length){h='<div class="empty"><b>לא מצאנו עסק כזה</b>נסו מילה אחרת, או <a href="#" class="goai">תנו לציטי לחפש בשבילכם <img class="cb s" src="img/citi-badge.webp" alt=""></a><br>או <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+q)+'" target="_blank" rel="noopener">כתבו ליוסי בוואטסאפ</a>, והוא יעזור עם רעיון או חיבור לאיש מקצוע.</div>';}
+  else if(cur==='all'&&!words.length){
+    var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<button type="button" class="sec tg" data-g="'+esc(last)+'" aria-expanded="true">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span><i class="chev" aria-hidden="true"></i></button>';}h+=card(b,i).replace('<article class="card"','<article class="card" data-g="'+esc(b.g[0])+'"');});
+  } else {
+    var sc=words.length?res.map(function(b){return score(b,words);}):[],split=sc.length&&sc[0]>0?sc.findIndex(function(x){return x===0;}):-1;
+    res.forEach(function(b,i){if(i===split)h+='<div class="sec more">✨ עוד עסקים שיכולים להיות רלוונטיים בשבילכם</div>';h+=card(b,i);});
+  }
+  if(also.length){var gn=also[0].g[2];
+    h+='<div class="also"><div class="also-t"><b>מי שחיפשו "'+esc(q.trim())+'" חיפשו גם</b><small>אנשי מקצוע נוספים מתחום '+esc(gn)+'</small></div><button type="button" class="also-b">להצגת עוד '+also.length+' עסקים</button></div>';
+    also.forEach(function(b,i){h+=card(b,res.length+i).replace('<article class="card"','<article class="card xc" hidden');});}
+  $('grid').innerHTML=h;secApply();
+  $('ask2').hidden=!words.length||citiOn;
+  $('rqb').hidden=!(words.length&&res.length);window.__rq={res:res.concat(also),n:res.length,q:q};
+  $('cnt').innerHTML=res.length?'מוצגים <b>'+res.length+'</b> עסקים'+(words.length?' עבור "'+esc(q)+'"':''):'';
+  var u=new URLSearchParams();if(cur!=='all')u.set('c',cur);if(q)u.set('q',q);
+  history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
+}
+// סגירה ופתיחה של קבוצות (תחומים) בתוצאות; נשמר במכשיר
+// הקטגוריות סגורות כברירת מחדל; מה שנפתח נשמר רק עד סגירת האפליקציה
+var OPEN={};try{OPEN=JSON.parse(sessionStorage.getItem('biz-open')||'{}')||{};localStorage.removeItem('biz-shut');}catch(e){}
+function secApply(){[].forEach.call($('grid').querySelectorAll('.sec.tg'),function(x){var k=x.getAttribute('data-g'),o=!!OPEN[k];x.setAttribute('aria-expanded',String(o));[].forEach.call($('grid').querySelectorAll('.card[data-g="'+k+'"]'),function(c){c.hidden=!o;});});}
+$('grid').addEventListener('click',function(e){var y=e.target.closest('.also-b');if(y){[].forEach.call($('grid').querySelectorAll('.card.xc'),function(c){c.hidden=false;});y.remove();return;}});
+$('grid').addEventListener('click',function(e){var x=e.target.closest('.sec.tg');if(!x)return;var k=x.getAttribute('data-g');if(OPEN[k])delete OPEN[k];else OPEN[k]=1;try{sessionStorage.setItem('biz-open',JSON.stringify(OPEN));}catch(er){}secApply();});
+function score(b,w){var n=norm(b.name),sv=norm(b.services),s=0;w.forEach(function(x){var v=vars(x);if(v.some(function(y){return n.indexOf(y)>-1;}))s+=3;if(v.some(function(y){return sv.indexOf(y)>-1;}))s+=2;});return s;}
+
+function load(rows){
+  // מנהל הקהילה רשום בשורה העליונה של הגיליון (מעל הכותרות), לכן מוסיפים אותו כאן
+  var PM={name:'פישל רוזנפלד – פלוס מינוס',field:'פיננסים וייעוץ עסקי',phone:'02-800-3559',services:'ייעוץ וליווי כלכלי למשפחות ולעסקים; פלטפורמת פלוס מינוס לניהול פיננסי – תמונה כלכלית מלאה, בניית תקציב והחלטות לפי נתונים',audience:'משפחות ועצמאים שרוצים שליטה בכסף; רו״ח, יועצי משכנתאות וסוכני ביטוח',contact:'app.plus-m.co.il',unique:'מייסד ומנהל קבוצת ״פלוס מינוס – קהילת העצמאים״'};
+  if(!rows.some(function(r){return /פישל רוזנפלד/.test(r.name||'');}))rows=[PM].concat(rows);
+  var order={};G.forEach(function(g,i){order[g[0]]=i;});order.other=99;
+  all=rows.filter(function(r){return r.name&&!/^לא ידוע/.test(r.name)&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){
+    r.g=grp(r);r.hay=norm([r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));return r;
+  }).sort(function(a,b){return (order[a.g[0]]-order[b.g[0]])||a.name.localeCompare(b.name,'he');});
+  chips();render();
+}
+function fail(){
+  if(all.length)return;
+  $('grid').innerHTML='<div class="empty"><b>לא הצלחנו לטעון את המאגר כרגע</b>נסו לרענן בעוד רגע, או <a href="index.html?pm">שאלו את ציטי</a> על העסק שאתם מחפשים.</div>';
+}
+
+$('chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;cur=c.getAttribute('data-k');chips();render();c=document.querySelector('.chip.on');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});window.scrollTo({top:$('grid').offsetTop-170,behavior:'smooth'});});
+var t;$('q').addEventListener('input',function(){q=this.value;$('sb').classList.toggle('has',!!q);clearTimeout(t);t=setTimeout(function(){if(all.length)render();},150);});
+$('clr').addEventListener('click',function(){$('q').value='';q='';$('sb').classList.remove('has');render();$('q').focus();});
+window.addEventListener('scroll',function(){$('up').classList.toggle('show',scrollY>700);},{passive:true});
+$('up').addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
+
+
+function pullAns(t){
+  var i=t.indexOf('"answer"');if(i<0)return t.replace(/[{}]/g,'');
+  var st=t.indexOf('"',t.indexOf(':',i)+1)+1,en=t.length,k=['"pages"','"chips"','"scope"'].map(function(x){return t.indexOf(x,st);}).filter(function(x){return x>0;});
+  if(k.length)en=Math.min.apply(null,k);var s=t.slice(st,en).replace(/"\s*,?\s*$/,'');
+  return s.replace(/\\n/g,'\n').replace(/\\"/g,'"').replace(/\\\\/g,'\\');
+}
+/* כשאין לציטי המלצה: לפנות ליוסי, להצטרף לקבוצה, או להירשם לתזכורת */
+var GROUP='https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO',FORM_API=API.split('?')[0];
+var NMI={"wa": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>", "gr": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "rm": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "ok": "<path d=\"M20 6 9 17l-5-5\"/>"};
+function nmIc(k){return '<span class="nm-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NMI[k]+'</svg></span>';}
+function noMatch(t,lead){t=String(t||'').trim();
+ return '<div class="nm-box"><span class="nm-h">'+(lead||'כרגע אין לי המלצה בשבילך')+'</span>'+
+ '<p class="nm-p">אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.</p>'+
+ '<div class="nm-opt"><a class="nm-o nm-wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס'+(t?'. אני מחפש: '+t:''))+'" target="_blank" rel="noopener">'+nmIc('wa')+'<span class="nm-t"><b>לפנות ליוסי</b><small>נבדוק יחד ונמצא לך איש מקצוע</small></span></a>'+
+ '<a class="nm-o nm-gr" href="'+GROUP+'" target="_blank" rel="noopener" data-need="'+esc(t)+'">'+nmIc('gr')+'<span class="nm-t"><b>לבקש המלצה בקבוצת העצמאים פלוס מינוס</b><small>הכנו לך הודעה מוכנה: רק להדביק בקבוצה ולשלוח</small></span></a>'+
+ '<button type="button" class="nm-o nm-rm">'+nmIc('rm')+'<span class="nm-t"><b>להירשם ולקבל התראה</b><small>נעדכן אותך כשיהיה איש מקצוע מתאים</small></span></button></div>'+
+ '<form class="nm-form" hidden novalidate><label>מה אתה מחפש?<input name="need" value="'+esc(t)+'" required></label><label>שם<input name="name" autocomplete="name"></label><div class="nm-via" role="radiogroup" aria-label="איך לעדכן אותך?"><span>איך לעדכן אותך?</span><label><input type="radio" name="via" value="wa" checked> וואטסאפ</label><label><input type="radio" name="via" value="email"> מייל</label></div><label class="nm-ph">טלפון לוואטסאפ<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000"></label><label class="nm-em" hidden>כתובת מייל<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr"></label><input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button type="submit">רשמו אותי להתראה</button><div class="nm-msg" role="status"></div></form></div>';}
+function grMsg(t){return 'עסקי פלוס מינוס שלום רב,\nאשמח להמלצה על '+(t||'...')+'.\nתודה מראש 🙏';}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nm-gr');if(!a)return;var m=grMsg(a.getAttribute('data-need'));
+ try{navigator.clipboard.writeText(m).then(function(){tip('ההודעה הועתקה. בקבוצה: לחיצה ארוכה, הדבקה ושליחה');});}catch(x){}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.nm-rm');if(!b)return;var f=b.closest('.nm-box').querySelector('.nm-form');f.hidden=false;b.hidden=true;(f.elements.need.value?f.elements.phone:f.elements.need).focus();});
+document.addEventListener('change',function(e){var t=e.target;if(t.name!='via'||!t.closest('.nm-form'))return;var f=t.form,em=t.value=='email';f.querySelector('.nm-ph').hidden=em;f.querySelector('.nm-em').hidden=!em;(em?f.elements.email:f.elements.phone).focus();});
+document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('nm-form'))return;e.preventDefault();
+ var m=f.querySelector('.nm-msg'),d=f.elements.phone.value.replace(/\D/g,''),em=f.elements.via.value=='email';
+ if(!f.elements.need.value.trim()){m.textContent='נא לכתוב מה אתה מחפש';f.elements.need.focus();return;}
+ if(!em&&(d.length<9||d.length>12)){m.textContent='נא לכתוב מספר טלפון תקין';f.elements.phone.focus();return;}
+ if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value.trim())){m.textContent='נא לכתוב כתובת מייל תקינה';f.elements.email.focus();return;}
+ var data=new URLSearchParams(new FormData(f));data.set('mode','remind');f.querySelector('button').disabled=true;m.textContent='שולחים...';
+ fetch(FORM_API,{method:'POST',mode:'no-cors',body:data}).then(function(){f.innerHTML='<div class="nm-ok">'+nmIc('ok')+'<div class="nm-msg"><b>נרשמת!</b><br>'+(em?'שלחנו לך מייל אישור. כשיהיה לנו איש מקצוע בשבילך, נעדכן אותך במייל.':'קיבלנו את הפרטים. כשיהיה לנו איש מקצוע בשבילך, נעדכן אותך בוואטסאפ.')+'</div></div>';})
+ .catch(function(){f.querySelector('button').disabled=false;m.textContent='לא הצלחנו לשלוח. נסו שוב, או כתבו ליוסי בוואטסאפ.';});});
+if(/[?&]remind=1/.test(location.search))setTimeout(function(){var g=$('grid');if(!g)return;var w=document.createElement('div');w.className='empty';w.innerHTML=noMatch(new URLSearchParams(location.search).get('q')||'','להירשם ולקבל התראה');w.style.marginBottom='14px';g.parentNode.insertBefore(w,g);var r=w.querySelector('.nm-rm');r&&r.click();w.scrollIntoView({block:'center'});},900);
+var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0,chist=[],cwaL=[];
+function citi(){
+  var t=q.trim();if(!t){$('q').focus();$('q').placeholder='כתבו מה אתם מחפשים, וציטי ימליץ';return;}
+  var my=++cseq,box=$('citi');box.hidden=false;$('cwa').innerHTML='';
+  $('ctx').innerHTML='ציטי מחפש בשבילכם את העסק המתאים<span class="dots"><i></i><i></i><i></i></span>';
+  $('cmore').href='index.html?pm';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var gen=/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי)(\s|$)|\?/.test(t);
+  var top=(norm(t)&&lastRes.length&&lastRes.length<all.length)?lastRes.slice(0,8):[];
+  var ask=collabMode?'העסק שלי: '+t+'. אני מחפש שיתופי פעולה עם עסקים מהקהילה. עם מי כדאי לי לעשות שת"פ, למה, ומה להציע להם?':gen?t:'הלקוח כתב: "'+t+'". הבן מה הוא באמת צריך, וחפש בכל המאגר את העסקים שהכי מתאימים לו, גם אם המילים שונות.';
+  function go(n){
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},22000);
+    return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:chist.map(function(h){return {r:h.r,t:h.t};}).slice(-6),mode:'dir'}),signal:ctl&&ctl.signal})
+    .then(function(r){clearTimeout(tm);if(!r.ok)throw 'http '+r.status;return r.json();})
+    .catch(function(e){clearTimeout(tm);if(n>0&&my===cseq&&!(e&&e.name==='AbortError'))return new Promise(function(ok){setTimeout(ok,1200);}).then(function(){return go(n-1);});throw e;});
+  }
+  go(1).then(function(r){
+    if(my!==cseq)return;
+    var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);try{o=m&&JSON.parse(m[0]);}catch(e){}
+    var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:pullAns(txt);a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
+    if(!a)throw 'empty';
+    $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+    chist.push({r:'u',t:t});chist.push({r:'a',t:a.replace(/\*\*/g,''),b:a});chist=chist.slice(-8);
+    var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).filter(function(x,i,a){return a.findIndex(function(y){return y.u.split('?')[0]===x.u.split('?')[0];})===i;}).slice(0,4);
+    var ra=a.replace(/\*\*/g,'').replace(/יוסי ציטרון/g,' ');wa=wa.filter(function(x){var s=x.n.split(' – ')[0].trim();return s.length>=2&&ra.indexOf(s)>=0;});/* בלי כפתורים שנוצרו רק מהאזכור של יוסי ציטרון */
+    if(!wa.length&&!gen&&!collabMode)$('ctx').innerHTML=noMatch(t);
+    cwaL=wa;$('cwa').innerHTML=wa.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">💬 '+esc(x.n.slice(0,30))+'</a>';}).join('');
+  }).catch(function(e){
+    if(my!==cseq)return;
+    var why=typeof e==='string'?e:(e&&e.name==='AbortError'?'timeout':(e===0?'empty':'net'));
+    var pick=top.slice(0,3);
+    if(pick.length){
+      $('ctx').innerHTML='ציטי עמוס כרגע, אז בחרתי בשבילכם מהמאגר את המתאימים ביותר לחיפוש:<br>'+pick.map(function(b){return '• <b>'+esc(b.name)+'</b>: '+esc((b.services||'').slice(0,110));}).join('<br>')+'<br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
+      $('cwa').innerHTML=pick.map(function(b){var u=wa(b.phone);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">💬 '+esc(b.name.split(' – ')[0].slice(0,30))+'</a>':'';}).join('');
+    } else $('ctx').innerHTML='ציטי עמוס כרגע. אפשר לנסות שוב בעוד רגע, או לכתוב ליוסי ציטרון לרעיון, עזרה או חיבור לעסק מתאים: <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+t)+'" target="_blank" rel="noopener">לוואטסאפ של יוסי</a><br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
+  });
+}
+var citiOn=false,lastAsk='',at;try{citiOn=localStorage.getItem('pm-citi-on')==='1';}catch(e){}
+function setTog(){var b=$('ai');b.classList.toggle('on',citiOn);b.setAttribute('aria-checked',citiOn?'true':'false');$('togTxt').textContent=citiOn?'דולק':'כבוי';$('ask2').hidden=!norm(q)||citiOn;}
+var tipT;function tip(t){var d=$('tip');if(!d){d=document.createElement('div');d.id='tip';d.className='tip';document.body.appendChild(d);}d.textContent=t;d.classList.add('show');clearTimeout(tipT);tipT=setTimeout(function(){d.classList.remove('show');},2600);}
+function autoCiti(){if(citiOn&&q.trim().length>=2&&q.trim()!==lastAsk){lastAsk=q.trim();citi();}}
+$('ai').addEventListener('click',function(){citiOn=!citiOn;tip(citiOn?'ציטי דולק: יענה לבד על כל חיפוש':'ציטי כבוי: חיפוש רגיל');try{localStorage.setItem('pm-citi-on',citiOn?'1':'0');}catch(e){}setTog();if(citiOn){lastAsk='';autoCiti();}else{cseq++;$('citi').hidden=true;}});
+$('q').addEventListener('input',function(){clearTimeout(at);if(citiOn)at=setTimeout(autoCiti,1600);});
+setTog();
+$('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();if(collabMode&&q.trim()){clearTimeout(at);lastAsk=q.trim();citi();}else if(citiOn){clearTimeout(at);autoCiti();}}});
+$('ask2').addEventListener('click',citi);
+var collabMode=false;
+$('collab').addEventListener('click',function(){collabMode=!collabMode;this.classList.toggle('on',collabMode);
+  if(collabMode){this.textContent='🤝 כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
+  else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder='מה מחפשים? למשל: משכנתא, צלם';}});
+$('cmore').addEventListener('click',function(e){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(x){}if(document.documentElement.classList.contains('emb')&&window.parent!==window){e.preventDefault();window.parent.postMessage({citi:'pmchat'},location.origin);}});
+$('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
+var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
+var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}
+try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length){load(c.rows);auto();}}catch(e){}
+fetch(API).then(function(r){return r.json();}).then(function(d){
+  if(!d||!d.ok||!d.rows)throw 0;
+  try{localStorage.setItem(CACHE,JSON.stringify({t:Date.now(),rows:d.rows}));}catch(e){}
+  load(d.rows);auto();
+}).catch(function(){fail();auto();});
+})();
+</script>
+<script src="lnw.js?v=8"></script>
+<script src="rq.js?v=53"></script>
+<script src="st.js?v=43"></script>
+<style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
+<script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
+(function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
+ var cat='';try{if(me&&window.PMCAT){cat=PMCAT.names.indexOf(me)>=0?me:PMCAT.field(me);if(cat===PMCAT.OTHER)cat=''}}catch(e){}
+ // הכפתור תמיד מוצג (ה־CSS מציג אותו גם עם hidden), ולכן תמיד צריך לעבוד: בלי נתונים / בלי בקשות – פותחים את לוח "דרושים"
+ b.hidden=false;b.onclick=function(){if(window.__rqSoon&&__rqSoon())return;var P=window.parent;if(P===window){location.href='index.html?app=1#fo-need';return}try{if(typeof P.__foBoard==='function'){P.__foBoard('דרושים',cat);return}}catch(e){}try{P.postMessage({citi:'foboard',f:'דרושים',sc:cat},location.origin)}catch(e){}};
+ fetch('https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec?forum=1').then(function(r){return r.json()}).then(function(j){var old=Date.now()-30*864e5,T=((j&&j.topics)||[]).filter(function(x){return x.k==='sub'&&!x.lk&&String(x.f).indexOf('דרושים · ')===0&&x.at>old});
+  var mid='';try{mid=JSON.parse(localStorage.getItem('citi-forum')||'{}').id||''}catch(e){}T=T.filter(function(x){return !mid||x.u!==mid}).sort(function(a,c){return c.at-a.at});
+  var M=cat?T.filter(function(x){return String(x.f).split(' · ')[1]===cat}):[],L=M.length?M:T;if(!L.length)return;
+  document.getElementById('opnT').textContent=M.length?'בקשות פתוחות מלקוחות בתחום שלך':'בקשות פתוחות מלקוחות';b.hidden=false;
+  var seen=function(){try{return JSON.parse(localStorage.getItem('citi-rq-seen')||'[]')}catch(e){return[]}},U=[];
+  var draw=function(){var S=seen();U=L.filter(function(x){return S.indexOf(x.id)<0});var nb=document.getElementById('opnN');nb.textContent=U.length?String(U.length):'';nb.hidden=!U.length;nb.style.display=U.length?'':'none'};draw();
+  addEventListener('storage',function(e){if(e.key==='citi-rq-seen')draw()});
+  // באפליקציה: קוראים ישירות לפורום בחלון הראשי (אותו מקור); אם לא אפשרי – הודעה, ואם גם זה לא עבד – מעבר ישיר לכתובת
+  var go=function(m,h){var P=window.parent;if(P===window){location.href='index.html?app=1#'+h;return}
+   try{var fn=m.citi==='fotopic'?P.__foOpenT:P.__foBoard;if(typeof fn==='function'){if(m.citi==='fotopic')fn(m.id);else fn(m.f,m.sc);return}}catch(e){}
+   try{P.postMessage(m,location.origin)}catch(e){}
+   setTimeout(function(){try{var fo=P.document.querySelector('.fo,.fo-load');if(fo&&fo.offsetParent)return}catch(e){}try{P.location.href='index.html?app=1#'+h}catch(e){location.href='index.html?app=1#'+h}},1500)};
+  b.onclick=function(){var t=U.length===1?U[0]:L.length===1?L[0]:null;if(t)return go({citi:'fotopic',id:t.id},'fo-t-'+encodeURIComponent(t.id));go({citi:'foboard',f:'דרושים',sc:M.length?cat:''},'fo-need')}}).catch(function(){})})();
+</script>
+<script>/* n76: באפליקציה – מדווחים לחלון הראשי כמה גללו, כדי להסתיר את הכותרת והלשוניות בגלילה למטה */
+(function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
+</script>
+</body>
+</html>

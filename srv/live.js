@@ -1,0 +1,607 @@
+// קוד השרת החי של ציטי (נטען אוטומטית ע"י חלק 33 – הטוען).
+// כל מה שכאן דורס את הפונקציות בעלות אותו שם ב-Apps Script. בלי סודות! הקובץ ציבורי.
+// עדכון: עורכים כאן, מפרסמים את האתר, ותוך עד 5 דקות השרת משתמש בגרסה החדשה.
+
+// --- מיילים ללקוח (היה חלק 32) ---
+const NT_APP = 'https://yossitron.github.io/yossitron/index.html?app=1';
+const ntMailRe_ = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+function ntUserMail_(id) {
+  id = String(id || '');
+  if (!id || /^(citi|anon_)/.test(id)) return '';
+  const r = foRows_(FY_U).filter(x => String(x[0]) === id)[0], m = r ? String(r[2] || '').trim() : '';
+  return ntMailRe_.test(m) ? m : '';
+}
+function ntFirst_(n) { return String(n || '').split(' – ')[0].trim().split(/\s+/)[0] || ''; }
+// נושא שהלקוח ביקש נפתח
+function ntTopicOk_(row) {
+  const mail = ntUserMail_(row[7]);
+  if (!mail) return;
+  const first = ntFirst_(row[6]);
+  ntSend_(mail, 'הנושא שביקשת נפתח בפורום ✓', 'הנושא שלך נפתח ✓',
+    (first ? 'היי ' + rmEsc_(first) + ',<br><br>' : '') + 'אישרנו את הבקשה שלך, והנושא <b>' + rmEsc_(row[2]) + '</b> פתוח עכשיו בפורום' + (row[1] ? ' בתחום ' + rmEsc_(row[1]) : '') + '.<br>אפשר להיכנס ולפתוח את הדיון הראשון.',
+    ['כניסה לנושא', NT_APP + '#fot=' + encodeURIComponent(String(row[0]))]);
+}
+// עדכון פרטים של עסק אושר. הכתובת נלקחת לפני העדכון (ואם העדכון שינה מייל – גם אחריו)
+function ntBizMail_(ph) { try { const o = edFind_(ph); return o ? edMailOf_(o.r) : ''; } catch (e) { return ''; } }
+function ntEdOk_(r, before) {
+  const mail = ntBizMail_(r[2]) || before;
+  if (!mail) return;
+  ntSend_(mail, 'העדכון שלך אושר ✓', 'הפרטים עודכנו במאגר ✓',
+    'היי,<br><br>אישרנו את העדכון שביקשת, והפרטים של <b>' + rmEsc_(r[1]) + '</b> כבר מעודכנים במאגר העסקים של הקהילה.',
+    ['לצפייה במאגר', 'https://yossitron.github.io/yossitron/biz.html']);
+}
+// תגובה בדיון של הלקוח / תשובה ישירה להודעה שלו
+function ntReply_(u, trow, M, repOk, text) {
+  const tid = String(trow[0]), to = {};
+  const owner = String(trow[7] || '');
+  if (owner && owner !== u.id) to[owner] = 'בדיון שפתחת';
+  if (repOk) { const r = M.filter(x => String(x[0]) === repOk)[0], a = r ? String(r[3] || '') : ''; if (a && a !== u.id && !to[a]) to[a] = 'להודעה שלך'; }
+  const c = CacheService.getScriptCache();
+  Object.keys(to).forEach(id => {
+    const k = 'ntm_' + tid + '_' + id;
+    if (c.get(k)) return;
+    const mail = ntUserMail_(id);
+    if (!mail) return;
+    c.put(k, '1', 1800);
+    const snip = String(text || '').slice(0, 300) + (String(text || '').length > 300 ? '…' : '');
+    ntSend_(mail, 'תגובה חדשה: ' + String(trow[2]).slice(0, 60), 'יש תגובה חדשה ' + to[id],
+      'תגובה חדשה מ־<b>' + rmEsc_(u.n) + '</b> ' + to[id] + (to[id] === 'בדיון שפתחת' ? ' <b>' + rmEsc_(trow[2]) + '</b>' : ' בדיון <b>' + rmEsc_(trow[2]) + '</b>') + ':<br><div style="margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#F4F1FA">' + rmEsc_(snip).replace(/\n/g, '<br>') + '</div>',
+      ['לקריאה ולתגובה', NT_APP + '#fot=' + encodeURIComponent(tid)]);
+  });
+}
+
+function foApp_(u, p) {
+  if (!u.adm) return out({ ok: false, error: 'auth' });
+  if (/^c:/.test(String(p.id || ''))) return foCatSet_(String(p.id).slice(2), p.ok === '1') ? out({ ok: true }) : out({ ok: false, error: 'notfound' });
+  const sh = foSheet_(FY_T), rows = foRows_(FY_T), i = rows.findIndex(r => String(r[0]) === String(p.id || ''));
+  if (i < 0) return out({ ok: false, error: 'notfound' });
+  const was = String(rows[i][5]);
+  sh.getRange(i + 2, 6).setValue(p.ok === '1' ? 'פתוח' : 'נדחה');
+  if (p.ok === '1' && was !== 'פתוח') ntTopicOk_(rows[i]);
+  foBust_();
+  return out({ ok: true });
+}
+
+function foApprove_(p) {
+  const page = (t, b) => HtmlService.createHtmlOutput('<div dir="rtl" style="font-family:Arial,sans-serif;max-width:520px;margin:40px auto;padding:24px;border-radius:16px;background:#FFF8E6;color:#17123F;text-align:center"><h2 style="margin:0 0 10px">' + t + '</h2><div>' + b + '</div></div>').setTitle(t).addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  const id = String(p.fok);
+  if (!p.t || p.t !== rmSign_('fok|' + id)) return page('הקישור לא תקין', '');
+  const sh = foSheet_(FY_T), rows = foRows_(FY_T), i = rows.findIndex(r => String(r[0]) === id);
+  if (i < 0) return page('הנושא לא נמצא', '');
+  if (String(rows[i][5]) === 'פתוח') return page('כבר פתוח ✓', rmEsc_(rows[i][2]));
+  sh.getRange(i + 2, 6).setValue('פתוח');
+  ntTopicOk_(rows[i]);
+  foBust_();
+  return page('הנושא נפתח ✓', '<b>' + rmEsc_(rows[i][2]) + '</b><br>בתחום ' + rmEsc_(rows[i][1]));
+}
+
+function faEdSet_(p) {
+  const es = SS_().getSheetByName(ED_TAB), nr = Number(p.row);
+  if (!es || !(nr >= 2) || nr > es.getLastRow()) return out({ ok: false, error: 'notfound' });
+  const r = es.getRange(nr, 1, 1, 6).getDisplayValues()[0];
+  if (r[5] === 'אושר' || r[5] === 'נדחה') return out({ ok: true });
+  const mb = p.ok === '1' ? ntBizMail_(r[2]) : '';
+  if (p.ok === '1') edApply_(edNorm_(r[2]), JSON.parse(r[4]));
+  es.getRange(nr, 6).setValue(p.ok === '1' ? 'אושר' : 'נדחה');
+  if (p.ok === '1') ntEdOk_(r, mb);
+  return out({ ok: true });
+}
+
+function edApprove_(p) {
+  const page = (t, b) => HtmlService.createHtmlOutput('<div dir="rtl" style="font-family:Arial,sans-serif;max-width:520px;margin:40px auto;padding:24px;border-radius:16px;background:#FFF8E6;color:#17123F;text-align:center"><h2 style="margin:0 0 10px">' + t + '</h2><div>' + b + '</div></div>').setTitle(t).addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  const ts = SS_().getSheetByName(ED_TAB), nr = Number(p.edok);
+  if (!ts || !(nr >= 2) || nr > ts.getLastRow()) return page('הקישור לא תקין', '');
+  const r = ts.getRange(nr, 1, 1, 6).getDisplayValues()[0], id = edNorm_(r[2]);
+  if (p.t !== rmSign_('edok|' + nr + '|' + id)) return page('הקישור לא תקין', '');
+  if (r[5] === 'אושר') return page('כבר אושר ✓', 'העדכון של ' + rmEsc_(r[1]) + ' כבר נכנס למאגר.');
+  const mb = ntBizMail_(r[2]);
+  edApply_(id, JSON.parse(r[4]));
+  ts.getRange(nr, 6).setValue('אושר');
+  ntEdOk_(r, mb);
+  return page('העדכון אושר ✓', 'הפרטים של <b>' + rmEsc_(r[1]) + '</b> עודכנו במאגר.');
+}
+
+function foMsg_(u, p) {
+  const tid = String(p.topic || ''), x = foTxt_(p.text, 1500);
+  if (p.wa === '1') {
+  const rows = foRows_(FY_T), i = rows.findIndex(r => String(r[0]) === tid && String(r[5]) === 'פתוח');
+  if (i < 0) return out({ ok: false, error: 'notfound' });
+  const tf = String(rows[i][1] || '');
+  if (tf.indexOf('דרושים · ') !== 0 || String(rows[i][7]) === u.id) return out({ ok: false, error: 'notfound' });
+  if (!u.adm) {
+  const cat = tf.split(' · ')[1] || '', b = rqbBiz_(u);
+  if (!b.ok) return out({ ok: false, error: 'biz', cat: cat });
+  if (cat && cat !== 'אחר' && b.cats.indexOf(cat) < 0) return out({ ok: false, error: 'bizcat', cat: cat });
+  }
+  return rqbWa_(u, rows, i);
+  }
+  if (x.length < 2) return out({ ok: false, error: 'empty' });
+  if (!foRate_('fom_' + u.id, 12, 600)) return out({ ok: false, error: 'limit' });
+  const sh = foSheet_(FY_T), rows = foRows_(FY_T), i = rows.findIndex(r => String(r[0]) === tid && String(r[5]) === 'פתוח');
+  if (i < 0) return out({ ok: false, error: 'notfound' });
+  // לוח "דרושים": מי שאינו בעל עסק מאומת מהתחום (ואינו מי שפרסם או מנהל) – נשמר בשמו בלבד, בלי תג אימות ובלי שם העסק
+  const tf = String(rows[i][1] || '');
+  let wn = u.n, wid = u.id, wb = u.b;
+  if (tf.indexOf('דרושים · ') === 0 && !u.adm && String(rows[i][7]) !== u.id) {
+  const cat = tf.split(' · ')[1] || '', b = rqbBiz_(u);
+  if (!b.ok || (cat && cat !== 'אחר' && b.cats.indexOf(cat) < 0)) { wid = 'anon_' + u.id; wb = ''; }
+  }
+  const M = fxM_(), rep = String(p.rep || ''), repOk = rep && M.some(r => String(r[0]) === rep && String(r[1]) === tid) ? rep : '';
+  const now = new Date(), id = foId_();
+  foSheet_(FY_M).appendRow([id, tid, wn, wid, wb, x, now, 'מוצג', '', repOk, fxMent_(p.ment, u.id), '']);
+  sh.getRange(i + 2, 10, 1, 2).setValues([[(Number(rows[i][9]) || 0) + 1, now]]);
+  foBust_();
+  try { ntReply_(u, rows[i], M, repOk, x); } catch (e) {}
+  return out({ ok: true, id });
+}
+
+// --- רשימת המתנה ("מחכה בקוצר רוח"): כמו חלק 31, ובנוסף מייל אישור למי שנרשם ---
+function lnAdd_(p) {
+  const f = String(p.feat || '');
+  if (!LN_FEAT[f]) return out({ ok: false, error: 'feat' });
+  const u = foWho_(p.token);
+  if (!u) return out({ ok: false, error: 'auth' });
+  if (!foRate_('lnday', 500, 86400)) return out({ ok: false, error: 'limit' });
+  const me = foRows_(FY_U).filter(r => String(r[0]) === u.id)[0] || [], mail = String(me[2] || '').trim();
+  if (!ntMailRe_.test(mail)) return out({ ok: false, error: 'mail' });
+  const lock = LockService.getScriptLock();
+  try { lock.waitLock(10000); } catch (e) { return out({ ok: false, error: 'busy' }); }
+  let dup = false;
+  try {
+    const s = lnSheet_(), last = s.getLastRow();
+    const rows = last >= 2 ? s.getRange(2, 1, last - 1, 5).getValues() : [];
+    dup = rows.some(r => String(r[1]) === LN_FEAT[f] && String(r[4]) === u.id);
+    if (!dup) s.appendRow([new Date(), LN_FEAT[f], u.n, mail, u.id, String(u.b || ''), '']);
+  } finally { lock.releaseLock(); }
+  if (!dup) {
+    // תזכורת נפרדת לכל פיצ'ר: נושא, כותרת ותוכן משלה
+    const first = ntFirst_(u.n), hi = first ? 'היי ' + rmEsc_(first) + ',<br><br>' : '';
+    const T = f === 'fo' ? ['תזכורת לפורום בעלי העסקים נשמרה', 'נשמרה לך תזכורת לפורום',
+      hi + 'ברגע ש<b>פורום בעלי העסקים</b> של ציטי ייפתח, נשלח לך מייל לכתובת הזו.<br><br>' +
+      'מה מחכה שם: שאלות ותשובות בין בעלי עסקים מהקהילה, היכרות עם שותפים לפרויקטים, ועדכונים מהתחום שלך.<br>' +
+      'מי שנרשם עכשיו נכנס ראשון.']
+      : ['תזכורת לבקשות מאנשי מקצוע נשמרה', 'נשמרה לך תזכורת לבקשות',
+      hi + 'ברגע ש<b>בקשת זמינות ומחיר מאנשי מקצוע</b> תיפתח בציטי, נשלח לך מייל לכתובת הזו.<br><br>' +
+      'איך זה יעבוד: מתארים פעם אחת מה צריך, ואנשי המקצוע המתאימים בקהילה חוזרים אליך עם זמינות ומחיר. ' +
+      'ובעלי עסקים יראו את הבקשות שנשלחו בתחום שלהם.'];
+    ntSend_(mail, T[0], T[1], T[2], ['לאפליקציה של ציטי', NT_APP]);
+  }
+  return out({ ok: true, dup: dup });
+}
+
+// --- נגד ספאם: כל מייל יוצא גם עם גרסת טקסט רגיל, שם שולח שתואם לכתובת, בלי סמלים בנושא ועם כפתור אחד ---
+const NT_FROM = 'יוסי ציטרון – ציטי';
+function ntText_(html) {
+  return String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div)>/gi, '\n').replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/gi, '$2: $1')
+    .replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\n{3,}/g, '\n\n').trim();
+}
+// שורה קטנה בסוף כל מייל: שמירת ציטי באנשי הקשר (קובץ איש קשר) כדי שהמיילים יגיעו לדואר הנכנס
+const NT_SAVE = '<br><br><span style="font-size:13px;color:#666">כדי שהמיילים של ציטי תמיד יגיעו לדואר הנכנס: ' +
+  '<a href="https://yossitron.github.io/yossitron/citi.vcf" style="color:#2E2A6B;font-weight:700">שמירת ציטי באנשי הקשר</a>' +
+  '. ואם מייל הגיע לספאם, לוחצים בו על "זה לא ספאם".</span>';
+function ntSend_(to, subject, title, body, btn) {
+  if (!to || !mailCap_()) return;
+  const html = rmMail_(title, body + NT_SAVE, btn ? [btn] : []);
+  try { MailApp.sendEmail({ to: to, name: NT_FROM, subject: String(subject).replace(/[^\u0000-\u2000\u0590-\u05FF\s]/g, '').trim(), htmlBody: html, body: ntText_(html) }); } catch (e) {}
+}
+// מייל קוד האימות (כמו חלק 14), עם גרסת טקסט וכפתור אחד
+function foJoin_(p) {
+  const mail = String(p.email || '').trim().toLowerCase().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return out({ ok: false, error: 'mail' });
+  const n = foTxt_(p.name, 40), f = foTxt_(p.field, 60);
+  if (n.length < 2 || f.length < 2) return out({ ok: false, error: 'missing' });
+  const c = CacheService.getScriptCache(), key = rmSign_('fj|' + mail).slice(0, 30);
+  if (!foRate_('fjn_' + key, 3, 1800)) return out({ ok: false, error: 'limit' });
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  c.put('fjc_' + key, JSON.stringify({ c: code, t: 0, n, f, b: foTxt_(p.biz, 60), ph: foTxt_(p.phone, 20), m: mail, ic: foIc_(p.ic) }), 600);
+  const html = rmMail_('קוד האימות שלך', 'שלום ' + rmEsc_(n) + ',<br><br>זה קוד האימות שלך באפליקציה של ציטי, קהילת פלוס מינוס:' +
+    '<div style="margin:14px 0 4px;padding:14px;background:#FFF8E6;border-radius:10px;text-align:center;font-size:30px;font-weight:800;letter-spacing:6px" dir="ltr">' + code + '</div>' +
+    '<br>מזינים את הקוד באפליקציה, או לוחצים על הכפתור והאימות נעשה לבד. הקוד בתוקף ל־10 דקות.<br>' +
+    'קיבלת את המייל כי ביקשת להירשם לציטי. אם לא ביקשת, אפשר להתעלם ממנו.' + NT_SAVE,
+    [['לאישור בלחיצה', 'https://yossitron.github.io/yossitron/index.html?app=1&vc=' + code]]);
+  MailApp.sendEmail({ to: mail, name: NT_FROM, subject: 'קוד האימות שלך בציטי: ' + code, htmlBody: html, body: ntText_(html) });
+  return out({ ok: true });
+}
+
+// ===== סטטוסים לבעלי עסקים =====
+// בעל עסק מאומת (העסק שלו במאגר) מעלה סטטוס: טקסט ו/או תמונה. סטטוס חדש מחליף את הקודם (עד פעמיים ביום), ונמחק אחרי 7 ימים.
+// עיצוב הסטטוס (גופן, גודל, צבע, מיקום, מדבקות): בונים אותו מחדש רק מהשדות המותרים, עם מספרים בטווח
+function stSy_(v) {
+  try {
+    const o = JSON.parse(String(v || '').slice(0, 1200)); if (!o || typeof o !== 'object') return '';
+    const n = (x, a, b, d) => { x = Number(x); return isFinite(x) ? Math.max(a, Math.min(b, Math.round(x * 100) / 100)) : d; };
+    const r = { f: n(o.f, 0, 5, 0) | 0, z: n(o.z, .4, 3, 1), r: n(o.r, -180, 180, 0) | 0, x: n(o.x, 0, 100, 50), y: n(o.y, 0, 100, 50), c: n(o.c, 0, 7, 0) | 0, c2: n(o.c2, 0, 7, 2) | 0, v: n(o.v, 0, 1, 0) | 0, h: n(o.h, 0, 4, 0) | 0, a: n(o.a, 0, 2, 1) | 0, p: n(o.p, 0, 12, 0) | 0 };
+    r.k = (Array.isArray(o.k) ? o.k : []).slice(0, 8).filter(k => Array.isArray(k)).map(k => [n(k[0], 0, 400, 0) | 0, n(k[1], 0, 100, 50), n(k[2], 0, 100, 50), n(k[3], .3, 4, 1), n(k[4], -180, 180, 0) | 0, n(k[5], 0, 1, 0) | 0]);
+    return JSON.stringify(r);
+  } catch (e) { return ''; }
+}
+// שורה אחת לכל משתמש, כך שהגיליון לא גדל. הרשימה נשמרת בזיכרון דקה, וכל תמונה נטענת רק כשפותחים את הסטטוס.
+const ST_TAB = 'סטטוסים';
+const ST_HEAD = ['מזהה', 'עסק', 'טלפון', 'תחום', 'טקסט', 'זמן', 'רקע', 'שם', 'תמונה?', 'תמונה 1', 'תמונה 2', 'העלאות היום'];
+const ST_OPEN = false; // בשלב הבדיקה רק מנהל מעלה סטטוסים ורואה אותם
+// חשבונות בודקים (בנוסף למנהל): טביעת SHA-256 של המייל, לא המייל עצמו (הקובץ הזה ציבורי)
+const ST_TEST = ['c247e1eb368515b506c8cb5c6e9574d47d5cefce6fffbb712b5a6e705d9f9aed'];
+function stHex_(t) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t, Utilities.Charset.UTF_8).map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join(''); }
+function stCan_(u) {
+  if (!u) return false;
+  if (ST_OPEN || u.adm) return true;
+  const r = foRows_(FY_U).filter(x => String(x[0]) === u.id)[0] || [], m = String(r[2] || '').trim().toLowerCase();
+  return !!m && ST_TEST.indexOf(stHex_(m)) >= 0;
+}
+const ST_DAYS = 7; // אחרי 7 ימים הסטטוס יורד מהרשימה
+const ST_PER_DAY = 1; // כמה סטטוסים ביום לכל עסק (לפי הטלפון של העסק, מכל החשבונות יחד). מנהל בלי מגבלה
+const ST_BIZ = 3; // כמה עסקים של אותו חשבון יכולים להחזיק סטטוס פעיל בבת אחת
+// התראה ליוסי על חשד לעקיפת המגבלה (כמה פרופילים לאותו עסק, או חשבון עם הרבה עסקים). פעם אחת לשבוע לכל מקרה
+function stAlert_(key, title, lines) {
+  try {
+    const P = PropertiesService.getScriptProperties(), k = 'sta_' + key.slice(0, 80), last = Number(P.getProperty(k) || 0);
+    if (Date.now() - last < 7 * 864e5) return;
+    P.setProperty(k, String(Date.now()));
+    MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'ציטי – חשד לעקיפת מגבלת הסטטוסים: ' + title, body: lines.join('\n') });
+  } catch (e) {}
+}
+const ST_MAX = 3, ST_MAX_ADM = 10; // כמה סטטוסים פעילים לעסק בבת אחת. חדש מעבר לזה מוריד את הישן ביותר
+// מזהה סטטוס: מזהה המשתמש~זמן. שורות ישנות: רק מזהה המשתמש
+function stUid_(id) { return String(id).split('~')[0]; }
+// מפתח היום לפי שעון ישראל, וכמה זמן נשאר עד חצות
+function stDay_() { return Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyy-MM-dd'); }
+function stNext_() { const t = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'H:m:s').split(':').map(Number); return Date.now() + (86400 - t[0] * 3600 - t[1] * 60 - t[2]) * 1000; }
+function stSheet_() {
+  const ss = SS_();
+  let s = ss.getSheetByName(ST_TAB);
+  if (!s) { s = ss.insertSheet(ST_TAB); s.getRange(1, 1, 1, ST_HEAD.length).setValues([ST_HEAD]).setFontWeight('bold'); s.setFrozenRows(1); }
+  else if (!s.getRange(1, ST_HEAD.length).getValue()) s.getRange(1, ST_HEAD.length).setValue(ST_HEAD[ST_HEAD.length - 1]).setFontWeight('bold');
+  return s;
+}
+function stIds_(s) { const l = s.getLastRow(); return l < 2 ? [] : s.getRange(2, 1, l - 1, 1).getValues().map(r => String(r[0])); }
+// כל העסקים במאגר עם המייל של החשבון (לבעל עסק יכולים להיות כמה עסקים על אותו מייל)
+function stBizAll_(u) {
+  if (!u) return [];
+  const me = foRows_(FY_U).filter(r => String(r[0]) === u.id)[0] || [], mail = String(me[2] || '').trim().toLowerCase();
+  if (!mail) return [];
+  return edAll_().filter(x => edMailOf_(x.r) === mail).map(o => ({ n: String(o.r[2] || ''), ph: edNorm_(o.r[3]), f: String(o.r[1] || '') }));
+}
+// העסק שממנו עולה הסטטוס: זה שנבחר (ph), ואם לא נבחר: הראשון
+function stBiz_(u, ph) {
+  const all = stBizAll_(u), want = ph ? edNorm_(ph) : '';
+  return (want && all.filter(b => b.ph === want)[0]) || all[0] || null;
+}
+function stBust_(id) { try { CacheService.getScriptCache().removeAll(['st_list', 'sti_' + id]); } catch (e) {} }
+function stList_() {
+  const c = CacheService.getScriptCache(), hit = c.get('st_list');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  // כל סטטוס מוצג 7 ימים. לעסק יכולים להיות כמה סטטוסים (שורה לכל סטטוס)
+  const s = stSheet_(), l = s.getLastRow(), min = Date.now() - ST_DAYS * 864e5;
+  const L = (l < 2 ? [] : s.getRange(2, 1, l - 1, 10).getValues()).map(r => ({
+    id: String(r[0]), u: stUid_(r[0]), n: String(r[1]), ph: String(r[2]), f: String(r[3]), t: String(r[4]), at: new Date(r[5]).getTime() || 0, bg: parseInt(String(r[6]), 10) || 0, sy: String(r[6]).split('|')[1] || '', by: String(r[7]), im: Number(r[8]) === 1, vk: Number(r[8]) === 2 ? String(r[9]).replace(/^v:/, '') : ''
+  })).filter(x => x.u && x.at > min).sort((a, b) => b.at - a.at);
+  const j = JSON.stringify({ ok: true, st: L });
+  try { c.put('st_list', j, 60); } catch (e) {}
+  return ContentService.createTextOutput(j).setMimeType(ContentService.MimeType.JSON);
+}
+function stImg_(id) {
+  id = String(id || '').slice(0, 40);
+  const c = CacheService.getScriptCache(), k = 'sti_' + id, hit = c.get(k);
+  if (hit != null) return out({ ok: true, img: hit });
+  const s = stSheet_(), i = stIds_(s).indexOf(id);
+  if (i < 0) return out({ ok: false, error: 'notfound' });
+  const v = s.getRange(i + 2, 10, 1, 2).getValues()[0], img = v.map(x => String(x || '').replace(/^b:/, '')).join('');
+  try { c.put(k, img, 21600); } catch (e) {}
+  return out({ ok: true, img: img });
+}
+function stPut_(p) {
+  const u = foWho_(p.token);
+  if (!u) return out({ ok: false, error: 'auth' });
+  if (!stCan_(u)) return out({ ok: false, error: 'nobiz' });
+  const bizN = stBizAll_(u).length;
+  if (bizN > ST_BIZ && !u.adm) stAlert_('many_' + u.id, (u.n || '') + ' – ' + bizN + ' עסקים על חשבון אחד', ['לחשבון אחד רשומים ' + bizN + ' עסקים במאגר (לפי המייל).', 'החשבון: ' + (u.n || '') + ' · ' + u.id, 'העסקים: ' + stBizAll_(u).map(x => x.n + ' (' + x.ph + ')').join(', ')]);
+  let b = stBiz_(u, p.ph);
+  // נבחר עסק (טלפון) שלא רשום עם המייל של החשבון: לא מעלים בשקט בשם עסק אחר
+  const want = p.ph ? edNorm_(p.ph) : '';
+  if (want && b && b.ph !== want) {
+    if (u.adm) b = { n: foTxt_(p.pn || u.b || u.n || '', 80), ph: want, f: foTxt_(p.pf || '', 60) }; // מנהל: בשם העסק של הפרופיל הפתוח
+    else if (stBizAll_(u).length > 1) return out({ ok: false, error: 'pick' }); // כמה עסקים: שיבחר מהרשימה
+  }
+  if (!b) { if (!u.adm) return out({ ok: false, error: 'nobiz' }); b = { n: String(u.b || u.n || ''), ph: '', f: '' }; }
+  const t = foTxt_(p.t, 220), vid = String(p.vid || '');
+  let img = vid ? '' : String(p.img || '');
+  // סרטון: המפתח באחסון של Cloudflare. השרת של ציטי יוצר אותו עם מזהה המשתמש, כך שאי אפשר להשתמש בסרטון של מישהו אחר
+  if (vid && (!/^[A-Za-z0-9_-]{1,40}~[a-z0-9]{6,24}\.(mp4|webm|mov)$/.test(vid) || vid.split('~')[0] !== String(u.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40))) return out({ ok: false, error: 'vid' });
+  if (img && (!/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+\/=]+$/.test(img) || img.length > 98000)) return out({ ok: false, error: 'img' });
+  const sy = stSy_(p.sy);
+  if (!t && !img && !vid && !(sy && JSON.parse(sy).k.length)) return out({ ok: false, error: 'empty' });
+  if (!u.adm && !foRate_('stput_' + u.id, 6, 3600)) return out({ ok: false, error: 'limit' }); // מנהל: בלי הגבלה
+  const bg = Math.max(0, Math.min(7, parseInt(p.bg, 10) || 0));
+  const lock = LockService.getScriptLock();
+  try { lock.waitLock(10000); } catch (e) { return out({ ok: false, error: 'busy' }); }
+  try {
+    const s = stSheet_(), l = s.getLastRow(), day = stDay_(), min = Date.now() - ST_DAYS * 864e5;
+    // הסטטוסים של העסק הזה: כמה הועלו היום (לפי שעון ישראל), ומה כבר פג
+    const all = (l < 2 ? [] : s.getRange(2, 1, l - 1, 12).getValues()).map((v, k) => ({ row: k + 2, id: String(v[0]), u: stUid_(v[0]), n: String(v[1]), ph: edNorm_(v[2]), f: String(v[3]), by: String(v[7]), at: new Date(v[5]).getTime() || 0, d: String(v[11] || '').split(':')[0] }));
+    const bph = edNorm_(b.ph), sameBiz = x => bph ? x.ph === bph : x.u === u.id;
+    // הסטטוסים שלי של העסק הזה (למחיקת ישנים), וכל הסטטוסים של העסק הזה מכל החשבונות (למגבלה היומית)
+    const mine = all.filter(x => x.u === u.id && sameBiz(x)), biz = all.filter(sameBiz);
+    const today = biz.filter(x => x.d === day && x.at > min).length;
+    const others = bph ? biz.filter(x => x.u !== u.id && x.at > min) : [];
+    if (others.length) stAlert_('dup_' + bph, foTxt_(b.n, 60), ['עסק שמעלה סטטוסים מכמה חשבונות שונים.', 'העסק: ' + b.n + ' (' + bph + ')', 'החשבון שמעלה עכשיו: ' + (u.n || '') + ' · ' + u.id, 'חשבונות אחרים שהעלו לאותו עסק בשבוע האחרון: ' + others.map(x => (x.by || '') + ' · ' + x.u).filter((v, i, A) => A.indexOf(v) === i).join(', ')]);
+    if (today >= ST_PER_DAY && !u.adm) return out({ ok: false, error: 'day', next: stNext_(), max: ST_PER_DAY });
+    // עד 3 עסקים של אותו חשבון עם סטטוס פעיל
+    const act = all.filter(x => x.u === u.id && x.at > min).map(x => x.ph).filter((v, i, A) => A.indexOf(v) === i);
+    if (!u.adm && act.indexOf(bph) < 0 && act.length >= ST_BIZ) {
+      stAlert_('biz_' + u.id, (u.n || '') + ' – יותר מ־' + ST_BIZ + ' עסקים', ['חשבון שניסה להעלות סטטוס לעסק רביעי בזמן ששלושה עסקים שלו כבר עם סטטוס פעיל.', 'החשבון: ' + (u.n || '') + ' · ' + u.id, 'העסק החדש: ' + b.n + ' (' + bph + ')', 'העסקים הפעילים: ' + act.map(p => (all.filter(x => x.ph === p)[0] || {}).n + ' (' + p + ')').join(', ')]);
+      return out({ ok: false, error: 'biz', max: ST_BIZ });
+    }
+    // אותו חשבון, עסק אחר באותו תחום שכבר עם סטטוס השבוע: ייתכן שזה אותו עסק בכמה פרופילים
+    const twin = bph && b.f ? all.filter(x => x.u === u.id && x.at > min && x.ph !== bph && x.f === String(b.f)) : [];
+    if (twin.length) stAlert_('twin_' + u.id + '_' + bph, foTxt_(b.n, 60), ['חשבון אחד שמעלה סטטוסים לכמה עסקים באותו תחום. ייתכן שזה אותו עסק בכמה פרופילים כדי להעלות יותר סטטוסים.', 'החשבון: ' + (u.n || '') + ' · ' + u.id, 'התחום: ' + b.f, 'העסק עכשיו: ' + b.n + ' (' + bph + ')', 'עסקים נוספים באותו תחום: ' + twin.map(x => x.n + ' (' + x.ph + ')').filter((v, i, A) => A.indexOf(v) === i).join(', ')]);
+    // מוחקים מה שפג, ואם יש יותר מדי פעילים: את הישנים ביותר
+    const live = mine.filter(x => x.at > min).sort((a, b) => b.at - a.at), max = u.adm ? ST_MAX_ADM : ST_MAX;
+    const gone = mine.filter(x => x.at <= min).concat(live.slice(max - 1)).sort((a, b) => b.row - a.row);
+    gone.forEach(x => { s.deleteRow(x.row); stBust_(x.id); });
+    // התמונה מתחלקת לשני תאים (מגבלת תא בגיליון), עם תחילית קבועה כדי שהגיליון לא יפרש אותה כנוסחה
+    const id = u.id + '~' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    const row = [id, foTxt_(b.n, 80), b.ph, foTxt_(b.f, 60), t, new Date(), sy ? bg + '|' + sy : bg, foTxt_(u.n, 40), vid ? 2 : img ? 1 : 0, vid ? 'v:' + vid : img ? 'b:' + img.slice(0, 49000) : '', img.length > 49000 ? 'b:' + img.slice(49000) : '', day + ':' + (today + 1)];
+    s.appendRow(row);
+  } finally { lock.releaseLock(); }
+  stBust_(u.id);
+  return out({ ok: true });
+}
+function stDel_(p) {
+  const u = foWho_(p.token);
+  if (!u) return out({ ok: false, error: 'auth' });
+  // מוחקים סטטוס אחד (p.s). רק של עצמך, או כל סטטוס אם מנהל
+  const s = stSheet_(), ids = stIds_(s);
+  let id = String(p.s || '');
+  if (!id) id = p.u && u.adm ? String(p.u) : u.id; // בקשה ישנה: לפי משתמש
+  if (stUid_(id) !== u.id && !u.adm) return out({ ok: false, error: 'auth' });
+  for (let k = ids.length - 1; k >= 0; k--) if (ids[k] === id || (!p.s && stUid_(ids[k]) === stUid_(id))) { s.deleteRow(k + 2); stBust_(ids[k]); }
+  stBust_(id);
+  return out({ ok: true });
+}
+// מחברים את הסטטוסים לשרת הקיים בלי לגעת בו: בקשה של סטטוס מטופלת כאן, כל השאר ממשיך כרגיל
+var __stG0, __stP0;
+if (!__stG0) {
+  __stG0 = doGet; __stP0 = doPost;
+  doGet = function (e) {
+    const p = (e && e.parameter) || {};
+    if (p.stb) { try { const u = foWho_(p.token); return out(u ? { ok: true, b: stBizAll_(u).map(x => ({ n: x.n, ph: x.ph })) } : { ok: false, error: 'auth' }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if (p.stc) { try { const u = foWho_(p.token), can = stCan_(u); return out({ ok: true, can: can, u: can ? String(u.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) : '' }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if (p.st || p.sti) { try { return p.sti ? stImg_(p.sti) : stList_(); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    return __stG0(e);
+  };
+  doPost = function (e) {
+    const p = (e && e.parameter) || {};
+    if (p.mode === 'stput' || p.mode === 'stdel') { try { return p.mode === 'stput' ? stPut_(p) : stDel_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    return __stP0(e);
+  };
+}
+
+// ===== כפילויות בהצטרפות למאגר: לא רק לפי טלפון, גם לפי מייל ולפי שם עסק דומה =====
+// טלפון או מייל שכבר במאגר: חוסמים ומפנים לעדכון פרטים. שם דומה: שואלים את הנרשם (nodup=1 = "זה עסק אחר").
+function jdNorm_(x) {
+  return String(x || '').toLowerCase().replace(/בע["״']?מ/g, ' ').replace(/[^\u05D0-\u05EAa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+// השם בלי התיאור שאחרי המקף, למשל "יוסי ציטרון – יזמות ותקשורת" ← "יוסי ציטרון"
+function jdBase_(x) { return jdNorm_(String(x || '').split(/\s[–—\-|]\s|\s·\s/)[0]); }
+function jdSim_(a, b) {
+  const x = jdNorm_(a), y = jdNorm_(b);
+  if (x.length < 3 || y.length < 3) return false;
+  if (x === y) return true;
+  const bx = jdBase_(a), by = jdBase_(b);
+  if (bx.length >= 5 && bx === by) return true;
+  const s = x.length < y.length ? x : y, l = s === x ? y : x;
+  if (s.length >= 6 && l.indexOf(s) >= 0 && s.length / l.length >= 0.6) return true;
+  // דמיון אותיות (זוגות אותיות צמודות), לתפוס שגיאות הקלדה קטנות
+  const bg = t => { t = t.replace(/\s/g, ''); const o = {}; for (let i = 0; i < t.length - 1; i++) { const k = t.substr(i, 2); o[k] = (o[k] || 0) + 1; } return o; };
+  const A = bg(x), B = bg(y); let n = 0, na = 0, nb = 0;
+  for (const k in A) { na += A[k]; if (B[k]) n += Math.min(A[k], B[k]); }
+  for (const k in B) nb += B[k];
+  return Math.min(x.length, y.length) >= 5 && na && nb && (2 * n) / (na + nb) >= 0.85;
+}
+function jdCheck_(p) {
+  const all = edAll_().filter(o => { const n = String(o.r[2] || ''); return n.trim() && !/^[▸⬇]/.test(n) && !/^⬇/.test(String(o.r[1] || '')) && !/^לא ידוע/.test(n); });
+  const ph = edNorm_(p.phone);
+  if (ph.length >= 9 && all.some(o => edNorm_(o.r[3]) === ph)) return { by: 'phone' };
+  const m = String(p.email || '').trim().toLowerCase();
+  // עסק נוסף על אותו מייל מותר (p.extra), ויוסי מקבל מייל עם השוואה לעסקים הקיימים
+  if (edMailRe_.test(m) && !p.extra && all.some(o => edMailOf_(o.r) === m)) return { by: 'mail' };
+  if (!p.nodup) {
+    const o = all.find(o => jdSim_(p.name, o.r[2]));
+    if (o) return { by: 'name', name: String(o.r[2]).slice(0, 80), q: edNorm_(o.r[3]).length >= 9 ? edNorm_(o.r[3]) : '' };
+  }
+  return null;
+}
+// עסק נוסף על מייל שכבר רשום: משווים לעסקים הקיימים ושולחים ליוסי הערכה – אותו עסק בפרופיל נוסף, או עסק אחר באמת
+function jxWords_(t) { return String(t || '').toLowerCase().replace(/[^\u0590-\u05FFa-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length > 2); }
+function jxDice_(a, b) {
+  const bg = t => { t = String(t || '').replace(/[^\u0590-\u05FFA-Za-z0-9]/g, ''); const o = {}; for (let i = 0; i < t.length - 1; i++) { const k = t.substr(i, 2); o[k] = (o[k] || 0) + 1; } return o; };
+  const A = bg(a), B = bg(b); let n = 0, na = 0, nb = 0;
+  for (const k in A) { na += A[k]; if (B[k]) n += Math.min(A[k], B[k]); }
+  for (const k in B) nb += B[k];
+  return na && nb ? (2 * n) / (na + nb) : 0;
+}
+function jxOver_(a, b) { const A = jxWords_(a), B = jxWords_(b); if (!A.length || !B.length) return 0; const n = A.filter(w => B.indexOf(w) >= 0).length; return n / Math.min(A.length, B.length); }
+function jxAlert_(p, old) {
+  const rows = old.map(o => {
+    const r = o.r, nm = jxDice_(p.name, r[2]), fd = String(p.field || '').trim() && String(p.field).trim() === String(r[1] || '').trim(), sv = jxOver_(String(p.services || '') + ' ' + String(p.audience || ''), String(r[4] || '') + ' ' + String(r[5] || ''));
+    const same = nm >= 0.6 || (fd && sv >= 0.4), mid = !same && (fd || sv >= 0.3);
+    return { same: same, mid: mid, t: '• ' + String(r[2]) + ' (' + edNorm_(r[3]) + ') · ' + String(r[1] || '') + '\n  דמיון בשם: ' + Math.round(nm * 100) + '% · ' + (fd ? 'אותו תחום' : 'תחום אחר') + ' · חפיפה בשירותים: ' + Math.round(sv * 100) + '%' };
+  });
+  const v = rows.some(x => x.same) ? 'נראה כמו אותו עסק – כנראה פרופיל נוסף רק כדי לקבל עוד (למשל עוד סטטוסים)'
+    : rows.some(x => x.mid) ? 'דומה חלקית (אותו תחום או שירותים דומים) – כדאי לבדוק'
+    : 'נראה עסק שונה לגמרי';
+  try {
+    MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'ציטי – עסק נוסף על מייל קיים: ' + String(p.name).slice(0, 60) + ' · ' + (rows.some(x => x.same) ? 'חשד לכפילות' : rows.some(x => x.mid) ? 'לבדוק' : 'עסק שונה'),
+      body: ['בעל עסק רשם עסק נוסף עם מייל שכבר רשום במאגר.', '', 'הערכה: ' + v, '', 'העסק החדש:', '• ' + String(p.name) + ' (' + edNorm_(p.phone) + ') · ' + String(p.field || ''), '  שירותים: ' + String(p.services || '').slice(0, 200), '', 'העסקים שכבר רשומים עם אותו מייל:'].concat(rows.map(x => x.t)).join('\n') });
+  } catch (x) {}
+}
+var __jdP0;
+if (!__jdP0) {
+  __jdP0 = doPost;
+  doPost = function (e) {
+    const p = (e && e.parameter) || {};
+    if (!p.mode && !p.website && p.name && p.phone) {
+      try { const d = jdCheck_(p); if (d) return out(Object.assign({ ok: false, exists: true }, d)); } catch (x) {}
+      if (p.extra) {
+        let old = [];
+        try { const m = String(p.email || '').trim().toLowerCase(); old = edMailRe_.test(m) ? edAll_().filter(o => edMailOf_(o.r) === m) : []; } catch (x) {}
+        const res = __jdP0(e);
+        try { if (old.length && JSON.parse(res.getContent()).ok) jxAlert_(p, old); } catch (x) {}
+        return res;
+      }
+    }
+    return __jdP0(e);
+  };
+}
+
+// ===== רישום כפול / הסרה מהמאגר: בקשה של בעל עסק מאומת, ורק יוסי מאשר בקישור חתום =====
+const JR_TAB = 'בקשות הסרה ואיחוד', JR_OUT = 'הוסרו מהמאגר';
+function jrTab_(n, head) {
+  const ss = SS_(); let t = ss.getSheetByName(n);
+  if (!t) { t = ss.insertSheet(n); t.appendRow(head); t.setFrozenRows(1); }
+  return t;
+}
+function jrOk_(o) { const n = String(o.r[2] || ''); return n.trim() && !/^[▸⬇]/.test(n) && !/^⬇/.test(String(o.r[1] || '')); }
+function jrMain_(name, ph) { return edAll_().find(o => edNorm_(o.r[3]) === ph && String(o.r[2]).trim() === String(name).trim()) || null; }
+function jrDup_(main, q) {
+  const all = edAll_().filter(o => o.row !== main.row && jrOk_(o)), mp = edNorm_(main.r[3]);
+  q = String(q || '').trim();
+  const qp = edNorm_(q), qn = jdNorm_(q);
+  if (qp.length >= 9 && q.replace(/\D/g, '').length >= 9) { const o = all.find(o => edNorm_(o.r[3]) === qp); if (o) return o; }
+  if (qn.length >= 2) {
+    const o = all.find(o => jdNorm_(o.r[2]) === qn) || all.find(o => jdSim_(q, o.r[2])) || all.find(o => { const n = jdNorm_(o.r[2]); return n.indexOf(qn) >= 0 || (n.length >= 3 && qn.indexOf(n) >= 0); });
+    if (o) return o;
+  }
+  if (!q) return all.find(o => mp.length >= 9 && edNorm_(o.r[3]) === mp) || all.find(o => jdSim_(main.r[2], o.r[2])) || null;
+  return null;
+}
+function jrReq_(p) {
+  const id = edTokenOk_(p.token);
+  if (!id) return out({ ok: false, error: 'auth' });
+  const main = edFind_(id);
+  if (!main) return out({ ok: false, error: 'notfound' });
+  if (!foRate_('jrq_' + id, 5, 86400)) return out({ ok: false, error: 'limit' });
+  const kind = p.kind === 'dup' ? 'dup' : 'rm', note = String(p.note || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 300);
+  let dup = null;
+  if (kind === 'dup') { dup = jrDup_(main, p.other); if (!dup) return out({ ok: false, error: 'nodup' }); }
+  const lk = LockService.getScriptLock(); lk.waitLock(20000);
+  let nr;
+  try {
+    const t = jrTab_(JR_TAB, ['תאריך', 'סוג', 'שם העסק', 'טלפון', 'שם הרישום הכפול', 'טלפון הרישום הכפול', 'הערה', 'סטטוס']);
+    t.appendRow([new Date(), kind === 'dup' ? 'רישום כפול' : 'הסרה מהמאגר', String(main.r[2]), "'" + String(main.r[3]), dup ? String(dup.r[2]) : '', dup && String(dup.r[3]).trim() ? "'" + String(dup.r[3]) : '', note, 'ממתין']);
+    nr = t.getLastRow();
+  } finally { lk.releaseLock(); }
+  const base = ScriptApp.getService().getUrl(), sg = rmSign_('jr|' + nr + '|' + edNorm_(main.r[3]));
+  const row = (k, v) => v ? '<div><b>' + k + ':</b> ' + rmEsc_(v) + '</div>' : '';
+  const body = (kind === 'dup' ? '<p>בעל העסק אימת את עצמו במייל וביקש לאחד רישום כפול.</p>' + row('הרישום שנשאר', main.r[2]) + row('טלפון', main.r[3]) + '<hr>' + row('הרישום שיימחק', dup.r[2]) + row('טלפון', dup.r[3]) + row('פרטים', dup.r[5]) + '<p style="color:#666;font-size:13px">פרטים שחסרים ברישום שנשאר יועברו אליו מהרישום שיימחק. השורה שנמחקת נשמרת בלשונית "' + JR_OUT + '".</p>'
+    : '<p>בעל העסק אימת את עצמו במייל וביקש להסיר את העסק מהמאגר.</p>' + row('העסק', main.r[2]) + row('טלפון', main.r[3]) + row('תחום', main.r[1]) + '<p style="color:#666;font-size:13px">השורה נשמרת בלשונית "' + JR_OUT + '" למקרה שירצו לחזור.</p>') + row('הערה', note);
+  MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: (kind === 'dup' ? 'בקשה לאיחוד רישום כפול: ' : 'בקשה להסרה מהמאגר: ') + String(main.r[2]).slice(0, 60),
+    htmlBody: rmMail_(kind === 'dup' ? 'בקשה לאיחוד רישום כפול' : 'בקשה להסרה מהמאגר', body, [[kind === 'dup' ? 'אשר איחוד' : 'אשר הסרה', base + '?jrok=' + nr + '&t=' + sg], ['דחה', base + '?jrno=' + nr + '&t=' + sg]]) });
+  return out({ ok: true, dup: dup ? String(dup.r[2]).slice(0, 80) : '' });
+}
+function jrPage_(t, b) {
+  return HtmlService.createHtmlOutput('<div dir="rtl" style="font-family:Arial,sans-serif;max-width:520px;margin:40px auto;padding:24px;border-radius:16px;background:#FFF8E6;color:#17123F;text-align:center"><h2 style="margin:0 0 10px">' + t + '</h2><div>' + b + '</div></div>').setTitle(t).addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+function jrArchive_(sh, o, why) {
+  const w = Math.max(sh.getLastColumn(), ED_MAILCOL), v = sh.getRange(o.row, 1, 1, w).getValues()[0];
+  jrTab_(JR_OUT, ['תאריך הסרה', 'סיבה'].concat(sh.getRange(2, 1, 1, w).getDisplayValues()[0])).appendRow([new Date(), why].concat(v));
+  sh.deleteRow(o.row);
+}
+function jrDo_(p) {
+  const ok = !!p.jrok, t = SS_().getSheetByName(JR_TAB), nr = Number(ok ? p.jrok : p.jrno);
+  if (!t || !(nr >= 2) || nr > t.getLastRow()) return jrPage_('הקישור לא תקין', '');
+  const r = t.getRange(nr, 1, 1, 8).getDisplayValues()[0], ph = edNorm_(r[3]);
+  if (p.t !== rmSign_('jr|' + nr + '|' + ph)) return jrPage_('הקישור לא תקין', '');
+  if (r[7] !== 'ממתין') return jrPage_('הבקשה כבר טופלה', 'סטטוס: ' + rmEsc_(r[7]));
+  if (!ok) { t.getRange(nr, 8).setValue('נדחה'); return jrPage_('הבקשה נדחתה', 'שום דבר לא השתנה במאגר.'); }
+  const lk = LockService.getScriptLock(); lk.waitLock(20000);
+  let mb = '';
+  try {
+    const sh = edSheet_(), main = jrMain_(r[2], ph);
+    if (!main) return jrPage_('העסק לא נמצא', 'אולי השם או הטלפון שלו השתנו במאגר. אפשר לטפל ידנית בגיליון.');
+    mb = edMailOf_(main.r);
+    if (r[1] === 'רישום כפול') {
+      const dup = edAll_().find(o => o.row !== main.row && String(o.r[2]).trim() === r[4].trim() && edNorm_(o.r[3]) === edNorm_(r[5]));
+      if (!dup) return jrPage_('הרישום הכפול לא נמצא', 'אולי הוא כבר נמחק. אפשר לבדוק בגיליון.');
+      const a = bizRead_(sh, main.row, 1, 12)[0], b = bizRead_(sh, dup.row, 1, 12)[0];
+      let ch = 0;
+      for (let i = 1; i < 12; i++) if (!String(a[i]).trim() && String(b[i]).trim()) { a[i] = b[i]; ch++; }
+      if (ch) bizWrite_(sh, main.row, a);
+      if (!edMailOf_(main.r) && edMailOf_(dup.r)) sh.getRange(main.row, bizCol_(sh, ED_MAILCOL)).setValue(edMailOf_(dup.r));
+      jrArchive_(sh, dup, 'רישום כפול של ' + r[2]);
+    } else jrArchive_(sh, main, 'בקשת בעל העסק');
+    t.getRange(nr, 8).setValue('אושר');
+    CacheService.getScriptCache().remove('list');
+  } finally { lk.releaseLock(); }
+  const dup = r[1] === 'רישום כפול';
+  if (mb) try {
+    MailApp.sendEmail({ to: mb, subject: dup ? 'הרישום הכפול הוסר מהמאגר' : 'העסק הוסר ממאגר העסקים',
+      htmlBody: rmMail_(dup ? 'הרישום הכפול הוסר' : 'העסק הוסר מהמאגר', dup ? '<p>הרישום הכפול <b>' + rmEsc_(r[4]) + '</b> הוסר. העסק <b>' + rmEsc_(r[2]) + '</b> נשאר במאגר עם כל הפרטים.</p>' : '<p>העסק <b>' + rmEsc_(r[2]) + '</b> הוסר ממאגר העסקים לפי בקשתכם. תמיד אפשר להצטרף מחדש.</p>', []) });
+  } catch (x) {}
+  return jrPage_(dup ? 'הרישום הכפול הוסר ✓' : 'העסק הוסר מהמאגר ✓', rmEsc_(dup ? r[4] : r[2]) + (mb ? '<br>בעל העסק קיבל מייל אישור.' : ''));
+}
+var __jrG0, __jrP0;
+if (!__jrG0) {
+  __jrG0 = doGet; __jrP0 = doPost;
+  doGet = function (e) {
+    const p = (e && e.parameter) || {};
+    if (p.jrok || p.jrno) { try { return jrDo_(p); } catch (x) { return jrPage_('משהו נכשל', rmEsc_(String(x && x.message || x)).slice(0, 200)); } }
+    return __jrG0(e);
+  };
+  doPost = function (e) {
+    const p = (e && e.parameter) || {};
+    if (p.mode === 'jrreq') { try { return jrReq_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    return __jrP0(e);
+  };
+}
+
+// ===== מיקום מעוגל של עסק (בערך קילומטר), בעמודה נפרדת שלא מוצגת במאגר. משמש רק לחישוב מרחק מהלקוח =====
+const GE_COL = 14; // עמודה לוגית אחרי "מייל לאימות"
+function geVal_(v) {
+  const m = String(v || '').match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,2}(?:\.\d+)?)\s*$/);
+  if (!m) return '';
+  const la = Math.round(Number(m[1]) * 100) / 100, lo = Math.round(Number(m[2]) * 100) / 100;
+  return la > 29 && la < 33.6 && lo > 34 && lo < 36 ? la.toFixed(2) + ',' + lo.toFixed(2) : '';
+}
+function geSet_(phone, g) {
+  const ph = edNorm_(phone);
+  if (!g || ph.length < 9) return;
+  const sh = edSheet_(), col = bizCol_(sh, GE_COL);
+  const hd = String(sh.getRange(2, col).getValue()).trim();
+  if (hd && hd !== 'מיקום מעוגל (לא מוצג)') return; // העמודה תפוסה במשהו אחר: לא נוגעים
+  if (!hd) sh.getRange(2, col).setValue('מיקום מעוגל (לא מוצג)');
+  const o = edAll_().find(x => edNorm_(x.r[3]) === ph);
+  if (o) { sh.getRange(o.row, col).setNumberFormat('@').setValue(g); try { CacheService.getScriptCache().remove('list'); } catch (e) {} }
+}
+function listGet(e) {
+  if (e && e.parameter && e.parameter.list) {
+    const cache = CacheService.getScriptCache();
+    const hit = cache.get('list');
+    if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+    const sh = SS_().getSheetByName(SHEET_F), last = sh.getLastRow();
+    const geOk = String(bizRead_(sh, 2, 1, GE_COL, true)[0][GE_COL - 1]).trim() === 'מיקום מעוגל (לא מוצג)';
+    const rows = last < 3 ? [] : bizRead_(sh, 3, last - 2, GE_COL, true)
+      .filter(r => r[2] && r[3] && !/^לא ידוע/.test(r[2]))
+      .map(r => { const o = { field: r[1], name: r[2], phone: r[3], services: r[4], audience: r[5], contact: r[6], unique: r[8], collab: r[9] }, g = geOk ? geVal_(r[GE_COL - 1]) : ''; if (g) o.g = g; return o; });
+    const txt = JSON.stringify({ ok: true, rows });
+    try { cache.put('list', txt, 300); } catch (err) {}
+    return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.JSON);
+  }
+  return out({ ok: false });
+}
+var __geP0;
+if (!__geP0) {
+  __geP0 = doPost;
+  doPost = function (e) {
+    const p = (e && e.parameter) || {}, g = geVal_(p.geo);
+    const res = __geP0(e);
+    if (g && !p.website && (!p.mode || p.mode === 'update')) {
+      try {
+        const j = JSON.parse(res.getContent());
+        // עסק חדש שנכנס, או עדכון שאומת בקוד מהמייל (לא עדכון שמחכה לאישור)
+        if (j && j.ok && (!p.mode || (j.done && edTokenOk_(p.token)))) geSet_(p.phone, g);
+      } catch (x) {}
+    }
+    return res;
+  };
+}

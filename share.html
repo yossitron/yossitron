@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<title>שיחה עם ציטי | קהילת פלוס מינוס</title>
+<meta name="description" content="שיחה ששותפה מציטי, העוזר הדיגיטלי של קהילת פלוס מינוס.">
+<meta name="theme-color" content="#17123F">
+<link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
+<meta property="og:title" content="שיחה עם ציטי – העוזר הדיגיטלי של קהילת פלוס מינוס">
+<meta property="og:description" content="שאלו את ציטי, והוא ענה. לחצו כדי לקרוא את השיחה.">
+<meta property="og:image" content="https://yossitron.github.io/yossitron/img/app/og-app.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Heebo:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 16px/1.65 Heebo,system-ui,sans-serif;color:#17123F;background:#F4F3FA;min-height:100vh}
+.hd{background:linear-gradient(160deg,#1E1650,#2C2378);color:#fff;padding:22px 18px 46px;text-align:center}
+.hd img{width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:#FFD24A;box-shadow:0 0 0 3px #FFD24A}
+.hd h1{font:800 22px Rubik,Heebo,sans-serif;margin:10px 0 2px}
+.hd p{margin:0;color:#CFC9F2;font-size:14.5px}
+main{max-width:640px;margin:-28px auto 0;padding:0 14px 30px}
+.log{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(23,18,63,.08);padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+.b{max-width:88%;padding:11px 14px;border-radius:16px;white-space:normal;word-wrap:break-word}
+.b.u{align-self:flex-start;background:#17123F;color:#fff;border-bottom-right-radius:6px}
+.b.a{align-self:flex-end;background:#F4F2FB;border:1px solid #E6E2F4;border-bottom-left-radius:6px}
+.b .w{display:block;font:700 12px Rubik,Heebo,sans-serif;margin-bottom:3px;opacity:.7}
+.b p{margin:0 0 6px}.b p:last-child{margin:0}
+.b .bz{background:#FFF8E1;border-inline-start:3px solid #F2C230;border-radius:10px;padding:8px 10px;margin:6px 0}
+.cta{margin-top:18px;display:grid;gap:10px}
+.cta a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:14px;padding:14px;font:700 16px Rubik,Heebo,sans-serif}
+.cta .p{background:#FFC21A;color:#17123F;box-shadow:0 4px 14px rgba(255,194,26,.35)}
+.cta .s{background:#fff;color:#17123F;border:1.5px solid #DCD7EE}
+.nt{font-size:13px;color:#5C5F78;text-align:center;margin:14px 0 0}
+.err{text-align:center;padding:30px 10px}
+</style>
+</head>
+<body>
+<header class="hd">
+ <img src="img/app/citi-192.png" alt="ציטי" width="74" height="74">
+ <h1>שיחה עם ציטי</h1>
+ <p>העוזר הדיגיטלי של קהילת פלוס מינוס שיתף איתך את השיחה הזו</p>
+</header>
+<main>
+ <div class="log" id="log" aria-live="polite"><p class="err">טוען את השיחה…</p></div>
+ <div class="cta">
+  <a class="p" id="ask" href="index.html?app=1">גם אני רוצה לשאול את ציטי</a>
+  <a class="s" href="app.html">התקנת ציטי בטלפון</a>
+ </div>
+ <p class="nt">השיחה שמורה בתוך הקישור עצמו ולא באף שרת. ציטי נותן מידע כללי, ולא ייעוץ מקצועי אישי.</p>
+</main>
+<script>
+(function(){
+ var log=document.getElementById('log');
+ function fail(){log.innerHTML='';var p=document.createElement('p');p.className='err';p.textContent='הקישור לא שלם או שפג תוקפו. אפשר לבקש מהשולח לשתף שוב.';log.appendChild(p)}
+ function unb(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+ function dec(h){if(!h)return Promise.reject();var k=h.charAt(0),u=unb(h.slice(1));
+  if(k==='z'){if(!window.DecompressionStream)return Promise.reject();return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+  if(k==='j')return Promise.resolve(new TextDecoder().decode(u));return Promise.reject()}
+ // טקסט בלבד (textContent), עם **הדגשה** ושורות שמתחילות ב־• ככרטיס עסק
+ function fill(el,t){String(t).split(/\n+/).forEach(function(line){line=line.trim();if(!line)return;var bz=/^•\s*/.test(line),p=document.createElement(bz?'div':'p');p.className=bz?'bz':'';
+  line.replace(/^•\s*/,'').split(/\*\*/).forEach(function(x,i){if(!x)return;if(i%2){var s=document.createElement('strong');s.textContent=x;p.appendChild(s)}else p.appendChild(document.createTextNode(x))});el.appendChild(p)})}
+ var h=location.hash.slice(1);
+ try{dec(h).then(function(s){var o=JSON.parse(s);if(!o||!Array.isArray(o.c)||!o.c.length)throw 0;log.innerHTML='';
+  o.c.slice(0,60).forEach(function(m){if(!Array.isArray(m))return;var u=m[0]==='u',d=document.createElement('div');d.className='b '+(u?'u':'a');var w=document.createElement('span');w.className='w';w.textContent=u?'השאלה':'ציטי';d.appendChild(w);fill(d,String(m[1]||'').slice(0,4000));log.appendChild(d)});
+  var mode={pm:'pm',co:'co'}[o.m];if(mode)try{localStorage.setItem('citi-app-mode',mode)}catch(e){}
+ }).catch(fail)}catch(e){fail()}
+})();
+</script>
+</body>
+</html>
