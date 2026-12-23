@@ -53,6 +53,8 @@ h1 em{font-style:normal;color:var(--mark)}
 .citi .tx b{color:var(--navy)}
 .citi .was{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .citi .was a{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:12px}
+.citi .was a.tel{background:#FFC83D;color:#17123F}
+.citi .was button{background:#fff;color:var(--navy);border:1px solid #D5D8E6;font:700 14px Heebo,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer}
 .citi .more{display:inline-block;margin-top:12px;font-weight:700;color:var(--navy2);font-size:14px}
 .dots{display:inline-flex;gap:4px;vertical-align:middle;margin-inline-start:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--navy2);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
@@ -159,6 +161,7 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
 <script src="si.js?v=4"></script>
 <script src="cats.js?v=4"></script>
+<script src="med.js?v=1"></script>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -470,6 +473,12 @@ var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0,chist=[],cwaL=
 function citi(){
   var t=q.trim();if(!t){$('q').focus();$('q').placeholder='כתבו מה אתם מחפשים, וציטי ימליץ';return;}
   var my=++cseq,box=$('citi');box.hidden=false;$('cwa').innerHTML='';
+  /* שאלה של בריאות (med.js): תשובה קבועה, לא נשלחת לשרת */
+  var md=window.__med&&__med(t);
+  if(md){$('ctx').innerHTML=esc(md.t).replace(/\n/g,'<br>');
+    $('cwa').innerHTML=(md.c||[]).map(function(x){return '<a class="tel" href="'+esc(x[1])+'">'+esc(x[0])+'</a>';}).join('')+md.s.map(function(x){return '<button type="button" data-mq="'+esc(x)+'">חיפוש במאגר: '+esc(x)+'</button>';}).join('');
+    $('cmore').hidden=true;box.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+  $('cmore').hidden=false;
   $('ctx').innerHTML='ציטי מחפש בשבילכם את העסק המתאים<span class="dots"><i></i><i></i><i></i></span>';
   $('cmore').href='index.html?pm';
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -518,7 +527,8 @@ $('collab').addEventListener('click',function(){collabMode=!collabMode;this.clas
   if(collabMode){this.textContent='🤝 כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
   else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder='מה מחפשים? למשל: משכנתא, צלם';}});
 $('cmore').addEventListener('click',function(e){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(x){}if(document.documentElement.classList.contains('emb')&&window.parent!==window){e.preventDefault();window.parent.postMessage({citi:'pmchat'},location.origin);}});
-$('cx').addEventListener('click',function(){cseq++;$('citi').hidden=true;});
+$('cwa').addEventListener('click',function(e){var b=e.target.closest('[data-mq]');if(!b)return;clearTimeout(at);oneOff();q=lastAsk=b.dataset.mq;cur='all';chips();$('q').value=q;$('sb').classList.add('has');cseq++;$('citi').hidden=true;render();$('cnt').scrollIntoView({behavior:'smooth',block:'center'});});
+$('cx').addEventListener('click',function(){cseq++;window.__medReset&&__medReset();$('citi').hidden=true;});
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
 var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}
 try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length){load(c.rows);auto();}}catch(e){}
