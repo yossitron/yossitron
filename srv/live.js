@@ -660,3 +660,136 @@ if (!__geP0) {
     return res;
   };
 }
+
+// ===== שאלות ותשובות של ציטי: נשמרות רק אחרי שהשואל אישר לפרסם, ועולות רק אחרי אישור המנהל =====
+// לשונית "שאלות ותשובות". דחייה או הסרה = השורה נמחקת. מ־QA_MIN שאלות בנושא נפתח לו דיון בפורום.
+const QA_TAB = 'שאלות ותשובות', QA_MIN = 5;
+const QA_HEAD = ['מזהה', 'סטטוס', 'נושא', 'שאלה', 'תשובה', 'שם (ריק = בעילום שם)', 'זמן', 'מקורות', 'מפתח הסרה (חתום)', 'הודעה בפורום', 'אושר'];
+// נושא: [שם, התחום בפורום]
+const QA_T = { start: ['פתיחת עסק', 'ייעוץ עסקי ומכירות'], mkt: ['שיווק ולקוחות', 'שיווק, מיתוג ותוכן'], money: ['כסף, מסים ותמחור', 'פיננסים, משכנתאות וביטוח'], law: ['זכויות, עובדים וחוק', 'משפטים וזכויות'], digi: ['אתר ודיגיטל', 'טכנולוגיה ודיגיטל'], home: ['בית ותיקונים', 'בנייה, שיפוצים ובית'], other: ['כללי', ''] };
+function qaSheet_() {
+  const ss = SS_(); let s = ss.getSheetByName(QA_TAB);
+  if (!s) { s = ss.insertSheet(QA_TAB); s.getRange(1, 1, 1, QA_HEAD.length).setValues([QA_HEAD]).setFontWeight('bold'); s.setFrozenRows(1); s.setRightToLeft(true); }
+  return s;
+}
+function qaRows_() { const s = qaSheet_(), l = s.getLastRow(); return l < 2 ? [] : s.getRange(2, 1, l - 1, QA_HEAD.length).getValues(); }
+function qaBust_() { try { CacheService.getScriptCache().remove('qa_list'); } catch (e) {} }
+function qaMs_(v) { return v ? new Date(v).getTime() || 0 : 0; }
+function qaUn_(v) { return String(v || '').replace(/^'(?=[=+\-@])/, ''); }
+// פרטים מזהים: טלפון, מייל, מספר ארוך או קישור
+function qaPii_(t) { t = String(t || ''); return /[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(t) || /https?:|www\./i.test(t) || /\d(?:[\s\-.]?\d){6,}/.test(t); }
+// רק תשובה אמיתית של ציטי (חתימה של שרת ציטי, עד שעה)
+function qaText_(p) {
+  const raw = String(p.raw || ''), ts = String(p.ts || ''), k = citiKey_();
+  if (!raw || raw.length > 6000 || !/^\d{12,14}$/.test(ts) || !k || Math.abs(Date.now() - Number(ts)) > 3600000) return '';
+  const sig = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(ts + '|' + raw, k, Utilities.Charset.UTF_8)).replace(/=+$/, '');
+  if (sig !== String(p.sig || '')) return '';
+  let o = null; try { o = JSON.parse(raw.match(/\{[\s\S]*\}/)[0]); } catch (e) { o = null; }
+  if (!o || typeof o.answer !== 'string') return '';
+  // בלי המלצות על עסקים: הן אישיות לשואל ומשתנות
+  return foTxt_(o.answer.replace(/\*\*|__|^#+\s*/gm, '').split(/\n+(?:עוד )?(?:בעלי מקצוע (?:מתאימים )?מהמאגר|כרגע אין במאגר)/)[0], 2400);
+}
+function qaSrc_(v) {
+  let a = []; try { a = JSON.parse(String(v || '[]')); } catch (e) {}
+  return (Array.isArray(a) ? a : []).filter(x => x && typeof x.t === 'string' && /^https:\/\/((www|govextra|campus)\.)?(gov\.il|kolzchut\.org\.il|btl\.gov\.il|sba\.org\.il|osh\.org\.il|consumers\.org\.il)\//.test(String(x.u))).slice(0, 4).map(x => ({ t: x.t.slice(0, 90), u: String(x.u).slice(0, 400) }));
+}
+function qaPut_(p) {
+  if (p.website) return out({ ok: true });
+  const a = qaText_(p);
+  if (a.length < 20) return out({ ok: false, error: 'sig' });
+  const q = foTxt_(p.q, 250), n = p.nm ? foTxt_(p.nm, 30) : '';
+  if (q.length < 6) return out({ ok: false, error: 'empty' });
+  if (qaPii_(q) || qaPii_(n) || /\d/.test(n)) return out({ ok: false, error: 'pii' });
+  const c = CacheService.getScriptCache(), once = 'qao_' + String(p.sig).slice(0, 40);
+  if (c.get(once)) return out({ ok: false, error: 'dup' });
+  if (!foRate_('qaput', 80, 86400)) return out({ ok: false, error: 'limit' });
+  c.put(once, '1', 21600);
+  const id = foId_(), key = Utilities.getUuid().replace(/-/g, '');
+  qaSheet_().appendRow([id, 'ממתין', Object.prototype.hasOwnProperty.call(QA_T, p.t) ? p.t : 'other', q, a, n, new Date(), JSON.stringify(qaSrc_(p.src)), 's' + rmSign_('qa|' + key), '', '']);
+  // מייל אחד ביום לכל היותר
+  try { const P = PropertiesService.getScriptProperties(), d = stDay_(); if (P.getProperty('qa_mail') !== d) { P.setProperty('qa_mail', d); MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'שאלה חדשה מחכה לאישור בציטי', body: 'השאלה: ' + q + '\n\nלאישור או לדחייה: לוח הניהול באפליקציה, לשונית "שאלות".' }); } } catch (e) {}
+  return out({ ok: true, id: id, key: key });
+}
+function qaList_() {
+  const c = CacheService.getScriptCache(), hit = c.get('qa_list');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  const L = qaRows_().filter(r => r[1] === 'פורסם').map(r => ({ id: String(r[0]), t: String(r[2]), q: qaUn_(r[3]), a: qaUn_(r[4]), n: qaUn_(r[5]), at: qaMs_(r[6]), s: qaSrc_(r[7]) })).sort((a, b) => b.at - a.at).slice(0, 300);
+  const j = JSON.stringify({ ok: true, qa: L });
+  try { c.put('qa_list', j, 300); } catch (e) {}
+  return ContentService.createTextOutput(j).setMimeType(ContentService.MimeType.JSON);
+}
+// הסרה: השורה נמחקת, וההודעה בפורום מוסתרת
+function qaDrop_(i, r) {
+  if (r[9]) { const M = foRows_(FY_M), k = M.findIndex(m => String(m[0]) === String(r[9])); if (k >= 0) { foSheet_(FY_M).getRange(k + 2, 8).setValue('מוסתר'); foBust_(); } }
+  qaSheet_().deleteRow(i + 2); qaBust_();
+}
+function qaDel_(p) {
+  const R = qaRows_(), i = R.findIndex(r => String(r[0]) === String(p.id || ''));
+  if (i < 0) return out({ ok: true });
+  if (String(p.key || '').length < 20 || R[i][8] !== 's' + rmSign_('qa|' + p.key)) return out({ ok: false, error: 'auth' });
+  qaDrop_(i, R[i]);
+  return out({ ok: true });
+}
+// דיון בפורום לכל נושא שיש בו מספיק שאלות. כל שאלה היא הודעה של ציטי
+function qaForum_(t) {
+  const T = QA_T[t]; if (!T || !T[1]) return;
+  const R = qaRows_(), W = R.map((r, i) => ({ r: r, i: i })).filter(x => x.r[1] === 'פורסם' && x.r[2] === t), P = PropertiesService.getScriptProperties(), k = 'qaf_' + t, now = new Date(), sh = foSheet_(FY_T);
+  let tid = P.getProperty(k) || '', rows = foRows_(FY_T), ti = tid ? rows.findIndex(r => String(r[0]) === tid) : -1;
+  if (ti >= 0 && String(rows[ti][5]) !== 'פתוח') return; // המנהל סגר או מחק: לא פותחים שוב לבד
+  if (ti < 0) {
+    if (tid || W.length < QA_MIN) return;
+    tid = foId_();
+    sh.appendRow([tid, T[1], 'שאלות ותשובות: ' + T[0], 'תת', '', 'פתוח', 'ציטי', 'citi', now, 0, now]);
+    P.setProperty(k, tid); rows = foRows_(FY_T); ti = rows.findIndex(r => String(r[0]) === tid);
+  }
+  const N = W.filter(x => !x.r[9]);
+  if (!N.length) return;
+  N.forEach(x => {
+    const mid = foId_();
+    foSheet_(FY_M).appendRow([mid, tid, 'ציטי', 'citi', 'שאלות נפוצות', foTxt_('שאלה (' + (qaUn_(x.r[5]) || 'בעילום שם') + '): ' + qaUn_(x.r[3]) + '\n\nתשובה של ציטי:\n' + qaUn_(x.r[4]), 2500), now, 'מוצג']);
+    qaSheet_().getRange(x.i + 2, 10).setValue(mid);
+  });
+  sh.getRange(ti + 2, 10, 1, 2).setValues([[(Number(rows[ti][9]) || 0) + N.length, now]]);
+  foBust_();
+}
+function qaAdm_(p) {
+  const u = foWho_(p.token);
+  if (!u || !u.adm) return out({ ok: false, error: 'auth' });
+  const R = qaRows_();
+  if (p.mode === 'qaadm') {
+    const pub = R.filter(r => r[1] === 'פורסם');
+    return out({ ok: true, min: QA_MIN, items: R.map(r => {
+      const o = { id: String(r[0]), st: String(r[1]), t: String(r[2]), q: qaUn_(r[3]), a: qaUn_(r[4]), n: qaUn_(r[5]), at: qaMs_(r[6]), s: qaSrc_(r[7]) };
+      if (r[1] !== 'פורסם') { const m = pub.map(x => ({ q: qaUn_(x[3]), s: jxDice_(x[3], r[3]) })).sort((a, b) => b.s - a.s)[0]; if (m && m.s >= 0.6) o.sim = m.q; }
+      return o;
+    }).sort((a, b) => b.at - a.at).slice(0, 400) });
+  }
+  const i = R.findIndex(r => String(r[0]) === String(p.id || ''));
+  if (i < 0) return out({ ok: false, error: 'notfound' });
+  if (p.act === 'del') { qaDrop_(i, R[i]); return out({ ok: true }); }
+  if (p.act !== 'ok') return out({ ok: false, error: 'act' });
+  const q = foTxt_(p.q, 250), a = foTxt_(p.a, 2400), t = Object.prototype.hasOwnProperty.call(QA_T, p.t) ? p.t : 'other';
+  if (q.length < 6 || a.length < 20) return out({ ok: false, error: 'empty' });
+  const s = qaSheet_();
+  s.getRange(i + 2, 2, 1, 4).setValues([['פורסם', t, q, a]]);
+  if (!R[i][10]) s.getRange(i + 2, 11).setValue(new Date());
+  qaBust_();
+  try { qaForum_(t); } catch (e) {}
+  return out({ ok: true });
+}
+var __qaG0, __qaP0;
+if (!__qaG0) {
+  __qaG0 = doGet; __qaP0 = doPost;
+  doGet = function (e) {
+    if (e && e.parameter && e.parameter.qa) { try { return qaList_(); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    return __qaG0(e);
+  };
+  doPost = function (e) {
+    const p = (e && e.parameter) || {}, m = p.mode;
+    if (m === 'qaput' || m === 'qadel' || m === 'qaadm' || m === 'qaset') {
+      const L = LockService.getScriptLock();
+      try { L.waitLock(15000); return m === 'qaput' ? qaPut_(p) : m === 'qadel' ? qaDel_(p) : qaAdm_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } finally { try { L.releaseLock(); } catch (x) {} }
+    }
+    return __qaP0(e);
+  };
+}
