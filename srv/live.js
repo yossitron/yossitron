@@ -215,7 +215,7 @@ function stSy_(v) {
     r.k = (Array.isArray(o.k) ? o.k : []).slice(0, 8).filter(k => Array.isArray(k)).map(k => [n(k[0], 0, 2000, 0) | 0, n(k[1], 0, 100, 50), n(k[2], 0, 100, 50), n(k[3], .3, 4, 1), n(k[4], -180, 180, 0) | 0, n(k[5], 0, 2, 0) | 0]);
     if (o.q && typeof o.q === 'object') { // שינויים ידניים: שורה שנייה, שם העסק, שלט
       const q = {};
-      ['s', 'n', 'b'].forEach(w => { const a = o.q[w]; if (Array.isArray(a)) q[w] = [n(a[0], -100, 100, 0), n(a[1], -100, 100, 0), n(a[2], .3, 4, 1), n(a[3], -180, 180, 0) | 0, n(a[4], 0, 10, 10) | 0, n(a[5], -1, 20, -1) | 0, n(a[6], 0, 1, 0) | 0]; });
+      ['h', 's', 'n', 'b'].forEach(w => { const a = o.q[w]; if (Array.isArray(a)) q[w] = [n(a[0], -100, 100, 0), n(a[1], -100, 100, 0), n(a[2], .3, 4, 1), n(a[3], -180, 180, 0) | 0, n(a[4], 0, 10, 10) | 0, n(a[5], -1, 20, -1) | 0, n(a[6], 0, 1, 0) | 0]; });
       if (Object.keys(q).length) r.q = q;
     }
     return JSON.stringify(r);
