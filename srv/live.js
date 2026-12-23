@@ -820,3 +820,72 @@ if (!__qaG0) {
     return __qaP0(e);
   };
 }
+
+// ===== התראה על איש מקצוע: עד מתי. הלקוח בוחר טווח, ואחרי התאריך הבקשה נסגרת ולא נשלחת עליה הודעה =====
+// לשונית "ממתינים לאיש מקצוע", עמודה 8. שורות ישנות בלי תאריך נשארות בלי הגבלה.
+const RM_TILL = 'בתוקף עד';
+function rmDay_(d) { return Utilities.formatDate(d, 'Asia/Jerusalem', 'd.M.yyyy'); }
+function rmTill_(n) { n = Number(n); return [14, 30, 60, 90].indexOf(n) < 0 ? null : new Date(Date.now() + n * 864e5); }
+function rmOver_(v) { return Object.prototype.toString.call(v) === '[object Date]' && !isNaN(v) && Utilities.formatDate(v, 'Asia/Jerusalem', 'yyyyMMdd') < Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyyMMdd'); }
+function rmPost_(p) {
+  if (p.website) return out({ ok: true }); // מלכודת לבוטים
+  const mail = String(p.email || '').trim(), WA = p.via !== 'email', wa = rmWa_(p.phone);
+  if (!p.need || (WA ? !wa : !rmMailOk_(mail))) return out({ ok: false, error: 'missing need/contact' });
+  const till = rmTill_(p.days), tl = till ? rmDay_(till) : ''; // עד מתי להתריע
+  try {
+    const rs = rmSheet_();
+    if (String(rs.getRange(1, 8).getValue()) !== RM_TILL) { rs.getRange(1, 8).setValue(RM_TILL).setFontWeight('bold').setFontSize(12).setBackground('#17123F').setFontColor('#FFD24A').setHorizontalAlignment('center'); rs.getRange('H2:H').setNumberFormat('dd/MM/yyyy'); }
+    const nr = rs.getLastRow() + 1;
+    const row = rs.getRange(nr, 1, 1, 8).setValues([[new Date(), rmClean_(p.need), rmClean_(p.name), rmClean_(p.phone), rmClean_(mail), WA ? 'וואטסאפ' : 'מייל', 'ממתין', till || '']]);
+    try { row.setVerticalAlignment('middle').setWrap(true).setBackground(nr % 2 ? '#FFFFFF' : '#FFF8E6'); } catch (e) {}
+    const hi = p.name ? 'שלום ' + p.name + ',' : 'שלום,';
+    if (!WA) { // אישור אוטומטי במייל
+      try {
+        MailApp.sendEmail({
+          to: mail, name: 'קהילת פלוס מינוס', replyTo: Session.getEffectiveUser().getEmail(),
+          subject: 'קיבלנו את הבקשה שלך: ' + String(p.need).slice(0, 60),
+          htmlBody: rmMail_('הבקשה שלך התקבלה', rmEsc_(hi) +
+            '<br><br>קיבלנו את הבקשה שלך במאגר העסקים של קהילת פלוס מינוס:' +
+            '<div style="margin:14px 0;padding:12px 14px;background:#FFF8E6;border-right:4px solid #FFC21A;border-radius:8px;font-weight:700">' + rmEsc_(p.need) + '</div>' +
+            'כשיצטרף לקהילה איש מקצוע שמתאים לך, נשלח לך מייל עם הפרטים שלו.' + (tl ? '<br>ההתראה פעילה עד <b>' + tl + '</b>. אחרי התאריך הזה לא נשלח עליה הודעה.' : '') + '<br><br>' +
+            'בינתיים אפשר לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או לכתוב ליוסי ישירות.',
+            [['לבקש המלצה בקבוצה', 'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'], ['לכתוב ליוסי בוואטסאפ', 'https://wa.me/972585671970']])
+        });
+      } catch (e) {}
+    }
+    // מייל ליוסי. בוואטסאפ: כפתור שפותח הודעת אישור מוכנה ללקוח
+    const conf = hi + '\nכאן יוסי ציטרון מקהילת פלוס מינוס 👋\nקיבלנו את הבקשה שלך: ' + p.need + '.\nכשיצטרף לקהילה איש מקצוע שמתאים לך, נעדכן אותך כאן בוואטסאפ' + (tl ? ' (עד ' + tl + ')' : '') + '.\nבינתיים אפשר לבקש המלצה גם בקבוצת העצמאים פלוס מינוס: https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO';
+    try {
+      MailApp.sendEmail({
+        to: Session.getEffectiveUser().getEmail(),
+        subject: 'בקשת התראה' + (WA ? ' (וואטסאפ)' : ' (מייל)') + ': ' + String(p.need).slice(0, 60),
+        htmlBody: rmMail_('בקשת התראה חדשה', 'מה מחפשים: <b>' + rmEsc_(p.need) + '</b><br>שם: ' + rmEsc_(p.name || '') + '<br>' +
+          (WA ? 'וואטסאפ: <span dir="ltr">' + rmEsc_(p.phone) + '</span><br><br>הלקוח בחר עדכון בוואטסאפ. לחיצה על הכפתור פותחת וואטסאפ עם הודעת אישור מוכנה, ונשאר רק לשלוח.'
+              : 'מייל: ' + rmEsc_(mail) + '<br><br>הלקוח קיבל מייל אישור אוטומטי.') +
+          (tl ? '<br>בתוקף עד: <b>' + tl + '</b>' : '') + '<br>הרשימה בלשונית "' + RM_TAB + '" בגיליון.', WA ? [['שלח אישור ללקוח בוואטסאפ', wa + '?text=' + encodeURIComponent(conf)]] : [])
+      });
+    } catch (e) {}
+    return out({ ok: true });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  }
+}
+function rmExpire_() {
+  const rs = SpreadsheetApp.getActive().getSheetByName(RM_TAB);
+  if (!rs || rs.getLastRow() < 2) return;
+  rs.getRange(2, 1, rs.getLastRow() - 1, 8).getValues().forEach((r, i) => { if (rmOver_(r[7]) && String(r[6]).trim() !== 'סגור') rs.getRange(i + 2, 7).setValue('סגור'); });
+}
+var __rmM0;
+if (!__rmM0) {
+  __rmM0 = matchNew_;
+  matchNew_ = function (p) { try { rmExpire_(); } catch (x) {} return __rmM0(p); };
+  var __rmA0 = approve_;
+  approve_ = function (p) { // לחיצה מאוחרת על "אשר ושלח" במייל ישן
+    try {
+      const rs = SpreadsheetApp.getActive().getSheetByName(RM_TAB), n = Number(p.r), r = rs && n >= 2 && n <= rs.getLastRow() ? rs.getRange(n, 1, 1, 8).getValues()[0] : null;
+      const who = r ? (p.ch === 'wa' ? String(r[3]).replace(/\D/g, '') : String(r[4]).trim()) : '';
+      if (r && who === p.m && rmOver_(r[7])) return HtmlService.createHtmlOutput('<div dir="rtl" style="font-family:Arial,sans-serif;max-width:520px;margin:40px auto;padding:24px;border-radius:16px;background:#FFF8E6;color:#17123F;text-align:center"><h2 style="margin:0 0 10px">הבקשה כבר לא בתוקף</h2><div>הלקוח ביקש התראה עד ' + rmDay_(r[7]) + ', ולכן לא נשלחה הודעה.</div></div>').setTitle('לא בתוקף').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    } catch (x) {}
+    return __rmA0(p);
+  };
+}
