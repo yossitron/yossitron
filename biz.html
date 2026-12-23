@@ -532,5 +532,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 <script>/* n76: באפליקציה – מדווחים לחלון הראשי כמה גללו, כדי להסתיר את הכותרת והלשוניות בגלילה למטה */
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
+<script src="sfx.js?v=1"></script>
 </body>
 </html>
