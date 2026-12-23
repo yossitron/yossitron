@@ -507,15 +507,15 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 })();
 </script>
 <script src="lnw.js?v=8"></script>
-<script src="rq.js?v=53"></script>
-<script src="stkw.js?v=4"></script><script src="stlay.js?v=6"></script><script src="st.js?v=61"></script>
+<script src="rq.js?v=54"></script>
+<script src="stkw.js?v=4"></script><script src="stlay.js?v=6"></script><script src="st.js?v=62"></script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
  var cat='';try{if(me&&window.PMCAT){cat=PMCAT.names.indexOf(me)>=0?me:PMCAT.field(me);if(cat===PMCAT.OTHER)cat=''}}catch(e){}
  // הכפתור תמיד מוצג (ה־CSS מציג אותו גם עם hidden), ולכן תמיד צריך לעבוד: בלי נתונים / בלי בקשות – פותחים את לוח "דרושים"
  b.hidden=false;b.onclick=function(){if(window.__rqSoon&&__rqSoon())return;var P=window.parent;if(P===window){location.href='index.html?app=1#fo-need';return}try{if(typeof P.__foBoard==='function'){P.__foBoard('דרושים',cat);return}}catch(e){}try{P.postMessage({citi:'foboard',f:'דרושים',sc:cat},location.origin)}catch(e){}};
- fetch('https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec?forum=1').then(function(r){return r.json()}).then(function(j){var old=Date.now()-30*864e5,T=((j&&j.topics)||[]).filter(function(x){return x.k==='sub'&&!x.lk&&String(x.f).indexOf('דרושים · ')===0&&x.at>old});
+ fetch('https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec?forum=1'+(function(){try{return '&k='+encodeURIComponent(localStorage.getItem('citi-test')||'')+'&token='+encodeURIComponent((JSON.parse(localStorage.getItem('citi-forum')||'null')||{}).token||'')}catch(e){return ''}})()).then(function(r){return r.json()}).then(function(j){var old=Date.now()-30*864e5,T=((j&&j.topics)||[]).filter(function(x){return x.k==='sub'&&!x.lk&&String(x.f).indexOf('דרושים · ')===0&&x.at>old});
   var mid='';try{mid=JSON.parse(localStorage.getItem('citi-forum')||'{}').id||''}catch(e){}T=T.filter(function(x){return !mid||x.u!==mid}).sort(function(a,c){return c.at-a.at});
   var M=cat?T.filter(function(x){return String(x.f).split(' · ')[1]===cat}):[],L=M.length?M:T;if(!L.length)return;
   document.getElementById('opnT').textContent=M.length?'בקשות פתוחות מלקוחות בתחום שלך':'בקשות פתוחות מלקוחות';b.hidden=false;

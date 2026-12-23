@@ -222,9 +222,51 @@ const ST_OPEN = false; // בשלב הבדיקה רק מנהל מעלה סטטו�
 // חשבונות בודקים (בנוסף למנהל): טביעת SHA-256 של המייל, לא המייל עצמו (הקובץ הזה ציבורי)
 const ST_TEST = ['c247e1eb368515b506c8cb5c6e9574d47d5cefce6fffbb712b5a6e705d9f9aed'];
 function stHex_(t) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t, Utilities.Charset.UTF_8).map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join(''); }
+// ===== קישור בדיקה (test.html): מי שנכנס דרכו רואה את מה שעדיין "בקרוב" =====
+// כאן רק טביעת SHA-256 של הקוד שבקישור, לא הקוד עצמו. ביטול קישור: מוחקים את השורה. till = היום האחרון.
+const TST = [
+  { h: '1159610d71a31b22b43b811bb4ed7586f7afbb68ad2174201682bfe95619d4b8', till: '2027-01-31' }
+];
+function tstOn_(h) { return TST.filter(x => x.h === h && Date.now() < Date.parse(x.till + 'T22:00:00Z'))[0] || null; }
+function tstKey_(k) { k = String(k || '').trim(); return k.length < 12 || k.length > 40 ? null : tstOn_(stHex_(k)); }
+// חשבון שנכנס דרך הקישור נרשם כבודק, כדי שהבדיקה תעבוד גם באפליקציה המותקנת ובמכשיר אחר
+function tstUser_(u) { return u ? tstOn_(String(PropertiesService.getScriptProperties().getProperty('tst_' + u.id) || '')) : null; }
+function tstAdd_(u, k) {
+  const t = tstKey_(k);
+  if (u && t && !tstUser_(u)) PropertiesService.getScriptProperties().setProperty('tst_' + u.id, t.h);
+  return t || tstUser_(u);
+}
+// בקשה לאנשי מקצוע מבודק: לא נשלחת לעסקים. המייל מגיע רק לבודק עצמו, כדי שיראה איך זה נראה
+function tstRq_(p, u) {
+  const msg = String(p.msg || '').replace(/\r/g, '').trim().slice(0, 1500), ph = String(p.to || '').split(',').map(x => edNorm_(x)).filter((x, i, a) => x.length >= 9 && a.indexOf(x) === i).slice(0, 15);
+  if (msg.length < 10 || !ph.length) return out({ ok: false, error: 'empty' });
+  if (!foRate_('rqu_' + u.id, 4, 3600) || !foRate_('rqd_' + u.id, 8, 86400)) return out({ ok: false, error: 'limit' });
+  const all = edAll_(), has = x => all.some(o => edNorm_(o.r[3]) === x && edMailOf_(o.r)), mailed = ph.filter(has), nomail = ph.filter(x => !has(x));
+  const me = foRows_(FY_U).filter(r => String(r[0]) === u.id)[0] || [], mail = String(me[2] || '').trim();
+  try {
+    if (mail && MailApp.getRemainingDailyQuota() > 20) MailApp.sendEmail({ to: mail, name: 'קהילת פלוס מינוס', subject: 'בדיקה: כך בעל העסק מקבל את הבקשה שלך',
+      htmlBody: rmMail_('בדיקה: בקשה חדשה מלקוח', 'זה מייל בדיקה שנשלח רק אליך. שום עסק לא קיבל את הבקשה. בזמן אמת היא הייתה נשלחת במייל ל־' + mailed.length + ' עסקים.' +
+        '<div style="margin:14px 0;padding:14px;background:#F4F5FA;border-radius:12px;line-height:1.7">' + rmEsc_(msg).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>') + '</div>', []) });
+  } catch (e) {}
+  return out({ ok: true, test: true, mailed: mailed, nomail: nomail });
+}
+// משוב מבודקים: מגיע למייל של יוסי
+function tstFb_(p) {
+  const u = foWho_(p.token);
+  if (!tstKey_(p.k) && !tstUser_(u)) return out({ ok: false, error: 'auth' });
+  const cl = (x, n) => String(x || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, n), x = cl(p.x, 1500), n = u ? u.n : cl(p.n, 60), ab = cl(p.ab, 40);
+  if (x.length < 3) return out({ ok: false, error: 'empty' });
+  if (!foRate_('tstfb', 40, 86400) || (u && !foRate_('tstfb_' + u.id, 10, 86400))) return out({ ok: false, error: 'limit' });
+  MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'משוב מבדיקה: ' + (ab || 'כללי') + (n ? ' – ' + n : ''), body: x + '\n\nמאת: ' + (n || 'לא צוין') + '\nמכשיר: ' + cl(p.ua, 200) });
+  return out({ ok: true });
+}
+// הפורום ובקשות המחיר: עד הפתיחה לכולם רק המנהל ומי שקיבל את קישור הבדיקה, גם בשרת. לפתיחה: FO_OPEN = true (ובאתר CITI_SOON, SOON)
+const FO_OPEN = false;
+const FO_SHUT = /^(fpost|fsub|freq|fciti|fedit|fundo|frq)$/;
+function preOk_(p) { if (tstKey_(p.k)) return true; const u = p.token ? foWho_(p.token) : null; return !!u && (u.adm || !!tstUser_(u)); }
 function stCan_(u) {
   if (!u) return false;
-  if (ST_OPEN || u.adm) return true;
+  if (ST_OPEN || u.adm || tstUser_(u)) return true;
   const r = foRows_(FY_U).filter(x => String(x[0]) === u.id)[0] || [], m = String(r[2] || '').trim().toLowerCase();
   return !!m && ST_TEST.indexOf(stHex_(m)) >= 0;
 }
@@ -365,12 +407,19 @@ if (!__stG0) {
   doGet = function (e) {
     const p = (e && e.parameter) || {};
     if (p.stb) { try { const u = foWho_(p.token); return out(u ? { ok: true, b: stBizAll_(u).map(x => ({ n: x.n, ph: x.ph })) } : { ok: false, error: 'auth' }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if (p.tst) { try { const u = p.token ? foWho_(p.token) : null, t = tstAdd_(u, p.k); return out({ ok: true, test: !!t, till: t ? t.till : '', u: !!u }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.stc) { try { const u = foWho_(p.token), can = stCan_(u); return out({ ok: true, can: can, u: can ? String(u.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) : '' }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if ((p.forum || p.ft) && !FO_OPEN && !preOk_(p)) return out(p.ft ? { ok: false, error: 'closed' } : { ok: true, topics: [], members: {}, ics: {}, pp: {} });
+    if ((p.st || p.sti) && !ST_OPEN) { const u = p.token ? foWho_(p.token) : null; if (!tstKey_(p.k) && !stCan_(u)) return out(p.sti ? { ok: false, error: 'closed' } : { ok: true, st: [] }); }
     if (p.st || p.sti) { try { return p.sti ? stImg_(p.sti) : stList_(); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     return __stG0(e);
   };
   doPost = function (e) {
     const p = (e && e.parameter) || {};
+    if (!FO_OPEN && FO_SHUT.test(p.mode || '') && !preOk_(p)) return out({ ok: false, error: 'closed' });
+    if (p.mode === 'tstfb') { try { return tstFb_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if (p.mode === 'frq' && !p.website) { try { const u = foWho_(p.token); if (u && !u.adm && (tstKey_(p.k) || tstUser_(u))) return tstRq_(p, u); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if (p.k && p.mode === 'stput') { try { tstAdd_(foWho_(p.token), p.k); } catch (x) {} }
     if (p.mode === 'stput' || p.mode === 'stdel') { try { return p.mode === 'stput' ? stPut_(p) : stDel_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     return __stP0(e);
   };
