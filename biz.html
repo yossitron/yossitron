@@ -103,16 +103,16 @@ html.one-m :is(#opnr,#rqb,#collab,#chips,.hero p){display:none!important}
 .btn.tel{background:#EEF0F7;color:var(--navy);flex:.6}
 .btn svg{width:20px;height:20px}
 .empty{grid-column:1/-1;text-align:center;background:#fff;border-radius:20px;padding:36px 20px;color:var(--muted)}
-.nm-box{margin-top:4px;text-align:right;background:linear-gradient(180deg,#FFFBF0,#FFF4D6);border:1px solid #F1D98F;border-radius:20px;padding:18px 16px 16px;color:#2A2366;font-size:15px;line-height:1.65;box-shadow:0 6px 18px rgba(23,18,63,.08)}
-.nm-h{display:block;color:var(--navy);font-size:18px;font-weight:800;margin-bottom:4px}
-.nm-p{margin:0 0 14px;color:#4A4570}
-.nm-opt{display:flex;flex-direction:column;gap:10px}
-.nm-o{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:right;background:#fff;border:1px solid #E7E2F3!important;border-radius:16px;padding:12px 14px;font:inherit;color:var(--navy);text-decoration:none;cursor:pointer;box-shadow:0 2px 6px rgba(23,18,63,.05);transition:transform .15s,box-shadow .15s}
+.nm-box{margin-top:4px;text-align:right;background:linear-gradient(180deg,#FFFBF0,#FFF4D6);border:1px solid #F1D98F;border-radius:20px;padding:14px;color:#2A2366;font-size:14px;line-height:1.5;box-shadow:0 6px 18px rgba(23,18,63,.08)}
+.nm-h{display:block;color:var(--navy);font-size:16px;font-weight:800;line-height:1.35;margin-bottom:3px}
+.nm-p{margin:0 0 10px;color:#4A4570}
+.nm-opt{display:flex;flex-direction:column;gap:8px}
+.nm-o{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:right;background:#fff;border:1px solid #E7E2F3!important;border-radius:14px;padding:9px 12px;font:inherit;color:var(--navy);text-decoration:none;cursor:pointer;box-shadow:0 2px 6px rgba(23,18,63,.05);transition:transform .15s,box-shadow .15s}
 .nm-o:hover,.nm-o:focus-visible{transform:translateY(-1px);box-shadow:0 6px 14px rgba(23,18,63,.1)}
-.nm-i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
-.nm-i svg{width:22px;height:22px}
+.nm-i{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.nm-i svg{width:19px;height:19px}
 .nm-wa .nm-i{background:#25D366;color:#fff}.nm-gr .nm-i{background:var(--navy);color:#FFD24A}.nm-rm .nm-i{background:#FFC21A;color:#17123F}
-.nm-t{display:flex;flex-direction:column;line-height:1.35}.nm-t b{font-size:15.5px}.nm-t small{font-size:13px;color:#6B6790;font-weight:400;margin-top:2px}
+.nm-t{display:flex;flex-direction:column;line-height:1.35}.nm-t b{font-size:14.5px}.nm-t small{font-size:12.5px;color:#6B6790;font-weight:400;margin-top:2px}
 .nm-form{display:grid;gap:10px;margin-top:12px;background:#fff;border:1px solid #E7E2F3;border-radius:16px;padding:14px}.nm-form[hidden],.nm-opt [hidden]{display:none!important}
 .nm-form label{font-size:13px;font-weight:700;color:var(--navy);display:grid;gap:4px}
 .nm-form input{font:inherit;font-weight:400;padding:11px 12px;border:1.5px solid #DAD5EC;border-radius:12px;width:100%;box-sizing:border-box;background:#FBFAFF}
@@ -120,7 +120,8 @@ html.one-m :is(#opnr,#rqb,#collab,#chips,.hero p){display:none!important}
 .nm-via{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy)}.nm-via span{flex-basis:100%}.nm-via label{display:flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid #DAD5EC;border-radius:999px;background:#FBFAFF;cursor:pointer;font-weight:700}.nm-via label:has(input:checked){border-color:var(--navy);background:#17123F;color:#fff}.nm-via input{accent-color:#FFC21A;margin:0}.nm-form label[hidden]{display:none!important}
 .nm-form button{border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;background:#FFC21A;color:#17123F;cursor:pointer}
 .nm-via label{white-space:nowrap}.nm-tl{flex-basis:100%;font-weight:400;font-size:13px;color:#4A4570}.nm-msg{font-size:14px}.nm-ok{display:flex;gap:10px;align-items:center}.nm-ok .nm-i{background:#25D366;color:#fff}
-.empty b{display:block;font-size:20px;color:var(--navy);margin-bottom:6px}
+.empty:has(>.nm-box){padding:0;background:none}
+.empty>b{display:block;font-size:20px;color:var(--navy);margin-bottom:6px}
 .sk{height:210px;background:linear-gradient(90deg,#fff 0%,#F0F1F7 50%,#fff 100%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:20px;box-shadow:0 6px 24px rgba(23,18,63,.05)}
 @keyframes sh{to{background-position:-200% 0}}
 .cta{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;padding:28px 22px;text-align:center;margin:10px 0 40px}
@@ -390,7 +391,7 @@ window.__rqFind=function(t){var F=find(t,'all'),L0=!!F.loose;
   return {res:P.concat(A.filter(function(b){return P.indexOf(b)<0;})),n:P.length,loose:L0};};
 function renderOut(words,res,also){
   var h='';
-  if(!res.length){h='<div class="empty">'+noMatch(q,'אין לנו עדיין איש מקצוע'+(q.trim()?' בתחום "'+esc(q.trim())+'"':' כזה')+' במאגר','אפשר להירשם, ונעדכן אותך כשיצטרף מישהו מתאים. אפשר גם לנסות מילה אחרת, או <a href="#" class="goai">לתת לציטי לחפש</a>.')+'</div>';}
+  if(!res.length){h='<div class="empty">'+noMatch(q,'אין לנו עדיין איש מקצוע'+(q.trim()?' בתחום "'+esc(q.trim())+'"':' כזה')+' במאגר','אפשר לנסות מילה אחרת, או <a href="#" class="goai">לתת לציטי לחפש</a>.')+'</div>';}
   else if(cur==='all'&&!words.length){
     var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<button type="button" class="sec tg" data-g="'+esc(last)+'" aria-expanded="true">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span><i class="chev" aria-hidden="true"></i></button>';}h+=card(b,i).replace('<article class="card"','<article class="card" data-g="'+esc(b.g[0])+'"');});
   } else {
@@ -452,7 +453,7 @@ function noMatch(t,lead,sub){t=String(t||'').trim();
  return '<div class="nm-box"><span class="nm-h">'+(lead||'כרגע אין לי המלצה בשבילך')+'</span>'+
  '<p class="nm-p">'+(sub||'אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.')+'</p>'+
  '<div class="nm-opt"><a class="nm-o nm-wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס'+(t?'. אני מחפש: '+t:''))+'" target="_blank" rel="noopener">'+nmIc('wa')+'<span class="nm-t"><b>לפנות ליוסי</b><small>נבדוק יחד ונמצא לך איש מקצוע</small></span></a>'+
- '<a class="nm-o nm-gr" href="'+GROUP+'" target="_blank" rel="noopener" data-need="'+esc(t)+'">'+nmIc('gr')+'<span class="nm-t"><b>לבקש המלצה בקבוצת העצמאים פלוס מינוס</b><small>הכנו לך הודעה מוכנה: רק להדביק בקבוצה ולשלוח</small></span></a>'+
+ '<a class="nm-o nm-gr" href="'+GROUP+'" target="_blank" rel="noopener" data-need="'+esc(t)+'">'+nmIc('gr')+'<span class="nm-t"><b>לבקש המלצה בקבוצת העצמאים</b><small>הודעה מוכנה: רק להדביק ולשלוח</small></span></a>'+
  '<button type="button" class="nm-o nm-rm">'+nmIc('rm')+'<span class="nm-t"><b>להירשם ולקבל התראה</b><small>נעדכן אותך כשיהיה איש מקצוע מתאים</small></span></button></div>'+
  '<form class="nm-form" hidden novalidate><label>מה אתה מחפש?<input name="need" value="'+esc(t)+'" required></label><label>שם<input name="name" autocomplete="name"></label><div class="nm-via" role="radiogroup" aria-label="איך לעדכן אותך?"><span>איך לעדכן אותך?</span><label><input type="radio" name="via" value="wa" checked> וואטסאפ</label><label><input type="radio" name="via" value="email"> מייל</label></div><label class="nm-ph">טלפון לוואטסאפ<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000"></label><label class="nm-em" hidden>כתובת מייל<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr"></label><div class="nm-via nm-dy" role="radiogroup" aria-label="עד מתי להתריע?"><span>עד מתי להתריע?</span>'+[[14,'שבועיים'],[30,'חודש'],[60,'חודשיים'],[90,'3 חודשים']].map(function(x){return '<label><input type="radio" name="days" value="'+x[0]+'"'+(x[0]===30?' checked':'')+'> '+x[1]+'</label>';}).join('')+'<small class="nm-tl" aria-live="polite">נתריע עד '+nmTill(30)+'. אחר כך הבקשה נסגרת לבד.</small></div><input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button type="submit">רשמו אותי להתראה</button><div class="nm-msg" role="status"></div></form></div>';}
 function grMsg(t){return 'עסקי פלוס מינוס שלום רב,\nאשמח להמלצה על '+(t||'...')+'.\nתודה מראש 🙏';}
