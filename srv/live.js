@@ -210,8 +210,8 @@ function stSy_(v) {
   try {
     const o = JSON.parse(String(v || '').slice(0, 1200)); if (!o || typeof o !== 'object') return '';
     const n = (x, a, b, d) => { x = Number(x); return isFinite(x) ? Math.max(a, Math.min(b, Math.round(x * 100) / 100)) : d; };
-    const r = { f: n(o.f, 0, 5, 0) | 0, z: n(o.z, .4, 3, 1), r: n(o.r, -180, 180, 0) | 0, x: n(o.x, 0, 100, 50), y: n(o.y, 0, 100, 50), c: n(o.c, 0, 7, 0) | 0, c2: n(o.c2, 0, 7, 2) | 0, v: n(o.v, 0, 1, 0) | 0, h: n(o.h, 0, 4, 0) | 0, a: n(o.a, 0, 2, 1) | 0, p: n(o.p, 0, 12, 0) | 0 };
-    r.k = (Array.isArray(o.k) ? o.k : []).slice(0, 8).filter(k => Array.isArray(k)).map(k => [n(k[0], 0, 400, 0) | 0, n(k[1], 0, 100, 50), n(k[2], 0, 100, 50), n(k[3], .3, 4, 1), n(k[4], -180, 180, 0) | 0, n(k[5], 0, 1, 0) | 0]);
+    const r = { f: n(o.f, 0, 20, 0) | 0, z: n(o.z, .4, 3, 1), r: n(o.r, -180, 180, 0) | 0, x: n(o.x, 0, 100, 50), y: n(o.y, 0, 100, 50), c: n(o.c, 0, 10, 0) | 0, c2: n(o.c2, 0, 10, 2) | 0, v: n(o.v, 0, 2, 0) | 0, m: n(o.m, 0, 3, 0) | 0, h: n(o.h, 0, 4, 0) | 0, a: n(o.a, 0, 2, 1) | 0, p: n(o.p, 0, 12, 0) | 0, g: n(o.g, 0, 200, 0) | 0 };
+    r.k = (Array.isArray(o.k) ? o.k : []).slice(0, 8).filter(k => Array.isArray(k)).map(k => [n(k[0], 0, 2000, 0) | 0, n(k[1], 0, 100, 50), n(k[2], 0, 100, 50), n(k[3], .3, 4, 1), n(k[4], -180, 180, 0) | 0, n(k[5], 0, 1, 0) | 0]);
     return JSON.stringify(r);
   } catch (e) { return ''; }
 }
@@ -311,7 +311,7 @@ function stPut_(p) {
   const sy = stSy_(p.sy);
   if (!t && !img && !vid && !(sy && JSON.parse(sy).k.length)) return out({ ok: false, error: 'empty' });
   if (!u.adm && !foRate_('stput_' + u.id, 6, 3600)) return out({ ok: false, error: 'limit' }); // מנהל: בלי הגבלה
-  const bg = Math.max(0, Math.min(7, parseInt(p.bg, 10) || 0));
+  const bg = Math.max(0, Math.min(99, parseInt(p.bg, 10) || 0));
   const lock = LockService.getScriptLock();
   try { lock.waitLock(10000); } catch (e) { return out({ ok: false, error: 'busy' }); }
   try {
