@@ -849,12 +849,12 @@ function rmPost_(p) {
             '<div style="margin:14px 0;padding:12px 14px;background:#FFF8E6;border-right:4px solid #FFC21A;border-radius:8px;font-weight:700">' + rmEsc_(p.need) + '</div>' +
             'כשיצטרף לקהילה איש מקצוע שמתאים לך, נשלח לך מייל עם הפרטים שלו.' + (tl ? '<br>ההתראה פעילה עד <b>' + tl + '</b>. אחרי התאריך הזה לא נשלח עליה הודעה.' : '') + '<br><br>' +
             'בינתיים אפשר לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או לכתוב ליוסי ישירות.',
-            [['לבקש המלצה בקבוצה', 'https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO'], ['לכתוב ליוסי בוואטסאפ', 'https://wa.me/972585671970']])
+            [['לבקש המלצה בקבוצה', 'https://chat.whatsapp.com/KPDqmYUJF9GGU4Q5U7gVRr'], ['לכתוב ליוסי בוואטסאפ', 'https://wa.me/972585671970']])
         });
       } catch (e) {}
     }
     // מייל ליוסי. בוואטסאפ: כפתור שפותח הודעת אישור מוכנה ללקוח
-    const conf = hi + '\nכאן יוסי ציטרון מקהילת פלוס מינוס 👋\nקיבלנו את הבקשה שלך: ' + p.need + '.\nכשיצטרף לקהילה איש מקצוע שמתאים לך, נעדכן אותך כאן בוואטסאפ' + (tl ? ' (עד ' + tl + ')' : '') + '.\nבינתיים אפשר לבקש המלצה גם בקבוצת העצמאים פלוס מינוס: https://chat.whatsapp.com/CIRntwdvGCIK522TJScUFO';
+    const conf = hi + '\nכאן יוסי ציטרון מקהילת פלוס מינוס 👋\nקיבלנו את הבקשה שלך: ' + p.need + '.\nכשיצטרף לקהילה איש מקצוע שמתאים לך, נעדכן אותך כאן בוואטסאפ' + (tl ? ' (עד ' + tl + ')' : '') + '.\nבינתיים אפשר לבקש המלצה גם בקבוצת העצמאים פלוס מינוס: https://chat.whatsapp.com/KPDqmYUJF9GGU4Q5U7gVRr';
     try {
       MailApp.sendEmail({
         to: Session.getEffectiveUser().getEmail(),
