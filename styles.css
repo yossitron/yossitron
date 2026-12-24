@@ -2223,3 +2223,15 @@ html.adv-up:has(.pm-dir) :is(.add-fab,.a11y-fab){display:none!important}
 .rqm .rqm-w{background:#127A43}
 .rqm .rqm-m{background:#fff;border:1.5px solid var(--fl);color:var(--fi)}
 .ahome .ah-c .ah-rn{background:#127A43}
+/* דף הבית: תצוגת לקוח / תצוגת בעל עסק */
+.ah-vw{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 0;padding:4px;border-radius:18px;background:#E3DDF2}
+.ah-vw button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 8px;border:0;border-radius:14px;background:none;color:#4B4768;font:700 16.5px Heebo,sans-serif;cursor:pointer}
+.ah-vw svg{width:20px;height:20px;flex:none}
+.ah-vw [aria-pressed=true]{background:#17123F;color:#FFD24A;font-weight:800;box-shadow:0 4px 12px rgba(23,18,63,.25)}
+.ah-vn{min-width:22px;padding:2px 6px;border-radius:11px;background:#127A43;color:#fff;font:800 12.5px Heebo,sans-serif;text-align:center}
+.ah-pane[hidden],.ah-vn[hidden]{display:none!important}
+.ahome .ah-in>.ah-pane{flex:1 0 auto;display:flex;flex-direction:column;margin-bottom:14px}
+.ahome .ah-pane .ah-grid{flex:none;margin-top:14px}
+.ah-c:has(.ah-rn:not([hidden])) .soon-b{display:none}
+.ahome .ah-pane .ah-join{margin:18px 0 0}
+.ah-vsw{align-self:center;min-height:44px;margin-top:16px;padding:8px 14px;border:0;background:none;color:#5B4FC7;font:700 15.5px Heebo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
