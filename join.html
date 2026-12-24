@@ -122,6 +122,11 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 .arw .argeo{width:auto!important;display:inline-flex;align-items:center;gap:6px;box-shadow:none!important;min-height:0;margin-top:8px;border:1px solid #D5D7E6;background:#F4F5FB;color:#1F1D4E;border-radius:999px;padding:6px 13px;font:600 13.5px inherit;font-family:inherit;cursor:pointer}.arw .argeo.pulse{border-color:#C9A24A;background:#FFF8E1;animation:gpz 1.3s ease 4}@keyframes gpz{50%{outline:6px solid rgba(201,162,74,.3)}}.hch{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}.hch .hc{display:inline-flex;align-items:center;gap:4px;padding:5px 6px 5px 12px;border-radius:999px;background:#1F1D4E;color:#fff;font-size:14px}.hch .hc button{width:22px!important;height:22px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font:700 14px/1 inherit;font-family:inherit;box-shadow:none!important;cursor:pointer}.hoodw #hoodq{margin-top:8px}.hqk{display:flex;gap:7px;margin-top:8px}.hqk button{width:auto!important;min-height:0;margin:0;padding:6px 13px;border:1px dashed #C9C6DA;border-radius:999px;background:#fff;color:#1F1D4E;font:600 13.5px inherit;font-family:inherit;box-shadow:none!important;cursor:pointer}.hoodw.bad #hoodq{border-color:#D33;outline:2px solid #D33}.hoodw{margin-top:16px}.hoodw .opt{font-weight:400;color:#8C86A3;font-size:13px}.hoodw input{margin-top:8px}.arn{display:block;font-size:13px;color:#5B5876;margin-top:5px}.ars.bad{outline:2px solid #D33;outline-offset:4px;border-radius:12px}.arc input:focus-visible+span{outline:2px solid #C9A24A;outline-offset:2px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
+<style>/* פרטים להתאמה מדויקת */
+.mxi{background:#F1EEFF;border:1.5px solid #CFC5F5;border-radius:14px;padding:14px}.mxi p{margin:0 0 10px;font-size:15px;line-height:1.55}.mxb{height:8px;border-radius:9px;background:#DAD3F6;overflow:hidden}.mxb i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .25s}.mxc{display:block;font-size:14px;font-weight:700;color:#4A4170;margin-top:6px;overflow-wrap:anywhere}
+.mxo{width:auto;margin-top:12px;font-size:16px;padding:11px 18px;background:var(--navy);color:#fff;box-shadow:none}.mxo:active{transform:none;box-shadow:none}
+#mxW{padding-top:6px}#mxW h4{margin:18px 0 0;font-size:16px;color:var(--navy)}.mxq{margin:14px 0 0;padding:0;border:0;min-width:0}.mxq legend{display:block;font-size:15px;font-weight:700;margin:0 0 7px;color:var(--ink)}.mxq legend small{white-space:nowrap;font-weight:500;color:var(--muted);font-size:13.5px}.mxq .hint{margin:-2px 0 7px}.mxq .ars{margin-top:0}.mxq .arc{margin:0}.mxq .arc span{min-height:42px;font-size:15px;padding:7px 14px}.mxq .arc input:focus-visible+span{outline:3px solid #7C6BFF;outline-offset:2px}.mxq.miss legend::after{content:"חסר";margin-inline-start:7px;font-size:12px;font-weight:700;background:#FFF0C9;color:#6B4300;border-radius:99px;padding:1px 9px;display:inline-block}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -211,8 +216,19 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
     </div>
   </fieldset>
 
+  <fieldset id="mxF">
+    <legend><b>3</b>התאמה מדויקת ללקוחות</legend>
+    <div class="mxi">
+      <p><b>לא חובה, ולוקח בערך דקה.</b> לקוחות מחפשים לפי ימים, זמינות, סוג העבודה ועוד. ככל שתסמנו יותר, ציטי ידע מתי להציע דווקא אתכם. התשובות יוצגו במאגר.</p>
+      <div class="mxb" aria-hidden="true"><i id="mxBar"></i></div><span class="mxc" id="mxC" role="status"></span>
+      <button type="button" class="mxo" id="mxO" aria-expanded="false" aria-controls="mxW">למילוי הפרטים</button>
+    </div>
+    <div id="mxW" hidden></div>
+    <input type="hidden" name="more" id="more">
+  </fieldset>
+
   <fieldset>
-    <legend><b>3</b>שיתופי פעולה</legend>
+    <legend><b>4</b>שיתופי פעולה</legend>
     <div class="grid">
       <div><label for="collab">עם איזה עסקים הייתם שמחים לשתף פעולה?</label>
         <input id="collab" name="collab" maxlength="200" placeholder="מעצבים גרפיים, בוני אתרים"></div>
@@ -258,6 +274,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     document.querySelector('.hero p').textContent = u ? 'מוצאים את העסק, מאמתים שהוא שלכם, ומעדכנים את מה שצריך.' : 'ממלאים פעם אחת, והעסק שלכם נכנס למאגר הקהילה ולהמלצות של ציטי, הבוט של הקהילה.';
     if (!u) { f.reset(); document.getElementById('bid').value = ''; document.getElementById('btok').value = ''; }
     document.getElementById('geo').value = ''; if (!u && window.__hood) __hood.set([]);
+    if (window.__more) __more.set('', false);
     say('');
   }
   mNew.onclick = function () { setMode(false); };
@@ -293,7 +310,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         return;
       }
       BIZ = d.biz; ID = d.id;
-      var L = [['תחום', BIZ.field], ['טלפון', BIZ.phone], ['שירותים', BIZ.services], ['קהל יעד', BIZ.audience], ['פרטים', BIZ.contact], ['מה מייחד', BIZ.unique], ['שת"פ עם', BIZ.collab]];
+      var L = [['תחום', BIZ.field], ['טלפון', BIZ.phone], ['שירותים', BIZ.services], ['קהל יעד', BIZ.audience], ['פרטים', BIZ.contact], ['מה מייחד', BIZ.unique], ['שת"פ עם', BIZ.collab], ['התאמה', String(BIZ.x || '').replace(/ \| /g, ' · ')]];
       var h = '<div class="bcard"><h3>' + $e(BIZ.name) + '</h3><dl>' + L.filter(function (x) { return String(x[1] || '').trim(); }).map(function (x) { return '<dt>' + x[0] + '</dt><dd' + (x[0] === 'טלפון' ? ' dir="ltr" style="text-align:right"' : '') + '>' + $e(x[1]) + '</dd>'; }).join('') + '</dl></div>';
       if (d.mail) h += '<div class="vbox" id="vb">כדי לשמור על העסק שלכם, נשלח קוד אימות למייל <b dir="ltr">' + $e(d.mail) + '</b>.<br><button type="button" class="sbtn" id="send">שלחו לי קוד</button><div id="vstep"></div></div>';
       else h += '<div class="vbox">לעסק הזה עוד אין מייל לאימות. כדי לעדכן פרטים צריך להזין מייל. אחרי אישור מנהל המאגר, המייל הזה ישמש לעדכונים בעתיד.<br><button type="button" class="sbtn" id="edit">לעריכת הפרטים</button></div>';
@@ -371,6 +388,8 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     var fs = f.elements.field, v = String(BIZ.field || '').trim();
     if (v && ![].some.call(fs.options, function (o) { return o.value === v; })) { var o = document.createElement('option'); o.textContent = v; fs.appendChild(o); }
     fs.value = v;
+    // הפרטים להתאמה: מה שכבר מולא מסומן, ומה שחסר מוצג
+    if (window.__more) __more.set(BIZ.x || '', true);
     upnote.textContent = note; card.classList.add('unl');
     if (GEOQ) { var gb = document.getElementById('argeo'); setTimeout(function () { gb.scrollIntoView({ behavior: 'smooth', block: 'center' }); gb.classList.add('pulse'); gb.focus({ preventScroll: true }); document.getElementById('hoodn').textContent = 'לחצו כאן כדי לעדכן את מיקום העסק, ואחר כך "שמירת העדכון".'; }, 80); return; }
     setTimeout(function () { upnote.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
@@ -396,6 +415,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     if (bad) { say('נא למלא את השדות המסומנים', 1); bad.focus(); return; }
     if (!f.elements.consent.checked) { say('נא לאשר את ההופעה במאגר', 1); f.elements.consent.focus(); return; }
     if (!/^https:\/\/script\.google\.com\//.test(SHEET_API)) { say('הטופס עוד לא מחובר לגיליון. נסו שוב בקרוב.', 1); return; }
+    if (window.__more) __more.sync();
     var data = new URLSearchParams(new FormData(f));
     // סימון "להציג את המייל": המייל נוסף לפרטי ההתקשרות שמוצגים במאגר
     var hv = String(document.getElementById('hood').value || '').replace(/[·|]/g, ' ').replace(/\s+/g, ' ').trim(); data.delete('hood');
@@ -441,7 +461,39 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
 })();
 </script>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}</style>
-<script src="places.js?v=4"></script><script src="si.js?v=4"></script>
+<script src="places.js?v=4"></script><script src="si.js?v=4"></script><script src="cats.js?v=4"></script><script src="ask.js?v=1"></script>
+<script>
+/* פרטים להתאמה מדויקת: אותן שאלות כמו בחיפוש המתקדם (ask.js). הכול לא חובה */
+(function () {
+  var f = document.getElementById('f'), W = document.getElementById('mxW'), O = document.getElementById('mxO'), A = {}, cat = null;
+  var es = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function catOf() { var F = f.elements; if (!F.field.value) return ''; return PMCAT.id(PMCAT.of({ name: F.name.value, services: F.services.value, field: F.field.value })); }
+  function count() {
+    var Q = __ask.qs(cat), miss = Q.filter(function (x) { return !(A[x.k] || []).length; }), n = Q.length - miss.length, upd = document.getElementById('card').classList.contains('is-upd');
+    document.getElementById('mxBar').style.width = Math.round(n / Q.length * 100) + '%';
+    document.getElementById('mxC').textContent = n === Q.length ? 'הכול מלא, תודה!' : n ? 'מולאו ' + n + ' מתוך ' + Q.length + (upd ? '. חסר: ' + miss.slice(0, 4).map(function (x) { return x.k; }).join(', ') + (miss.length > 4 ? ' ועוד ' + (miss.length - 4) : '') : '') : upd ? 'עוד לא מולאו פרטים להתאמה' : '';
+    [].forEach.call(W.querySelectorAll('.mxq'), function (q) { q.classList.toggle('miss', upd && !(A[q.dataset.k] || []).length); });
+    document.getElementById('more').value = __ask.str(A, cat);
+  }
+  function q1(x) { return '<fieldset class="mxq" data-k="' + es(x.k) + '"' + (x.one ? ' data-one' : '') + '><legend>' + es(x.b) + ' <small>' + (x.one ? 'תשובה אחת' : 'אפשר כמה') + '</small></legend>' + (x.s && x.k === 'הסמכה' ? '<span class="hint">' + es(x.s) + '</span>' : '') + '<div class="ars">' + x.o.map(function (o) { return '<label class="arc"><input type="checkbox" data-mx value="' + es(o) + '"' + ((A[x.k] || []).indexOf(o) > -1 ? ' checked' : '') + '><span>' + es(o) + '</span></label>'; }).join('') + '</div></fieldset>'; }
+  function draw(force) {
+    var c = catOf(); if (c === cat && !force) return; cat = c;
+    var C = __ask.CAT[c] || [];
+    W.innerHTML = (C.length ? '<h4>שאלות לתחום שלכם</h4>' + C.map(q1).join('') : c ? '' : '<p class="hint" style="margin:14px 0 0;font-size:14px">אחרי שתבחרו תחום למעלה, יופיעו כאן גם שאלות שמתאימות לו.</p>') + '<h4>זמינות, מחיר וניסיון</h4>' + __ask.GEN.map(q1).join('');
+    count();
+  }
+  function open(o) { W.hidden = !o; O.setAttribute('aria-expanded', o ? 'true' : 'false'); O.textContent = o ? 'סגירת הפרטים' : 'למילוי הפרטים'; }
+  O.addEventListener('click', function () { open(W.hidden); });
+  W.addEventListener('change', function (e) {
+    var q = e.target.closest('.mxq'); if (!q) return; e.stopPropagation();
+    if (q.hasAttribute('data-one') && e.target.checked) [].forEach.call(q.querySelectorAll('input'), function (i) { if (i !== e.target) i.checked = false; });
+    A[q.dataset.k] = [].map.call(q.querySelectorAll('input:checked'), function (i) { return i.value; }); count();
+  });
+  ['field', 'name', 'services'].forEach(function (k) { f.elements[k].addEventListener('change', function () { draw(); }); });
+  window.__more = { set: function (t, o) { A = __ask.parse(t); draw(true); open(!!o); }, sync: function () { draw(); count(); } };
+  draw(true);
+})();
+</script>
 <script>
 /* איפה העסק נמצא: כמה מקומות (לא חובה, משלים את אזורי השירות), עם רשימה שנפתחת בהקלדה */
 (function () {

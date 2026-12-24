@@ -2208,3 +2208,5 @@ html.app .chatpop .chatnote{background:#fff;color:#4A4668;border-inline:2px soli
 
 /* מהצ'אט לפורום: כפתור חזרה לשיחה, תמיד בראש הפורום */
 .fo-top:has(.fo-cb){flex-wrap:wrap}.fo-cb{order:9;flex:1 0 100%;min-height:44px;border:0;border-radius:12px;background:#17123F;color:#FFD24A;font:700 15.5px Heebo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.fo-cb svg{width:18px;height:18px}.fo-cb:focus-visible{outline:3px solid #7C6BFF;outline-offset:2px}
+/* שאלון החיפוש המתקדם פתוח במאגר (רק כשהמאגר מוצג) */
+html.adv-up:has(.pm-dir) :is(.add-fab,.a11y-fab){display:none!important}
