@@ -140,6 +140,7 @@ html.one-m :is(#opnr,#rqb,#collab,#chips,.hero p){display:none!important}
 .nm-form button{border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;background:#FFC21A;color:#17123F;cursor:pointer}
 .nm-via label{white-space:nowrap}.nm-tl{flex-basis:100%;font-weight:400;font-size:13px;color:#4A4570}.nm-msg{font-size:14px}.nm-ok{display:flex;gap:10px;align-items:center}.nm-ok .nm-i{background:#25D366;color:#fff}
 .empty:has(>.nm-box){padding:0;background:none}
+.re-try{display:block;margin:16px auto 0;min-height:46px;padding:10px 26px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:inherit;font-weight:800;cursor:pointer}.stats [hidden]{display:none}#ctx,#cnt,.empty,.nm-h{overflow-wrap:anywhere}
 .empty>b{display:block;font-size:20px;color:var(--navy);margin-bottom:6px}
 .sk{height:210px;background:linear-gradient(90deg,#fff 0%,#F0F1F7 50%,#fff 100%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:20px;box-shadow:0 6px 24px rgba(23,18,63,.05)}
 @keyframes sh{to{background-position:-200% 0}}
@@ -325,7 +326,7 @@ window.waOf=function(p){return wa(p);};
 function digits(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('972')===0)d='0'+d.slice(3);return d;}
 function wa(p){var d=digits(p);if(d.length<9)return '';return 'https://wa.me/972'+d.replace(/^0/,'')+'?text='+encodeURIComponent('שלום, הגעתי דרך מאגר העסקים של קהילת פלוס מינוס');}
 // פרטי הקשר מופרדים: מקומות, אתרים ומיילים, כל סוג בשורה משלו
-var URE=/https?:\/\/[^\s·,|]+|www\.[^\s·,|]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:co\.il|org\.il|com|org|net|co|io|info)(?:\/[^\s·,|]*)?/gi,ERE=/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+var URE=/https?:\/\/[^\s·,|]+|www\.[^\s·,|]+|[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:co\.il|org\.il|com|org|net|co|io|info|dev|app|online|ai|site|shop|store|studio|biz|link|digital|design)\b(?:\/[^\s·,|]*)?/gi,ERE=/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
 function ctParts(c){c=String(c||'').replace(/(https?:\/\/)?wa\.me\/\S*/gi,'');var m=uniq(c.match(ERE)||[]),r=c.replace(ERE,' · '),u=uniq((r.match(URE)||[]).map(function(x){return x.replace(/[).;:]+$/,'');}));
   r=r.replace(URE,' · ').split(/[·|\n]/).map(function(x){return x.replace(/(^|\s)(ה?אתר|מייל|אימייל|דוא["״]ל|לינק|קישור)\s*[:\-–]?\s*$/,'').replace(/^[\s,\-–:]+|[\s,\-–:]+$/g,'').replace(/\s{2,}/g,' ');}).filter(function(x){return /[^\s().,]/.test(x);});
@@ -572,14 +573,15 @@ function load(rows){
   var PM={name:'פישל רוזנפלד – פלוס מינוס',field:'פיננסים וייעוץ עסקי',phone:'02-800-3559',services:'ייעוץ וליווי כלכלי למשפחות ולעסקים; פלטפורמת פלוס מינוס לניהול פיננסי – תמונה כלכלית מלאה, בניית תקציב והחלטות לפי נתונים',audience:'משפחות ועצמאים שרוצים שליטה בכסף; רו״ח, יועצי משכנתאות וסוכני ביטוח',contact:'app.plus-m.co.il',unique:'מייסד ומנהל קבוצת ״פלוס מינוס – קהילת העצמאים״'};
   if(!rows.some(function(r){return /פישל רוזנפלד/.test(r.name||'');}))rows=[PM].concat(rows);
   var order={};G.forEach(function(g,i){order[g[0]]=i;});order.other=99;
-  all=rows.filter(function(r){return r.name&&!/^לא ידוע/.test(r.name)&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){
+  all=rows.filter(function(r){return r.name&&!/^(לא ידוע|בדיקה$)/.test(r.name.trim())&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){
     r.g=grp(r);r.X=__ask.parse(r.x);var raw=r.name;if(window.nmFix)r.name=nmFix(raw);r.hay=norm([raw,r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));r.tn=fin(raw+' '+r.name);r.ts=fin(r.services);r.tm=fin([raw,r.name,r.services,r.unique].join(' , '));r.th=fin([raw,r.name,r.services,r.unique,r.audience].join(' , '));return r;
   }).sort(function(a,b){return (order[a.g[0]]-order[b.g[0]])||a.name.localeCompare(b.name,'he');});
   chips();render();if(q&&document.activeElement!==$('q'))setTimeout(function(){locDraw();locAsk();},300);
 }
 function fail(){
   if(all.length)return;
-  $('grid').innerHTML='<div class="empty"><b>לא הצלחנו לטעון את המאגר כרגע</b>נסו לרענן בעוד רגע, או <a href="index.html?pm">שאלו את ציטי</a> על העסק שאתם מחפשים.</div>';
+  $('grid').innerHTML='<div class="empty"><b>לא הצלחנו לטעון את המאגר כרגע</b>בודקים את החיבור לאינטרנט ומנסים שוב, או <a href="index.html?pm">שואלים את ציטי</a>.<button type="button" class="re-try" onclick="location.reload()">לנסות שוב</button></div>';
+  [].forEach.call(document.querySelectorAll('.stats b'),function(b){if(b.textContent==='…')b.parentNode.hidden=true;});;
 }
 
 $('chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;oneOff();cur=c.getAttribute('data-k');chips();render();c=document.querySelector('.chip.on');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});window.scrollTo({top:$('grid').offsetTop-170,behavior:'smooth'});});
@@ -660,11 +662,11 @@ function rankPro(L,words,need){var d=words.length===1&&DOES.filter(function(x){r
   return {l:S.map(function(x){return x.b;}),why:S.length>1?S[0].y:''};}
 function noMatch(t,lead,sub){t=String(t||'').trim();
  return '<div class="nm-box"><span class="nm-h">'+(lead||'כרגע אין לי המלצה בשבילך')+'</span>'+
- '<p class="nm-p">'+(sub||'אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.')+'</p>'+
- '<div class="nm-opt"><a class="nm-o nm-wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס'+(t?'. אני מחפש: '+t:''))+'" target="_blank" rel="noopener">'+nmIc('wa')+'<span class="nm-t"><b>לפנות ליוסי</b><small>נבדוק יחד ונמצא לך איש מקצוע</small></span></a>'+
+ '<p class="nm-p">'+(sub||'אפשר לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה איש מקצוע מתאים.')+'</p>'+
+ '<div class="nm-opt"><a class="nm-o nm-wa" href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס'+(t?'. מחפש/ת: '+t:''))+'" target="_blank" rel="noopener">'+nmIc('wa')+'<span class="nm-t"><b>לפנות ליוסי</b><small>נבדוק יחד ונמצא לך איש מקצוע</small></span></a>'+
  '<a class="nm-o nm-gr" href="'+GROUP+'" target="_blank" rel="noopener" data-need="'+esc(t)+'">'+nmIc('gr')+'<span class="nm-t"><b>לבקש המלצה בקבוצת העצמאים</b><small>הודעה מוכנה: רק להדביק ולשלוח</small></span></a>'+
  '<button type="button" class="nm-o nm-rm">'+nmIc('rm')+'<span class="nm-t"><b>להירשם ולקבל התראה</b><small>נעדכן אותך כשיהיה איש מקצוע מתאים</small></span></button></div>'+
- '<form class="nm-form" hidden novalidate><label>מה אתה מחפש?<input name="need" value="'+esc(t)+'" required></label><label>שם<input name="name" autocomplete="name"></label><div class="nm-via" role="radiogroup" aria-label="איך לעדכן אותך?"><span>איך לעדכן אותך?</span><label><input type="radio" name="via" value="wa" checked> וואטסאפ</label><label><input type="radio" name="via" value="email"> מייל</label></div><label class="nm-ph">טלפון לוואטסאפ<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000"></label><label class="nm-em" hidden>כתובת מייל<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr"></label><div class="nm-via nm-dy" role="radiogroup" aria-label="עד מתי להתריע?"><span>עד מתי להתריע?</span>'+[[14,'שבועיים'],[30,'חודש'],[60,'חודשיים'],[90,'3 חודשים']].map(function(x){return '<label><input type="radio" name="days" value="'+x[0]+'"'+(x[0]===30?' checked':'')+'> '+x[1]+'</label>';}).join('')+'<small class="nm-tl" aria-live="polite">נתריע עד '+nmTill(30)+'. אחר כך הבקשה נסגרת לבד.</small></div><input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button type="submit">רשמו אותי להתראה</button><div class="nm-msg" role="status"></div></form></div>';}
+ '<form class="nm-form" hidden novalidate><label>מה מחפשים?<input name="need" value="'+esc(t)+'" required></label><label>שם<input name="name" autocomplete="name"></label><div class="nm-via" role="radiogroup" aria-label="איך לעדכן אותך?"><span>איך לעדכן אותך?</span><label><input type="radio" name="via" value="wa" checked> וואטסאפ</label><label><input type="radio" name="via" value="email"> מייל</label></div><label class="nm-ph">טלפון לוואטסאפ<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000"></label><label class="nm-em" hidden>כתובת מייל<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr"></label><div class="nm-via nm-dy" role="radiogroup" aria-label="עד מתי להתריע?"><span>עד מתי להתריע?</span>'+[[14,'שבועיים'],[30,'חודש'],[60,'חודשיים'],[90,'3 חודשים']].map(function(x){return '<label><input type="radio" name="days" value="'+x[0]+'"'+(x[0]===30?' checked':'')+'> '+x[1]+'</label>';}).join('')+'<small class="nm-tl" aria-live="polite">נתריע עד '+nmTill(30)+'. אחר כך הבקשה נסגרת לבד.</small></div><input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button type="submit">רשמו אותי להתראה</button><div class="nm-msg" role="status"></div></form></div>';}
 function grMsg(t){return 'עסקי פלוס מינוס שלום רב,\nאשמח להמלצה על '+(t||'...')+'.\nתודה מראש 🙏';}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nm-gr');if(!a)return;var m=grMsg(a.getAttribute('data-need'));
  try{navigator.clipboard.writeText(m).then(function(){tip('ההודעה הועתקה. בקבוצה: לחיצה ארוכה, הדבקה ושליחה');});}catch(x){}});
@@ -672,7 +674,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 document.addEventListener('change',function(e){var t=e.target;if(t.name=='days'&&t.closest('.nm-form')){t.form.querySelector('.nm-tl').textContent='נתריע עד '+nmTill(+t.value)+'. אחר כך הבקשה נסגרת לבד.';return;}if(t.name!='via'||!t.closest('.nm-form'))return;var f=t.form,em=t.value=='email';f.querySelector('.nm-ph').hidden=em;f.querySelector('.nm-em').hidden=!em;(em?f.elements.email:f.elements.phone).focus();});
 document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('nm-form'))return;e.preventDefault();
  var m=f.querySelector('.nm-msg'),d=f.elements.phone.value.replace(/\D/g,''),em=f.elements.via.value=='email';
- if(!f.elements.need.value.trim()){m.textContent='נא לכתוב מה אתה מחפש';f.elements.need.focus();return;}
+ if(!f.elements.need.value.trim()){m.textContent='נא לכתוב מה מחפשים';f.elements.need.focus();return;}
  if(!em&&(d.length<9||d.length>12)){m.textContent='נא לכתוב מספר טלפון תקין';f.elements.phone.focus();return;}
  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value.trim())){m.textContent='נא לכתוב כתובת מייל תקינה';f.elements.email.focus();return;}
  var data=new URLSearchParams(new FormData(f)),tl=nmTill(+data.get('days')||30);data.set('mode','remind');f.querySelector('button').disabled=true;m.textContent='שולחים...';
@@ -680,10 +682,17 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!
  .catch(function(){f.querySelector('button').disabled=false;m.textContent='לא הצלחנו לשלוח. נסו שוב, או כתבו ליוסי בוואטסאפ.';});});
 if(/[?&]remind=1/.test(location.search))setTimeout(function(){var g=$('grid');if(!g)return;var ex=g.querySelector('.nm-rm');if(ex){ex.click();ex.closest('.nm-box').scrollIntoView({block:'center'});return;}var w=document.createElement('div');w.className='empty';w.innerHTML=noMatch(new URLSearchParams(location.search).get('q')||'','להירשם ולקבל התראה');w.style.marginBottom='14px';g.parentNode.insertBefore(w,g);var r=w.querySelector('.nm-rm');r&&r.click();w.scrollIntoView({block:'center'});},900);
 var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0,chist=[],cwaL=[];
+function polite(t){var f=' '+norm(t).replace(/[^א-תa-z0-9]+/g,' ').trim()+' ';
+  if(!/[א-תa-z]{2}/.test(f))return 'לא הבנתי את הבקשה. אפשר לכתוב במילה או שתיים את מי מחפשים, למשל: צלם, חשמלאי, רואה חשבון.';
+  if(/^ (שלום|היי|הי|הלו|אהלן|בוקר טוב|ערב טוב|לילה טוב|צהריים טובים|שבוע טוב|שבת שלום|מה נשמע|מה שלומך|מה קורה|hi|hello)( (לך|לכם|ציטי|וברכה|רב|מה נשמע|מה שלומך|מה קורה))* $/.test(f))return 'שלום וברוכים הבאים. איזה איש מקצוע מחפשים? אפשר לכתוב תחום, למשל צלם, או מה צריך, למשל צילום לבר מצווה.';
+  if(/^ (תודה|תודה רבה|המון תודה|תודה לך|תודה ציטי|מעולה|מעולה תודה|אחלה|אחלה תודה|סבבה|יופי|יופי תודה|אוקיי|אוקי|בסדר|בסדר תודה|לא תודה|ביי|להתראות|thanks) $/.test(f))return 'בשמחה. אם צריך עוד איש מקצוע, אפשר לכתוב כאן את התחום.';
+  return '';}
 function citi(){
   var t=q.trim();if(!t){$('q').focus();$('q').placeholder='כתבו מה אתם מחפשים, וציטי ימליץ';return;}
   lastAsk=t;
   var my=++cseq,box=$('citi');box.hidden=false;$('ask2').hidden=true;$('cwa').innerHTML='';
+  /* ברכה, תודה או טקסט בלי מילים: תשובה קצרה, בלי להמליץ על אף עסק */
+  var po=collabMode?'':polite(t);if(po){$('ctx').textContent=po;$('cmore').hidden=true;box.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
   /* שאלה של בריאות (med.js): תשובה קבועה, לא נשלחת לשרת */
   var md=window.__med&&__med(t);
   if(md){$('ctx').innerHTML=esc(md.t).replace(/\n/g,'<br>');
@@ -952,6 +961,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
   b.onclick=function(){var t=U.length===1?U[0]:L.length===1?L[0]:null;if(t)return go({citi:'fotopic',id:t.id},'fo-t-'+encodeURIComponent(t.id));go({citi:'foboard',f:'דרושים',sc:M.length?cat:''},'fo-need')}}).catch(function(){})})();
 </script>
 <script>/* n76: באפליקציה – מדווחים לחלון הראשי כמה גללו, כדי להסתיר את הכותרת והלשוניות בגלילה למטה */
+/* חלון פתוח בתוך המאגר: מסתירים את כפתור הפלוס של האפליקציה, שלא יכסה כפתורים */
+(function(){if(window.parent===window)return;var R;try{R=window.parent.document.documentElement}catch(e){return}function up(){var o=[].some.call(document.querySelectorAll('#rqsoon,#lnw,[aria-modal=true]'),function(x){return !x.hidden&&x.offsetWidth>0});R.classList.toggle('no-add',o)}
+ new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
 <script src="sfx.js?v=1"></script>
