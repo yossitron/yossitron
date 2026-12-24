@@ -62,6 +62,13 @@ h1 em{font-style:normal;color:var(--mark)}
 .sh-h{display:flex;justify-content:space-between;align-items:center;padding:2px 10px 4px;font-size:13.5px;font-weight:700;color:#5E5A78}.sh button{font-family:inherit;border:0;background:none;cursor:pointer;color:var(--navy)}.sh-c{font-size:13.5px;text-decoration:underline;padding:8px 4px}
 .sh-r{display:flex;align-items:center}.sh-q{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:right;font-size:16px;padding:10px;border-radius:10px}.sh-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh-q svg{flex:none;color:#8A86A3}.sh .sh-x{flex:none;width:44px;height:44px;font-size:15px;color:#5E5A78}
 .bkc{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:30;border:0;border-radius:999px;background:var(--navy);color:var(--mark);font:700 15px Heebo,sans-serif;padding:12px 20px;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(23,18,63,.3)}.bkc[hidden]{display:none}html.has-bk body{padding-bottom:76px}
+.loc{margin-top:10px}.loc[hidden]{display:none}.loc button{font-family:inherit;cursor:pointer}.loc svg{width:17px;height:17px;flex:none}
+.loc-b{display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1.5px solid #D5D8E6;background:#fff;color:var(--navy);font-weight:700;font-size:14.5px;border-radius:999px;padding:7px 14px}.loc-b u{font-weight:600;font-size:13.5px;color:var(--navy2);text-underline-offset:3px}
+.loc-s{display:flex;align-items:center;gap:4px}.loc-x{width:40px;height:40px;border:0;background:none;color:#5E5A78;font-size:15px}
+.loc-p{background:#fff;border:2px solid var(--mark);border-radius:18px;padding:14px;box-shadow:0 8px 26px rgba(23,18,63,.10)}.loc-p b{display:block;color:var(--navy);font-size:16.5px}.loc-p small{display:block;color:#5E5A78;font-size:13.5px;margin:2px 0 10px}
+.loc-g{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15.5px;border-radius:12px;padding:12px}.loc-g:disabled{opacity:.65}
+.loc-p input{width:100%;box-sizing:border-box;margin-top:9px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}.loc-c{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.loc-c button{border:1px solid #D5D8E6;background:#F6F7FC;color:var(--navy);font-weight:600;font-size:14.5px;border-radius:999px;padding:9px 13px}
+.loc-n{font-size:13.5px;color:#5E5A78;margin-top:8px}.loc-n:empty{display:none}.loc-k{display:block;margin:6px auto 0;border:0;background:none;color:#5E5A78;font-size:14.5px;text-decoration:underline;padding:10px}
 .cr-d{font-size:14.5px;line-height:1.5;margin-top:4px;color:#4A4570}.cr-p{margin:0 0 6px}
 .citi .was:empty{display:none}
 .citi .was a.tel{background:#FFC83D;color:#17123F}
@@ -173,6 +180,7 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
 <script src="si.js?v=4"></script>
 <script src="cats.js?v=4"></script>
+<script src="places.js?v=3"></script>
 <script src="med.js?v=1"></script>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
@@ -253,6 +261,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
       <button class="ai" id="ai" type="button" role="switch" aria-checked="false" aria-label="סיוע ציטי בחיפוש"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128"><span class="al">ציטי<small id="togTxt">כבוי</small></span></button>
       <div class="sh" id="sh" hidden></div>
     </div>
+    <div class="loc" id="loc" hidden></div>
     <div class="chips" id="chips" role="group" aria-label="תחומים"></div>
     <button class="collab" id="collab" type="button">🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ</button>
     <div class="meta"><span id="cnt"></span><button class="ask2" id="ask2" type="button" hidden><img class="cb s" src="img/citi-badge.webp" alt="">מה ציטי ממליץ?</button></div>
@@ -356,8 +365,11 @@ var SYN=[
  [/^(מנעולן|מנעולנים|מנעול)$/,['מנעול']]
 ];
 function vars(w){var v=[w];SYN.forEach(function(x){if(x[0].test(w))v=v.concat(x[1]);});var x=w.replace(/^(ו|ה|ל|ב|מ|ש|וה|של|לה|בה|מה)(?=[א-ת]{3})/,'');if(x!==w)v.push(x);v.slice().forEach(function(y){var z=y.replace(/(ים|ות|ה|ית)$/,'');if(z.length>=2&&z!==y)v.push(z);/* מזגן = מזגנים, טלפון = טלפונים */var fi='ךםןףץ'.indexOf(y.slice(-1));if(fi>-1&&y.length>3)v.push(y.slice(0,-1)+'כמנפצ'.charAt(fi));});return v;}
-function render(){if(one)return renderOne();var F=find(q,cur),words=F.words,res=lastRes=F.res,also=F.also;lastLoose=!!F.loose||!res.length;
-  renderOut(words,res,also);}
+function render(){if(one)return renderOne();var F=find(q,cur),words=F.words,res=F.res,also=F.also,lc=locOf(q);lastLoose=!!F.loose||!res.length;
+  if(lc&&(words.length||cur!=='all')){res=res.map(function(b,i){return {b:b,i:i,s:words.length&&(score(b,words)>0||F.loose&&i<8)?1:0,l:locLv(b,lc)};}).sort(function(a,b){return b.s-a.s||b.l-a.l||a.i-b.i;}).map(function(x){return x.b;});}
+  lastRes=res;
+  renderOut(words,res,also);
+  if(lc&&res.length&&(words.length||cur!=='all'))$('cnt').innerHTML+=res.some(function(b){return locLv(b,lc)>1;})?'. קודם מי שעובד באזור '+esc(lc):'. אף אחד מהם לא כתב שהוא עובד באזור '+esc(lc)+', כדאי לשאול';}
 // נכנסו מקישור ששותף: מוצג רק העסק הזה, עם מעבר לכל המאגר
 function renderOne(){document.documentElement.classList.add('one-m');var r=byId(one);lastRes=r;$('ask2').hidden=true;$('rqb').hidden=true;$('cnt').textContent='';
   $('grid').innerHTML='<div class="one"><b>'+(r.length?'קיבלת קישור לפרופיל של עסק מהמאגר':'העסק הזה כבר לא מופיע במאגר')+'</b><button type="button" class="one-b">לכל העסקים</button></div>'+r.map(card).join('');}
@@ -383,6 +395,8 @@ function doers(words){if(words.length!==1)return null;var d=DOES.filter(function
 // החיפוש עצמו (משמש גם את "בקשה לאנשי מקצוע" לפי מה שהמשתמש כותב)
 function find(q,cur){
   var raw=norm(q).replace(/[?!.,״"׳']/g,' ').split(' ').filter(Boolean);
+  /* "חשמלאי בבני ברק": העיר קובעת את הסדר, ולא מסננת. מחפשים רק את המקצוע */
+  var cw=cityIn(q).split(' '),nr=cw[0]?raw.filter(function(w){w=w.replace(/קריית/g,'קרית');return cw.indexOf(w)<0&&cw.indexOf(w.replace(/^ו?[במל](?=[א-ת]{2})/,''))<0;}):raw;if(nr.some(function(w){return !FILL.test(w);}))raw=nr;
   var words=raw.filter(function(w){return !FILL.test(w);});if(!words.length&&raw.length)words=raw;
   lastW=words;words=fixQ(raw,words)||words;
   var res=all.filter(function(b){
@@ -452,7 +466,7 @@ function load(rows){
   all=rows.filter(function(r){return r.name&&!/^לא ידוע/.test(r.name)&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){
     r.g=grp(r);var raw=r.name;if(window.nmFix)r.name=nmFix(raw);r.hay=norm([raw,r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));return r;
   }).sort(function(a,b){return (order[a.g[0]]-order[b.g[0]])||a.name.localeCompare(b.name,'he');});
-  chips();render();
+  chips();render();if(q&&document.activeElement!==$('q'))setTimeout(function(){locDraw();locAsk();},300);
 }
 function fail(){
   if(all.length)return;
@@ -484,7 +498,10 @@ function oneBiz(t){return t.split('\n').map(function(l){if(/^\s*[•\-·]/.test(
 function noMeta(t){return t.split('\n').map(function(l){if(/^\s*[•\-·]/.test(l))return l;return l.split(/(?<=[.!?])\s+/).filter(function(x){return !/המידע (אינו|לא|שבידי|שיש לי|שקיבלתי)|רשימת עסקים|^את השאר כדאי/.test(x);}).join(' ').replace(/לפי המידע (הידוע|הקיים|שבידי),?\s*/g,'');}).join('\n').replace(/\n{3,}/g,'\n\n').trim();}
 /* כל עסק בתשובה של ציטי בשורה משלו: השם, סמל וואטסאפ, במה הוא טוב, מה הוא כותב על עצמו וכפתור הזמנה. הראשון מסומן כהכי מומלץ. מי שלא נמצאה לו שורה נשאר ככפתור בסוף */
 function clip(x,n){x=String(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n).replace(/[\s,;]+\S*$/,'')+'…':x;}
-function bookU(u,need){return u.split('?')[0]+'?text='+encodeURIComponent('שלום, הגעתי דרך מאגר העסקים של קהילת פלוס מינוס.\nאשמח להזמין שירות. הבקשה שלי: '+clip(need,200)+'\nמתי אפשר לקבוע, ומה המחיר?');}
+/* התשובה של ציטי: מי שעובד באזור של הלקוח עולה ראשון */
+function byLoc(a,wa,c){var L=a.split('\n'),I=[],R=[];L.forEach(function(l,i){var m=l.trim().match(/^[•\-·]\s*(?:\*\*(.+?)\*\*|([^:*]{2,60}?)(?=:))/);if(!m)return;var n=norm(m[1]||m[2]),w=wa.filter(function(x){var k=norm(x.n.split(' – ')[0]);return k.length>1&&n.indexOf(k)>-1;})[0];if(!w)return;var ph=digits(w.u.split('?')[0].replace(/.*wa\.me\//,'')).slice(-9),b=all.filter(function(x){return digits(x.phone).slice(-9)===ph;})[0];I.push(i);R.push({l:l,v:b?locLv(b,c):1,i:i});});
+  R.sort(function(x,y){return y.v-x.v||x.i-y.i;});I.forEach(function(i,k){L[i]=R[k].l;});return L.join('\n');}
+function bookU(u,need){var lc=locOf(need);return u.split('?')[0]+'?text='+encodeURIComponent('שלום, הגעתי דרך מאגר העסקים של קהילת פלוס מינוס.\nאשמח להזמין שירות. הבקשה שלי: '+clip(need,200)+(lc&&!cityIn(need)?'\nהמיקום: '+lc:'')+'\nמתי אפשר לקבוע, ומה המחיר?');}
 function citiRows(a,wa,used,need,why){var B=function(x){return esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*\*/g,'');},many=wa.length>1,k0=0;
   var h=a.split('\n').map(function(l){l=l.trim();if(!l)return '';var m=l.match(/^[•\-·]\s*(?:\*\*(.+?)\*\*|([^:*]{2,60}?)(?=:))\s*[:,\-–]?\s*(.*)$/);if(!m)return '<p class="cr-p">'+B(l)+'</p>';
     var n=(m[1]||m[2]).replace(/[:,]\s*$/,'').trim(),nn=norm(n),w=wa.filter(function(x){var k=norm(x.n.split(' – ')[0]);return used.indexOf(x)<0&&k.length>1&&nn.indexOf(k)>-1;})[0];if(!w)return '<p class="cr-p">'+B(l)+'</p>';used.push(w);
@@ -494,10 +511,18 @@ function citiRows(a,wa,used,need,why){var B=function(x){return esc(x).replace(/\
       '<a class="cr-b" href="'+esc(bookU(w.u,need))+'" target="_blank" rel="noopener" aria-label="הזמנה ישירה מ'+esc(n)+'">הזמנה ישירה</a></div>';}).join('');
   return h+(many&&used.length>1?'<p class="cr-f">הסדר לפי מה שהעסקים כתבו במאגר, ולא לפי חוות דעת של לקוחות.</p>':'');}
 /* איפה העסק עובד, לפי מה שכתוב במאגר. האזור שהלקוח ביקש מופיע ראשון */
-var PLC=['ירושלים','בני ברק','בית שמש','מודיעין עילית','מודיעין','ביתר','אלעד','פתח תקווה','תל אביב','רמת גן','גבעתיים','אשדוד','אשקלון','חיפה','נתניה','צפת','טבריה','רחובות','ראשון לציון','באר שבע','חולון','בת ים','הרצליה','רעננה','כפר סבא','לוד','רמלה','קריית גת','נתיבות','אופקים','אור יהודה','יבנה','המרכז','השרון','השפלה','הצפון','הדרום'];
-function places(b,need){var t=' '+[b.contact,b.unique,b.services].join(' , ')+' ',o=[];if(/כל הארץ|ארצי/.test(t))return ['כל הארץ'];
+var PLC=['ירושלים','בני ברק','בית שמש','מודיעין עילית','מודיעין','ביתר','אלעד','פתח תקווה','תל אביב','רמת גן','גבעתיים','אשדוד','אשקלון','חיפה','נתניה','צפת','טבריה','רחובות','ראשון לציון','באר שבע','חולון','בת ים','הרצליה','רעננה','כפר סבא','לוד','רמלה','קריית גת','נתיבות','אופקים','אור יהודה','יבנה','גוש דן','ראש העין','גבעת זאב','רכסים','חדרה','עפולה','כרמיאל','נהריה','המרכז','השרון','השפלה','הצפון','הדרום'];
+function places(b,need){need=String(need||'')+' '+locOf(need);var t=' '+[b.contact,b.unique,b.services].join(' , ')+' ',o=[];if(/כל הארץ|ארצי/.test(t))return ['כל הארץ'];
   PLC.forEach(function(c){var m=new RegExp('(^|[\\s,.;:·(\\-–/])(ו)?(ב|מ|ל)?'+c.replace(/^ה(?=מרכז|שרון|שפלה|צפון|דרום)/,'ה?')+'(?![א-ת])').exec(t);if(!m||c==='מודיעין'&&!/מודיעין(?! עילית)/.test(t))return;if(/^ה(מרכז|צפון|דרום)$/.test(c)&&!new RegExp('(^|[^א-ת])(ו|ב|וב)?(אזור |ב)?'+c+'(?![א-ת])').test(t))return;o.push([c,m.index]);});
   o.sort(function(a,b){return a[1]-b[1];});o=o.map(function(x){return x[0];});return o.filter(function(c){return String(need||'').indexOf(c)>-1;}).concat(o.filter(function(c){return String(need||'').indexOf(c)<0;})).slice(0,6);}
+/* המיקום של הלקוח: מה שכתוב בבקשה קודם, אחר כך מה שנבחר. שם העיר בלבד, נשמר בטלפון */
+var LOC='',LOCNO=0;try{LOC=localStorage.getItem('pm-loc')||'';LOCNO=+sessionStorage.getItem('pm-loc-no')||0;}catch(e){}
+function geoOf(c){c=String(c||'').replace(/קריית/g,'קרית');if(c==='ביתר')c='ביתר עילית';if(c==='גוש דן')c='רמת גן';if(c==='אור יהודה')return [32.03,34.85];var g=window.citiPlaces&&citiPlaces.geo.filter(function(x){return x[0]===c;})[0];return g?[g[1],g[2]]:null;}
+function cityIn(t){t=' '+String(t||'').replace(/קריית/g,'קרית').replace(/[?!.,]/g,' ')+' ';var b='';(window.citiPlaces?citiPlaces.geo:[]).forEach(function(g){var n=g[0];if(n.indexOf(',')<0&&n.length>b.length&&new RegExp('\\s(ו)?(ב|מ|ל)?'+n.replace(/^(ב)/,'$1')+'\\s').test(t))b=n;});return b;}
+function locOf(need){return cityIn(need)||LOC;}
+function regIn(rg,g){var a=g[0],o=g[1];return rg==='הצפון'?a>32.4:rg==='הדרום'?a<31.72&&o<35.05:rg==='המרכז'?a>31.8&&a<32.35&&o<35.02:rg==='השרון'?a>32.1&&a<32.5&&o<35.02:rg==='השפלה'?a>31.6&&a<32&&o<34.95:false;}
+/* כמה העסק מתאים למיקום: 3 אותה עיר, 2 קרוב או כל הארץ, 1 לא כתוב, 0 אזור אחר */
+function locLv(b,c){if(!c)return 1;var P=places(b,c),g=geoOf(c),lv=0;if(!P.length)return 1;P.forEach(function(p){var h=geoOf(p);if(p===c||c.indexOf(p+' ')===0&&p==='ביתר')lv=3;else if(p==='כל הארץ'||g&&regIn(p,g))lv=Math.max(lv,2);else if(g&&h){var dy=(g[0]-h[0])*111,dx=(g[1]-h[1])*95;if(Math.sqrt(dx*dx+dy*dy)<=16)lv=Math.max(lv,2);}});return lv;}
 /* המיקום מוצג בשורה משלו, אז מורידים אותו מסוף המשפט */
 function noPlace(x){x=String(x||'');var re=/,?\s+(?:בעיקר )?(?=ב)/g,m;while(m=re.exec(x)){if(m.index<8)continue;var L=x.slice(m.index+m[0].length).split(/,\s*| ו(?=[א-ת]{3})/).map(function(y){return y.trim().replace(/[.\s]+$/,'');});
     if(L.every(function(y){return PLC.some(function(c){return y===c||y==='ב'+c||y==='ו'+c||y==='וב'+c;});}))return x.slice(0,m.index).replace(/[\s,–]+$/,'');}return x;}
@@ -505,10 +530,10 @@ function noPlace(x){x=String(x||'');var re=/,?\s+(?:בעיקר )?(?=ב)/g,m;whil
 var TRN=[[/אינסטל|שרברב/,'אינסטלציה היא'],[/חשמל/,'עבודות חשמל הן'],[/מנעול/,'מנעולנות היא'],[/סלולר/,'תיקון טלפונים הוא']];
 function rankPro(L,words,need){var d=DOES.filter(function(x){return x[0].test(words[0]);})[0];if(!d)return {l:L,why:''};
   var nn=(TRN.filter(function(x){return x[0].test(words[0]);})[0]||[0,words[0]+' הוא'])[1];
-  var S=L.map(function(b,i){var p=0,sv=String(b.services||''),c=sv.indexOf(':'),it=(c>-1?sv.slice(c+1):sv).split(/[,;:]| ו(?=[א-ת]{3})/),k=it.findIndex(function(x){return d[1].test(norm(x));}),tx=[b.name,b.unique,b.services].join(' '),pl=places(b,need),ct=pl.filter(function(x){return String(need||'').indexOf(x)>-1;})[0],h='',e=[];
+  var S=L.map(function(b,i){var p=0,sv=String(b.services||''),c=sv.indexOf(':'),it=(c>-1?sv.slice(c+1):sv).split(/[,;:]| ו(?=[א-ת]{3})/),k=it.findIndex(function(x){return d[1].test(norm(x));}),tx=[b.name,b.unique,b.services].join(' '),pl=places(b,need),lc=locOf(need),lv=locLv(b,lc),h='',e=[];
     if(d[1].test(norm(b.name))){p+=4;h=nn+' המקצוע המרכזי של העסק';}else if(k===0){p+=3;h=nn+' שירות מרכזי בעסק';}else if(k>0){p+=Math.max(0,3-k);if(k<3)h=nn+' חלק קבוע מהשירות של העסק';}
     if(/מוסמך|מוסמכת|תעודת/.test(tx)){p+=2;e.push('הסמכה מקצועית');}
-    if(ct){p+=5;e.push('שירות ב'+ct+', בדיוק באזור שביקשת');}else if(pl[0]==='כל הארץ'){p+=1;e.push('שירות בכל הארץ');}else if(pl.length>2){p+=1;e.push('שירות ב־'+pl.length+' אזורים');}
+    if(lc&&lv===3){p+=6;e.push('שירות ב'+lc+', בדיוק באזור שביקשת');}else if(pl[0]==='כל הארץ'){p+=lc?4:1;e.push('שירות בכל הארץ');}else if(lc&&lv===2){p+=4;e.push('שירות קרוב ל'+lc);}else if(lc&&lv===0)p-=4;else if(!lc&&pl.length>2){p+=1;e.push('שירות ב־'+pl.length+' אזורים');}
     if(/ניסיון|\d+ שנ(ה|ות|ים)|שנתיים/.test(tx)){p+=1;e.push('ניסיון בתחום');}
     if(b.unique)p+=.5;return {b:b,p:p,i:i,y:h?h+(e.length?', עם '+e.slice(0,2).join(' ו'):'')+'.':''};}).sort(function(a,b){return b.p-a.p||a.i-b.i;});
   return {l:S.map(function(x){return x.b;}),why:S.length>1?S[0].y:''};}
@@ -552,6 +577,7 @@ function citi(){
   /* תקלה בבית: מוסיפים את שם בעל המקצוע, וכך השרת מביא את כל המתאימים (עד 3) ולא רק אחד */
   if(!collabMode)find(t,'all');var fx=!collabMode&&fixQ(norm(t).replace(/[?!.,]/g,' ').split(' ').filter(Boolean),lastW);if(fx&&fx.length===1&&doers(fx))ask=t+' (צריך '+(fx[0]==='סלולר'?'תיקון סלולר':fx[0])+')';
   var need=(needQ&&t===needQ[0]?needQ[1]:t);
+  var lcC=collabMode?'':locOf(need);if(lcC&&!gen&&!cityIn(t))ask+=' הלקוח נמצא באזור '+lcC+', ועדיף מי שנותן שם שירות.';
   if(!collabMode&&!gen&&ask.indexOf('הלקוח כתב')===0)ask+=' סדר אותם מהמתאים ביותר, ולכל אחד כתוב משפט אחד, קצר, חד ומקצועי: מה בדיוק בשירות שלו מתאים לבקשה הזו.';
   function go(n){
     /* כתבו רק שם של מקצוע ברור: הכול כבר במאגר, אין צורך לחכות לשרת */
@@ -569,7 +595,7 @@ function citi(){
     if((a.match(/^\s*[•\-·]\s*\S/gm)||[]).length===1)a=oneBiz(a);
     if(r.home)a=noMeta(a)||a;
     /* מקצוע ברור (אינסטלטור, חשמלאי, מנעולן): השרת מחזיר עד 3, ולכן מציגים כאן את כל המתאימים מהמאגר (עד 8). כתבו רק שם של מקצוע: בלי הסבר על תיקונים */
-    var dA=null,F0=null,why='';if(!collabMode){F0=find(t,'all');/* חיפוש טרי: הרשימה בדף עוד לא התעדכנה אם לחצו מהר */var dk=doers([norm(t)])?[norm(t)]:fixQ(norm(t).replace(/[?!.,]/g,' ').split(' ').filter(Boolean),lastW);if(dk&&doers(dk)&&F0.res.length&&F0.res.every(doers(dk))){var rk=rankPro(F0.res,dk,need);dA=rk.l.slice(0,8);why=rk.why;}}
+    var dA=null,F0=null,why='';if(!collabMode){F0=find(t,'all');/* חיפוש טרי: הרשימה בדף עוד לא התעדכנה אם לחצו מהר */var dk=doers([norm(t)])?[norm(t)]:fixQ(norm(t).replace(/[?!.,]/g,' ').split(' ').filter(Boolean),lastW)||(doers(lastW)?lastW:null);if(dk&&doers(dk)&&F0.res.length&&F0.res.every(doers(dk))){var rk=rankPro(F0.res,dk,need);dA=rk.l.slice(0,8);why=rk.why;}}
     if(dA){var hd=doers([norm(t)])?'':a.split('\n').filter(function(l){return !/^\s*[•\-·]/.test(l)&&!/מהמאגר:\s*$|בוואטסאפ|מהקהילה/.test(l);}).join('\n').trim();
       a=(hd?hd+'\n\n':'')+(dA.length>1?'בעלי מקצוע מתאימים':'בעל מקצוע מתאים')+' מהמאגר:\n'+dA.map(function(b){var v=String(b.services||'').replace(/\s+/g,' ');if(v.length>90)v=v.slice(0,90).replace(/[\s,;]+\S*$/,'')+'…';return '• **'+b.name+'**: '+v;}).join('\n')+(F0.res.length>8?'\n\nעוד '+(F0.res.length-8)+' מופיעים ברשימה למטה.':'');}
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
@@ -581,7 +607,7 @@ function citi(){
       if(pk.length){renderOut(['*'],pk,[]);$('cnt').innerHTML=pk.length===1?'העסק שציטי ממליץ עליו:':'העסקים שציטי ממליץ עליהם:';}}
     if(!wa.length&&!dA&&!gen&&!collabMode)$('ctx').innerHTML=noMatch(t);
     if(dA)wa=dA.map(function(b){return {n:b.name.split(' – ')[0],u:window.waOf(b.phone)};}).filter(function(x){return x.u;});
-    cwaL=wa;var used=[];if(wa.length)$('ctx').innerHTML=citiRows(a,wa,used,need,dA?why||false:collabMode||gen?false:'');
+    cwaL=wa;var used=[];if(lcC&&!dA&&!gen)a=byLoc(a,wa,lcC);if(wa.length)$('ctx').innerHTML=citiRows(a,wa,used,need,dA?why||false:collabMode||gen?false:'');
     $('cwa').innerHTML=wa.filter(function(x){return used.indexOf(x)<0;}).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+WA+esc(x.n.slice(0,30))+'</a>';}).join('');
   }).catch(function(e){
     if(my!==cseq)return;
@@ -605,11 +631,30 @@ $('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefau
 $('ask2').addEventListener('click',citi);
 var collabMode=false;
 $('collab').addEventListener('click',function(){collabMode=!collabMode;this.classList.toggle('on',collabMode);
-  if(collabMode){this.textContent='🤝 כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
+  locOpen=false;locDraw();if(collabMode){this.textContent='🤝 כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
   else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder='מה מחפשים? למשל: משכנתא, צלם';}});
 $('cmore').addEventListener('click',function(e){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:cwaL}));}catch(x){}if(document.documentElement.classList.contains('emb')&&window.parent!==window){e.preventDefault();window.parent.postMessage({citi:'pmchat'},location.origin);}});
 $('cwa').addEventListener('click',function(e){var b=e.target.closest('[data-mq]');if(!b)return;clearTimeout(at);oneOff();q=lastAsk=b.dataset.mq;cur='all';chips();$('q').value=q;$('sb').classList.add('has');cseq++;$('citi').hidden=true;render();$('cnt').scrollIntoView({behavior:'smooth',block:'center'});});
 $('cx').addEventListener('click',function(){cseq++;window.__medReset&&__medReset();$('citi').hidden=true;});
+/* שורת המיקום: שאלה אחת אחרי החיפוש הראשון, ואחר כך רק שורה קטנה לשינוי */
+var PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',locOpen=false;
+function locDraw(){var d=$('loc'),inQ=cityIn(needQ&&q.trim()===needQ[0]?needQ[1]:q);d.hidden=!!one||collabMode||!window.citiPlaces;if(d.hidden)return;
+  if(!locOpen){d.innerHTML='<div class="loc-s"><button type="button" class="loc-b" data-o="1">'+PIN+(inQ||LOC?'<span>מיקום: '+esc(inQ||LOC)+'</span>'+(inQ?'':' <u>שינוי</u>'):'<span>לבחור מיקום ולקבל את מי שקרוב</span>')+'</button>'+(!inQ&&LOC?'<button type="button" class="loc-x" aria-label="הסרת המיקום">✕</button>':'')+'</div>';return;}
+  d.innerHTML='<div class="loc-p" role="group" aria-label="בחירת מיקום"><b>איפה צריך את השירות?</b><small>כך יופיעו קודם אנשי מקצוע שעובדים באזור.</small><button type="button" class="loc-g">'+PIN+'<span>המיקום שלי עכשיו</span></button><input type="text" id="locI" placeholder="או כתיבת עיר" maxlength="40" aria-label="עיר" enterkeyhint="done"><div class="loc-c">'+['ירושלים','בני ברק','בית שמש','ביתר עילית','מודיעין עילית','אלעד'].map(function(c){return '<button type="button" data-c="'+c+'">'+c+'</button>';}).join('')+'</div><div class="loc-n" role="status"></div><button type="button" class="loc-k">לא משנה לי המיקום</button></div>';
+  citiPlaces.attach($('locI'),{geo:false,onPick:locSet});}
+function locSet(v){var c=String(v||'').split(',').pop().trim();c=cityIn(c)||(geoOf(c)?c:'');if(!c){var n=$('loc').querySelector('.loc-n');if(n)n.textContent='לא מצאתי את העיר הזו. אפשר לבחור מהרשימה שנפתחת בהקלדה, או עיר קרובה.';return;}LOC=c;locOpen=false;try{localStorage.setItem('pm-loc',c);}catch(e){}locGo();}
+function locGo(){if(needQ&&cityIn(needQ[1])&&LOC)needQ=null;locDraw();if(all.length)render();if(!$('citi').hidden&&q.trim())citi();}
+/* שואלים פעם אחת בכל פתיחה של האפליקציה, רק אם אין מיקום ויש יותר מתוצאה אחת */
+function locAsk(){if(LOC||LOCNO||locOpen||collabMode||one||!norm(q)||lastRes.length<2||lastRes.length===all.length||cityIn(needQ&&q.trim()===needQ[0]?needQ[1]:q)||window.__medIs&&__medIs(q))return;LOCNO=1;try{sessionStorage.setItem('pm-loc-no','1');}catch(e){}locOpen=true;locDraw();}
+$('loc').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;
+  if(x.dataset.o){locOpen=true;return locDraw();}
+  if(x.dataset.c)return locSet(x.dataset.c);
+  if(x.classList.contains('loc-x')){LOC='';try{localStorage.removeItem('pm-loc');}catch(z){}return locGo();}
+  if(x.classList.contains('loc-k')){var had=LOC;LOC='';try{localStorage.removeItem('pm-loc');}catch(z){}locOpen=false;return had?locGo():locDraw();}
+  if(x.classList.contains('loc-g')){var n=$('loc').querySelector('.loc-n'),bad=function(m){x.disabled=false;n.textContent=m;};if(!navigator.geolocation)return bad('הטלפון לא תומך באיתור מיקום. אפשר לכתוב עיר.');
+    x.disabled=true;n.textContent='מאתר מיקום…';navigator.geolocation.getCurrentPosition(function(p){var c=citiPlaces.near(p.coords.latitude,p.coords.longitude);if(!c)return bad('לא זוהתה עיר. אפשר לכתוב אותה.');x.disabled=false;if(locOpen)locSet(c);},function(z){bad(z&&z.code===1?'אין הרשאה למיקום. אפשר לכתוב עיר, או לאשר מיקום בהגדרות הטלפון.':'לא הצלחנו לאתר מיקום. אפשר לכתוב עיר.');},{timeout:12000,maximumAge:600000});}});
+$('loc').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='locI'&&!e.defaultPrevented){e.preventDefault();var v=e.target.value.trim(),m=citiPlaces.match(v);if(v)locSet(geoOf(v)||cityIn(v)?v:m[0]||v);}});
+$('q').addEventListener('blur',function(){setTimeout(function(){locDraw();locAsk();},250);});
 /* היסטוריית חיפושים: נשמרת רק במכשיר הזה. חיפוש של בריאות לא נשמר */
 var SHK='pm-search-hist';
 function shGet(){try{var a=JSON.parse(localStorage.getItem(SHK)||'[]');return Array.isArray(a)?a.filter(function(x){return typeof x==='string'&&x;}):[];}catch(e){return [];}}
@@ -627,7 +672,7 @@ $('sh').addEventListener('click',function(e){var x=e.target.closest('button');if
 /* הגיעו מהצ'אט עם ציטי: כפתור חזרה, והבקשה המלאה נכנסת להודעת ההזמנה */
 if(/[?&]bk=1/.test(location.search)&&window.parent!==window){$('bkc').hidden=false;document.documentElement.classList.add('has-bk');$('bkc').onclick=function(){$('cmore').click();};}
 var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
-shAdd(q);var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}
+shAdd(q);locDraw();var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}
 try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length){load(c.rows);auto();}}catch(e){}
 fetch(API).then(function(r){return r.json();}).then(function(d){
   if(!d||!d.ok||!d.rows)throw 0;
