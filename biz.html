@@ -449,6 +449,9 @@ var GROUP='https://chat.whatsapp.com/KPDqmYUJF9GGU4Q5U7gVRr',FORM_API=API.split(
 var NMI={"wa": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>", "gr": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "rm": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "ok": "<path d=\"M20 6 9 17l-5-5\"/>"};
 function nmIc(k){return '<span class="nm-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NMI[k]+'</svg></span>';}
 function nmTill(n){var d=new Date(Date.now()+n*864e5);return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();}
+/* עסק אחד בתשובה: לשון יחיד (אותו דבר כמו oneBiz ב־script.js) */
+function oneBiz(t){return t.split('\n').map(function(l){if(/^\s*[•\-·]/.test(l))return l;
+ return l.replace(/(לפנות|פנו|פונים|לפנייה|פנייה) (לכל (אחד מה)?עסק(ים)?|לכל אחד( מהם)?|לעסקים|אליהם)( האלה)?(?![א-ת])/g,'$1 לעסק').replace(/הנה (כמה )?עסקים מהקהילה שיכולים/,'הנה עסק מהקהילה שיכול').replace(/בעלי מקצוע מתאימים מהמאגר:/,'בעל מקצוע מתאים מהמאגר:');}).join('\n');}
 function noMatch(t,lead,sub){t=String(t||'').trim();
  return '<div class="nm-box"><span class="nm-h">'+(lead||'כרגע אין לי המלצה בשבילך')+'</span>'+
  '<p class="nm-p">'+(sub||'אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.')+'</p>'+
@@ -497,6 +500,7 @@ function citi(){
     var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);try{o=m&&JSON.parse(m[0]);}catch(e){}
     var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:pullAns(txt);a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
     if(!a)throw 'empty';
+    if((a.match(/^\s*[•\-·]\s*\S/gm)||[]).length===1)a=oneBiz(a);
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
     chist.push({r:'u',t:t});chist.push({r:'a',t:a.replace(/\*\*/g,''),b:a});chist=chist.slice(-8);
     var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).filter(function(x,i,a){return a.findIndex(function(y){return y.u.split('?')[0]===x.u.split('?')[0];})===i;}).slice(0,4);
@@ -508,7 +512,7 @@ function citi(){
     var why=typeof e==='string'?e:(e&&e.name==='AbortError'?'timeout':(e===0?'empty':'net'));
     var pick=top.slice(0,3);
     if(pick.length){
-      $('ctx').innerHTML='ציטי עמוס כרגע, אז בחרתי בשבילכם מהמאגר את המתאימים ביותר לחיפוש:<br>'+pick.map(function(b){return '• <b>'+esc(b.name)+'</b>: '+esc((b.services||'').slice(0,110));}).join('<br>')+'<br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
+      $('ctx').innerHTML='ציטי עמוס כרגע, אז בחרתי בשבילכם מהמאגר את '+(pick.length>1?'המתאימים':'המתאים')+' ביותר לחיפוש:<br>'+pick.map(function(b){return '• <b>'+esc(b.name)+'</b>: '+esc((b.services||'').slice(0,110));}).join('<br>')+'<br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
       $('cwa').innerHTML=pick.map(function(b){var u=wa(b.phone);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">💬 '+esc(b.name.split(' – ')[0].slice(0,30))+'</a>':'';}).join('');
     } else $('ctx').innerHTML='ציטי עמוס כרגע. אפשר לנסות שוב בעוד רגע, או לכתוב ליוסי ציטרון לרעיון, עזרה או חיבור לעסק מתאים: <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+t)+'" target="_blank" rel="noopener">לוואטסאפ של יוסי</a><br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
   });
