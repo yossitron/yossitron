@@ -126,6 +126,9 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 .mxi{background:#F1EEFF;border:1.5px solid #CFC5F5;border-radius:14px;padding:14px}.mxi p{margin:0 0 10px;font-size:15px;line-height:1.55}.mxb{height:8px;border-radius:9px;background:#DAD3F6;overflow:hidden}.mxb i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .25s}.mxc{display:block;font-size:14px;font-weight:700;color:#4A4170;margin-top:6px;overflow-wrap:anywhere}
 .mxo{width:auto;margin-top:12px;font-size:16px;padding:11px 18px;background:var(--navy);color:#fff;box-shadow:none}.mxo:active{transform:none;box-shadow:none}
 #mxW{padding-top:6px}#mxW h4{margin:18px 0 0;font-size:16px;color:var(--navy)}.mxq{margin:14px 0 0;padding:0;border:0;min-width:0}.mxq legend{display:block;font-size:15px;font-weight:700;margin:0 0 7px;color:var(--ink)}.mxq legend small{white-space:nowrap;font-weight:500;color:var(--muted);font-size:13.5px}.mxq .hint{margin:-2px 0 7px}.mxq .ars{margin-top:0}.mxq .arc{margin:0}.mxq .arc span{min-height:42px;font-size:15px;padding:7px 14px}.mxq .arc input:focus-visible+span{outline:3px solid #7C6BFF;outline-offset:2px}.mxq.miss legend::after{content:"חסר";margin-inline-start:7px;font-size:12px;font-weight:700;background:#FFF0C9;color:#6B4300;border-radius:99px;padding:1px 9px;display:inline-block}
+/* תחום: כתיבה חופשית והצעות מהרשימה */
+.fq{position:relative}.fq[hidden]{display:none}.fq input{padding-left:52px}.fq #fqA{position:absolute;left:5px;top:5px;bottom:5px;width:44px;padding:0;background:none;box-shadow:none;border-radius:9px;display:grid;place-items:center;color:var(--navy)}.fq #fqA:active{transform:none}.fq #fqA svg{width:20px;height:20px;transition:transform .2s}.fq #fqA[aria-expanded=true] svg{transform:rotate(180deg)}.fq #fqA:focus-visible{outline:3px solid #7C6BFF}
+.fql{position:absolute;z-index:20;top:calc(100% + 6px);right:0;left:0;max-height:min(330px,46vh);overflow:auto;overscroll-behavior:contain;background:#fff;border:1.5px solid #CFC5F5;border-radius:14px;box-shadow:0 14px 34px rgba(23,18,63,.2);padding:6px}.fql[hidden]{display:none}.fqh{font-size:13.5px;font-weight:700;color:#5B5876;padding:8px 10px 5px}.fqo{min-height:46px;padding:8px 10px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.35}.fqo b{font-size:16px;color:var(--navy)}.fqo small{font-size:13.5px;color:#5B5876}.fqo:hover,.fqo[aria-selected=true]{background:#FFF3CC}#fqN:empty{display:none}
 </style>
 </head>
 <body>
@@ -177,7 +180,8 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
           <optgroup label="תיירות ונופש"><option>תיירות</option></optgroup>
           <optgroup label="מסחר, מתנות, אופנה ויודאיקה"><option>מתנות</option><option>יודאיקה</option><option>תכשיטים</option><option>אופטיקה</option><option>אופנה וביגוד</option><option>תפירה</option><option>ייבוא ויצוא</option></optgroup>
           <optgroup label="שונות"><option>חינוך</option><option>שיעורים פרטיים</option><option>גני ילדים ומעונות</option><option>הדרכה וסדנאות</option><option>רכב</option><option>חיות מחמד</option><option>אחר</option></optgroup>
-        </select></div>
+        </select>
+        <div class="fq" id="fqW" hidden><input id="fieldQ" type="text" maxlength="60" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="fqL" aria-describedby="fqN" placeholder="כתבו מה אתם עושים, למשל: צלם"><button type="button" id="fqA" aria-label="כל התחומים" aria-expanded="false" aria-controls="fqL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="fql" id="fqL" role="listbox" aria-label="תחומים מהרשימה" hidden></div></div><span class="arn" id="fqN" role="status"></span></div>
       <div><label for="phone">טלפון / וואטסאפ <span class="req">*</span><span class="upd hint" style="margin:2px 0 0">המספר הנכון, שאליו יפנו לקוחות</span></label>
         <input id="phone" name="phone" type="tel" required maxlength="20" placeholder="050-1234567" autocomplete="tel" inputmode="tel"></div>
       <div><label for="email">מייל <span class="req" id="emreq">*</span></label>
@@ -387,7 +391,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     (function () { var c = f.elements.contact, m = String(c.value).match(/(?:שכונה|מיקום):\s*([^·]+)/); if (window.__hood) __hood.set(m ? m[1].split(';') : []); if (m) c.value = c.value.replace(m[0], '').replace(/\s*·\s*·\s*/g, ' · ').replace(/^[\s·]+|[\s·]+$/g, ''); })();
     var fs = f.elements.field, v = String(BIZ.field || '').trim();
     if (v && ![].some.call(fs.options, function (o) { return o.value === v; })) { var o = document.createElement('option'); o.textContent = v; fs.appendChild(o); }
-    fs.value = v;
+    fs.value = v; if (window.__fieldQ) __fieldQ.sync();
     // הפרטים להתאמה: מה שכבר מולא מסומן, ומה שחסר מוצג
     if (window.__more) __more.set(BIZ.x || '', true);
     upnote.textContent = note; card.classList.add('unl');
@@ -400,9 +404,9 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     ev.preventDefault();
     // המיקום שבשורה עוד נבדק במפה: מחכים לו (עד 4 שניות) ואז שולחים
     if (window.__hoodWait && __hoodWait.busy()) { go.disabled = true; say('בודקים את המיקום…'); __hoodWait.wait().then(function () { go.disabled = false; say(''); f.requestSubmit ? f.requestSubmit(go) : go.click(); }); return; }
-    var bad = null;
+    var bad = null, FQ = window.__fieldQ; if (FQ) FQ.flush();
     (UPD ? ['name', 'field', 'phone'] : ['name', 'field', 'phone', 'services']).forEach(function (k) {
-      var el = f.elements[k]; if (!el.value.trim()) { el.classList.add('bad'); bad = bad || el; }
+      var el = f.elements[k]; if (!el.value.trim()) { if (k === 'field' && FQ) { FQ.bad(); el = FQ.el; } el.classList.add('bad'); bad = bad || el; }
     });
     var ph = f.elements.phone, digits = ph.value.replace(/\D/g, '');
     if (ph.value.trim() && (digits.length < 9 || digits.length > 12)) { ph.classList.add('bad'); bad = bad || ph; }
@@ -461,7 +465,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
 })();
 </script>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}</style>
-<script src="places.js?v=4"></script><script src="si.js?v=4"></script><script src="cats.js?v=4"></script><script src="ask.js?v=1"></script>
+<script src="places.js?v=4"></script><script src="si.js?v=4"></script><script src="cats.js?v=4"></script><script src="ask.js?v=1"></script><script src="sug.js?v=1"></script><script src="fields.js?v=1"></script>
 <script>
 /* פרטים להתאמה מדויקת: אותן שאלות כמו בחיפוש המתקדם (ask.js). הכול לא חובה */
 (function () {
