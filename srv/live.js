@@ -618,15 +618,107 @@ function geVal_(v) {
   const la = Math.round(Number(m[1]) * 100) / 100, lo = Math.round(Number(m[2]) * 100) / 100;
   return la > 29 && la < 33.6 && lo > 34 && lo < 36 ? la.toFixed(2) + ',' + lo.toFixed(2) : '';
 }
+// עמודה נוספת בסוף הגיליון: אם היא עוד לא קיימת מוסיפים אותה. אם היא תפוסה במשהו אחר לא נוגעים (0)
+function xCol_(sh, logical, head) {
+  const col = bizCol_(sh, logical), max = sh.getMaxColumns();
+  if (max < col) sh.insertColumnsAfter(max, col - max);
+  const hd = String(sh.getRange(2, col).getValue()).trim();
+  if (hd && hd !== head) return 0;
+  if (!hd) sh.getRange(2, col).setValue(head);
+  return col;
+}
 function geSet_(phone, g) {
   const ph = edNorm_(phone);
   if (!g || ph.length < 9) return;
-  const sh = edSheet_(), col = bizCol_(sh, GE_COL);
-  const hd = String(sh.getRange(2, col).getValue()).trim();
-  if (hd && hd !== 'מיקום מעוגל (לא מוצג)') return; // העמודה תפוסה במשהו אחר: לא נוגעים
-  if (!hd) sh.getRange(2, col).setValue('מיקום מעוגל (לא מוצג)');
+  const sh = edSheet_(), col = xCol_(sh, GE_COL, 'מיקום מעוגל (לא מוצג)');
+  if (!col) return;
   const o = edAll_().find(x => edNorm_(x.r[3]) === ph);
   if (o) { sh.getRange(o.row, col).setNumberFormat('@').setValue(g); try { CacheService.getScriptCache().remove('list'); } catch (e) {} }
+}
+// ===== פרטים להתאמה מדויקת (לא חובה): מה שבעל העסק סימן בטופס, בנוסח "ימי עבודה: ראשון עד חמישי | משתתפים: עד 150" =====
+// השאלות עצמן ב־ask.js. כאן רק מנקים את הטקסט, שומרים בעמודה משלו ומציגים ברשימה הציבורית.
+const MX_COL = 15, MX_HEAD = 'פרטים להתאמה (מוצג במאגר)';
+function mxVal_(v) {
+  return String(v || '').split('|').slice(0, 24).map(p => {
+    const i = p.indexOf(':'); if (i < 1) return '';
+    const cl = x => x.replace(/[^א-ת0-9 ,"״׳'־-]/g, '').replace(/\d{6,}/g, '').replace(/\s+/g, ' ').trim();
+    const k = cl(p.slice(0, i)).replace(/,/g, ''), a = cl(p.slice(i + 1));
+    return /^[א-ת]/.test(k) && k.length <= 24 && a ? k + ': ' + a.slice(0, 160) : '';
+  }).filter(Boolean).join(' | ').slice(0, 1400);
+}
+function mxSet_(phone, v) {
+  const ph = edNorm_(phone);
+  if (ph.length < 9) return;
+  const o = edAll_().find(x => edNorm_(x.r[3]) === ph); if (!o) return;
+  const sh = edSheet_(), col = xCol_(sh, MX_COL, MX_HEAD);
+  if (!col) return;
+  sh.getRange(o.row, col).setNumberFormat('@').setValue(v);
+  try { CacheService.getScriptCache().remove('list'); } catch (e) {}
+}
+function mxGet_(phone) {
+  const sh = edSheet_(), col = bizCol_(sh, MX_COL);
+  if (sh.getMaxColumns() < col || String(sh.getRange(2, col).getValue()).trim() !== MX_HEAD) return '';
+  const o = edAll_().find(x => edNorm_(x.r[3]) === edNorm_(phone));
+  return o ? mxVal_(sh.getRange(o.row, col).getValue()) : '';
+}
+var __mxG0, __mxA0, __mxP0;
+if (!__mxG0) {
+  __mxG0 = edGet_; __mxA0 = edApply_; __mxP0 = doPost;
+  // חיפוש עסק לעדכון: מצרפים את מה שכבר מולא
+  edGet_ = function (p) {
+    const res = __mxG0(p);
+    if (p.find == null) return res;
+    try { const j = JSON.parse(res.getContent()); if (j && j.found) { const x = mxGet_(j.id); if (x) { j.biz.x = x; return out(j); } } } catch (e) {}
+    return res;
+  };
+  // עדכון שאומת בקוד, או שהמנהל אישר
+  edApply_ = function (id, p) {
+    __mxA0(id, p);
+    if (p.more != null) try { mxSet_(edNorm_(p.phone).length >= 9 ? p.phone : id, mxVal_(p.more)); } catch (e) {}
+  };
+  // עסק חדש
+  doPost = function (e) {
+    const p = (e && e.parameter) || {}, x = !p.mode && !p.website ? mxVal_(p.more) : '';
+    const res = __mxP0(e);
+    if (x && p.phone) try { const j = JSON.parse(res.getContent()); if (j && j.ok) mxSet_(p.phone, x); } catch (er) {}
+    return res;
+  };
+}
+// בקשת עדכון של עסק בלי מייל: כמו בחלק 15, ובנוסף הפרטים להתאמה מופיעים במייל האישור ונשמרים עם הבקשה
+function edPost_(p) {
+  if (p.website) return out({ ok: true });
+  for (const k of ['name', 'phone', 'consent']) if (!p[k]) return out({ ok: false, error: 'missing ' + k });
+  const id = edTokenOk_(p.token);
+  if (id) { edApply_(id, p); return out({ ok: true, done: true }); }
+  // בלי קוד: מותר רק לעסק שאין לו מייל לאימות, ואז זה עובר לאישור של יוסי
+  const o = edFind_(p.id);
+  if (!o) return out({ ok: false, error: 'notfound' });
+  if (edMailOf_(o.r)) return out({ ok: false, error: 'needcode' });
+  const ss = SS_();
+  let ts = ss.getSheetByName(ED_TAB);
+  if (!ts) {
+    ts = ss.insertSheet(ED_TAB);
+    ts.getRange(1, 1, 1, 6).setValues([['תאריך', 'עסק', 'טלפון במאגר', 'השינויים', 'נתונים', 'סטטוס']]);
+    try { ts.setRightToLeft(true); ts.setFrozenRows(1); ts.getRange(1, 1, 1, 6).setFontWeight('bold').setBackground('#17123F').setFontColor('#FFD24A'); ts.getRange('C2:C').setNumberFormat('@'); } catch (e) {}
+  }
+  const data = {}; ED_KEYS.forEach(k => { if (p[k] != null) data[k] = rmClean_(p[k]); });
+  if (p.more != null) data.more = mxVal_(p.more);
+  const LBL = { name: 'שם', field: 'תחום', phone: 'טלפון', contact: 'פרטים', services: 'שירותים', audience: 'קהל יעד', unique: 'ייחוד', collab: 'שת"פ', email: 'מייל לאימות', more: 'פרטים להתאמה' };
+  const was = mxGet_(o.r[3]);
+  const COL = { field: 1, name: 2, phone: 3, services: 4, audience: 5, contact: 6, unique: 8, collab: 9 };
+  const diff = Object.keys(LBL).filter(k => k === 'more' ? data.more != null && data.more !== was : data[k] && (COL[k] == null || String(o.r[COL[k]]).trim() !== String(data[k]).trim()))
+    .map(k => [LBL[k], k === 'more' ? was : COL[k] == null ? '' : String(o.r[COL[k]]), data[k] || '(נמחק)']);
+  const nr = ts.getLastRow() + 1;
+  ts.getRange(nr, 1, 1, 6).setValues([[new Date(), rmClean_(o.r[2]), "'" + o.r[3], diff.map(d => d[0] + ': ' + d[2]).join('\n'), JSON.stringify(data), 'ממתין']]);
+  const link = ScriptApp.getService().getUrl() + '?edok=' + nr + '&t=' + rmSign_('edok|' + nr + '|' + edNorm_(o.r[3]));
+  MailApp.sendEmail({
+    to: Session.getEffectiveUser().getEmail(),
+    subject: 'בקשת עדכון לאישור: ' + o.r[2],
+    htmlBody: rmMail_('בקשת עדכון לאישור', 'התקבלה בקשה לעדכן את <b>' + rmEsc_(o.r[2]) + '</b> (<span dir="ltr">' + rmEsc_(o.r[3]) + '</span>).<br>לעסק אין מייל לאימות, לכן העדכון מחכה לאישור שלך.<br><br>' +
+      (diff.length ? diff.map(d => '<div style="margin:0 0 10px"><b>' + rmEsc_(d[0]) + '</b><br>' + (d[1] ? '<span style="color:#A33;text-decoration:line-through">' + rmEsc_(d[1]) + '</span><br>' : '') + '<span style="color:#1E7A46">' + rmEsc_(d[2]) + '</span></div>').join('') : 'לא שונה כלום.') +
+      '<br>כדאי לוודא מול בעל העסק בוואטסאפ שהוא זה שביקש. הכפתור הירוק פותח הודעה מוכנה למספר שכבר רשום במאגר.' + edWaHtml_(o.r, data), [['אשר עדכון', link]])
+  });
+  return out({ ok: true, pending: true });
 }
 function listGet(e) {
   if (e && e.parameter && e.parameter.list) {
@@ -634,10 +726,16 @@ function listGet(e) {
     const hit = cache.get('list');
     if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
     const sh = SS_().getSheetByName(SHEET_F), last = sh.getLastRow();
-    const geOk = String(bizRead_(sh, 2, 1, GE_COL, true)[0][GE_COL - 1]).trim() === 'מיקום מעוגל (לא מוצג)';
-    const rows = last < 3 ? [] : bizRead_(sh, 3, last - 2, GE_COL, true)
+    // קוראים רק עמודות שקיימות בגיליון
+    const s = bizShown_(sh), max = sh.getMaxColumns(), wd = Math.min(MX_COL, max - (s >= 0 && s < max ? 1 : 0));
+    const hd = bizRead_(sh, 2, 1, wd, true)[0], geOk = String(hd[GE_COL - 1] || '').trim() === 'מיקום מעוגל (לא מוצג)', mxOk = String(hd[MX_COL - 1] || '').trim() === MX_HEAD;
+    const rows = last < 3 ? [] : bizRead_(sh, 3, last - 2, wd, true)
       .filter(r => r[2] && r[3] && !/^לא ידוע/.test(r[2]))
-      .map(r => { const o = { field: r[1], name: r[2], phone: r[3], services: r[4], audience: r[5], contact: r[6], unique: r[8], collab: r[9] }, g = geOk ? geVal_(r[GE_COL - 1]) : ''; if (g) o.g = g; return o; });
+      .map(r => {
+        const o = { field: r[1], name: r[2], phone: r[3], services: r[4], audience: r[5], contact: r[6], unique: r[8], collab: r[9] };
+        const g = geOk ? geVal_(r[GE_COL - 1]) : '', x = mxOk ? mxVal_(r[MX_COL - 1]) : '';
+        if (g) o.g = g; if (x) o.x = x; return o;
+      });
     const txt = JSON.stringify({ ok: true, rows });
     try { cache.put('list', txt, 300); } catch (err) {}
     return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.JSON);
