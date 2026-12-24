@@ -406,6 +406,37 @@ function stDel_(p) {
   stBust_(id);
   return out({ ok: true });
 }
+// בקשות מלקוחות, הדף האישי: ליד כל בקשה נשמר למי היא נשלחה, וכל בעל עסק רואה רק את מה שנשלח לעסקים שלו (לפי המייל שאומת)
+const RQ_L = 'בקשות לאנשי מקצוע';
+function rqTo_(p) {
+  const u = foWho_(p.token), s = SS_().getSheetByName(RQ_L);
+  if (!u || !s) return;
+  const last = s.getLastRow(), to = String(p.to || '').split(',').map(x => edNorm_(x)).filter((x, i, a) => x.length >= 9 && a.indexOf(x) === i).slice(0, 15);
+  if (last < 2) return;
+  if (!String(s.getRange(1, 7).getValue())) s.getRange(1, 7, 1, 3).setValues([['נשלח אל', 'טלפון השולח', 'נושא']]);
+  for (let n = last; n >= 2 && n > last - 6; n--) {
+    const r = s.getRange(n, 1, 1, 7).getValues()[0];
+    if (String(r[2]) !== u.id || String(r[6])) continue;
+    const c = s.getRange(n, 7, 1, 3); c.setNumberFormat('@');
+    c.setValues([[to.join(','), edNorm_(p.phone), rmClean_(String(p.need || '').trim().slice(0, 120))]]);
+    return;
+  }
+}
+function rqMine_(p) {
+  const u = foWho_(p.token);
+  if (!u) return out({ ok: false, error: 'auth' });
+  const B = stBizAll_(u).filter(b => b.ph.length >= 9), s = SS_().getSheetByName(RQ_L), L = [];
+  if (B.length && s && s.getLastRow() > 1) {
+    const last = s.getLastRow(), from = Math.max(2, last - 399), R = s.getRange(from, 1, last - from + 1, 9).getValues(), US = foRows_(FY_U);
+    for (let i = R.length - 1; i >= 0 && L.length < 50; i--) {
+      const r = R[i], to = String(r[6] || '').split(',').map(x => edNorm_(x)), mine = B.filter(b => to.indexOf(b.ph) >= 0), at = new Date(r[0]).getTime();
+      if (!mine.length || !(at > Date.now() - 90 * 864e5)) continue;
+      const me = US.filter(x => String(x[0]) === String(r[2]))[0] || [], ph = edNorm_(r[7] || me[5] || '');
+      L.push({ id: at.toString(36) + '-' + (from + i), at: at, n: String(r[1] || '').replace(/^'/, ''), need: String(r[8] || '').replace(/^'/, ''), msg: String(r[3] || '').replace(/^'/, ''), biz: mine.map(b => b.n).join(', '), wa: ph.length >= 9 ? '972' + ph.replace(/^0/, '') : '', m: String(me[2] || '').trim() });
+    }
+  }
+  return out({ ok: true, rq: L, biz: B.map(b => b.n) });
+}
 // מחברים את הסטטוסים לשרת הקיים בלי לגעת בו: בקשה של סטטוס מטופלת כאן, כל השאר ממשיך כרגיל
 var __stG0, __stP0;
 if (!__stG0) {
@@ -425,6 +456,8 @@ if (!__stG0) {
     if (!FO_OPEN && FO_SHUT.test(p.mode || '') && !preOk_(p)) return out({ ok: false, error: 'closed' });
     if (p.mode === 'tstfb') { try { return tstFb_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.mode === 'frq' && !p.website) { try { const u = foWho_(p.token); if (u && !u.adm && (tstKey_(p.k) || tstUser_(u))) return tstRq_(p, u); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if (p.mode === 'myrq') { try { return rqMine_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if (p.mode === 'frq' && !p.website) { const r = __stP0(e); try { if (JSON.parse(r.getContent()).ok) rqTo_(p); } catch (x) {} return r; }
     if (p.k && p.mode === 'stput') { try { tstAdd_(foWho_(p.token), p.k); } catch (x) {} }
     if (p.mode === 'stput' || p.mode === 'stdel') { try { return p.mode === 'stput' ? stPut_(p) : stDel_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     return __stP0(e);
