@@ -1878,9 +1878,8 @@ html.app .cbub.bot:has(.cbz){padding-bottom:12px}
 .ctx .cbz:last-of-type{margin-bottom:10px}
 .ctx .cbz>strong:first-child{display:flex;align-items:center;gap:10px;margin:0 0 5px;font-size:1.08em;font-weight:700;line-height:1.35;color:#17123F}
 .ctx .cbz>strong:first-child .cwa{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-width:0;text-decoration:none;color:inherit}
-.ctx .cbz .cwa-t{flex:none;margin:0;padding:3px 10px 3px 9px;border-radius:999px;background:#E8F8EE;border:1px solid #9FE0B8;color:#0B6B35;font-size:.74em;font-weight:700;line-height:1.3;vertical-align:0}
-.ctx .cbz .cwa-t::before{content:"";display:inline-block;width:7px;height:7px;margin-inline-end:5px;border-radius:50%;background:#25D366;vertical-align:1px}
-.ctx .cbz .cwa:hover .cwa-t,.ctx .cbz .cwa:focus-visible .cwa-t{background:#25D366;border-color:#25D366;color:#06331A}
+.ctx .cwa-t,.ctx .cbz .cwa-t{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;margin:0;margin-inline-start:8px;padding:0;border-radius:50%;background:#15803D;border:0;color:#fff;vertical-align:middle}
+.ctx .cwa-t svg{width:17px;height:17px;display:block}
 .ctx .cbz>strong:not(:first-child){font-weight:600;color:#17123F}
 .ctx .cbz+.cp{margin-top:4px}
 /* n80 – בקשה לתחום חדש: פרופיל המבקש + אישור/מיזוג/דחייה; מחיקה לסל מחזור */
