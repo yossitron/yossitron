@@ -2205,3 +2205,6 @@ html.app .chatpop .chatnote{background:#fff;color:#4A4668;border-inline:2px soli
 .rc-b{min-height:44px;padding:0;border:0;background:none;color:#4B32C3;font:600 15px Heebo,sans-serif;text-decoration:underline;cursor:pointer}.rc-ok{color:#14663A!important;font-weight:700}
 .qa-i small{color:#5C5F78}.qa-x{margin:6px 0;white-space:pre-line;overflow-wrap:anywhere;color:#22223A;font-size:16px}.qa-fo .fo-h{margin-bottom:10px}
 .fo .qa-se input{padding-inline:16px}
+
+/* מהצ'אט לפורום: כפתור חזרה לשיחה, תמיד בראש הפורום */
+.fo-top:has(.fo-cb){flex-wrap:wrap}.fo-cb{order:9;flex:1 0 100%;min-height:44px;border:0;border-radius:12px;background:#17123F;color:#FFD24A;font:700 15.5px Heebo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.fo-cb svg{width:18px;height:18px}.fo-cb:focus-visible{outline:3px solid #7C6BFF;outline-offset:2px}
