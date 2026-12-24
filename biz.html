@@ -488,21 +488,30 @@ function bookU(u,need){return u.split('?')[0]+'?text='+encodeURIComponent('של�
 function citiRows(a,wa,used,need,why){var B=function(x){return esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*\*/g,'');},many=wa.length>1,k0=0;
   var h=a.split('\n').map(function(l){l=l.trim();if(!l)return '';var m=l.match(/^[•\-·]\s*(?:\*\*(.+?)\*\*|([^:*]{2,60}?)(?=:))\s*[:,\-–]?\s*(.*)$/);if(!m)return '<p class="cr-p">'+B(l)+'</p>';
     var n=(m[1]||m[2]).replace(/[:,]\s*$/,'').trim(),nn=norm(n),w=wa.filter(function(x){var k=norm(x.n.split(' – ')[0]);return used.indexOf(x)<0&&k.length>1&&nn.indexOf(k)>-1;})[0];if(!w)return '<p class="cr-p">'+B(l)+'</p>';used.push(w);
-    var top=many&&!k0++&&why!==false,ph=digits(w.u.split('?')[0].replace(/.*wa\.me\//,'')).slice(-9),b=all.filter(function(x){return digits(x.phone).slice(-9)===ph&&norm(x.name).indexOf(norm(w.n.split(' – ')[0]))>-1;})[0],un=b?clip(b.unique,110):'';
+    var top=many&&!k0++&&why!==false,ph=digits(w.u.split('?')[0].replace(/.*wa\.me\//,'')).slice(-9),b=all.filter(function(x){return digits(x.phone).slice(-9)===ph&&norm(x.name).indexOf(norm(w.n.split(' – ')[0]))>-1;})[0],un=b?clip(noPlace(b.unique),110):'',pl=b?places(b,need):[];
     return '<div class="cr'+(top?' cr-1':'')+'">'+(top?'<div class="cr-t">הכי מומלץ לבקשה הזו</div>':'')+'<div class="cr-h"><a class="cr-n" href="'+esc(w.u)+'" target="_blank" rel="noopener">'+esc(n)+'</a><a class="cr-w" href="'+esc(w.u)+'" target="_blank" rel="noopener" aria-label="וואטסאפ ל'+esc(n)+'">'+WA+'</a></div>'+
-      (top&&why?'<div class="cr-d"><b>למה:</b> '+esc(why)+'</div>':'')+(m[3]?'<div class="cr-d">'+(why?'<b>טוב ב:</b> ':'')+B(m[3])+'</div>':'')+(un&&norm(m[3]).indexOf(norm(un).slice(0,25))<0?'<div class="cr-d"><b>העסק מספק:</b> '+esc(un)+'</div>':'')+
+      (top&&why?'<div class="cr-d"><b>למה דווקא העסק הזה:</b> '+esc(why)+'</div>':'')+(m[3]?'<div class="cr-d">'+(why?'<b>טוב ב:</b> ':top?'<b>למה דווקא העסק הזה:</b> ':'')+B(m[3])+'</div>':'')+(un&&norm(m[3]).indexOf(norm(un).slice(0,25))<0?'<div class="cr-d"><b>העסק מספק:</b> '+esc(un)+'</div>':'')+(pl.length?'<div class="cr-d"><b>מיקום:</b> '+esc(pl.join(', '))+'</div>':why?'<div class="cr-d"><b>מיקום:</b> לא צוין, כדאי לשאול</div>':'')+
       '<a class="cr-b" href="'+esc(bookU(w.u,need))+'" target="_blank" rel="noopener" aria-label="הזמנה ישירה מ'+esc(n)+'">הזמנה ישירה</a></div>';}).join('');
   return h+(many&&used.length>1?'<p class="cr-f">הסדר לפי מה שהעסקים כתבו במאגר, ולא לפי חוות דעת של לקוחות.</p>':'');}
+/* איפה העסק עובד, לפי מה שכתוב במאגר. האזור שהלקוח ביקש מופיע ראשון */
+var PLC=['ירושלים','בני ברק','בית שמש','מודיעין עילית','מודיעין','ביתר','אלעד','פתח תקווה','תל אביב','רמת גן','גבעתיים','אשדוד','אשקלון','חיפה','נתניה','צפת','טבריה','רחובות','ראשון לציון','באר שבע','חולון','בת ים','הרצליה','רעננה','כפר סבא','לוד','רמלה','קריית גת','נתיבות','אופקים','אור יהודה','יבנה','המרכז','השרון','השפלה','הצפון','הדרום'];
+function places(b,need){var t=' '+[b.contact,b.unique,b.services].join(' , ')+' ',o=[];if(/כל הארץ|ארצי/.test(t))return ['כל הארץ'];
+  PLC.forEach(function(c){var m=new RegExp('(^|[\\s,.;:·(\\-–/])(ו)?(ב|מ|ל)?'+c.replace(/^ה(?=מרכז|שרון|שפלה|צפון|דרום)/,'ה?')+'(?![א-ת])').exec(t);if(!m||c==='מודיעין'&&!/מודיעין(?! עילית)/.test(t))return;if(/^ה(מרכז|צפון|דרום)$/.test(c)&&!new RegExp('(^|[^א-ת])(ו|ב|וב)?(אזור |ב)?'+c+'(?![א-ת])').test(t))return;o.push([c,m.index]);});
+  o.sort(function(a,b){return a[1]-b[1];});o=o.map(function(x){return x[0];});return o.filter(function(c){return String(need||'').indexOf(c)>-1;}).concat(o.filter(function(c){return String(need||'').indexOf(c)<0;})).slice(0,6);}
+/* המיקום מוצג בשורה משלו, אז מורידים אותו מסוף המשפט */
+function noPlace(x){x=String(x||'');var re=/,?\s+(?:בעיקר )?(?=ב)/g,m;while(m=re.exec(x)){if(m.index<8)continue;var L=x.slice(m.index+m[0].length).split(/,\s*| ו(?=[א-ת]{3})/).map(function(y){return y.trim().replace(/[.\s]+$/,'');});
+    if(L.every(function(y){return PLC.some(function(c){return y===c||y==='ב'+c||y==='ו'+c||y==='וב'+c;});}))return x.slice(0,m.index).replace(/[\s,–]+$/,'');}return x;}
 /* מי הכי מתאים מבין אנשי המקצוע, ולמה: רק לפי מה שכתוב במאגר */
+var TRN=[[/אינסטל|שרברב/,'אינסטלציה היא'],[/חשמל/,'עבודות חשמל הן'],[/מנעול/,'מנעולנות היא'],[/סלולר/,'תיקון טלפונים הוא']];
 function rankPro(L,words,need){var d=DOES.filter(function(x){return x[0].test(words[0]);})[0];if(!d)return {l:L,why:''};
-  var cities=['ירושלים','בני ברק','בית שמש','מודיעין עילית','מודיעין','ביתר','אלעד','פתח תקווה','תל אביב','אשדוד','חיפה','נתניה','צפת','רחובות'].filter(function(c){return String(need||'').indexOf(c)>-1;});
-  var S=L.map(function(b,i){var y=[],p=0,sv=String(b.services||''),c=sv.indexOf(':'),it=(c>-1?sv.slice(c+1):sv).split(/[,;:]| ו(?=[א-ת]{3})/),k=it.findIndex(function(x){return d[1].test(norm(x));}),tx=[b.name,b.unique,b.contact,b.services].join(' '),ct=cities.filter(function(x){return tx.indexOf(x)>-1;})[0];
-    if(ct){p+=5;y.push('שירות באזור '+ct);}
-    if(d[1].test(norm(b.name))){p+=4;y.push('זה המקצוע העיקרי');}else if(k===0){p+=3;y.push('התחום הזה ראשון ברשימת השירותים');}else if(k>0){p+=Math.max(0,3-k);if(k<3)y.push('התחום הזה בין השירותים העיקריים');}
-    if(/מוסמך|מוסמכת|תעודת/.test(tx)){p+=2;y.push('יש הסמכה, לפי מה שכתוב במאגר');}
-    if(/ניסיון|\d+ שנ(ה|ות|ים)|שנתיים/.test(tx)){p+=1;y.push('יש ניסיון, לפי מה שכתוב במאגר');}
-    if(b.unique)p+=.5;return {b:b,p:p,i:i,y:y};}).sort(function(a,b){return b.p-a.p||a.i-b.i;});
-  return {l:S.map(function(x){return x.b;}),why:S.length>1&&S[0].y.length?S[0].y.slice(0,2).join('. ')+'.':''};}
+  var nn=(TRN.filter(function(x){return x[0].test(words[0]);})[0]||[0,words[0]+' הוא'])[1];
+  var S=L.map(function(b,i){var p=0,sv=String(b.services||''),c=sv.indexOf(':'),it=(c>-1?sv.slice(c+1):sv).split(/[,;:]| ו(?=[א-ת]{3})/),k=it.findIndex(function(x){return d[1].test(norm(x));}),tx=[b.name,b.unique,b.services].join(' '),pl=places(b,need),ct=pl.filter(function(x){return String(need||'').indexOf(x)>-1;})[0],h='',e=[];
+    if(d[1].test(norm(b.name))){p+=4;h=nn+' המקצוע המרכזי של העסק';}else if(k===0){p+=3;h=nn+' שירות מרכזי בעסק';}else if(k>0){p+=Math.max(0,3-k);if(k<3)h=nn+' חלק קבוע מהשירות של העסק';}
+    if(/מוסמך|מוסמכת|תעודת/.test(tx)){p+=2;e.push('הסמכה מקצועית');}
+    if(ct){p+=5;e.push('שירות ב'+ct+', בדיוק באזור שביקשת');}else if(pl[0]==='כל הארץ'){p+=1;e.push('שירות בכל הארץ');}else if(pl.length>2){p+=1;e.push('שירות ב־'+pl.length+' אזורים');}
+    if(/ניסיון|\d+ שנ(ה|ות|ים)|שנתיים/.test(tx)){p+=1;e.push('ניסיון בתחום');}
+    if(b.unique)p+=.5;return {b:b,p:p,i:i,y:h?h+(e.length?', עם '+e.slice(0,2).join(' ו'):'')+'.':''};}).sort(function(a,b){return b.p-a.p||a.i-b.i;});
+  return {l:S.map(function(x){return x.b;}),why:S.length>1?S[0].y:''};}
 function noMatch(t,lead,sub){t=String(t||'').trim();
  return '<div class="nm-box"><span class="nm-h">'+(lead||'כרגע אין לי המלצה בשבילך')+'</span>'+
  '<p class="nm-p">'+(sub||'אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.')+'</p>'+
@@ -543,7 +552,7 @@ function citi(){
   /* תקלה בבית: מוסיפים את שם בעל המקצוע, וכך השרת מביא את כל המתאימים (עד 3) ולא רק אחד */
   if(!collabMode)find(t,'all');var fx=!collabMode&&fixQ(norm(t).replace(/[?!.,]/g,' ').split(' ').filter(Boolean),lastW);if(fx&&fx.length===1&&doers(fx))ask=t+' (צריך '+(fx[0]==='סלולר'?'תיקון סלולר':fx[0])+')';
   var need=(needQ&&t===needQ[0]?needQ[1]:t);
-  if(!collabMode&&!gen&&ask.indexOf('הלקוח כתב')===0)ask+=' סדר אותם מהמתאים ביותר, ולכל אחד כתוב במשפט קצר במה הוא טוב ולמה הוא מתאים לבקשה.';
+  if(!collabMode&&!gen&&ask.indexOf('הלקוח כתב')===0)ask+=' סדר אותם מהמתאים ביותר, ולכל אחד כתוב משפט אחד, קצר, חד ומקצועי: מה בדיוק בשירות שלו מתאים לבקשה הזו.';
   function go(n){
     /* כתבו רק שם של מקצוע ברור: הכול כבר במאגר, אין צורך לחכות לשרת */
     if(!collabMode&&doers([norm(t)])&&find(t,'all').res.some(doers([norm(t)])))return Promise.resolve({text:JSON.stringify({answer:'מהמאגר:'}),wa:[]});
