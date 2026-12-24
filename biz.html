@@ -183,6 +183,7 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 <script src="cats.js?v=4"></script>
 <script src="places.js?v=4"></script>
 <script src="med.js?v=1"></script>
+<script src="qsafe.js?v=1"></script>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -347,25 +348,90 @@ function chips(){
   $('chips').innerHTML=h;$('sC').textContent=list.length;$('sN').textContent=all.length;
 }
 
-var FILL=/^(אני|אנחנו|מחפש|מחפשת|מחפשים|צריך|צריכה|צריכים|רוצה|רוצים|לעשות|מישהו|מישהי|מי|יש|עם|של|את|על|בשביל|עבור|לי|לנו|טוב|טובה|הכי|ממליץ|ממליצים|המלצה|דחוף|איזה|איזו|אפשר|למצוא|לקנות|שעושה|שיודע|בבקשה|תודה|או|גם|כמו|כל|איש|אשת|מקצוע|גבר|אישה|אשה|דווקא|רק)$/;
+var FILL=/^(אני|אנחנו|מחפש|מחפשת|מחפשים|צריך|צריכה|צריכים|רוצה|רוצים|לעשות|מישהו|מישהי|מי|יש|עם|של|את|על|בשביל|עבור|לי|לנו|טוב|טובה|הכי|ממליץ|ממליצים|המלצה|דחוף|איזה|איזו|אפשר|למצוא|לקנות|שעושה|שיודע|בבקשה|תודה|או|גם|כמו|כל|איש|אשת|מקצוע|גבר|אישה|אשה|דווקא|רק|מוכר|מוכרת|מוכרים|איפה|היכן|שיעשה|שתעשה|לעשות|חדש|חדשה|זול|זולה|קצת|היום|מחר|השבוע)$/;
+/* מילים נרדפות. כוכבית בסוף = כל מילה שמתחילה כך. בלי כוכבית = המילה עצמה, ברבים או בנטייה */
 var SYN=[
- [/^(זמר|זמרת|זמרים|שירה|שר|מוזיק|מוסיק|נגן|נגנים|להקה|תזמורת)/,['חזן','מוזיק','תקליט','dj','הגבר','קונצרט']],
- [/^(צלם|צלמת|צלמים|צלמות|צילומים|מצלם)/,['צילום','צלם','וידאו']],
- [/^(חתונה|חתונות|מתחתן|מתחתנת|חתן|כלה)/,['חתונ','כלה','כלות','חתנים','חופ','אירוע']],
- [/^(רוח|רואה|רואת)$/,['רו״ח','רואה חשבון','רואת חשבון','חשבונאות']],
- [/^(עוד|עורך|עורכת|עורכי)$/,['עו״ד','עורך דין','עורכת דין','משפט']],
- [/^(אתר|אתרים)$/,['אתר','דפי נחיתה']],
- [/^(אוכל|כיבוד|מגשים|אירוח)$/,['קייטרינג','מגש','אירוח','כיבוד']],
- [/^(דירה|דירות|בית)$/,['נדל','דיר','תיווך','משכנת']],
- [/^(משכנתא|משכנתה|משכנתאות)$/,['משכנת']],
- [/^(מעצב|מעצבת|עיצוב)$/,['עיצוב','מעצב']],
- [/^(מחשב|מחשבים|טכנאי)$/,['מחשב','מחשוב']],
- [/^(שיפוץ|שיפוצים|שיפוצניק|הנדימן)$/,['שיפוצ','הנדימן','תיקונ']],
- [/^(אינסטלטור|אינסטלטורים|שרברב|אינסטלציה|צנרת|נזילה|סתימה)$/,['אינסטל','צנרת','הנדימן']],
- [/^(חשמלאי|חשמלאים|חשמל)$/,['חשמל','הנדימן']],
- [/^(מנעולן|מנעולנים|מנעול)$/,['מנעול']]
-];
-function vars(w){var v=[w];SYN.forEach(function(x){if(x[0].test(w))v=v.concat(x[1]);});var x=w.replace(/^(ו|ה|ל|ב|מ|ש|וה|של|לה|בה|מה)(?=[א-ת]{3})/,'');if(x!==w)v.push(x);v.slice().forEach(function(y){var z=y.replace(/(ים|ות|ה|ית)$/,'');if(z.length>=2&&z!==y)v.push(z);/* מזגן = מזגנים, טלפון = טלפונים */var fi='ךםןףץ'.indexOf(y.slice(-1));if(fi>-1&&y.length>3)v.push(y.slice(0,-1)+'כמנפצ'.charAt(fi));});return v;}
+ [/^(זמר|זמרת|זמרים|שירה|מוזיקה|מוסיקה|מוזיקאי|נגן|נגנים|להקה|תזמורת)$/,['חזן*','חזנות','קונצרט*','זמר']],
+ [/^(תקליטן|תקליטנית|דיגיי|dj)$/,['תקליט*','dj']],
+ [/^(צלם|צלמת|צלמים|צלמות|צילום|צילומים|שיצלם|לצלם|מצלם)$/,['צילום','צילומי','צילומים','צלם=','צלמת=','צלמים=']],[/^(מצלמה|מצלמות)$/,['מצלמות','מצלמה']],
+ [/^(סרט|סרטי|סרטים)$/,['סרטי','סרטוני','סרטון','וידאו']],[/^(וידאו|וידיאו|סרטון|סרטונים|סרטוני|קליפ|קליפים)$/,['וידאו','סרטי','סרטונ*','סרטון','קליפ*']],[/^(מפיק|מפיקה|הפקה|הפקת|הפקות)$/,['הפקת','הפקה','הפקות','מפיק']],[/^(מלון|מלונות)$/,['מלון','מלונות']],
+ [/^(חתונה|חתונות|מתחתן|מתחתנת)$/,['חתונ*','כלות','כלה','חתנים','חופות','שמחות','אירוע']],
+ [/^(מצווה|מצוה)$/,['מצווה','מצוה','מצוות']],
+ [/^(בלון|בלונים)$/,['בלון','בלוני','בלונים','בלונעים']],
+ [/^(פרחים|פרח|זר|זרי)$/,['פרחים','פרח','זרי','שזיר*']],
+ [/^(רואה|רואת)$/,['רואה חשבון','רואת חשבון','ראיית חשבון','חשבונאות']],[/^חשבון$/,['חשבון','חשבונאות','חשבונות']],
+ [/^(עורך|עורכת|עורכי)$/,['עורך דין','עורכת דין','עורכי דין']],[/^דין$/,['דין','דיני']],
+ [/^(אתר|אתרים)$/,['אתר','אתרים','אתרי','דפי נחיתה']],[/^נחיתה$/,['נחיתה']],[/^דף$/,['דף','דפי']],
+ [/^(אוכל|כיבוד|מגשים|מגש|מגשי)$/,['קייטרינג','מגשי','מגש','כיבוד','אוכל']],
+ [/^(עוגה|עוגת|עוגות)$/,['עוגות','עוגה','העוגות']],
+ [/^(דירה|דירות)$/,['דירות','דירה','תיווך']],[/^(תיווך|מתווך|מתווכת|מתווכים)$/,['תיווך','מתווך','מתווכת']],
+ [/^(משכנתא|משכנתה|משכנתאות)$/,['משכנת*']],[/^(הלוואה|הלוואות|הלואה)$/,['הלווא*','אשראי']],
+ [/^(מעצב|מעצבת|עיצוב)$/,['עיצוב','עיצובי','מעצב','מעצבת']],
+ [/^(גרפיקאי|גרפיקאית|גרפיקה|גרפי|גרפית)$/,['גרפי','גרפית','גרפיקה']],
+ [/^(לוגו|לוגואים)$/,['לוגו','מיתוג','שפה גרפית','עיצוב גרפי']],
+ [/^(מחשב|מחשבים|לפטופ)$/,['מחשב','מחשבים','מחשוב']],
+ [/^(שיפוץ|שיפוצים|שיפוצניק|לשפץ)$/,['שיפוצים','שיפוצי','הנדימן']],[/^הנדימן$/,['הנדימן','תחזוקה לבית','בדק בית','תיקוני בדק']],
+ [/^(צבעי|צביעת|צביעה|לצבוע)$/,['צבע ריצוף','גבס צבע','מבודדים וצבע','שיפוצים','שיפוצי']],
+ [/^(אינסטלטור|אינסטלטורים|שרברב|אינסטלציה|צנרת|נזילה|סתימה)$/,['אינסטל*','צנרת']],
+ [/^(חשמלאי|חשמלאים|חשמל)$/,['חשמל','חשמלאי']],
+ [/^(מנעולן|מנעולנים|מנעול|מנעולים)$/,['מנעול*']],
+ [/^(מזגן|מזגנים|מיזוג)$/,['מזגן','מזגנים','מיזוג']],
+ [/^(סלולר|סלולרי|טלפון|טלפונים|פלאפון|אייפון)$/,['סלולר*']],
+ [/^(ארון|ארונות|נגר|נגרות|נגרים)$/,['נגר מטבחים','נגר מיטבחים','נגרות','ארון','ארונות','פרגולות']],
+ [/^(מטבח|מטבחים)$/,['מטבח','מטבחים','מיטבחים']],
+ [/^(רהיט|רהיטים|ריהוט|שולחן|כיסא|כסאות)$/,['ריהוט','רהיטים','נגרות']],[/^(פרגולה|פרגולות)$/,['פרגולות','פרגולה']],
+ [/^(הובלה|הובלות|הובלת|מוביל|מובילים)$/,['הובלות','שירותי הובלה','הובלות דירות']],[/^(שליח|שליחים|שליחות|שליחויות)$/,['שליחויות','שליח','משלוחים בכל']],
+ [/^(הדברה|מדביר|גוקים|גוק|מקקים|עכברים|עכבר|נמלים|פשפשים|מזיקים)$/,['הדברה','מדביר','מזיקים']],
+ [/^(מהנדס|מהנדסת|הנדסה)$/,['הנדסת','הנדסי','מהנדס','קונסטרוקציה']],
+ [/^(אדריכל|אדריכלית|אדריכלים|אדריכלות)$/,['אדריכל*']],
+ [/^(ירושה|ירושות|צוואה|צוואות)$/,['צוואות','צוואה','ירושות','ירושה']],
+ [/^(מגשר|מגשרת|גישור)$/,['גישור','מגשר','מגשרת']],
+ [/^(נכות|קצבה|קיצבה|ביטוחלאומי)$/,['ביטוחלאומי','מימוש זכויות','מיצוי זכויות','זכויות רפואיות']],[/^(מימוש|מיצוי)$/,['מימוש','מיצוי']],
+ [/^איפור$/,['איפור','מאפרת']],[/^(מאפרת|מאפרות)$/,['מאפרת','איפור כלות','איפור ערב','איפור קבוע']],[/^(גבות|גבה)$/,['גבות','לגבות']],
+ [/^(תסרוקת|תסרוקות|פאות|מסרקת)$/,['תסרוק*','מסרקת']],[/^(תספורת|תספורות)$/,['תספור*','עיצוב שיער']],[/^(ספר|ספרים)$/,['ספרים','ספרי','ספר']],
+ [/^(ציפורניים|ציפורן|מניקור)$/,['ציפורניים']],[/^(קוסמטיקאית|קוסמטיקה)$/,['קוסמטיק*','טיפוליפנים','אקנה']],
+ [/^(אפילציה|שעווה)$/,['אפילציה']],
+ [/^(עיסוי|עיסויים|מסאז|מסז|מעסה)$/,['עיסוי','עיסויים','מעסה']],
+ [/^(אימון|מאמן|מאמנת)$/,['אימון','מאמן','מאמנת','מנטורית']],
+ [/^(יועץ|יועצת|ייעוץ|יעוץ)$/,['ייעוץ','יעוץ','יועץ','יועצת','מייעץ','ליווי']],[/^(מס|מיסים|מיסוי)$/,['מס','מיסוי','מיסים']],[/^(עסקי|עסקית)$/,['עסקי','עסקית','עסקיים','ליווי עסקים','קידום העסק']],
+ [/^(תרומות|תורמים)$/,['גיוס כספים','תורמים','עמותות']],[/^(השמה|השמת)$/,['השמה','השמת']],
+ [/^(מזכירה|מזכירות|פקידה)$/,['מזכירות','מזכירה','שירותי משרד']],
+ [/^(קופירייטר|קופירייטינג|קופי|סלוגן)$/,['קופירייט*','סלוגנ*']],
+ [/^(פרסום|פרסומת|לפרסם)$/,['פרסום','פרסומי']],[/^(גוגל|seo|קידום)$/,['seo','ממומן','קידום','לקידום']],
+ [/^(אפליקציה|אפליקציות)$/,['אפליקצי*']],[/^(בוט|בוטים)$/,['בוט','בוטים']],[/^(אוטומציה|אוטומציות)$/,['אוטומצי*']],[/^ai$/,['ai']],
+ [/^(הדפסה|הדפסת|דפוס|להדפיס)$/,['דפוס','הדפסה']],[/^(הזמנה|הזמנות)$/,['הזמנות לאירועים','דפוס לאירועים','גרפי','מוצרי הדפוס']],
+ [/^(הקלדה|תמלול|הקלדת)$/,['הקלדת','הקלדה','תמלול']],[/^(הגהה|הגהות)$/,['הגהה','עריכה תורנית']],[/^(עריכה|עריכת)$/,['עריכה','עריכת']],[/^(תוכן)$/,['תוכן','קופירייט*','כתיבה']],[/^סושיאל$/,['סושיאל','ניהול רשתות']],[/^(ניקיון|נקיון)$/,['ניקיון']],[/^(תכלת)$/,['תכלת','תכלתא','פתילי תכלת']],
+ [/^(מאמר|מאמרים|תורני)$/,['מאמרים','תורני','תורניים','תורנית']],
+ [/^(הסעה|הסעות|מונית|מוניות|נהג)$/,['הסעות','נהג','תחבורה']],[/^(מוסך|מכונאי|מוסכניק)$/,['מכונאי']],[/^(רכב|מכונית|אוטו)$/,['רכב']],[/^(מתנה|מתנות)$/,['מתנות','מתנה']],[/^(מכירות)$/,['מכירות=']],[/^(תביעה|תביעות)$/,['תביעות','תביעה']],[/^(מוצריחשמל)$/,['מוצריחשמל']],
+ [/^(נהיגה|נהיגת)$/,['נהיגה']],
+ [/^(טיסה|טיסות|לטוס)$/,['טיסות','טיסה']],[/^(צימר|צימרים)$/,['צימר','צימרים','נכסי נופש']],[/^(נופש|חופשה|חופשות)$/,['נופש','חופשות','חופשה','נופשים']],[/^ספא$/,['ספא']],
+ [/^(תכשיט|תכשיטים|תכשיטי|טבעת|טבעות)$/,['תכשיט*','יהלומ*']],[/^(יהלום|יהלומים)$/,['יהלומ*']],
+ [/^(משקפיים|משקפי|אופטיקה)$/,['משקפיים','glasses']],
+ [/^(מטפחת|מטפחות|כיסוי|כיסויי)$/,['מטפחות','כיסוי ראש','כיסויי ראש']],
+ [/^(סתם|מזוזה|מזוזות|תפילין)$/,['סתם','מזוזות','תפילין']],
+ [/^(אבקת|חלבון)$/,['חלבון','אבקות']],[/^(גג|גגות)$/,['גגות','גג']]];
+var FINL={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+/* הטקסט לחיפוש: רק מילים, בלי סימנים, ואותיות סופיות כמו רגילות. עו״ד ורו״ח נפתחים כדי שלא יתבלבלו עם "עוד" ו"רוח" */
+function abbr(x){return String(x||'').replace(/(^|[^א-ת])(ו|ה|ל|ב)?עו["״'׳]{1,2}ד(?![א-ת])/g,'$1עורך דין').replace(/(^|[^א-ת])(ו|ה|ל|ב)?רו["״'׳]{1,2}ח(?![א-ת])/g,'$1רואה חשבון');}
+/* צירופים שמשמעותם שונה מהמילה הבודדת, ושם משפחה שהוא גם מקצוע */
+function joinT(x){return abbr(x).replace(/ביטוח לאומי/g,'ביטוחלאומי').replace(/הפקות דפוס/g,'דפוס').replace(/(אחרי|לאחר) שיפוץ/g,'אחרי עבודות').replace(/ירין נגר/g,'ירין').replace(/מוצרי (ה)?חשמל/g,'מוצריחשמל').replace(/תכלת דלקנים/g,'דלקנים').replace(/פרסום בצבע/g,'פרסום').replace(/מגבות/g,'מגבתות').replace(/לבתי מלון צימרים/g,'למלונאות').replace(/קורת גג/g,'').replace(/הפק(ות|ת) וידאו/g,'וידאו').replace(/הפקת תוכן/g,'תוכן').replace(/(ייעוץ|יועץ|יועצת|ליווי|מלווה|מנטור)( ואימון)? ?(ל|ב)?(בעלי )?עסק(ים|יים|י|ית)(?![א-ת])/g,'ייעוץעסקי').replace(/(עיצוב|מעצבת|מעצב|מעצבי) ה?פנים/g,'$1 עיצובפנים').replace(/(טיפול|טיפולי) (ה)?פנים/g,'$1 טיפוליפנים').replace(/מוסיף צבע/g,'').replace(/רכבי חתונה|קישוטי רכב/g,'קישוט');}
+function fin(x){return ' '+norm(joinT(x)).replace(/[^א-תa-z0-9]+/g,' ').replace(/[ךםןףץ]/g,function(c){return FINL[c];}).trim()+' ';}
+var VRE={};
+/* האם המילה v נמצאת בטקסט כמילה שלמה (עם אות יחס או סיומת), ולא באמצע מילה אחרת. מחזיר מיקום, או 1- */
+function posV(txt,v){var r=VRE[v];if(!r){var m=v.slice(-1),st=m==='*',b=fin(v.replace(/[*~^=!]$/,'')).trim();r=VRE[v]=new RegExp((m==='!'?' (?:ו?ה?)':' (?:ו?(?:כש|ש)?(?:ה|ב|ל|מ|כ|לה|מה)?)')+b+(st?'':m==='='?'(?= )':m==='~'?'(?:ימ|ות|ה|ת|ית|יות)(?= )':m==='^'||b.length<4?'(?:ימ|ות)?(?= )':'(?:ימ|ות|י|ה)?(?= )'));}return b0(txt,r);}
+function b0(txt,r){return txt.search(r);}
+function hasV(txt,v){return posV(txt,v)>-1;}
+function vars(w){w=norm(w);var v=[],x=w.replace(/^(?:(ו|ה|ל|ב|וה|של|לה|בה|מה)(?=[א-ת]{3})|[מש](?=[א-ת]{5}))/,''),S=[];
+  [w,x].forEach(function(y,i){if(i&&(x===w||S.length))return;SYN.forEach(function(s){if(s[0].test(y))S=S.concat(s[1]);});});
+  v=[S.length?w+'=':w];if(x!==w&&!S.length)v.push(x.length<5?x+'!':x);v=v.concat(S);
+  if(!S.length)[w,x].forEach(function(y){var z=y.replace(/(יות|ים|ות|ית|ה|ת)$/,'');if(z.length>=(/ים$/.test(y)?3:4)&&z!==y)v.push(z+(/ים$/.test(y)?'^':'~'));});
+  return v.filter(function(y,i){return y.replace(/[*~^=!]$/,'').length>1&&v.indexOf(y)===i;});}
+/* מילים כלליות ("תיקון", "ייעוץ") ומילות הקשר ("לחתונה", "לבית") לא מספיקות לבדן כדי להציע עסק */
+var GENW=/^(תיקון|תיקוני|לתקן|טכנאי|טכנאית|התקנה|התקנת|להתקין|החלפת|להחליף|ייעוץ|יעוץ|יועץ|יועצת|ניהול|מנהל|מנהלת|עיצוב|שירות|שירותי|חברת|חברה|קורס|קורסים|סדנה|סדנת|סדנאות|מכונת|פתיחת|תיק|מערכת|בניית|הכנת|כתיבת|השכרת|קניית|מכירת|הסרת|חבילת|גוף|חדש|חדשה|קצר|קטן|גדול|כשר|כשרה|פרטי|פרטיים|יוקרתי|שבור|שבורה|נדלק|מקרר|לעזור|יכול|שיכול|יודע|סוכן|סוכנת|למכירה|להשכרה|מכירה|השכרה|מורה|מורים|שיעור|שיעורי|שיעורים|בהתאמה|אישית)$/;
+var CTXW=/^(ו?[להב]|של)?(אירוע|אירועים|חתונה|חתונות|בר|בת|מצווה|מצוה|ברית|יום|הולדת|בית|בתים|דירה|דירות|עסק|עסקים|משרד|ילדים|ילד|נשים|גברים|משפחה|משפחתי|שמחה|שמחות|אירוסין|כנסת|הכנסת|עובדים|לקוחות|מקצועי|מקצועית|זול|זולה|מהיר|היום|מחר|עסקי|עסקית|עבודה|עבודות|משלוח|משלוחי|חתן|יולדת|חנות|מידע|מקום|אנשים|צוות|מלון|מלונות)$/;
+/* ביטויים שלמים שהמשמעות שלהם שונה מהמילים */
+var PHR=[[/(ייעוץ|יעוץ|יועץ|יועצת|ליווי)( ל| )?עסק(י|ית|ים)?\s*$/,'ייעוץעסקי'],[/הפק(ות|ת) וידאו/,'וידאו'],[/(פתיחת תיק|לפתוח תיק)( (ל)?עוסק (פטור|מורשה|זעיר))?|עוסק (פטור|מורשה|זעיר)|דו["״]?ח(ות)? שנתי(ים)?/,'רואה חשבון'],[/בינה מלאכותית/,'ai'],[/תקציב משפחתי|כלכלת הבית/,'כלכלת משפחה'],[/הסרת שיער/,'אפילציה'],[/צבע (ל)?שיער|צביעת שיער|^\s*(ה)?ספר\s*$|ספר (לגברים|לילדים)/,' תספורת'],[/מאמ(ן|נת) כושר|חדר כושר/,'כושרגופני'],[/מור(ה|ים) פרטי(ת|ים)?|שיעור(ים)? פרטי(ים)?/,'שיעוריםפרטיים'],[/עורכ?ך?ת? לשוני(ת)?|עריכה לשונית/,'הגהה'],[/אינטרנט (כשר|מסונן)/,'סינון אינטרנט'],[/(עיצוב|מעצבת|מעצב|מעצבי) ה?פנים|(עיצוב|מעצבת|לעצב) (ה)?(בית|סלון|דירה|חדר שינה|חדר ילדים)/,'עיצובפנים'],[/(טיפול|טיפולי) (ה)?פנים/,'טיפוליפנים'],[/תיקון תכשיט/,'צורפות תכשיט'],[/מאמר(ים)? תורני(ים)?/,'מאמרים תורניים'],[/ספרי? תורה/,'סתם'],
+ [/ביטוח לאומי/,'ביטוחלאומי'],[/קצר חשמלי/,'חשמלאי'],[/\S*ננעל\S*( בחוץ| הדלת)?/,'מנעולן'],[/(תיקון|טכנאי|לתקן)( של)? (ה)?(מקרר|מייבש|תנור|מדיח|מכונת כביסה)\S*/,'מוצרי חשמל'],[/(ה)?מקרר (לא|מקולקל|התקלקל)/,'מוצרי חשמל'],[/ניקוי (ה)?(ספ|שטיח|ריפוד|מזרנ|מזרן)\S*/,'ניקיון'],[/(נ|ני)קיון (אחרי|לאחר) שיפוץ/,'ניקיון אחרי עבודות'],[/(החלפת |תיקון )?מסך שבור|החלפת מסך|(ה)?מסך (ה)?(נשבר|שבור)/,'תיקון סלולר'],[/רשתות חברתיות|פייסבוק|אינסטגרם/,'סושיאל'],[/קיר(ות)? גבס/,'גבס'],[/(שית|ש|י)?(ל)?תקן (לי |לנו )?(את )?(ה)?(מקרר|מייבש|תנור|מדיח|מכונת כביסה)\S*|תנור גז|(ה)?(תנור|מייבש|מדיח|מכונת (ה)?כביסה) (לא|התקלקל\S*|מקולקל\S*)( עובד\S*)?/,'מוצרי חשמל'],[/תאורה (ל|ב)(ה)?(אירוע|חתונה|במה)\S*/,'הגברה'],[/(בלון|בלוני|טכנאי|ריח של|דליפת) גז|^\s*גז\s*$/,'טכנאיגז'],[/עוזרת בית|(^|\s)(מנקה|מנקות)(?=\s|$)/,' ניקיון'],[/^\s*שיש\s*$|שיש (ל|ב)מטבח|משטח שיש/,'אבןשיש'],[/מחפשת? עבודה|מציאת עבודה|חיפוש עבודה/,'ייעוץ תעסוקתי'],[/תאונת? עבודה/,'ביטוחלאומי'],[/אין לי כסף|(ב)?מינוס( בבנק)?/,'כלכלת משפחה'],[/כרטיסי? ביקור|פליירים?|רולאפ|עלונים/,'דפוס'],[/מנחה (ל|של )?(ה)?(אירוע|חתונה|כנס|ערב)\S*/,'מנחהאירוע'],[/(תיקון|לתקן|טיפול|קניית|לקנות|מכירת|למכור|בדיקת)( ל| ב| את)? ?(ה)?(רכב|אוטו|מכונית)/,'מכונאי'],[/דירה (ל)?(השכרה|מכירה|להשכרה|למכירה|לקנייה)|לקנות דירה|למכור דירה/,'תיווך'],[/דוח (על )?רווח/,'דוחות רווח'],[/הדפסה בצבע/,'הדפסה'],[/זר(י)? כלה/,'זרי כלה']];
 /* הסדר ברשימה: לפי ההתאמה לבקשה (rankPro), כמו בקופסה של ציטי. PICK = מי שציטי בחר עכשיו לחיפוש הזה, והם ראשונים */
 var PICK=null;
 function render(){if(one)return renderOne();var F=find(q,cur),words=F.words,res=F.res,also=F.also,nd=needQ&&q.trim()===needQ[0]?needQ[1]:q,lc=locOf(nd);lastLoose=!!F.loose||!res.length;
@@ -386,8 +452,8 @@ $('grid').addEventListener('click',function(e){
   var copy=function(){var ok=function(){tip('הקישור לפרופיל הועתק. אפשר להדביק ולשלוח');},no=function(){window.prompt('להעתקת הקישור:',u);};try{navigator.clipboard.writeText(t+'\n'+u).then(ok,no);}catch(x){no();}};
   if(navigator.share)navigator.share({title:b.name,text:t,url:u}).catch(function(x){if(!x||x.name!=='AbortError')copy();});else copy();});
 // תקלה בבית במילים של אנשים ("הלך לי השירותים", "אין חשמל", "נתקע המפתח"): מחפשים את בעל המקצוע ולא את המילים. "שירותים" = בית שימוש, לא "שירות אישי"
-var FAULT=/^(ו)?(הלך|הלכה|הלכו|התקלקל|התקלקלה|התקלקלו|מקולקל|מקולקלת|מקולקלים|נהרס|נהרסה|נהרסו|נשבר|נשברה|נשברו|נסתם|נסתמה|נסתמו|סתום|סתומה|סתומים|עלה|עלתה|עולה|מוצף|מוצפת|מוצפים|הצפה|סתימה|סתימות|נזילה|נזילות|נתקע|נתקעה|תקוע|תקועה|ננעל|ננעלה|ננעלתי|נעול|נעולה|נשרף|נשרפה|נפל|קפץ|קופץ|דולף|דולפת|דולפים|נוזל|נוזלת|נוזלים|מטפטף|מטפטפת|בעיה|תקלה|אין|לא|עובד|עובדת|עובדים|פועל|פועלת|פועלים|פתאום|שוב)$/;
-var FIXES=[[/^(ו?[הבלמ])?(שירותים|אסלה|ניאגרה|ביוב|ברז|ברזים|כיור|כיורים|צינור|צינורות|צנרת|מקלחת|אמבטיה|מים|סתימה|סתימות|נזילה|נזילות)$/,'אינסטלטור'],[/^(ו?[הבלמ])?(חשמל|שקע|שקעים|נורה|נורות|מנורה|מפסק|אור|קצר)$/,'חשמלאי'],[/^(ו?[הבלמ])?(מנעול|מפתח|צילינדר)$/,'מנעולן'],[/^(ו?[הבלמ])?(טלפון|פלאפון|סלולרי|נייד|אייפון)$/,'סלולר']];
+var FAULT=/^(ו)?(פיצוץ|התפוצץ|התפוצצה|תיקון|תיקוני|לתקן|התקנת|התקנה|להתקין|החלפת|החלפה|להחליף|נדלק|נדלקת|נדלקים|טכנאי|הלך|הלכה|הלכו|התקלקל|התקלקלה|התקלקלו|מקולקל|מקולקלת|מקולקלים|נהרס|נהרסה|נהרסו|נשבר|נשברה|נשברו|נסתם|נסתמה|נסתמו|סתום|סתומה|סתומים|עלה|עלתה|עולה|מוצף|מוצפת|מוצפים|הצפה|סתימה|סתימות|נזילה|נזילות|נתקע|נתקעה|תקוע|תקועה|ננעל|ננעלה|ננעלתי|נעול|נעולה|נשרף|נשרפה|נפל|קפץ|קופץ|דולף|דולפת|דולפים|נוזל|נוזלת|נוזלים|מטפטף|מטפטפת|בעיה|תקלה|אין|לא|עובד|עובדת|עובדים|פועל|פועלת|פועלים|פתאום|שוב)$/;
+var FIXES=[[/^(ו?[הבלמ])?(שירותים|אסלה|ניאגרה|ביוב|ברז|ברזים|כיור|כיורים|צינור|צינורות|צנרת|מקלחת|אמבטיה|מים|סתימה|סתימות|נזילה|נזילות)$/,'אינסטלטור'],[/^(ו?[הבלמ])?(חשמל|חשמלי|שקע|שקעים|נורה|נורות|מנורה|מפסק|אור|קצר)$/,'חשמלאי'],[/^(ו?[הבלמ])?(מנעול|מפתח|צילינדר)$/,'מנעולן'],[/^(ו?[הבלמ])?(טלפון|פלאפון|סלולרי|נייד|אייפון)$/,'סלולר']];
 function fixQ(raw,words){if(/(^| )(ה|ב|ל)?(שן|שיניים|שיני|רכב|אוטו)( |$)/.test(raw.join(' '))){var nt=words.filter(function(w){return !/^(סתימה|סתימות|נזילה|נזילות)$/.test(w);});return nt.length&&nt.length<words.length?nt:null;}var f=raw.some(function(w){return FAULT.test(w);}),rest=words.filter(function(w){return !FAULT.test(w);});
   if(!f&&!(rest.length===1&&/^(ה|ב)?(שירותים|אסלה|ניאגרה|ביוב)$/.test(rest[0])))return null;
   if(/(^| )(מפתח|דלת|הדלת|המפתח) .*(ננעל|נתקע|נעול)|(ננעל|נתקע|נעול)\S* .*(דלת|מפתח)/.test(raw.join(' ')))return ['מנעולן'];
@@ -398,43 +464,58 @@ var TRD=/שיפוצ|אינסטל|שרברב|חשמלאי|מנעולן|מעצב|�
 var DOES=[[/^(אינסטלטור|אינסטלטורים|שרברב|שרברבים|אינסטלציה)$/,/אינסטל|שרברב|ביוב|פתיחת סתימ/,/חנות/],[/^(חשמלאי|חשמלאים)$/,/חשמלאי|עבודות חשמל|חיבורי חשמל|תיקוני חשמל/,/תיקון מוצרי/],[/^(מנעולן|מנעולנים)$/,/מנעול/,/^$/],[/^סלולר$/,/(תיקון|תיקוני|מעבדת).{0,40}(סלולר|טלפונ|נייד)|סלולר.{0,40}תיקון/,/^$/]];
 function doers(words){if(words.length!==1)return null;var d=DOES.filter(function(x){return x[0].test(words[0]);})[0];return d?function(b){var c=norm(b.name)+', '+norm(b.services);return d[1].test(c)&&!d[2].test(c);}:null;}
 // החיפוש עצמו (משמש גם את "בקשה לאנשי מקצוע" לפי מה שהמשתמש כותב)
-function find(q,cur){
-  var raw=norm(q).replace(/[?!.,״"׳']/g,' ').split(' ').filter(Boolean);
+function specW(words){var s=words.filter(function(w){return !GENW.test(w)&&!CTXW.test(w);});if(s.length)return s;s=words.filter(function(w){return !GENW.test(w);});return s.length?s:words;}
+function knW(w){var x=w.replace(/^(ו|ה|ל|ב)(?=[א-ת]{3})/,'');return !CTXW.test(w)&&!GENW.test(w)&&SYN.some(function(s){return s[0].test(w)||s[0].test(x);});}
+function hitW(T,w){return vars(w).some(function(v){return hasV(T,v);});}
+/* מילת מקצוע צריכה להופיע אצל העסק עצמו (שם, שירותים, ייחוד). קהל היעד נחשב רק למילות הקשר */
+function hitB(b,w,sp){return hitW(sp.indexOf(w)>-1&&!CTXW.test(w)?b.tm:b.th,w);}
+function find(q,cur,one1){
+  q=abbr(q);if(!one1)PHR.forEach(function(x){if(x[0].test(q)&&!/מזגן|מיזוג/.test(q))q=q.replace(x[0],x[1]);});q=q.replace(/מוצרי (ה)?חשמל/g,'מוצריחשמל').replace(/ביטוח לאומי/g,'ביטוחלאומי');var CRS=/(^|\s)(ללמוד|לימודי|קורסי?ם?|סדנ\S*|השתלמו\S*)(\s|$)/.test(q);
+  var raw=norm(q).replace(/[?!.,;:()״"׳']/g,' ').split(' ').filter(Boolean);
   /* "חשמלאי בבני ברק": העיר קובעת את הסדר, ולא מסננת. מחפשים רק את המקצוע */
   var cw=cityIn(q).split(' '),nr=cw[0]?raw.filter(function(w){w=w.replace(/קריית/g,'קרית');return cw.indexOf(w)<0&&cw.indexOf(w.replace(/^ו?[במל](?=[א-ת]{2})/,''))<0;}):raw;if(nr.some(function(w){return !FILL.test(w);}))raw=nr;
   var words=raw.filter(function(w){return !FILL.test(w);});if(!words.length&&raw.length)words=raw;
   lastW=words;words=fixQ(raw,words)||words;
-  var res=all.filter(function(b){
-    if(cur!=='all'&&b.g[0]!==cur)return false;
-    return words.every(function(w){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});});
-  });
-  var loose=false;
-  if(!res.length&&words.length>1){loose=true;
-    var hit=function(b){return words.filter(function(w){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});}).length;};
-    res=all.filter(function(b){return (cur==='all'||b.g[0]===cur)&&hit(b)>0;}).sort(function(a,b){return hit(b)-hit(a);});
+  var sp=specW(words),inC=function(b){return cur==='all'||b.g[0]===cur;};
+  var res=all.filter(function(b){return inC(b)&&words.every(function(w){return hitB(b,w,sp);});}),loose=false;
+  /* לא נמצא מי שמתאים לכל המילים: מחפשים לפי מילות המקצוע בלבד, ולא לפי "תיקון" או "לחתונה" */
+  if(!res.length&&words.length>1){
+    var hs=function(b){return sp.filter(function(w){return hitB(b,w,sp);}).length*3+words.filter(function(w){return hitW(b.th,w);}).length;},hn=function(b){return sp.some(function(w){return hitB(b,w,sp);});};
+    res=all.filter(function(b){return inC(b)&&hn(b);}).sort(function(a,b){return hs(b)-hs(a);});
+    loose=!res.some(function(b){return sp.every(function(w){return hitB(b,w,sp);});});
+    /* נמצאה רק חלק מהבקשה: מציעים רק לפי מילה שהיא מקצוע מוכר, ורק מי שזה המקצוע שלו. אחרת עדיף לומר שאין */
+    if(loose){var kn=sp.filter(knW);res=res.filter(function(b){return kn.some(function(w){return vars(w).some(function(v){var i=posV(b.ts,v);return hasV(b.tn,v)||(i>-1&&i<=14);});});});}
+    if(res.length){var mx=hs(res[0]);res=res.filter(function(b){return hs(b)>=mx-(loose?1:3);});}
   }
+  if(CRS)res=res.filter(function(b){return /קורס|סדנ|לימוד|השתלמו|הכשר|הדרכ|קהיל|אימון/.test(b.name+b.services+(b.unique||''));});
   if(words.length&&res.length){res.sort(function(a,b){return score(b,words)-score(a,words);});}
   // תוצאות מדויקות: רק מי שהמקצוע בשם שלו או בתחילת השירותים. השאר מאותו תחום – בסוף, בלחיצה
   var also=[];
   if(words.length&&res.length){
-    var cv=function(w){var f=w.replace(/^(ו|ה|ל|ב|מ|ש)(?=[א-ת]{3})/,'').charAt(0);return vars(w).map(norm).filter(function(v){return v.length>=2&&(v.charAt(0)===f||v.charAt(0)===w.charAt(0));});};
-    var core=function(b){var n=norm(b.name),sv=norm(b.services);var ok=function(w){return cv(w).some(function(v){var i=sv.indexOf(v);return n.indexOf(v)>-1||(i>-1&&i<=12&&(i===0||sv.charAt(i-1)===' '));});};return words.length>1?words.some(ok):words.every(ok);};
-    var dw=doers(words);if(dw){var dl=all.filter(function(b){return dw(b)&&(cur==='all'||b.g[0]===cur);});if(dl.length){res=dl.sort(function(a,b){return score(b,words)-score(a,words);});core=dw;}}
+    var ok=function(b,w){return vars(w).some(function(v){var i=posV(b.ts,v);return hasV(b.tn,v)||(i>-1&&i<=14);});};
+    var core=function(b){return sp.some(function(w){return ok(b,w);});};
+    var dw=doers(words);if(dw){var dl=all.filter(function(b){return dw(b)&&inC(b);});if(dl.length){res=dl.sort(function(a,b){return score(b,words)-score(a,words);});core=dw;}}
     var prim=res.filter(core);
-    if(prim.length){var gs={};prim.forEach(function(b){gs[b.g[0]]=1;});
+    if(prim.length){
+      /* "צלם לחתונה": מי שכתב חתונות קודם, ואחריו שאר הצלמים */
+      if(!dw&&!loose&&sp.length<words.length&&!CRS&&prim.length<8&&sp.some(function(w){return !CTXW.test(w);}))all.forEach(function(b){if(inC(b)&&prim.indexOf(b)<0&&sp.every(function(w){return ok(b,w);}))prim.push(b);});
+      /* מעט תוצאות: גם מי שכתב את השירות בהמשך הרשימה שלו */
+      if(!dw&&!loose&&prim.length<4)res.forEach(function(b){if(prim.indexOf(b)<0&&prim.length<8&&sp.every(function(w){return (hitW(b.tn,w)||hitW(b.ts,w));}))prim.push(b);});
+      var gs={};prim.forEach(function(b){gs[b.g[0]]=1;});
       var rel=res.filter(function(b){return prim.indexOf(b)<0&&gs[b.g[0]];});
-      also=rel.concat(all.filter(function(b){return gs[b.g[0]]&&prim.indexOf(b)<0&&rel.indexOf(b)<0&&(cur==='all'||b.g[0]===cur);}));
+      also=rel.concat(all.filter(function(b){return gs[b.g[0]]&&prim.indexOf(b)<0&&rel.indexOf(b)<0&&inC(b);}));
       res=prim;}
   }
   return {words:words,res:res,also:also,loose:loose};
 }
 window.__rqAll=function(){return all};
+window.__rqKn=function(t){return norm(t).split(' ').some(knW);};
 window.__rqFind=function(t){var F=find(t,'all'),L0=!!F.loose;
   // משפט חופשי שלא נמצא בשלמותו: לוקחים את המילה הראשונה שמזהה איש מקצוע (למשל "אינסטלטור הלך לי...")
-  if(F.loose)for(var k=0;k<F.words.length;k++){var G=find(F.words[k],'all');if(G.res.length){F=G;break;}}
+  if(F.loose)for(var k=0;k<F.words.length;k++){if(!knW(F.words[k]))continue;var G=find(F.words[k],'all',1);if(G.res.length){F=G;break;}}
   var P=F.res.slice(),A=F.also.slice();
   // מעט התאמות מדויקות: מוסיפים מי שמתאים לכל מילה בנפרד (למשל "שיפוץ מטבח" → גם קבלני שיפוצים)
-  if(P.length<3&&F.words.length>1)F.words.forEach(function(w){var G=find(w,'all');G.res.forEach(function(b){if(P.indexOf(b)<0&&P.length<10)P.push(b);});G.also.forEach(function(b){if(P.indexOf(b)<0&&A.indexOf(b)<0)A.push(b);});});
+  if(P.length<3&&F.words.length>1)F.words.filter(function(w){return knW(w)&&!/רכב$/.test(w);}).slice(0,1).forEach(function(w){var G=find(w,'all',1);G.res.forEach(function(b){if(P.indexOf(b)<0&&P.length<10)P.push(b);});G.also.forEach(function(b){if(P.indexOf(b)<0&&A.indexOf(b)<0)A.push(b);});});
   return {res:P.concat(A.filter(function(b){return P.indexOf(b)<0;})),n:P.length,loose:L0};};
 function renderOut(words,res,also){
   var h='';
@@ -461,7 +542,7 @@ var OPEN={};try{OPEN=JSON.parse(sessionStorage.getItem('biz-open')||'{}')||{};lo
 function secApply(){[].forEach.call($('grid').querySelectorAll('.sec.tg'),function(x){var k=x.getAttribute('data-g'),o=!!OPEN[k];x.setAttribute('aria-expanded',String(o));[].forEach.call($('grid').querySelectorAll('.card[data-g="'+k+'"]'),function(c){c.hidden=!o;});});}
 $('grid').addEventListener('click',function(e){var y=e.target.closest('.also-b');if(y){[].forEach.call($('grid').querySelectorAll('.card.xc'),function(c){c.hidden=false;});y.remove();return;}});
 $('grid').addEventListener('click',function(e){var x=e.target.closest('.sec.tg');if(!x)return;var k=x.getAttribute('data-g');if(OPEN[k])delete OPEN[k];else OPEN[k]=1;try{sessionStorage.setItem('biz-open',JSON.stringify(OPEN));}catch(er){}secApply();});
-function score(b,w){var n=norm(b.name),sv=norm(b.services),s=0;w.forEach(function(x){var v=vars(x);if(v.some(function(y){return n.indexOf(y)>-1;}))s+=3;if(v.some(function(y){return sv.indexOf(y)>-1;}))s+=2;});return s;}
+function score(b,w){var s=0,sp=specW(w);w.forEach(function(x){var v=vars(x),k=sp.indexOf(x)>-1?3:1;if(v.some(function(y){return hasV(b.tn,y);}))s+=3*k;if(v.some(function(y){return hasV(b.ts,y);}))s+=2*k;});return s;}
 
 function load(rows){
   // מנהל הקהילה רשום בשורה העליונה של הגיליון (מעל הכותרות), לכן מוסיפים אותו כאן
@@ -469,7 +550,7 @@ function load(rows){
   if(!rows.some(function(r){return /פישל רוזנפלד/.test(r.name||'');}))rows=[PM].concat(rows);
   var order={};G.forEach(function(g,i){order[g[0]]=i;});order.other=99;
   all=rows.filter(function(r){return r.name&&!/^לא ידוע/.test(r.name)&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){
-    r.g=grp(r);var raw=r.name;if(window.nmFix)r.name=nmFix(raw);r.hay=norm([raw,r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));return r;
+    r.g=grp(r);var raw=r.name;if(window.nmFix)r.name=nmFix(raw);r.hay=norm([raw,r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));r.tn=fin(raw+' '+r.name);r.ts=fin(r.services);r.tm=fin([raw,r.name,r.services,r.unique].join(' , '));r.th=fin([raw,r.name,r.services,r.unique,r.audience].join(' , '));return r;
   }).sort(function(a,b){return (order[a.g[0]]-order[b.g[0]])||a.name.localeCompare(b.name,'he');});
   chips();render();if(q&&document.activeElement!==$('q'))setTimeout(function(){locDraw();locAsk();},300);
 }
@@ -542,7 +623,7 @@ function noPlace(x){x=String(x||'');var re=/,?\s+(?:בעיקר )?(?=ב)/g,m;whil
 var TRN=[[/אינסטל|שרברב/,'אינסטלציה היא'],[/חשמל/,'עבודות חשמל הן'],[/מנעול/,'מנעולנות היא'],[/סלולר/,'תיקון טלפונים הוא']];
 function rankPro(L,words,need){var d=words.length===1&&DOES.filter(function(x){return x[0].test(words[0]);})[0];
   /* חיפוש אחר (צלם, משכנתא...): מי שכל המילים שלו מתאימות, ומי שזה הדבר הראשון שהוא עושה */
-  var VW=d?[]:words.map(function(w){return vars(w).map(norm).filter(function(v){return v.length>1;});}),cnt=function(x){x=norm(x);return VW.filter(function(v){return v.some(function(y){return x.indexOf(y)>-1;});}).length;};if(!d)d=[0,{test:function(x){return cnt(x)>0;}}];
+  var spc=specW(words),VW=d?[]:words.map(function(w){return {v:vars(w),s:spc.indexOf(w)>-1};}),has=function(x,o){return o.v.some(function(y){return hasV(x,y);});},cnt=function(x){x=fin(x);var n=0;VW.forEach(function(o){if(has(x,o))n+=o.s?1:.75;});return n;};if(!d)d=[0,{test:function(x){x=fin(x);return VW.some(function(o){return o.s&&has(x,o);});}}];
   var nn=!d[0]?'השירות שביקשת הוא':(TRN.filter(function(x){return x[0].test(words[0]);})[0]||[0,words[0]+' הוא'])[1];
   var S=L.map(function(b,i){var p=0,sv=String(b.services||''),c=sv.indexOf(':'),it=(c>-1?sv.slice(c+1):sv).split(/[,;:]| ו(?=[א-ת]{3})/),k=it.findIndex(function(x){return d[1].test(norm(x));}),tx=[b.name,b.unique,b.services].join(' '),pl=places(b,need),lc=locOf(need),lv=locLv(b,lc,1),al=pl.indexOf('כל הארץ')>-1,h='',e=[];
     if(d[1].test(norm(b.name))){p+=4;h=nn+' המקצוע המרכזי של העסק';}else if(k===0){p+=3;h=nn+' שירות מרכזי בעסק';}else if(k>0){p+=Math.max(0,3-k);if(k<3)h=nn+' חלק קבוע מהשירות של העסק';}
@@ -599,20 +680,25 @@ function citi(){
     /* כתבו רק שם של מקצוע ברור: הכול כבר במאגר, אין צורך לחכות לשרת */
     if(!collabMode&&doers([norm(t)])&&find(t,'all').res.some(doers([norm(t)])))return Promise.resolve({text:JSON.stringify({answer:'מהמאגר:'}),wa:[]});
     var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},22000);
-    return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:chist.map(function(h){return {r:h.r,t:h.t};}).slice(-6),mode:'dir'}),signal:ctl&&ctl.signal})
+    return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:window.__qs?__qs(ask):ask,hist:(/^(יש )?(עוד|נוספים|אחרים|אחרות|מישהו אחר|מישהי אחרת)/.test(t)?chist:[]).map(function(h){return {r:h.r,t:h.t};}).slice(-6),mode:'dir'}),signal:ctl&&ctl.signal})
     .then(function(r){clearTimeout(tm);if(!r.ok)throw 'http '+r.status;return r.json();})
     .catch(function(e){clearTimeout(tm);if(n>0&&my===cseq&&!(e&&e.name==='AbortError'))return new Promise(function(ok){setTimeout(ok,1200);}).then(function(){return go(n-1);});throw e;});
   }
   go(1).then(function(r){
     if(my!==cseq)return;
     var txt=(r&&r.text)||'',o=null,m=txt.match(/\{[\s\S]*\}/);try{o=m&&JSON.parse(m[0]);}catch(e){}
-    var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:pullAns(txt);a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
+    var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:pullAns(txt);a=a.replace(/\u2060/g,'').replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
     if(!a)throw 'empty';
     if((a.match(/^\s*[•\-·]\s*\S/gm)||[]).length===1)a=oneBiz(a);
     if(r.home)a=noMeta(a)||a;
     /* מקצוע ברור (אינסטלטור, חשמלאי, מנעולן): השרת מחזיר עד 3, ולכן מציגים כאן את כל המתאימים מהמאגר (עד 8). כתבו רק שם של מקצוע: בלי הסבר על תיקונים */
     var dA=null,F0=null,why='';if(!collabMode){F0=find(t,'all');/* חיפוש טרי: הרשימה בדף עוד לא התעדכנה אם לחצו מהר */var dk=doers([norm(t)])?[norm(t)]:fixQ(norm(t).replace(/[?!.,]/g,' ').split(' ').filter(Boolean),lastW)||(doers(lastW)?lastW:null);if(dk&&doers(dk)&&F0.res.length&&F0.res.every(doers(dk))){var rk=rankPro(F0.res,dk,need);dA=rk.l.slice(0,8);why=rk.why;}}
-    if(dA){var hd=doers([norm(t)])?'':a.split('\n').filter(function(l){return !/^\s*[•\-·]/.test(l)&&!/מהמאגר:\s*$|בוואטסאפ|מהקהילה/.test(l);}).join('\n').trim();
+    /* שומר: ציטי לא מציג עסק שלא קשור לחיפוש. אם במאגר יש התאמה מדויקת והשרת הביא עסק אחר, מציגים את הרשימה המדויקת */
+    var gd=0;if(!collabMode&&!dA){var ids=(Array.isArray(r.wa)?r.wa:[]).map(function(x){return digits(String(x&&x.u||'').split('?')[0].replace(/.*wa\.me\//,'')).slice(-9);}).filter(Boolean),inn=ids.filter(function(d){return F0.res.some(function(b){return digits(b.phone).slice(-9)===d;});}).length;
+      if(F0.res.length&&!F0.loose&&F0.words.length&&F0.res.length<all.length&&(gen?ids.length&&!inn:inn<ids.length||!ids.length)){var r2=rankPro(F0.res,F0.words,need);dA=r2.l.slice(0,5);why=r2.why;gd=1;}
+      /* כתבו מקצוע קצר שאין במאגר: אומרים שאין, ולא מציעים מישהו אחר */
+      else if(!gen&&F0.words.length<=2&&(!F0.res.length||F0.loose&&!inn)){r={text:r.text,wa:[],home:r.home};}}
+    if(dA){var hd=gd||doers([norm(t)])?'':a.split('\n').filter(function(l){return !/^\s*[•\-·]/.test(l)&&!/מהמאגר:\s*$|בוואטסאפ|מהקהילה/.test(l);}).join('\n').trim();
       a=(hd?hd+'\n\n':'')+(dA.length>1?'בעלי מקצוע מתאימים':'בעל מקצוע מתאים')+' מהמאגר:\n'+dA.map(function(b){var v=String(b.services||'').replace(/\s+/g,' ');if(v.length>90)v=v.slice(0,90).replace(/[\s,;]+\S*$/,'')+'…';return '• **'+b.name+'**: '+v;}).join('\n')+(F0.res.length>8?'\n\nעוד '+(F0.res.length-8)+' מופיעים ברשימה למטה.':'');}
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
     chist.push({r:'u',t:t});chist.push({r:'a',t:a.replace(/\*\*/g,''),b:a});chist=chist.slice(-8);
@@ -641,6 +727,7 @@ function setTog(){var b=$('ai');b.classList.toggle('on',citiOn);b.setAttribute('
 var tipT;function tip(t){var d=$('tip');if(!d){d=document.createElement('div');d.id='tip';d.className='tip';document.body.appendChild(d);}d.textContent=t;d.classList.add('show');clearTimeout(tipT);tipT=setTimeout(function(){d.classList.remove('show');},2600);}
 function autoCiti(){if(citiOn&&q.trim().length>=2&&q.trim()!==lastAsk){lastAsk=q.trim();citi();}}
 $('ai').addEventListener('click',function(){citiOn=!citiOn;tip(citiOn?'ציטי דולק: יענה לבד על כל חיפוש':'ציטי כבוי: חיפוש רגיל');try{localStorage.setItem('pm-citi-on',citiOn?'1':'0');}catch(e){}setTog();if(citiOn){lastAsk='';autoCiti();}else{cseq++;$('citi').hidden=true;}});
+/* שינו את החיפוש: התשובה הקודמת כבר לא שייכת */
 $('q').addEventListener('input',function(){clearTimeout(at);if(!$('citi').hidden&&q.trim()!==lastAsk){cseq++;lastAsk='';$('citi').hidden=true;}if(citiOn)at=setTimeout(autoCiti,1600);});
 setTog();
 $('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
@@ -702,7 +789,7 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 })();
 </script>
 <script src="lnw.js?v=8"></script>
-<script src="rq.js?v=55"></script>
+<script src="rq.js?v=56"></script>
 <script src="stkw.js?v=4"></script><script src="stlay.js?v=10"></script><script src="st.js?v=66"></script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
