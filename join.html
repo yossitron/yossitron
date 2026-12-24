@@ -158,6 +158,8 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
   <input type="hidden" name="nodup" id="nodup" value="">
   <input type="hidden" name="extra" id="extra" value="">
   <input type="hidden" name="same" id="same" value="">
+  <input type="hidden" name="ck" value="1">
+  <input type="hidden" name="dupok" id="dupok" value="">
   <input type="hidden" name="id" id="bid" value="">
   <input type="hidden" name="token" id="btok" value="">
   <div class="upd upnote" id="upnote"></div>
@@ -282,7 +284,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     if (!u) { f.reset(); document.getElementById('bid').value = ''; document.getElementById('btok').value = ''; }
     document.getElementById('geo').value = ''; if (!u && window.__hood) __hood.set([]);
     if (window.__more) __more.set('', false);
-    f.elements.same.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); if (!u && window.__fieldQ) __fieldQ.sync();
+    f.elements.same.value = ''; f.elements.dupok.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); if (!u && window.__fieldQ) __fieldQ.sync();
     say('');
   }
   mNew.onclick = function () { setMode(false); };
@@ -304,6 +306,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
   if (UPD && Q0) setTimeout(function () { q.value = Q0; find(); }, 0);
   function say(t, e) { msg.textContent = t; msg.className = 'msg' + (e ? ' e' : ''); }
   // שינוי שם העסק: בודקים שוב שם דומה, ומורידים שאלה ישנה
+  ['name', 'phone', 'email'].forEach(function (k) { f.elements[k].addEventListener('input', function () { f.elements.dupok.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); }); });
   f.elements.phone.addEventListener('input', function () { f.elements.same.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); });
   f.elements.name.addEventListener('input', function () { f.elements.nodup.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); });
 
@@ -396,6 +399,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
 
   // שלב 3: הטופס, מלא בפרטים הקיימים
   function unlock(token, note) {
+    f.elements.dupok.value = '';
     document.getElementById('bid').value = ID; document.getElementById('btok').value = token;
     ['name', 'phone', 'contact', 'services', 'audience', 'unique', 'collab'].forEach(function (k) { f.elements[k].value = BIZ[k] || ''; });
     (function () { var c = f.elements.contact, m = String(c.value).match(/אזור(?:ים)?:\s*([^·]+)/); if (!m) return; var L = m[1].split(',').map(function (x) { return x.trim(); }); if (window.__areas) __areas.set(L); else [].forEach.call(f.querySelectorAll('input[name=ar]'), function (x) { x.checked = L.indexOf(x.value) > -1; }); c.value = c.value.replace(m[0], '').replace(/^[\s·]+|[\s·]+$/g, ''); })();
@@ -451,6 +455,20 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         dq.querySelector('.dy').onclick = function () { dq.remove(); setMode(true); q.value = d.q || ph.value; find(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
         dq.querySelector('.dn').onclick = function () { dq.remove(); f.elements.nodup.value = '1'; f.requestSubmit ? f.requestSubmit(go) : go.click(); };
         dq.scrollIntoView({ block: 'center', behavior: 'smooth' }); dq.querySelector('.dy').focus({ preventScroll: true });
+        return;
+      }
+      // עדכון: הפרט החדש כבר רשום לעסק אחר. שואלים לפני השמירה
+      if (d.clash) {
+        say('');
+        var K = d.clash.by || [], NM = d.clash.names || [], W = K.filter(function (k) { return k !== 'name'; }).map(function (k) { return k === 'phone' ? 'המספר' : 'המייל'; });
+        var dc = document.getElementById('dupq') || go.parentNode.insertAdjacentElement('beforebegin', document.createElement('div'));
+        dc.id = 'dupq'; dc.className = 'dupq'; dc.setAttribute('role', 'alert');
+        dc.innerHTML = '<b></b><p></p><div class="dupb"><button type="button" class="dy">כן, לשמור כך</button><button type="button" class="dn">לא, לתקן</button></div>';
+        dc.querySelector('b').textContent = W.length === 2 ? 'המספר והמייל האלה כבר רשומים לעסק אחר' : W.length ? W[0] + ' הזה כבר רשום לעסק אחר' : 'יש כבר במאגר עסק בשם דומה';
+        dc.querySelector('p').textContent = (NM.length ? 'במאגר: ' + NM.join(', ') + '. ' : '') + (W.length ? 'שני העסקים שלכם?' : 'זה עסק אחר?') + ' העסק הקיים לא ישתנה.';
+        dc.querySelector('.dy').onclick = function () { dc.remove(); f.elements.dupok.value = '1'; f.requestSubmit ? f.requestSubmit(go) : go.click(); };
+        dc.querySelector('.dn').onclick = function () { dc.remove(); var el = f.elements[K[0] === 'mail' ? 'email' : K[0]] || ph; el.focus(); el.select(); };
+        dc.scrollIntoView({ block: 'center', behavior: 'smooth' }); dc.querySelector('.dy').focus({ preventScroll: true });
         return;
       }
       // הטלפון או המייל כבר במאגר: עסק נוסף של אותו בעל עסק, או עדכון של העסק הקיים

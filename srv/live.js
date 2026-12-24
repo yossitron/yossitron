@@ -439,7 +439,8 @@ function jdNorm_(x) {
 // השם בלי התיאור שאחרי המקף, למשל "יוסי ציטרון – יזמות ותקשורת" ← "יוסי ציטרון"
 function jdBase_(x) { return jdNorm_(String(x || '').split(/\s[–—\-|]\s|\s·\s/)[0]); }
 function jdSim_(a, b) {
-  const x = jdNorm_(a), y = jdNorm_(b);
+  // "מאפיית הלחם" = "מאפיית לחם"
+  const nh = t => jdNorm_(t).replace(/(^| )ה(?=[א-ת]{3})/g, '$1'), x = nh(a), y = nh(b);
   if (x.length < 3 || y.length < 3) return false;
   if (x === y) return true;
   const bx = jdBase_(a), by = jdBase_(b);
@@ -697,6 +698,17 @@ function sfApply_(id, p) {
   try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'עסק עדכן פרטים: ' + String(p.name || o.r[2]), 'תחום: ' + (p.field || '') + '\nטלפון: ' + (p.phone || o.r[3]) + '\nשירותים: ' + (p.services || '') + '\n\nיש עוד עסק במאגר עם אותו מספר, והוא לא השתנה.'); } catch (e) {}
   return true;
 }
+// עדכון שבו הוחלף טלפון, מייל או שם למשהו שכבר שייך לעסק אחר: שואלים לפני ששומרים (dupok=1 = "כן, זה בסדר"). מה שלא השתנה לא נשאל שוב
+function upClash_(p, me, tok) {
+  const all = edAll_().filter(o => o.row !== me.row && jrOk_(o) && !/^לא ידוע/.test(String(o.r[2]))), by = [], names = [];
+  const hit = (k, L, show) => { if (!L.length) return; by.push(k); if (show) L.forEach(o => { const n = String(o.r[2]).slice(0, 80); if (names.length < 5 && names.indexOf(n) < 0) names.push(n); }); };
+  const ph = edNorm_(p.phone), m = String(p.email || '').trim().toLowerCase();
+  if (ph.length >= 9 && ph !== edNorm_(me.r[3])) hit('phone', all.filter(o => edNorm_(o.r[3]) === ph), true);
+  // למי שייך מייל אומרים רק למי שאימת את העסק שלו בקוד
+  if (edMailRe_.test(m) && m !== edMailOf_(me.r)) hit('mail', all.filter(o => edMailOf_(o.r) === m), tok);
+  if (p.name && jdNorm_(p.name) !== jdNorm_(me.r[2])) hit('name', all.filter(o => jdSim_(p.name, o.r[2])), true);
+  return by.length ? { by: by, names: names } : null;
+}
 // עסק נוסף על מספר שכבר רשום: joinPost מוסיף שורה חדשה רק למספר שלא מכיר, לכן הוא מקבל אותו בכתיב 00972 ומיד אחר כך הכתיב מתוקן
 var __sfJ0;
 if (!__sfJ0) {
@@ -774,6 +786,7 @@ function edPost_(p) {
   if (p.website) return out({ ok: true });
   for (const k of ['name', 'phone', 'consent']) if (!p[k]) return out({ ok: false, error: 'missing ' + k });
   const id = edTokenOk_(p.token);
+  if (p.ck && !p.dupok) { const me = edFind_(id || p.id), c = me && upClash_(p, me, !!id); if (c) return out({ ok: false, clash: c }); }
   if (id) { edApply_(id, p); return out({ ok: true, done: true }); }
   // בלי קוד: מותר רק לעסק שאין לו מייל לאימות, ואז זה עובר לאישור של יוסי
   const o = edFind_(p.id);
