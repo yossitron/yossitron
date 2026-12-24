@@ -126,6 +126,8 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 .mxi{background:#F1EEFF;border:1.5px solid #CFC5F5;border-radius:14px;padding:14px}.mxi p{margin:0 0 10px;font-size:15px;line-height:1.55}.mxb{height:8px;border-radius:9px;background:#DAD3F6;overflow:hidden}.mxb i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .25s}.mxc{display:block;font-size:14px;font-weight:700;color:#4A4170;margin-top:6px;overflow-wrap:anywhere}
 .mxo{width:auto;margin-top:12px;font-size:16px;padding:11px 18px;background:var(--navy);color:#fff;box-shadow:none}.mxo:active{transform:none;box-shadow:none}
 #mxW{padding-top:6px}#mxW h4{margin:18px 0 0;font-size:16px;color:var(--navy)}.mxq{margin:14px 0 0;padding:0;border:0;min-width:0}.mxq legend{display:block;font-size:15px;font-weight:700;margin:0 0 7px;color:var(--ink)}.mxq legend small{white-space:nowrap;font-weight:500;color:var(--muted);font-size:13.5px}.mxq .hint{margin:-2px 0 7px}.mxq .ars{margin-top:0}.mxq .arc{margin:0}.mxq .arc span{min-height:42px;font-size:15px;padding:7px 14px}.mxq .arc input:focus-visible+span{outline:3px solid #7C6BFF;outline-offset:2px}.mxq.miss legend::after{content:"חסר";margin-inline-start:7px;font-size:12px;font-weight:700;background:#FFF0C9;color:#6B4300;border-radius:99px;padding:1px 9px;display:inline-block}
+/* כמה עסקים על אותו מספר */
+.bpk{display:grid;gap:8px;margin-top:10px}.bpk button{text-align:right;background:#F6F4FF;border:1.5px solid #CFC5F5;box-shadow:none;border-radius:12px;padding:11px 14px;font-size:16px;line-height:1.35}.bpk button:active{transform:none;box-shadow:none}.bpk small{display:block;font-weight:500;font-size:13.5px;color:#5B5876}
 /* תחום: כתיבה חופשית והצעות מהרשימה */
 .fq{position:relative}.fq[hidden]{display:none}.fq input{padding-left:52px}.fq #fqA{position:absolute;left:5px;top:5px;bottom:5px;width:44px;padding:0;background:none;box-shadow:none;border-radius:9px;display:grid;place-items:center;color:var(--navy)}.fq #fqA:active{transform:none}.fq #fqA svg{width:20px;height:20px;transition:transform .2s}.fq #fqA[aria-expanded=true] svg{transform:rotate(180deg)}.fq #fqA:focus-visible{outline:3px solid #7C6BFF}
 .fql{position:absolute;z-index:20;top:calc(100% + 6px);right:0;left:0;max-height:min(330px,46vh);overflow:auto;overscroll-behavior:contain;background:#fff;border:1.5px solid #CFC5F5;border-radius:14px;box-shadow:0 14px 34px rgba(23,18,63,.2);padding:6px}.fql[hidden]{display:none}.fqh{font-size:13.5px;font-weight:700;color:#5B5876;padding:8px 10px 5px}.fqo{min-height:46px;padding:8px 10px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.35}.fqo b{font-size:16px;color:var(--navy)}.fqo small{font-size:13.5px;color:#5B5876}.fqo:hover,.fqo[aria-selected=true]{background:#FFF3CC}#fqN:empty{display:none}
@@ -155,6 +157,7 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
   <input type="hidden" name="mode" id="mode" value="">
   <input type="hidden" name="nodup" id="nodup" value="">
   <input type="hidden" name="extra" id="extra" value="">
+  <input type="hidden" name="same" id="same" value="">
   <input type="hidden" name="id" id="bid" value="">
   <input type="hidden" name="token" id="btok" value="">
   <div class="upd upnote" id="upnote"></div>
@@ -279,6 +282,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     if (!u) { f.reset(); document.getElementById('bid').value = ''; document.getElementById('btok').value = ''; }
     document.getElementById('geo').value = ''; if (!u && window.__hood) __hood.set([]);
     if (window.__more) __more.set('', false);
+    f.elements.same.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); if (!u && window.__fieldQ) __fieldQ.sync();
     say('');
   }
   mNew.onclick = function () { setMode(false); };
@@ -287,7 +291,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
   // מההתראה "עדכון מיקום העסק": מחפשים מיד את העסק לפי הטלפון שלו
   // עסק נוסף של אותו בעל עסק (מהפרופיל באפליקציה): מותר אותו מייל, והפרטים מתמלאים מהפרופיל
   if (/[?&]extra=1/.test(location.search)) (function () {
-    document.getElementById('extra').value = '1';
+    document.getElementById('extra').value = '1'; f.elements.same.value = '1';
     var P = {}; try { P = JSON.parse(localStorage.getItem('citi-join-pre') || '{}') || {}; } catch (e) {}
     ['name', 'phone', 'email', 'services', 'audience'].forEach(function (k) { if (P[k] && f.elements[k] && !f.elements[k].value) f.elements[k].value = String(P[k]).slice(0, 600); });
     // האזור מהפרופיל: העיר מסומנת, והשכונה נכנסת לשורה (מחכים שחלק האזורים בטופס ייטען)
@@ -300,17 +304,24 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
   if (UPD && Q0) setTimeout(function () { q.value = Q0; find(); }, 0);
   function say(t, e) { msg.textContent = t; msg.className = 'msg' + (e ? ' e' : ''); }
   // שינוי שם העסק: בודקים שוב שם דומה, ומורידים שאלה ישנה
+  f.elements.phone.addEventListener('input', function () { f.elements.same.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); });
   f.elements.name.addEventListener('input', function () { f.elements.nodup.value = ''; var dq = document.getElementById('dupq'); if (dq) dq.remove(); });
 
   // שלב 1: חיפוש העסק
-  function find() {
-    var v = q.value.trim();
+  function find(pick) {
+    var v = typeof pick === 'string' ? pick : q.value.trim();
     if (v.indexOf('@') < 0 && v.replace(/\D/g, '').length < 9) { qres.innerHTML = '<div class="qerr">הקלידו מספר טלפון מלא או כתובת מייל.</div>'; return; }
     qres.innerHTML = '<div style="margin-top:10px">מחפשים...</div>'; card.classList.remove('unl', 'nom');
     api({ find: v }).then(function (d) {
       if (!d.found) {
         qres.innerHTML = '<div class="qerr">לא מצאנו עסק עם הפרטים האלה. בדקו שהקלדתם נכון, או הצטרפו כעסק חדש.</div><button type="button" class="sbtn nv" id="toNew">הצטרפות כעסק חדש</button>';
         document.getElementById('toNew').onclick = function () { setMode(false); };
+        return;
+      }
+      // כמה עסקים על אותו מספר או מייל: קודם בוחרים איזה מהם מעדכנים
+      if (d.many && d.many.length > 1) {
+        qres.innerHTML = '<div class="bcard"><h3>איזה עסק מעדכנים?</h3><div class="bpk">' + d.many.map(function (m, i) { return '<button type="button" data-i="' + i + '"><b>' + $e(m.name) + '</b><small>' + $e(m.field) + '</small></button>'; }).join('') + '</div></div>';
+        [].forEach.call(qres.querySelectorAll('.bpk button'), function (b) { b.onclick = function () { find(d.many[+b.dataset.i].id); }; });
         return;
       }
       BIZ = d.biz; ID = d.id;
@@ -323,7 +334,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
       else document.getElementById('edit').onclick = function () { card.classList.add('nom'); unlock('', 'חובה להזין מייל. העדכון יעבור לאישור מנהל המאגר, ואחרי האישור תוכלו לעדכן בעצמכם עם קוד למייל.'); };
     }).catch(function () { qres.innerHTML = '<div class="qerr">החיפוש נכשל. בדקו את החיבור ונסו שוב.</div>'; });
   }
-  document.getElementById('qgo').onclick = find;
+  document.getElementById('qgo').onclick = function () { find(); };
   q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); find(); } });
 
   // שלב 2: קוד במייל
@@ -440,6 +451,23 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         dq.querySelector('.dy').onclick = function () { dq.remove(); setMode(true); q.value = d.q || ph.value; find(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
         dq.querySelector('.dn').onclick = function () { dq.remove(); f.elements.nodup.value = '1'; f.requestSubmit ? f.requestSubmit(go) : go.click(); };
         dq.scrollIntoView({ block: 'center', behavior: 'smooth' }); dq.querySelector('.dy').focus({ preventScroll: true });
+        return;
+      }
+      // הטלפון או המייל כבר במאגר: עסק נוסף של אותו בעל עסק, או עדכון של העסק הקיים
+      if (d.exists && (d.by === 'phone' || d.by === 'mail') && !UPD) {
+        say('');
+        var byM = d.by === 'mail', stuck = byM ? f.elements.extra.value : f.elements.same.value && !d.twin, N = d.names || [];
+        if (stuck) { say('לא הצלחנו להוסיף עכשיו. נסו שוב בעוד כמה דקות.', 1); return; }
+        var dp = document.getElementById('dupq') || go.parentNode.insertAdjacentElement('beforebegin', document.createElement('div'));
+        dp.id = 'dupq'; dp.className = 'dupq'; dp.setAttribute('role', 'alert');
+        dp.innerHTML = d.twin ? '<b>העסק הזה כבר רשום במאגר</b><p></p><div class="dupb"><button type="button" class="dy">לעדכון העסק</button><button type="button" class="dn">לשנות את השם</button></div>'
+          : '<b>' + (byM ? 'המייל הזה כבר רשום במאגר' : 'המספר הזה כבר רשום במאגר') + '</b><p></p><div class="dupb"><button type="button" class="dy">להוסיף כעסק חדש</button><button type="button" class="dn">לעדכן את הקיים</button></div>';
+        dp.querySelector('p').textContent = d.twin ? 'אותו מספר ואותו שם. אם זה עסק נוסף, כתבו לו שם אחר.'
+          : (N.length ? 'רשום עליו: ' + N.join(', ') + '. ' : '') + 'יש לכם עסק נוסף, או שרוצים לעדכן את העסק הקיים?';
+        var upd = function () { dp.remove(); setMode(true); q.value = byM ? em.value.trim() : ph.value; find(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        dp.querySelector('.dy').onclick = d.twin ? upd : function () { dp.remove(); f.elements[byM ? 'extra' : 'same'].value = '1'; f.requestSubmit ? f.requestSubmit(go) : go.click(); };
+        dp.querySelector('.dn').onclick = d.twin ? function () { dp.remove(); f.elements.name.focus(); f.elements.name.select(); } : upd;
+        dp.scrollIntoView({ block: 'center', behavior: 'smooth' }); dp.querySelector('.dy').focus({ preventScroll: true });
         return;
       }
       if (d.exists) { // הטלפון או המייל כבר במאגר

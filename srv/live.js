@@ -24,7 +24,7 @@ function ntTopicOk_(row) {
 // עדכון פרטים של עסק אושר. הכתובת נלקחת לפני העדכון (ואם העדכון שינה מייל – גם אחריו)
 function ntBizMail_(ph) { try { const o = edFind_(ph); return o ? edMailOf_(o.r) : ''; } catch (e) { return ''; } }
 function ntEdOk_(r, before) {
-  const mail = ntBizMail_(r[2]) || before;
+  const mail = ntBizMail_(sfIdOf_(r[2], r[1])) || before;
   if (!mail) return;
   ntSend_(mail, 'העדכון שלך אושר ✓', 'הפרטים עודכנו במאגר ✓',
     'היי,<br><br>אישרנו את העדכון שביקשת, והפרטים של <b>' + rmEsc_(r[1]) + '</b> כבר מעודכנים במאגר העסקים של הקהילה.',
@@ -80,8 +80,8 @@ function faEdSet_(p) {
   if (!es || !(nr >= 2) || nr > es.getLastRow()) return out({ ok: false, error: 'notfound' });
   const r = es.getRange(nr, 1, 1, 6).getDisplayValues()[0];
   if (r[5] === 'אושר' || r[5] === 'נדחה') return out({ ok: true });
-  const mb = p.ok === '1' ? ntBizMail_(r[2]) : '';
-  if (p.ok === '1') edApply_(edNorm_(r[2]), JSON.parse(r[4]));
+  const mb = p.ok === '1' ? ntBizMail_(sfIdOf_(r[2], r[1])) : '';
+  if (p.ok === '1') edApply_(sfIdOf_(r[2], r[1]), JSON.parse(r[4]));
   es.getRange(nr, 6).setValue(p.ok === '1' ? 'אושר' : 'נדחה');
   if (p.ok === '1') ntEdOk_(r, mb);
   return out({ ok: true });
@@ -94,8 +94,8 @@ function edApprove_(p) {
   const r = ts.getRange(nr, 1, 1, 6).getDisplayValues()[0], id = edNorm_(r[2]);
   if (p.t !== rmSign_('edok|' + nr + '|' + id)) return page('הקישור לא תקין', '');
   if (r[5] === 'אושר') return page('כבר אושר ✓', 'העדכון של ' + rmEsc_(r[1]) + ' כבר נכנס למאגר.');
-  const mb = ntBizMail_(r[2]);
-  edApply_(id, JSON.parse(r[4]));
+  const bi = sfIdOf_(r[2], r[1]), mb = ntBizMail_(bi);
+  edApply_(bi, JSON.parse(r[4]));
   ts.getRange(nr, 6).setValue('אושר');
   ntEdOk_(r, mb);
   return page('העדכון אושר ✓', 'הפרטים של <b>' + rmEsc_(r[1]) + '</b> עודכנו במאגר.');
@@ -456,7 +456,13 @@ function jdSim_(a, b) {
 function jdCheck_(p) {
   const all = edAll_().filter(o => { const n = String(o.r[2] || ''); return n.trim() && !/^[▸⬇]/.test(n) && !/^⬇/.test(String(o.r[1] || '')) && !/^לא ידוע/.test(n); });
   const ph = edNorm_(p.phone);
-  if (ph.length >= 9 && all.some(o => edNorm_(o.r[3]) === ph)) return { by: 'phone' };
+  // הטלפון כבר רשום: שואלים אם זה עדכון או עסק נוסף של אותו בעל עסק (p.same). שם זהה לגמרי = אותו עסק
+  const sm = ph.length >= 9 ? all.filter(o => edNorm_(o.r[3]) === ph) : [];
+  if (sm.length) {
+    const tw = sm.find(o => jdNorm_(o.r[2]) === jdNorm_(p.name));
+    if (!p.same || tw) return { by: 'phone', twin: !!tw, names: sm.slice(0, 5).map(o => String(o.r[2]).slice(0, 80)) };
+    return null;
+  }
   const m = String(p.email || '').trim().toLowerCase();
   // עסק נוסף על אותו מייל מותר (p.extra), ויוסי מקבל מייל עם השוואה לעסקים הקיימים
   if (edMailRe_.test(m) && !p.extra && all.some(o => edMailOf_(o.r) === m)) return { by: 'mail' };
@@ -486,8 +492,8 @@ function jxAlert_(p, old) {
     : rows.some(x => x.mid) ? 'דומה חלקית (אותו תחום או שירותים דומים) – כדאי לבדוק'
     : 'נראה עסק שונה לגמרי';
   try {
-    MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'ציטי – עסק נוסף על מייל קיים: ' + String(p.name).slice(0, 60) + ' · ' + (rows.some(x => x.same) ? 'חשד לכפילות' : rows.some(x => x.mid) ? 'לבדוק' : 'עסק שונה'),
-      body: ['בעל עסק רשם עסק נוסף עם מייל שכבר רשום במאגר.', '', 'הערכה: ' + v, '', 'העסק החדש:', '• ' + String(p.name) + ' (' + edNorm_(p.phone) + ') · ' + String(p.field || ''), '  שירותים: ' + String(p.services || '').slice(0, 200), '', 'העסקים שכבר רשומים עם אותו מייל:'].concat(rows.map(x => x.t)).join('\n') });
+    MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'ציטי – עסק נוסף של בעל עסק קיים: ' + String(p.name).slice(0, 60) + ' · ' + (rows.some(x => x.same) ? 'חשד לכפילות' : rows.some(x => x.mid) ? 'לבדוק' : 'עסק שונה'),
+      body: ['נרשם עסק נוסף עם טלפון או מייל שכבר רשומים במאגר.', '', 'הערכה: ' + v, '', 'העסק החדש:', '• ' + String(p.name) + ' (' + edNorm_(p.phone) + ') · ' + String(p.field || ''), '  שירותים: ' + String(p.services || '').slice(0, 200), '', 'העסקים שכבר רשומים עם אותו טלפון או מייל:'].concat(rows.map(x => x.t)).join('\n') });
   } catch (x) {}
 }
 var __jdP0;
@@ -495,11 +501,12 @@ if (!__jdP0) {
   __jdP0 = doPost;
   doPost = function (e) {
     const p = (e && e.parameter) || {};
+    if (p.name) SF_TG = String(p.name); // כמה עסקים על אותו טלפון: לאיזו שורה שומרים מייל, מיקום ופרטים
     if (!p.mode && !p.website && p.name && p.phone) {
       try { const d = jdCheck_(p); if (d) return out(Object.assign({ ok: false, exists: true }, d)); } catch (x) {}
-      if (p.extra) {
+      if (p.extra || p.same) {
         let old = [];
-        try { const m = String(p.email || '').trim().toLowerCase(); old = edMailRe_.test(m) ? edAll_().filter(o => edMailOf_(o.r) === m) : []; } catch (x) {}
+        try { const m = String(p.email || '').trim().toLowerCase(); const mok = edMailRe_.test(m), ph = edNorm_(p.phone); old = edAll_().filter(o => jrOk_(o) && ((mok && edMailOf_(o.r) === m) || (ph.length >= 9 && edNorm_(o.r[3]) === ph))); } catch (x) {}
         const res = __jdP0(e);
         try { if (old.length && JSON.parse(res.getContent()).ok) jxAlert_(p, old); } catch (x) {}
         return res;
@@ -527,7 +534,8 @@ function jrDup_(main, q) {
     const o = all.find(o => jdNorm_(o.r[2]) === qn) || all.find(o => jdSim_(q, o.r[2])) || all.find(o => { const n = jdNorm_(o.r[2]); return n.indexOf(qn) >= 0 || (n.length >= 3 && qn.indexOf(n) >= 0); });
     if (o) return o;
   }
-  if (!q) return all.find(o => mp.length >= 9 && edNorm_(o.r[3]) === mp) || all.find(o => jdSim_(main.r[2], o.r[2])) || null;
+  // בלי שם: רק שם דומה. אותו טלפון לבד יכול להיות עסק נוסף אמיתי של אותו בעל עסק, ולא כפילות
+  if (!q) return all.find(o => mp.length >= 9 && edNorm_(o.r[3]) === mp && jdSim_(main.r[2], o.r[2])) || all.find(o => jdSim_(main.r[2], o.r[2])) || null;
   return null;
 }
 function jrReq_(p) {
@@ -632,9 +640,78 @@ function geSet_(phone, g) {
   if (!g || ph.length < 9) return;
   const sh = edSheet_(), col = xCol_(sh, GE_COL, 'מיקום מעוגל (לא מוצג)');
   if (!col) return;
-  const o = edAll_().find(x => edNorm_(x.r[3]) === ph);
+  const o = sfRow_(ph);
   if (o) { sh.getRange(o.row, col).setNumberFormat('@').setValue(g); try { CacheService.getScriptCache().remove('list'); } catch (e) {} }
 }
+// ===== כמה עסקים על אותו מספר טלפון =====
+// בכל המערכת עסק מזוהה לפי הטלפון. כשיש כמה שורות עם אותו מספר, המזהה הוא "טלפון~אותיות" (טביעה של השם), וכל שמירה הולכת לשורה הנכונה.
+var SF_TG = '';
+function sfHash_(n) { n = String(n || '').trim(); let h = 7; for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0; let s = ''; for (let i = 0; i < 6; i++) { s += String.fromCharCode(97 + (h & 15)); h >>>= 4; } return s; }
+function sfRows_(ph) { ph = edNorm_(ph); return ph.length < 9 ? [] : edAll_().filter(o => jrOk_(o) && edNorm_(o.r[3]) === ph); }
+function sfKey_(o) { const ph = edNorm_(o.r[3]); return sfRows_(ph).length > 1 ? ph + '~' + sfHash_(o.r[2]) : ph; }
+// השורה לשמירה אחרי טופס: לפי הטלפון, ואם יש כמה, לפי שם העסק שבטופס
+function sfRow_(ph) { const L = sfRows_(ph), n = String(SF_TG || '').trim().slice(0, 600); return L.length > 1 && L.find(o => String(o.r[2]).trim() === n) || L[0] || null; }
+function sfIdOf_(ph, name) { const o = sfRows_(ph).find(o => String(o.r[2]).trim() === String(name).trim()); return o ? sfKey_(o) : edNorm_(ph); }
+function sfMany_(q, o) {
+  q = String(q || ''); if (q.indexOf('~') > 0) return [];
+  const m = q.indexOf('@') > 0 ? q.trim().toLowerCase() : '';
+  return (m ? edAll_().filter(x => jrOk_(x) && x.r[3] && edMailOf_(x.r) === m) : sfRows_(o.r[3])).slice(0, 8).map(x => ({ id: sfKey_(x), name: String(x.r[2]).slice(0, 80), field: String(x.r[1] || '').slice(0, 60) }));
+}
+function edFind_(q) {
+  q = String(q || '').trim();
+  const k = q.match(/^(\d{9,12})~([a-p]{6})$/);
+  if (k) { const L = sfRows_(k[1]); return L.find(o => sfHash_(o.r[2]) === k[2]) || (L.length === 1 ? L[0] : null); }
+  const all = edAll_();
+  if (q.indexOf('@') > 0) {
+    const m = q.toLowerCase();
+    return all.find(o => o.r[3] && edMailOf_(o.r) === m) || all.find(o => o.r[3] && o.r.join(' ').toLowerCase().indexOf(m) >= 0) || null;
+  }
+  const ph = edNorm_(q);
+  if (ph.length < 9) return null;
+  return all.find(o => edNorm_(o.r[3]) === ph) || null;
+}
+function edExists_(p) { return !p.same && edNorm_(p.phone).length >= 9 && !!edFind_(p.phone); }
+function edSetMail_(phone, mail) {
+  mail = String(mail || '').trim().toLowerCase();
+  if (!rmMailOk_(mail)) return;
+  const sh = edSheet_(), col = bizCol_(sh, ED_MAILCOL);
+  if (!String(sh.getRange(2, col).getValue()).trim()) sh.getRange(2, col).setValue('מייל לאימות (לא מוצג)');
+  const o = sfRow_(phone) || edFind_(phone);
+  if (o) sh.getRange(o.row, col).setValue(mail);
+}
+// עדכון עסק שיש לו "אח" על אותו מספר: כותבים ישר לשורה שלו (joinPost היה כותב לשורה הראשונה עם המספר)
+function sfApply_(id, p) {
+  const o = edFind_(id);
+  if (String(id).indexOf('~') > 0 && !o) throw new Error('notfound');
+  SF_TG = String(p.name || (o ? o.r[2] : ''));
+  if (!o || sfRows_(o.r[3]).length < 2) return false;
+  const c = v => String(v || '').trim().slice(0, 600).replace(/^[=+\-@]/, "'$&"), sh = edSheet_(), cur = bizRead_(sh, o.row, 1, 12)[0];
+  const set = (i, v) => { if (String(v || '').trim()) cur[i] = c(v); };
+  if (p.field !== 'אחר' || !String(cur[1]).trim()) set(1, p.field);
+  set(2, p.name); set(4, p.services); set(5, p.audience); set(6, p.contact); set(7, p.notes); set(8, p.unique); set(9, p.collab);
+  cur[3] = "'" + (edNorm_(p.phone).length >= 9 ? c(p.phone) : String(o.r[3]));
+  cur[10] = new Date(); cur[11] = 'עודכן בטופס';
+  bizWrite_(sh, o.row, cur);
+  edSetMail_(edNorm_(p.phone).length >= 9 ? p.phone : o.r[3], p.email);
+  try { CacheService.getScriptCache().remove('list'); } catch (e) {}
+  try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'עסק עדכן פרטים: ' + String(p.name || o.r[2]), 'תחום: ' + (p.field || '') + '\nטלפון: ' + (p.phone || o.r[3]) + '\nשירותים: ' + (p.services || '') + '\n\nיש עוד עסק במאגר עם אותו מספר, והוא לא השתנה.'); } catch (e) {}
+  return true;
+}
+// עסק נוסף על מספר שכבר רשום: joinPost מוסיף שורה חדשה רק למספר שלא מכיר, לכן הוא מקבל אותו בכתיב 00972 ומיד אחר כך הכתיב מתוקן
+var __sfJ0;
+if (!__sfJ0) {
+  __sfJ0 = joinPost;
+  joinPost = function (e) {
+    const p = (e && e.parameter) || {};
+    if (!p.same || p.mode || p.website || !sfRows_(p.phone).length) return __sfJ0(e);
+    const tmp = '00972' + edNorm_(p.phone).replace(/^0/, ''), res = __sfJ0({ parameter: Object.assign({}, p, { phone: tmp }) });
+    const o = edAll_().find(x => String(x.r[3]).replace(/\D/g, '') === tmp), sh = edSheet_();
+    if (o) sh.getRange(o.row, bizCol_(sh, 4)).setNumberFormat('@').setValue(edNorm_(p.phone));
+    try { CacheService.getScriptCache().remove('list'); } catch (x) {}
+    return res;
+  };
+}
+
 // ===== פרטים להתאמה מדויקת (לא חובה): מה שבעל העסק סימן בטופס, בנוסח "ימי עבודה: ראשון עד חמישי | משתתפים: עד 150" =====
 // השאלות עצמן ב־ask.js. כאן רק מנקים את הטקסט, שומרים בעמודה משלו ומציגים ברשימה הציבורית.
 const MX_COL = 15, MX_HEAD = 'פרטים להתאמה (מוצג במאגר)';
@@ -649,16 +726,16 @@ function mxVal_(v) {
 function mxSet_(phone, v) {
   const ph = edNorm_(phone);
   if (ph.length < 9) return;
-  const o = edAll_().find(x => edNorm_(x.r[3]) === ph); if (!o) return;
+  const o = sfRow_(ph); if (!o) return;
   const sh = edSheet_(), col = xCol_(sh, MX_COL, MX_HEAD);
   if (!col) return;
   sh.getRange(o.row, col).setNumberFormat('@').setValue(v);
   try { CacheService.getScriptCache().remove('list'); } catch (e) {}
 }
-function mxGet_(phone) {
+function mxGet_(id) {
   const sh = edSheet_(), col = bizCol_(sh, MX_COL);
   if (sh.getMaxColumns() < col || String(sh.getRange(2, col).getValue()).trim() !== MX_HEAD) return '';
-  const o = edAll_().find(x => edNorm_(x.r[3]) === edNorm_(phone));
+  const o = edFind_(id);
   return o ? mxVal_(sh.getRange(o.row, col).getValue()) : '';
 }
 var __mxG0, __mxA0, __mxP0;
@@ -666,14 +743,22 @@ if (!__mxG0) {
   __mxG0 = edGet_; __mxA0 = edApply_; __mxP0 = doPost;
   // חיפוש עסק לעדכון: מצרפים את מה שכבר מולא
   edGet_ = function (p) {
+    // קוד במייל לעסק שיש לו "אח" על אותו מספר: הקוד והאישור שייכים רק לעסק שנבחר
+    const q = String(p.sendcode || p.verify || '');
+    if (p.find == null && q.indexOf('~') > 0) {
+      const o = edFind_(q);
+      if (!o) return out({ ok: false, error: 'notfound' });
+      if (p.sendcode) return mailCap_() ? edSend_(sfKey_(o)) : out({ ok: false, error: 'limit' });
+      return edVerify_(sfKey_(o), String(p.code || ''));
+    }
     const res = __mxG0(p);
     if (p.find == null) return res;
-    try { const j = JSON.parse(res.getContent()); if (j && j.found) { const x = mxGet_(j.id); if (x) { j.biz.x = x; return out(j); } } } catch (e) {}
+    try { const j = JSON.parse(res.getContent()); if (j && j.found) { const o = edFind_(p.find); if (!o) return res; j.id = sfKey_(o); const x = mxGet_(j.id), M = sfMany_(p.find, o); if (x) j.biz.x = x; if (M.length > 1) j.many = M; return out(j); } } catch (e) {}
     return res;
   };
   // עדכון שאומת בקוד, או שהמנהל אישר
   edApply_ = function (id, p) {
-    __mxA0(id, p);
+    if (!sfApply_(id, p)) __mxA0(id, p);
     if (p.more != null) try { mxSet_(edNorm_(p.phone).length >= 9 ? p.phone : id, mxVal_(p.more)); } catch (e) {}
   };
   // עסק חדש
@@ -704,7 +789,7 @@ function edPost_(p) {
   const data = {}; ED_KEYS.forEach(k => { if (p[k] != null) data[k] = rmClean_(p[k]); });
   if (p.more != null) data.more = mxVal_(p.more);
   const LBL = { name: 'שם', field: 'תחום', phone: 'טלפון', contact: 'פרטים', services: 'שירותים', audience: 'קהל יעד', unique: 'ייחוד', collab: 'שת"פ', email: 'מייל לאימות', more: 'פרטים להתאמה' };
-  const was = mxGet_(o.r[3]);
+  const was = mxGet_(sfKey_(o));
   const COL = { field: 1, name: 2, phone: 3, services: 4, audience: 5, contact: 6, unique: 8, collab: 9 };
   const diff = Object.keys(LBL).filter(k => k === 'more' ? data.more != null && data.more !== was : data[k] && (COL[k] == null || String(o.r[COL[k]]).trim() !== String(data[k]).trim()))
     .map(k => [LBL[k], k === 'more' ? was : COL[k] == null ? '' : String(o.r[COL[k]]), data[k] || '(נמחק)']);
