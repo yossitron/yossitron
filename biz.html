@@ -576,6 +576,7 @@ if(/[?&]remind=1/.test(location.search))setTimeout(function(){var g=$('grid');if
 var CITI='https://square-dew-9161.a0503819577.workers.dev',cseq=0,chist=[],cwaL=[];
 function citi(){
   var t=q.trim();if(!t){$('q').focus();$('q').placeholder='כתבו מה אתם מחפשים, וציטי ימליץ';return;}
+  lastAsk=t;
   var my=++cseq,box=$('citi');box.hidden=false;$('ask2').hidden=true;$('cwa').innerHTML='';
   /* שאלה של בריאות (med.js): תשובה קבועה, לא נשלחת לשרת */
   var md=window.__med&&__med(t);
@@ -593,7 +594,7 @@ function citi(){
   if(!collabMode)find(t,'all');var fx=!collabMode&&fixQ(norm(t).replace(/[?!.,]/g,' ').split(' ').filter(Boolean),lastW);if(fx&&fx.length===1&&doers(fx))ask=t+' (צריך '+(fx[0]==='סלולר'?'תיקון סלולר':fx[0])+')';
   var need=(needQ&&t===needQ[0]?needQ[1]:t);
   var lcC=collabMode?'':locOf(need);if(lcC&&!gen&&!cityIn(t))ask+=' הלקוח נמצא באזור '+lcC+', ועדיף מי שנותן שם שירות.';
-  if(!collabMode&&!gen&&ask.indexOf('הלקוח כתב')===0)ask+=' סדר אותם מהמתאים ביותר, ולכל אחד כתוב משפט אחד, קצר, חד ומקצועי: מה בדיוק בשירות שלו מתאים לבקשה הזו.';
+  if(!collabMode&&!gen&&ask.indexOf('הלקוח כתב')===0)ask+=' סידור מהמתאים ביותר, ולכל עסק כתוב שורה ברורה ומקצועית: מה בדיוק בשירות שלו מתאים לבקשה הזו.';
   function go(n){
     /* כתבו רק שם של מקצוע ברור: הכול כבר במאגר, אין צורך לחכות לשרת */
     if(!collabMode&&doers([norm(t)])&&find(t,'all').res.some(doers([norm(t)])))return Promise.resolve({text:JSON.stringify({answer:'מהמאגר:'}),wa:[]});
@@ -640,7 +641,7 @@ function setTog(){var b=$('ai');b.classList.toggle('on',citiOn);b.setAttribute('
 var tipT;function tip(t){var d=$('tip');if(!d){d=document.createElement('div');d.id='tip';d.className='tip';document.body.appendChild(d);}d.textContent=t;d.classList.add('show');clearTimeout(tipT);tipT=setTimeout(function(){d.classList.remove('show');},2600);}
 function autoCiti(){if(citiOn&&q.trim().length>=2&&q.trim()!==lastAsk){lastAsk=q.trim();citi();}}
 $('ai').addEventListener('click',function(){citiOn=!citiOn;tip(citiOn?'ציטי דולק: יענה לבד על כל חיפוש':'ציטי כבוי: חיפוש רגיל');try{localStorage.setItem('pm-citi-on',citiOn?'1':'0');}catch(e){}setTog();if(citiOn){lastAsk='';autoCiti();}else{cseq++;$('citi').hidden=true;}});
-$('q').addEventListener('input',function(){clearTimeout(at);if(citiOn)at=setTimeout(autoCiti,1600);});
+$('q').addEventListener('input',function(){clearTimeout(at);if(!$('citi').hidden&&q.trim()!==lastAsk){cseq++;lastAsk='';$('citi').hidden=true;}if(citiOn)at=setTimeout(autoCiti,1600);});
 setTog();
 $('grid').addEventListener('click',function(e){if(e.target.closest('.goai')){e.preventDefault();citi();}});
 $('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();if(collabMode&&q.trim()){clearTimeout(at);lastAsk=q.trim();citi();}else if(citiOn){clearTimeout(at);autoCiti();}}});
