@@ -53,6 +53,11 @@ h1 em{font-style:normal;color:var(--mark)}
 .citi .tx b{color:var(--navy)}
 .citi .was{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .citi .was a{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:12px}
+.citi .was a:not(.tel){display:inline-flex;align-items:center;gap:7px}.citi .was a svg{width:17px;height:17px;flex:none;color:#fff}.citi .more svg{width:17px;height:17px;vertical-align:-3px;margin-inline-end:6px}
+.cr{background:#F6F7FC;border:1px solid #E3E5EF;border-radius:14px;padding:10px 12px;margin:8px 0}.cr-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cr-n{flex:1;min-width:0;color:var(--navy);font-weight:800;line-height:1.35;overflow-wrap:anywhere;padding:4px 0;text-decoration:underline;text-decoration-color:#B9B3DC;text-decoration-thickness:1.5px;text-underline-offset:4px}.cr-w{flex:none;position:relative;display:grid;place-items:center;width:32px;height:32px;min-height:0;background:var(--wa);color:#fff;border-radius:50%}.cr-w:after{content:'';position:absolute;inset:-7px}.cr-w svg{width:17px;height:17px}
+.cr-d{font-size:14.5px;line-height:1.5;margin-top:4px;color:#4A4570}.cr-p{margin:0 0 6px}
+.citi .was:empty{display:none}
 .citi .was a.tel{background:#FFC83D;color:#17123F}
 .citi .was button{background:#fff;color:var(--navy);border:1px solid #D5D8E6;font:700 14px Heebo,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer}
 .citi .more{display:inline-block;margin-top:12px;font-weight:700;color:var(--navy2);font-size:14px}
@@ -252,7 +257,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <main class="wrap">
   <div class="st-strip" id="stStrip" hidden></div>
   <script>if(document.documentElement.classList.contains('emb')){var sb0=document.getElementById('sb');sb0.parentNode.insertBefore(document.getElementById('stStrip'),sb0)}</script>
-  <div class="citi" id="citi" hidden><div class="hd"><img class="cb l" src="img/citi-badge.webp" alt="" width="128" height="128">ציטי, הבוט של הקהילה<button id="cx" aria-label="סגירה">✕</button></div><div class="tx" id="ctx"></div><div class="was" id="cwa"></div><a class="more" id="cmore" href="index.html?pm">💬 להמשך שיחה עם ציטי ‹</a></div>
+  <div class="citi" id="citi" hidden><div class="hd"><img class="cb l" src="img/citi-badge.webp" alt="" width="128" height="128">ציטי, הבוט של הקהילה<button id="cx" aria-label="סגירה">✕</button></div><div class="tx" id="ctx"></div><div class="was" id="cwa"></div><a class="more" id="cmore" href="index.html?pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z"/></svg>להמשך שיחה עם ציטי ‹</a></div>
   <div class="grid" id="grid">
     <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
   </div>
@@ -276,15 +281,16 @@ var byName={};G.forEach(function(g){byName[g[4][0]]=g;});
 function grp(r){return byName[PMCAT.of(r)]||OTHER;}
 
 var $=function(id){return document.getElementById(id);};
-var all=[],cur='all',q='',lastRes=[],one=(/[?&]b=([a-z0-9-]{3,30})(&|$)/.exec(location.search)||[])[1]||'';
+var all=[],cur='all',q='',lastRes=[],lastW=[],lastLoose=false,one=(/[?&]b=([a-z0-9-]{3,30})(&|$)/.exec(location.search)||[])[1]||'';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function norm(s){return String(s||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[״"׳'`]/g,'').replace(/\s+/g,' ').trim();}
+window.waOf=function(p){return wa(p);};
 function digits(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('972')===0)d='0'+d.slice(3);return d;}
 function wa(p){var d=digits(p);if(d.length<9)return '';return 'https://wa.me/972'+d.replace(/^0/,'')+'?text='+encodeURIComponent('שלום, הגעתי דרך מאגר העסקים של קהילת פלוס מינוס');}
 // פרטי הקשר מופרדים: מקומות, אתרים ומיילים, כל סוג בשורה משלו
 var URE=/https?:\/\/[^\s·,|]+|www\.[^\s·,|]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:co\.il|org\.il|com|org|net|co|io|info)(?:\/[^\s·,|]*)?/gi,ERE=/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
-function ctParts(c){c=String(c||'');var m=uniq(c.match(ERE)||[]),r=c.replace(ERE,' · '),u=uniq((r.match(URE)||[]).map(function(x){return x.replace(/[).;:]+$/,'');}));
+function ctParts(c){c=String(c||'').replace(/(https?:\/\/)?wa\.me\/\S*/gi,'');var m=uniq(c.match(ERE)||[]),r=c.replace(ERE,' · '),u=uniq((r.match(URE)||[]).map(function(x){return x.replace(/[).;:]+$/,'');}));
   r=r.replace(URE,' · ').split(/[·|\n]/).map(function(x){return x.replace(/(^|\s)(ה?אתר|מייל|אימייל|דוא["״]ל|לינק|קישור)\s*[:\-–]?\s*$/,'').replace(/^[\s,\-–:]+|[\s,\-–:]+$/g,'').replace(/\s{2,}/g,' ');}).filter(function(x){return /[^\s().,]/.test(x);});
   return {p:r.join(' · '),u:u,m:m};}
 function ic(d){return '<span class="ct-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg></span>';}
@@ -337,12 +343,12 @@ var SYN=[
  [/^(מעצב|מעצבת|עיצוב)$/,['עיצוב','מעצב']],
  [/^(מחשב|מחשבים|טכנאי)$/,['מחשב','מחשוב']],
  [/^(שיפוץ|שיפוצים|שיפוצניק|הנדימן)$/,['שיפוצ','הנדימן','תיקונ']],
- [/^(אינסטלטור|אינסטלטורים|שרברב|אינסטלציה|צנרת|נזילה|סתימה)$/,['אינסטל','צנרת','הנדימן','תחזוקה']],
- [/^(חשמלאי|חשמלאים|חשמל)$/,['חשמל','הנדימן','תחזוקה']],
+ [/^(אינסטלטור|אינסטלטורים|שרברב|אינסטלציה|צנרת|נזילה|סתימה)$/,['אינסטל','צנרת','הנדימן']],
+ [/^(חשמלאי|חשמלאים|חשמל)$/,['חשמל','הנדימן']],
  [/^(מנעולן|מנעולנים|מנעול)$/,['מנעול']]
 ];
-function vars(w){var v=[w];SYN.forEach(function(x){if(x[0].test(w))v=v.concat(x[1]);});var x=w.replace(/^(ו|ה|ל|ב|מ|ש|וה|של|לה|בה|מה)(?=[א-ת]{3})/,'');if(x!==w)v.push(x);v.slice().forEach(function(y){var z=y.replace(/(ים|ות|ה|ית)$/,'');if(z.length>=2&&z!==y)v.push(z);});return v;}
-function render(){if(one)return renderOne();var F=find(q,cur),words=F.words,res=lastRes=F.res,also=F.also;
+function vars(w){var v=[w];SYN.forEach(function(x){if(x[0].test(w))v=v.concat(x[1]);});var x=w.replace(/^(ו|ה|ל|ב|מ|ש|וה|של|לה|בה|מה)(?=[א-ת]{3})/,'');if(x!==w)v.push(x);v.slice().forEach(function(y){var z=y.replace(/(ים|ות|ה|ית)$/,'');if(z.length>=2&&z!==y)v.push(z);/* מזגן = מזגנים, טלפון = טלפונים */var fi='ךםןףץ'.indexOf(y.slice(-1));if(fi>-1&&y.length>3)v.push(y.slice(0,-1)+'כמנפצ'.charAt(fi));});return v;}
+function render(){if(one)return renderOne();var F=find(q,cur),words=F.words,res=lastRes=F.res,also=F.also;lastLoose=!!F.loose||!res.length;
   renderOut(words,res,also);}
 // נכנסו מקישור ששותף: מוצג רק העסק הזה, עם מעבר לכל המאגר
 function renderOne(){document.documentElement.classList.add('one-m');var r=byId(one);lastRes=r;$('ask2').hidden=true;$('rqb').hidden=true;$('cnt').textContent='';
@@ -354,10 +360,23 @@ $('grid').addEventListener('click',function(e){
   var u=new URL('biz.html?b='+s.getAttribute('data-b'),location.href).href,t=b.name+(b.services?'\n'+String(b.services).replace(/\s+/g,' ').slice(0,140):'');
   var copy=function(){var ok=function(){tip('הקישור לפרופיל הועתק. אפשר להדביק ולשלוח');},no=function(){window.prompt('להעתקת הקישור:',u);};try{navigator.clipboard.writeText(t+'\n'+u).then(ok,no);}catch(x){no();}};
   if(navigator.share)navigator.share({title:b.name,text:t,url:u}).catch(function(x){if(!x||x.name!=='AbortError')copy();});else copy();});
+// תקלה בבית במילים של אנשים ("הלך לי השירותים", "אין חשמל", "נתקע המפתח"): מחפשים את בעל המקצוע ולא את המילים. "שירותים" = בית שימוש, לא "שירות אישי"
+var FAULT=/^(ו)?(הלך|הלכה|הלכו|התקלקל|התקלקלה|התקלקלו|מקולקל|מקולקלת|מקולקלים|נהרס|נהרסה|נהרסו|נשבר|נשברה|נשברו|נסתם|נסתמה|נסתמו|סתום|סתומה|סתומים|עלה|עלתה|עולה|מוצף|מוצפת|מוצפים|הצפה|סתימה|סתימות|נזילה|נזילות|נתקע|נתקעה|תקוע|תקועה|ננעל|ננעלה|ננעלתי|נעול|נעולה|נשרף|נשרפה|נפל|קפץ|קופץ|דולף|דולפת|דולפים|נוזל|נוזלת|נוזלים|מטפטף|מטפטפת|בעיה|תקלה|אין|לא|עובד|עובדת|עובדים|פועל|פועלת|פועלים|פתאום|שוב)$/;
+var FIXES=[[/^(ו?[הבלמ])?(שירותים|אסלה|ניאגרה|ביוב|ברז|ברזים|כיור|כיורים|צינור|צינורות|צנרת|מקלחת|אמבטיה|מים|סתימה|סתימות|נזילה|נזילות)$/,'אינסטלטור'],[/^(ו?[הבלמ])?(חשמל|שקע|שקעים|נורה|נורות|מנורה|מפסק|אור|קצר)$/,'חשמלאי'],[/^(ו?[הבלמ])?(מנעול|מפתח|צילינדר)$/,'מנעולן'],[/^(ו?[הבלמ])?(טלפון|פלאפון|סלולרי|נייד|אייפון)$/,'סלולר']];
+function fixQ(raw,words){if(/(^| )(ה|ב|ל)?(שן|שיניים|שיני|רכב|אוטו)( |$)/.test(raw.join(' '))){var nt=words.filter(function(w){return !/^(סתימה|סתימות|נזילה|נזילות)$/.test(w);});return nt.length&&nt.length<words.length?nt:null;}var f=raw.some(function(w){return FAULT.test(w);}),rest=words.filter(function(w){return !FAULT.test(w);});
+  if(!f&&!(rest.length===1&&/^(ה|ב)?(שירותים|אסלה|ניאגרה|ביוב)$/.test(rest[0])))return null;
+  if(/(^| )(מפתח|דלת|הדלת|המפתח) .*(ננעל|נתקע|נעול)|(ננעל|נתקע|נעול)\S* .*(דלת|מפתח)/.test(raw.join(' ')))return ['מנעולן'];
+  for(var i=0;i<words.length&&rest.length<4;i++)for(var k=0;k<FIXES.length;k++)if(FIXES[k][0].test(words[i])&&!TRD.test(rest.join(' ')))return [FIXES[k][1]];
+  return f&&rest.length&&rest.length<words.length?rest:null;}
+var TRD=/שיפוצ|אינסטל|שרברב|חשמלאי|מנעולן|מעצב|עיצוב|ניקיון|מוכר|חנות/;
+// מי באמת עושה את זה, לפי מה שכתוב בשם ובשירותים (אותם כללים כמו HPRO בשרת). מציגים את כולם, גם אם זה לא הדבר הראשון שהם כתבו
+var DOES=[[/^(אינסטלטור|אינסטלטורים|שרברב|שרברבים|אינסטלציה)$/,/אינסטל|שרברב|ביוב|פתיחת סתימ/,/חנות/],[/^(חשמלאי|חשמלאים)$/,/חשמלאי|עבודות חשמל|חיבורי חשמל|תיקוני חשמל/,/תיקון מוצרי/],[/^(מנעולן|מנעולנים)$/,/מנעול/,/^$/],[/^סלולר$/,/(תיקון|תיקוני|מעבדת).{0,40}(סלולר|טלפונ|נייד)|סלולר.{0,40}תיקון/,/^$/]];
+function doers(words){if(words.length!==1)return null;var d=DOES.filter(function(x){return x[0].test(words[0]);})[0];return d?function(b){var c=norm(b.name)+', '+norm(b.services);return d[1].test(c)&&!d[2].test(c);}:null;}
 // החיפוש עצמו (משמש גם את "בקשה לאנשי מקצוע" לפי מה שהמשתמש כותב)
 function find(q,cur){
   var raw=norm(q).replace(/[?!.,״"׳']/g,' ').split(' ').filter(Boolean);
   var words=raw.filter(function(w){return !FILL.test(w);});if(!words.length&&raw.length)words=raw;
+  lastW=words;words=fixQ(raw,words)||words;
   var res=all.filter(function(b){
     if(cur!=='all'&&b.g[0]!==cur)return false;
     return words.every(function(w){return vars(w).some(function(v){return b.hay.indexOf(v)>-1;});});
@@ -373,6 +392,7 @@ function find(q,cur){
   if(words.length&&res.length){
     var cv=function(w){var f=w.replace(/^(ו|ה|ל|ב|מ|ש)(?=[א-ת]{3})/,'').charAt(0);return vars(w).map(norm).filter(function(v){return v.length>=2&&(v.charAt(0)===f||v.charAt(0)===w.charAt(0));});};
     var core=function(b){var n=norm(b.name),sv=norm(b.services);var ok=function(w){return cv(w).some(function(v){var i=sv.indexOf(v);return n.indexOf(v)>-1||(i>-1&&i<=12&&(i===0||sv.charAt(i-1)===' '));});};return words.length>1?words.some(ok):words.every(ok);};
+    var dw=doers(words);if(dw){var dl=all.filter(function(b){return dw(b)&&(cur==='all'||b.g[0]===cur);});if(dl.length){res=dl.sort(function(a,b){return score(b,words)-score(a,words);});core=dw;}}
     var prim=res.filter(core);
     if(prim.length){var gs={};prim.forEach(function(b){gs[b.g[0]]=1;});
       var rel=res.filter(function(b){return prim.indexOf(b)<0&&gs[b.g[0]];});
@@ -404,7 +424,7 @@ function renderOut(words,res,also){
   $('grid').innerHTML=h;secApply();
   $('ask2').hidden=!words.length||citiOn;
   $('rqb').hidden=!(words.length&&res.length);window.__rq={res:res.concat(also),n:res.length,q:q};
-  $('cnt').innerHTML=res.length?'מוצגים <b>'+res.length+'</b> עסקים'+(words.length?' עבור "'+esc(q)+'"':''):'';
+  $('cnt').innerHTML=res.length?(res.length===1?'מוצג <b>עסק אחד</b>':'מוצגים <b>'+res.length+'</b> עסקים')+(words.length?' עבור "'+esc(q.trim())+'"':''):'';
   var u=new URLSearchParams();if(cur!=='all')u.set('c',cur);if(q)u.set('q',q);
   history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
 }
@@ -452,6 +472,13 @@ function nmTill(n){var d=new Date(Date.now()+n*864e5);return d.getDate()+'.'+(d.
 /* עסק אחד בתשובה: לשון יחיד (אותו דבר כמו oneBiz ב־script.js) */
 function oneBiz(t){return t.split('\n').map(function(l){if(/^\s*[•\-·]/.test(l))return l;
  return l.replace(/(לפנות|פנו|פונים|לפנייה|פנייה) (לכל (אחד מה)?עסק(ים)?|לכל אחד( מהם)?|לעסקים|אליהם)( האלה)?(?![א-ת])/g,'$1 לעסק').replace(/הנה (כמה )?עסקים מהקהילה שיכולים/,'הנה עסק מהקהילה שיכול').replace(/בעלי מקצוע מתאימים מהמאגר:/,'בעל מקצוע מתאים מהמאגר:');}).join('\n');}
+/* משפטים של ציטי על "המידע שקיבלתי" לא אומרים כלום לגולש */
+function noMeta(t){return t.split('\n').map(function(l){if(/^\s*[•\-·]/.test(l))return l;return l.split(/(?<=[.!?])\s+/).filter(function(x){return !/המידע (אינו|לא|שבידי|שיש לי|שקיבלתי)|רשימת עסקים|^את השאר כדאי/.test(x);}).join(' ').replace(/לפי המידע (הידוע|הקיים|שבידי),?\s*/g,'');}).join('\n').replace(/\n{3,}/g,'\n\n').trim();}
+/* כל עסק בתשובה של ציטי בשורה משלו, עם כפתור וואטסאפ ליד השם. מי שלא נמצאה לו שורה נשאר ככפתור בסוף */
+function citiRows(a,wa,used){var B=function(x){return esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*\*/g,'');};
+  return a.split('\n').map(function(l){l=l.trim();if(!l)return '';var m=l.match(/^[•\-·]\s*(?:\*\*(.+?)\*\*|([^:*]{2,60}?)(?=:))\s*[:,\-–]?\s*(.*)$/);if(!m)return '<p class="cr-p">'+B(l)+'</p>';
+    var n=(m[1]||m[2]).replace(/[:,]\s*$/,'').trim(),nn=norm(n),w=wa.filter(function(x){var k=norm(x.n.split(' – ')[0]);return used.indexOf(x)<0&&k.length>1&&nn.indexOf(k)>-1;})[0];if(!w)return '<p class="cr-p">'+B(l)+'</p>';used.push(w);
+    return '<div class="cr"><div class="cr-h"><a class="cr-n" href="'+esc(w.u)+'" target="_blank" rel="noopener">'+esc(n)+'</a><a class="cr-w" href="'+esc(w.u)+'" target="_blank" rel="noopener" aria-label="וואטסאפ ל'+esc(n)+'">'+WA+'</a></div>'+(m[3]?'<div class="cr-d">'+B(m[3])+'</div>':'')+'</div>';}).join('');}
 function noMatch(t,lead,sub){t=String(t||'').trim();
  return '<div class="nm-box"><span class="nm-h">'+(lead||'כרגע אין לי המלצה בשבילך')+'</span>'+
  '<p class="nm-p">'+(sub||'אתה מוזמן לפנות ליוסי ולבדוק איתו, לבקש המלצה בקבוצת הוואטסאפ של העצמאים פלוס מינוס, או להירשם ולקבל התראה כשיהיה לנו איש מקצוע בשבילך.')+'</p>'+
@@ -489,6 +516,8 @@ function citi(){
   var gen=/(^|\s)(מה|איך|למה|האם|מי אתה|אתה|תספר|שלום|היי)(\s|$)|\?/.test(t);
   var top=(norm(t)&&lastRes.length&&lastRes.length<all.length)?lastRes.slice(0,8):[];
   var ask=collabMode?'העסק שלי: '+t+'. אני מחפש שיתופי פעולה עם עסקים מהקהילה. עם מי כדאי לי לעשות שת"פ, למה, ומה להציע להם?':gen?t:'הלקוח כתב: "'+t+'". הבן מה הוא באמת צריך, וחפש בכל המאגר את העסקים שהכי מתאימים לו, גם אם המילים שונות.';
+  /* תקלה בבית: מוסיפים את שם בעל המקצוע, וכך השרת מביא את כל המתאימים (עד 3) ולא רק אחד */
+  if(!collabMode)find(t,'all');var fx=!collabMode&&fixQ(norm(t).replace(/[?!.,]/g,' ').split(' ').filter(Boolean),lastW);if(fx&&fx.length===1&&doers(fx))ask=t+' (צריך '+(fx[0]==='סלולר'?'תיקון סלולר':fx[0])+')';
   function go(n){
     var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort();},22000);
     return fetch(CITI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:ask,hist:chist.map(function(h){return {r:h.r,t:h.t};}).slice(-6),mode:'dir'}),signal:ctl&&ctl.signal})
@@ -501,19 +530,29 @@ function citi(){
     var a=(o&&typeof o.answer==='string'&&o.answer.trim())?o.answer:pullAns(txt);a=a.replace(/__|^#+\s*/gm,'').trim().slice(0,1600);
     if(!a)throw 'empty';
     if((a.match(/^\s*[•\-·]\s*\S/gm)||[]).length===1)a=oneBiz(a);
+    if(r.home)a=noMeta(a)||a;
+    /* מקצוע ברור (אינסטלטור, חשמלאי, מנעולן): השרת מחזיר עד 3, ולכן מציגים כאן את כל המתאימים מהמאגר (עד 8). כתבו רק שם של מקצוע: בלי הסבר על תיקונים */
+    var dA=null,F0=null;if(!collabMode){F0=find(t,'all');/* חיפוש טרי: הרשימה בדף עוד לא התעדכנה אם לחצו מהר */var dk=doers([norm(t)])?[norm(t)]:fixQ(norm(t).replace(/[?!.,]/g,' ').split(' ').filter(Boolean),lastW);if(dk&&doers(dk)&&F0.res.length&&F0.res.every(doers(dk)))dA=F0.res.slice(0,8);}
+    if(dA){var hd=doers([norm(t)])?'':a.split('\n').filter(function(l){return !/^\s*[•\-·]/.test(l)&&!/מהמאגר:\s*$|בוואטסאפ|מהקהילה/.test(l);}).join('\n').trim();
+      a=(hd?hd+'\n\n':'')+(dA.length>1?'בעלי מקצוע מתאימים':'בעל מקצוע מתאים')+' מהמאגר:\n'+dA.map(function(b){var v=String(b.services||'').replace(/\s+/g,' ');if(v.length>90)v=v.slice(0,90).replace(/[\s,;]+\S*$/,'')+'…';return '• **'+b.name+'**: '+v;}).join('\n')+(F0.res.length>8?'\n\nעוד '+(F0.res.length-8)+' מופיעים ברשימה למטה.':'');}
     $('ctx').innerHTML=esc(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
     chist.push({r:'u',t:t});chist.push({r:'a',t:a.replace(/\*\*/g,''),b:a});chist=chist.slice(-8);
     var wa=(Array.isArray(r.wa)?r.wa:[]).filter(function(x){return x&&typeof x.n==='string'&&/^https:\/\/wa\.me\/\d+\?text=/.test(x.u);}).filter(function(x,i,a){return a.findIndex(function(y){return y.u.split('?')[0]===x.u.split('?')[0];})===i;}).slice(0,4);
     var ra=a.replace(/\*\*/g,'').replace(/יוסי ציטרון/g,' ');wa=wa.filter(function(x){var s=x.n.split(' – ')[0].trim();return s.length>=2&&ra.indexOf(s)>=0;});/* בלי כפתורים שנוצרו רק מהאזכור של יוסי ציטרון */
-    if(!wa.length&&!gen&&!collabMode)$('ctx').innerHTML=noMatch(t);
-    cwaL=wa;$('cwa').innerHTML=wa.map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">💬 '+esc(x.n.slice(0,30))+'</a>';}).join('');
+    /* החיפוש לפי מילים לא מצא התאמה טובה, וציטי כן: מציגים למטה את מי שהוא המליץ, ולא תוצאות לא קשורות */
+    if(lastLoose&&!dA&&!collabMode&&t===q.trim()){var pk=all.filter(function(b){return wa.some(function(x){return digits(x.u.split('?')[0].replace(/.*wa\.me\//,''))===digits(b.phone)&&norm(b.name).indexOf(norm(x.n.split(' – ')[0]))===0;});});
+      if(pk.length){renderOut(['*'],pk,[]);$('cnt').innerHTML=pk.length===1?'העסק שציטי ממליץ עליו:':'העסקים שציטי ממליץ עליהם:';}}
+    if(!wa.length&&!dA&&!gen&&!collabMode)$('ctx').innerHTML=noMatch(t);
+    if(dA)wa=dA.map(function(b){return {n:b.name.split(' – ')[0],u:window.waOf(b.phone)};}).filter(function(x){return x.u;});
+    cwaL=wa;var used=[];if(wa.length)$('ctx').innerHTML=citiRows(a,wa,used);
+    $('cwa').innerHTML=wa.filter(function(x){return used.indexOf(x)<0;}).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+WA+esc(x.n.slice(0,30))+'</a>';}).join('');
   }).catch(function(e){
     if(my!==cseq)return;
     var why=typeof e==='string'?e:(e&&e.name==='AbortError'?'timeout':(e===0?'empty':'net'));
     var pick=top.slice(0,3);
     if(pick.length){
       $('ctx').innerHTML='ציטי עמוס כרגע, אז בחרתי בשבילכם מהמאגר את '+(pick.length>1?'המתאימים':'המתאים')+' ביותר לחיפוש:<br>'+pick.map(function(b){return '• <b>'+esc(b.name)+'</b>: '+esc((b.services||'').slice(0,110));}).join('<br>')+'<br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
-      $('cwa').innerHTML=pick.map(function(b){var u=wa(b.phone);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">💬 '+esc(b.name.split(' – ')[0].slice(0,30))+'</a>':'';}).join('');
+      $('cwa').innerHTML=pick.map(function(b){var u=wa(b.phone);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+WA+esc(b.name.split(' – ')[0].slice(0,30))+'</a>':'';}).join('');
     } else $('ctx').innerHTML='ציטי עמוס כרגע. אפשר לנסות שוב בעוד רגע, או לכתוב ליוסי ציטרון לרעיון, עזרה או חיבור לעסק מתאים: <a href="https://wa.me/972585671970?text='+encodeURIComponent('שלום יוסי, הגעתי ממאגר העסקים של פלוס מינוס. אני מחפש: '+t)+'" target="_blank" rel="noopener">לוואטסאפ של יוסי</a><br><small style="color:#9a9cb0">קוד: '+esc(why)+'</small>';
   });
 }
