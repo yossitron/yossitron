@@ -2,7 +2,13 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script>/* באפליקציה המותקנת החלון תמיד נפתח על האפליקציה, גם אם בפעם הקודמת עזבו אותו על האתר */try{if(!/[?&]app=1/.test(location.search)&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone))location.replace('index.html?app=1')}catch(e){}</script>
+<script>/* באפליקציה המותקנת החלון תמיד נפתח על האפליקציה, גם אם בפעם הקודמת עזבו אותו על האתר. יוצא מן הכלל: הכפתור "האתר של יוסי" (?site=1), ואז נשארים באתר עד חצי שעה אחרי שעזבו אותו */try{(function(){var q=location.search,K='citi-site',st=function(){try{sessionStorage.setItem(K,Date.now())}catch(e){}};
+if(/[?&]app=1/.test(q)){sessionStorage.removeItem(K);return}
+var by=/[?&]site=1/.test(q);if(by)history.replaceState(null,'',location.pathname+location.hash);
+if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))return;
+if(!by&&!(Date.now()-(+sessionStorage.getItem(K)||0)<18e5)){location.replace('index.html?app=1');return}
+st();addEventListener('pagehide',st);document.addEventListener('visibilitychange',function(){if(document.hidden)st()});
+/* מהאתר בחזרה לאפליקציה */document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href="#citi"]')){e.preventDefault();e.stopImmediatePropagation();location.href='index.html?app=1'}},true)})()}catch(e){}</script>
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -322,7 +328,7 @@ c&&c.addEventListener('click',hide);new MutationObserver(function(m,o){if(!H.cla
 <div id="toast" role="status"></div>
 <script src="si.js?v=4"></script>
 <script src="cats.js?v=4"></script>
-<script src="lnw.js?v=8"></script><script src="places.js?v=4"></script><script src="stkw.js?v=4"></script><script src="med.js?v=2"></script><script src="fix.js?v=2"></script><script src="qa.js?v=6"></script><script src="qsafe.js?v=1"></script><script src="stlay.js?v=10"></script><script src="st.js?v=66"></script><script src="script.js?v=n160"></script><script src="news.js?v=2"></script><script src="home.js?v=n128"></script><script src="sfx.js?v=1"></script>
+<script src="lnw.js?v=8"></script><script src="places.js?v=4"></script><script src="stkw.js?v=4"></script><script src="med.js?v=2"></script><script src="fix.js?v=2"></script><script src="qa.js?v=6"></script><script src="qsafe.js?v=1"></script><script src="stlay.js?v=10"></script><script src="st.js?v=66"></script><script src="script.js?v=n160"></script><script src="news.js?v=2"></script><script src="home.js?v=n129"></script><script src="sfx.js?v=1"></script>
 <script src="a11y.js?v=5"></script>
 <script src="upd.js?v=1" defer></script>
 <script>if(!APPB)document.write('<script src="quiz.js?v=2"><\/script><script src="game.js"><\/script><script src="brand.js?v=5"><\/script><script src="brandkit.js?v=2"><\/script><script src="ab.js?v=q120"><\/script><script src="snake.js"><\/script><script src="play3.js"><\/script>')</script>
