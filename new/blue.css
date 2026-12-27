@@ -323,3 +323,22 @@ html.blue .b-top .ah-vn{display:none!important}html.blue.app #chatpop .ahome{mar
 html.blue .fpan .fo-pi:has(>.fo-row,>.fo-acts,>.fo-pill){flex-flow:row wrap}html.blue .fpan .fo-inbox .fo-pi{flex-flow:column nowrap!important}
 html.blue.app .chatpop.ah-mode .chatw{padding-inline:0}
 html.blue.app #chatpop>.hpan:not(.fpan){bottom:calc(63px + env(safe-area-inset-bottom))}
+
+/* ===== מעבר לפי apple-design: תגובה מיד בלחיצה, וחלונות שנכנסים ויוצאים באותה דרך ===== */
+html.blue :is(button,summary,[role=button],a[class]):not(:disabled){-webkit-tap-highlight-color:transparent}
+html.blue :is(summary,.b-back,.b-lk,.b-ex,.b-oh,.b-ln,.b-cat,.b-ft li button,.b-ft li a,.mmenu button,.sh-q,.sh-m,.sh-c,.nm,.also-b,.b-ov a,.b-vo button,.hl button):active{opacity:.55}
+html.blue :is(.b-mn,.pbtn,.hx,.rd,.adv-x,.clr,.a11y-fab,.b-nv button,.ah-vw button,.qa-side button):active{scale:.92;transition-duration:.06s}
+html.blue :is(.loc-b,.loc-g,.ask2,.chip,.cqr,.cplus,.btn,.b-more,.b-cat,.bcg button,.adv-f button,.adv-o2 label,.adv-ck,.adv-s button,.appsw button,.prf-save,.prf-vbtn button,.prf-abtn button,.psw-b,.b-tb button,.b-mw .w button,.vo button,.b-or button,.ah-vsw,.ln-b,.rqs-ok,.fo-chip,#bPart,#qa-c button,.sbtn,form button[type=submit]):active{scale:.96}
+html.blue :is(.b-mn,.pbtn,.hx,.rd,.adv-x,.b-nv button,.loc-b,.ask2,.chip,.cqr,.btn,.b-more,.bcg button,.adv-f button,.prf-save,#bPart){transition:scale .2s var(--sp)}html.blue .ah-vw button{transition:color .25s,scale .2s var(--sp)!important}
+/* התפריט נפתח מהכפתור שלו ונסגר אליו. החלונות נפתחים מאותה פינה, ומסך הסינון עולה מלמטה ויורד. אפשר לסגור גם באמצע */
+@media(prefers-reduced-motion:no-preference){@supports(transition-behavior:allow-discrete){
+html.blue:not(.a11y-na) .mmenu{transform-origin:top left;transition:opacity .18s ease-out,scale .26s var(--sp),display .18s allow-discrete}html.blue:not(.a11y-na) .mmenu[hidden]{opacity:0;scale:.9;pointer-events:none}@starting-style{html.blue:not(.a11y-na) .mmenu:not([hidden]){opacity:0;scale:.9}}
+html.blue:not(.a11y-na) .hpan{transform-origin:top left;transition:opacity .2s ease-out,scale .28s var(--sp),display .2s allow-discrete}html.blue:not(.a11y-na) .hpan[hidden]{opacity:0;scale:.97;pointer-events:none}@starting-style{html.blue:not(.a11y-na) .hpan:not([hidden]){opacity:0;scale:.97}}
+html.blue:not(.a11y-na) .adv{transition:translate .36s var(--sp),display .36s allow-discrete}html.blue:not(.a11y-na) .adv[hidden]{translate:0 100%;pointer-events:none}@starting-style{html.blue:not(.a11y-na) .adv:not([hidden]){translate:0 100%}}
+}}
+/* חזרה בגרירה לצד. הגלילה וההגדלה בשתי אצבעות נשארות של הדפדפן */
+html.blue .b-sheet .bd{touch-action:pan-y pinch-zoom}html.blue .b-sheet .bd :is(button,a){touch-action:pan-y pinch-zoom}
+/* כותרות בכתב יד: האותיות הנטויות יוצאות מעט מהשורה */
+html.blue :is(.ahome,.b-sheet) h2:not(.c){padding-inline-start:.1em}
+/* מי שביקש ניגודיות גבוהה בטלפון */
+@media(prefers-contrast:more){html.blue{--li:#102a4fa6;--mu:#102a4f}html.blue .loc-b,html.blue .chip{border-color:var(--ink)}}

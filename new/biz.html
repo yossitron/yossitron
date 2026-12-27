@@ -180,12 +180,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
-<script src="si.js?v=4.7"></script>
-<script src="cats.js?v=4.7"></script>
-<script src="places.js?v=4.7"></script>
-<script src="med.js?v=2.7"></script>
-<script src="ask.js?v=1.7"></script><script src="sug.js?v=1.7"></script>
-<script src="qsafe.js?v=1.7"></script>
+<script src="si.js?v=4.8"></script>
+<script src="cats.js?v=4.8"></script>
+<script src="places.js?v=4.8"></script>
+<script src="med.js?v=2.8"></script>
+<script src="ask.js?v=1.8"></script><script src="sug.js?v=1.8"></script>
+<script src="qsafe.js?v=1.8"></script>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -263,7 +263,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
 </head>
-<script src="blue.js?v=1.7"></script>
+<script src="blue.js?v=1.8"></script>
 <body>
 <header class="hero">
   <span class="tag">קהילת פלוס מינוס</span>
@@ -830,7 +830,7 @@ function locOff(){LOC='';LOCOFF=1;try{localStorage.removeItem('pm-loc');sessionS
 window.addEventListener('storage',function(e){if(e.key!=='citi-prof')return;var was=LOC;locInit();if(LOC!==was&&!locOpen)locGo();});
 function locGo(){if(needQ&&cityIn(needQ[1])&&LOC)needQ=null;locDraw();if(all.length)render();if(!$('citi').hidden&&q.trim())citi();}
 /* שואלים פעם אחת בכל פתיחה של האפליקציה, רק אם אין מיקום ויש יותר מתוצאה אחת */
-function locAsk(){if(LOC||LOCNO||locOpen||collabMode||one||!norm(q)||lastRes.length<2||lastRes.length===all.length||advOn()||cityIn(ndOf())||window.__medIs&&__medIs(q))return;LOCNO=1;try{sessionStorage.setItem('pm-loc-no','1');}catch(e){}locOpen=true;locDraw();}
+function locAsk(){if(BLU||LOC||LOCNO||locOpen||collabMode||one||!norm(q)||lastRes.length<2||lastRes.length===all.length||advOn()||cityIn(ndOf())||window.__medIs&&__medIs(q))return;LOCNO=1;try{sessionStorage.setItem('pm-loc-no','1');}catch(e){}locOpen=true;locDraw();}
 $('loc').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;
   if(x.dataset.o){locOpen=true;return locDraw();}
   if(x.classList.contains('loc-x')){locOff();return locGo();}
@@ -1007,9 +1007,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 }).catch(function(){fail();auto();});
 })();
 </script>
-<script src="lnw.js?v=8.7"></script>
-<script src="rq.js?v=57.7"></script>
-<script src="stkw.js?v=4.7"></script><script src="stlay.js?v=10.7"></script><script src="st.js?v=66.7"></script>
+<script src="lnw.js?v=8.8"></script>
+<script src="rq.js?v=57.8"></script>
+<script src="stkw.js?v=4.8"></script><script src="stlay.js?v=10.8"></script><script src="st.js?v=66.8"></script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
@@ -1036,6 +1036,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
  new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
-<script src="sfx.js?v=1.7"></script>
+<script src="sfx.js?v=1.8"></script>
 </body>
 </html>
