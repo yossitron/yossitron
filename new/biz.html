@@ -180,12 +180,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
-<script src="si.js?v=4.8"></script>
-<script src="cats.js?v=4.8"></script>
-<script src="places.js?v=4.8"></script>
-<script src="med.js?v=2.8"></script>
-<script src="ask.js?v=1.8"></script><script src="sug.js?v=1.8"></script>
-<script src="qsafe.js?v=1.8"></script>
+<script src="si.js?v=4.9"></script>
+<script src="cats.js?v=4.9"></script>
+<script src="places.js?v=4.9"></script>
+<script src="med.js?v=2.9"></script>
+<script src="ask.js?v=1.9"></script><script src="sug.js?v=1.9"></script>
+<script src="qsafe.js?v=1.9"></script>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -263,7 +263,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
 </head>
-<script src="blue.js?v=1.8"></script>
+<script src="blue.js?v=1.9"></script>
 <body>
 <header class="hero">
   <span class="tag">קהילת פלוס מינוס</span>
@@ -866,10 +866,13 @@ function advSum(){var on=advOn(),e=$('advS');e.hidden=!on;document.querySelector
 var HX='שעה מסוימת';function hrT(f){return f.hour===HX?f.ht||'':f.hour;}function hrP(f){if(f.hour!==HX)return f.hour;if(!f.ht)return '';var h=+f.ht.split(':')[0];return h<5||h>=18?'ערב':h<13?'בוקר':'אחר הצהריים';}
 var advF=null,advC='';if(BLU){$('advB').querySelector('span').textContent='סינון';$('q').placeholder='מה מחפשים?';
   /* הצד שנבחר בראש האתר: לקוח מחפש בעל מקצוע, בעל עסק מחפש ספק או שותף */
-  window.__side=function(v){var B=v==='b';document.documentElement.dataset.side=v;if(!collabMode)$('q').placeholder=B?'ספק או שותף לעסק שלי':'מה מחפשים?';var p=$('bPart');if(B&&!p&&parent!==window){p=document.createElement('button');p.type='button';p.id='bPart';p.className='chip b-ca';p.textContent='שותפים לעסק שלי';p.onclick=function(e){e.stopPropagation();try{parent.BLUEH.part()}catch(x){}};$('chips').after(p)}if(p)p.hidden=!B};
+  window.__side=function(v){var B=v==='b';document.documentElement.dataset.side=v;if(!collabMode)$('q').placeholder=B?'ספק או שותף':'מה מחפשים?';var p=$('bPart');if(B&&!p&&parent!==window){p=document.createElement('button');p.type='button';p.id='bPart';p.className='chip b-ca';p.textContent='שותפים';p.setAttribute('aria-label','שותפים לעסק שלי');p.onclick=function(e){e.stopPropagation();try{parent.BLUEH.part()}catch(x){}};$('chips').after(p)}if(p)p.hidden=!B};
   try{__side(parent!==window&&parent.document.documentElement.dataset.side||'c')}catch(e){}
 
-  var nwB=document.createElement('button');nwB.type='button';nwB.id='nowB';nwB.className='loc-b';nwB.innerHTML='<i aria-hidden="true"></i><span>פנוי עכשיו</span>';$('advB').parentNode.appendChild(nwB);
+  var nwB=document.createElement('button');nwB.type='button';nwB.id='nowB';nwB.className='loc-b';nwB.innerHTML='<i aria-hidden="true"></i><span>פנוי עכשיו</span>';$('loc').parentNode.appendChild(nwB);
+  /* שורה ראשונה: סינון, כל הקטגוריות, ובצד של העסק גם שותפים. שורה שנייה: מי קרוב אליי ופנוי עכשיו */
+  var bR=document.createElement('div');bR.className='b-br';$('loc').parentNode.before(bR);bR.append($('advB'),$('chips'));if($('bPart'))$('chips').after($('bPart'));
+
   nwB.addEventListener('click',function(){if(!all.length)return;advOpen();[].forEach.call($('adv').querySelectorAll('[name=when]'),function(x){x.checked=x.value==='עכשיו';});$('advDt').hidden=true;advGo();});}
 /* פנוי עכשיו: רק מי שסימן שירות באותו יום, ולא סימן ימים או שעות אחרים */
 function nowOK(b){var X=b.X,d=new Date(),h=d.getHours(),D=X['ימי עבודה'],H=X['שעות'],w=__ask.GEN[0].o[d.getDay()<5?0:d.getDay()===5?1:2];return (X['זמינות']||[]).indexOf(__ask.GEN[2].o[0])>-1&&(!D||D.indexOf(w)>-1)&&(!H||H.indexOf('חירום בכל שעה')>-1||H.indexOf(h<5||h>=18?'ערב':h<13?'בוקר':'אחר הצהריים')>-1);}
@@ -1007,9 +1010,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 }).catch(function(){fail();auto();});
 })();
 </script>
-<script src="lnw.js?v=8.8"></script>
-<script src="rq.js?v=57.8"></script>
-<script src="stkw.js?v=4.8"></script><script src="stlay.js?v=10.8"></script><script src="st.js?v=66.8"></script>
+<script src="lnw.js?v=8.9"></script>
+<script src="rq.js?v=57.9"></script>
+<script src="stkw.js?v=4.9"></script><script src="stlay.js?v=10.9"></script><script src="st.js?v=66.9"></script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
@@ -1036,6 +1039,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
  new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
-<script src="sfx.js?v=1.8"></script>
+<script src="sfx.js?v=1.9"></script>
 </body>
 </html>
