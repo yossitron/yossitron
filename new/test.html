@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הוזמנתם לבדוק את ציטי</title>
+<meta name="description" content="הזמנה אישית: לנסות את החידושים של ציטי לפני כולם.">
+<meta name="theme-color" content="#17123F">
+<link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ציטי · קהילת פלוס מינוס">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="הוזמנתם לבדוק את ציטי לפני כולם">
+<meta property="og:description" content="סטטוסים לעסק, פורום בעלי עסקים ובקשות מחיר. הקישור אישי, נא לא להעביר.">
+<meta property="og:image" content="https://yossitron.github.io/yossitron/img/app/og-app.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- קישור בדיקה: test.html?k=<קוד>[&go=st|fo|rq]. הקוד נבדק בשרת (srv/live.js, רשימת TST). -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#17123F;color:#fff;font:400 17px/1.6 Heebo,Arial,sans-serif}
+main{max-width:520px;margin:0 auto;padding:28px 18px 40px}
+[hidden]{display:none!important}
+.top{text-align:center}.top img{height:120px;width:auto}
+h1{font:800 27px/1.25 Rubik,Heebo,sans-serif;margin:10px 0 8px;color:#FFD24A}
+h2{font:800 19px/1.3 Rubik,Heebo,sans-serif;margin:30px 0 10px}
+p{margin:0 0 10px}
+.go{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:18px;background:#fff;color:#17123F;text-decoration:none}
+.go img{width:44px;height:44px;object-fit:contain;flex:none}
+.go b{display:block;font:800 18px/1.3 Rubik,Heebo,sans-serif}.go small{display:block;font-size:15px;line-height:1.4;color:#4A4570}
+.go svg{margin-inline-start:auto;flex:none}
+.box{background:rgba(255,255,255,.09);border-radius:18px;padding:14px 16px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:0 0 6px}
+label{display:block;font-weight:700;margin:12px 0 5px}
+select,textarea,input{width:100%;font:400 17px/1.5 Heebo,Arial,sans-serif;color:#17123F;background:#fff;border:0;border-radius:12px;padding:11px 12px}
+textarea{min-height:110px;resize:vertical}
+button{font:800 17px/1.2 Rubik,Heebo,sans-serif;border:0;border-radius:14px;padding:14px 18px;cursor:pointer}
+.cta{width:100%;margin-top:12px;background:#FFC21A;color:#17123F}.cta:disabled{opacity:.6}
+.out{display:block;margin:26px auto 0;background:none;color:#CFC9F2;text-decoration:underline;font-weight:400;font-size:15px}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #FFD24A;outline-offset:2px}
+#say{min-height:1.6em;margin-top:10px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><img src="img/app/citi-shh.webp" alt="" width="37" height="120"><h1 id="t" tabindex="-1">בודקים את ההזמנה…</h1><p id="s" role="status">רק רגע.</p><button type="button" class="cta" id="re" hidden>לנסות שוב</button></div>
+ <div id="ok" hidden>
+  <h2>מה בודקים?</h2>
+  <a class="go" id="l-st" href="index.html?app=1#go-st"><img src="img/fo/mega.webp" alt=""><span><b>סטטוסים לעסק</b><small>כותבים כמה מילים, וציטי מעצב סטטוס מוכן</small></span></a>
+  <a class="go" id="l-fo" href="index.html?app=1#forum"><img src="img/fo/bulb.webp" alt=""><span><b>פורום בעלי העסקים</b><small>שואלים, עונים ומוצאים שיתופי פעולה</small></span></a>
+  <a class="go" id="l-rq" href="index.html?app=1#go-rq"><img src="img/fo/hand.webp" alt=""><span><b>בקשת זמינות ומחיר</b><small>בקשה אחת לכמה אנשי מקצוע</small></span></a>
+  <h2>טוב לדעת</h2>
+  <div class="box"><ul>
+   <li id="acc">כדי להעלות סטטוס, לכתוב בפורום או לשלוח בקשה צריך להתחבר לחשבון עם המייל. להעלאת סטטוס העסק צריך להיות רשום במאגר.</li>
+   <li>סטטוסים והודעות בפורום נשמרים באמת, וכל הבודקים רואים אותם. אפשר למחוק סטטוס בכל רגע.</li>
+   <li>בקשת מחיר לא נשלחת לעסקים. מקבלים דוגמה למייל שלכם.</li>
+   <li>מצאתם משהו לא ברור או תקלה? חוזרים לקישור הזה וכותבים לנו כאן למטה.</li>
+  </ul></div>
+  <h2>מה דעתכם?</h2>
+  <form id="f">
+   <label for="ab">על מה?</label>
+   <select id="ab"><option>סטטוסים</option><option>פורום</option><option>בקשת מחיר</option><option>משהו אחר</option></select>
+   <div id="nw"><label for="n">השם שלכם</label><input id="n" maxlength="60" autocomplete="name"></div>
+   <label for="x">מה קרה, או מה כדאי לשפר?</label>
+   <textarea id="x" maxlength="1500" required></textarea>
+   <button class="cta" id="fs">שליחה ליוסי</button>
+   <p id="say" role="status" aria-live="polite"></p>
+  </form>
+  <button type="button" class="out" id="out">יציאה ממצב בדיקה במכשיר הזה</button>
+ </div>
+</main>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec';
+var $=function(i){return document.getElementById(i)},Q=new URLSearchParams(location.search),GO={st:'l-st',fo:'l-fo',rq:'l-rq'};
+function get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+var k=(Q.get('k')||get('citi-test')).trim(),go=GO[Q.get('go')],me={};try{me=JSON.parse(get('citi-forum')||'{}')||{}}catch(e){}
+function say(t,s,re){$('t').textContent=t;$('s').textContent=s;$('re').hidden=!re}
+function run(){
+ if(!k)return say('הקישור לא שלם','כדאי לפתוח שוב את הקישור המלא שקיבלתם בהודעה.');
+ say('בודקים את ההזמנה…','רק רגע.');
+ fetch(API+'?tst=1&k='+encodeURIComponent(k)+'&token='+encodeURIComponent(me.token||'')).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ok||typeof j.test!=='boolean')throw 0;
+  if(!j.test){try{localStorage.removeItem('citi-test')}catch(e){}return say('הקישור כבר לא פעיל','תקופת הבדיקה הסתיימה או שהקישור הוחלף. אפשר לבקש מיוסי קישור חדש.')}
+  try{localStorage.setItem('citi-test',k);['citi-test-c','citi-test-off'].forEach(function(x){localStorage.removeItem(x)});sessionStorage.removeItem('citi-st')}catch(e){return say('הדפדפן חוסם שמירה','כדאי לפתוח את הקישור בחלון רגיל, לא בגלישה בסתר.')}
+  if(go)return location.href=$(go).href;
+  say('ברוכים הבאים לבדיקה','נפתחו לכם חידושים שעוד אף אחד לא רואה. נשמח שתנסו הכול ותגידו מה דעתכם.');
+  $('ok').hidden=false;$('nw').hidden=!!me.token;if(me.token)$('acc').textContent='אתם מחוברים'+(me.n?' בתור '+me.n:'')+'. להעלאת סטטוס העסק צריך להיות רשום במאגר.';
+ }).catch(function(){say('אין תשובה מהשרת','כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.',1)})}
+$('re').onclick=run;run();
+$('f').onsubmit=function(e){e.preventDefault();var x=$('x').value.trim(),b=$('fs');if(x.length<3){$('say').textContent='כתבו כמה מילים לפני השליחה.';$('x').focus();return}
+ b.disabled=true;$('say').textContent='שולחים…';
+ fetch(API,{method:'POST',body:new URLSearchParams({mode:'tstfb',k:k,token:me.token||'',n:$('n').value,ab:$('ab').value,x:x,ua:navigator.userAgent.slice(0,200)})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;
+  if(j&&j.ok){$('x').value='';$('say').textContent='תודה! זה הגיע ליוסי.'}else $('say').textContent=j&&j.error==='limit'?'נשלחו כבר הרבה הודעות היום. אפשר לנסות שוב מחר.':'השליחה לא הצליחה. כדאי לנסות שוב.'}).catch(function(){b.disabled=false;$('say').textContent='אין חיבור. הטקסט נשמר כאן, נסו שוב.'})};
+$('out').onclick=function(){try{localStorage.removeItem('citi-test');localStorage.setItem('citi-test-off','1');sessionStorage.removeItem('citi-st')}catch(e){}$('ok').hidden=true;say('יצאתם ממצב בדיקה','האפליקציה חזרה להיות כמו אצל כולם. כדי לחזור לבדיקה פותחים שוב את הקישור.')};
+})();
+</script>
+</body>
+</html>
