@@ -343,8 +343,24 @@ html.blue :is(.ahome,.b-sheet) h2:not(.c){padding-inline-start:.1em}
 /* מי שביקש ניגודיות גבוהה בטלפון */
 @media(prefers-contrast:more){html.blue{--li:#102a4fa6;--mu:#102a4f}html.blue .loc-b,html.blue .chip{border-color:var(--ink)}}
 /* כפתורי החיפוש בשתי שורות */
-html.blue .b-br{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}html.blue .b-br #chips{display:contents}html.blue .b-br .adv-b{order:-1;flex:none;background:var(--ink);border-color:var(--ink);color:#fff}html.blue .b-br:has(~.lrow.off) .adv-b,html.blue.one-m .b-br{display:none}
+html.blue .b-br{display:flex;flex-wrap:nowrap;gap:8px;margin-top:10px}html.blue .b-br #chips{display:contents}html.blue .b-br .adv-b{order:-1;flex:none;background:var(--ink);border-color:var(--ink);color:#fff}html.blue.one-m .b-br{display:none}html.blue .adv-s .adv-ed{display:none}
 html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{font-size:16px}@media(max-width:400px){html.blue.emb .b-br{gap:6px}html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{padding-inline:10px!important;gap:5px;font-size:15px}}@media(max-width:345px){html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{padding-inline:6px!important;font-size:14px}html.blue.emb .b-br .adv-b svg{width:15px}html.blue.emb .b-br{gap:4px}}
 html.blue #bPart[hidden]{display:none}html.blue .b-ca{display:inline-flex;align-items:center;gap:7px}html.blue .b-ca i{width:7px;height:7px;margin-top:-4px;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(45deg)}html.blue .b-br .chip.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 html.blue .st-c{width:78px}html.blue .st-n{max-width:78px;font-size:14px}
 html.blue .b-ca.on i{border-color:#fff}html.blue #bcats .adv-m{padding:16px 16px 28px}
+/* תמיד שורה אחת: רק שם הקטגוריה מתקצר */
+html.blue .b-br>*,html.blue .b-br .chip{flex:none}html.blue .b-br .b-ca{flex:0 1 auto;min-width:0}html.blue .b-ca span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.blue .b-ca i{flex:none}
+/* בחירת כמה קטגוריות, ברשימה קטנה */
+html.blue #bcats .adv-m{padding:12px 14px}html.blue #bcats .bcg{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:8px}
+html.blue #bcats .bcg button{flex-direction:row;align-items:center;gap:9px;min-height:60px;padding:6px 10px 6px 8px;border-radius:16px;position:relative}html.blue #bcats .bcg button .bi{flex:none;width:40px;height:40px;padding:5px;border-radius:12px;background:var(--sky)}html.blue #bcats .bcg .bi svg{width:100%;height:100%}
+html.blue #bcats .bcg button>span:last-child{padding:0;flex:1;min-width:0}html.blue #bcats .bcg b{font-size:16px;line-height:1.15}html.blue #bcats .bcg small{margin-top:1px;font-size:14px}
+html.blue #bcats .bcg [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}html.blue #bcats .bcg [aria-pressed=true] small{color:#d7e6f4}
+html.blue #bcats .bc-no:disabled{opacity:.4}html.blue .b-gh{grid-column:1/-1;margin:14px 0 0;color:var(--ink);font:700 21px/1.3 var(--bd)}
+/* המיקום שנבחר וההסרה שלו: כפתור אחד */
+html.blue .loc-s:has(.loc-x){gap:0;border:1.5px solid var(--ink);border-radius:40px;background:#fff;min-height:44px}html.blue .loc-s:has(.loc-x) .loc-b{border:0;background:none;min-height:41px;padding-inline-end:4px!important}html.blue .loc-s .loc-b u{display:none}html.blue .loc-x{width:40px;height:41px;color:var(--ink);cursor:pointer}
+/* בגלילה נשארת רק שורת החיפוש, על רקע לבן מלא */
+html.blue:not(.emb) .bar{position:static}html.blue.emb #sb::before{bottom:-8px!important}
+html.blue #bcats .bcg .bc-al{grid-column:1/-1;flex-direction:row;justify-content:space-between;min-height:50px;padding:6px 14px}html.blue #bcats .bc-al small{margin:0}html.blue #bcats .bc-go:disabled{opacity:.45}
+/* פחות כפתורים: התצוגה נמצאת בתחתית הבית, ובמסך מגע מחליקים בלי חצים */
+html.blue.app .a11y-fab,html.blue.app:not(.b-cst) .add-fab{display:none!important}
+@media (hover:none){html.blue .ahome .b-ar :is([data-m],[data-r]){display:none}}
