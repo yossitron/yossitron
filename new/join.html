@@ -132,7 +132,7 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 .fq{position:relative}.fq[hidden]{display:none}.fq input{padding-left:52px}.fq #fqA{position:absolute;left:5px;top:5px;bottom:5px;width:44px;padding:0;background:none;box-shadow:none;border-radius:9px;display:grid;place-items:center;color:var(--navy)}.fq #fqA:active{transform:none}.fq #fqA svg{width:20px;height:20px;transition:transform .2s}.fq #fqA[aria-expanded=true] svg{transform:rotate(180deg)}.fq #fqA:focus-visible{outline:3px solid #7C6BFF}
 .fql{position:absolute;z-index:20;top:calc(100% + 6px);right:0;left:0;max-height:min(330px,46vh);overflow:auto;overscroll-behavior:contain;background:#fff;border:1.5px solid #CFC5F5;border-radius:14px;box-shadow:0 14px 34px rgba(23,18,63,.2);padding:6px}.fql[hidden]{display:none}.fqh{font-size:13.5px;font-weight:700;color:#5B5876;padding:8px 10px 5px}.fqo{min-height:46px;padding:8px 10px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.35}.fqo b{font-size:16px;color:var(--navy)}.fqo small{font-size:13.5px;color:#5B5876}.fqo:hover,.fqo[aria-selected=true]{background:#FFF3CC}#fqN:empty{display:none}
 </style>
-<script src="blue.js?v=1.6"></script>
+<script src="blue.js?v=1.7"></script>
 </head>
 <body>
 <header class="hero">
@@ -512,7 +512,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
 })();
 </script>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}</style>
-<script src="places.js?v=4.6"></script><script src="si.js?v=4.6"></script><script src="cats.js?v=4.6"></script><script src="ask.js?v=1.6"></script><script src="sug.js?v=1.6"></script><script src="fields.js?v=1.6"></script>
+<script src="places.js?v=4.7"></script><script src="si.js?v=4.7"></script><script src="cats.js?v=4.7"></script><script src="ask.js?v=1.7"></script><script src="sug.js?v=1.7"></script><script src="fields.js?v=1.7"></script>
 <script>
 /* פרטים להתאמה מדויקת: אותן שאלות כמו בחיפוש המתקדם (ask.js). הכול לא חובה */
 (function () {
@@ -668,6 +668,15 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
   });
 })();
 </script>
-<script src="sfx.js?v=1.6"></script>
+<script src="sfx.js?v=1.7"></script>
+<script>
+/* עיצוב כחול: עזרה לכתוב משפט משכנע ב"מה מייחד אתכם", כי הוא מוצג בדף הבית */
+(function(){if(!document.documentElement.classList.contains('blue'))return;var u=document.getElementById('unique');if(!u)return;var w=u.parentNode,l=w.querySelector('label');
+l.textContent='משפט אחד שישכנע לקוח לבחור בכם';u.placeholder='למשל: תיקון תוך 24 שעות, או שהביקור בחינם';w.className='uq';
+var h=document.createElement('div');h.className='uq-h';h.innerHTML='<p>המשפט יכול להופיע בדף הבית, ליד שם העסק. כותבים דבר אחד שאפשר לבדוק: זמן, מספר, אחריות או התמחות.</p><p><b>משכנע:</b> "15 שנה בשיפוץ חדרי רחצה, עם אחריות של שנה בכתב"</p><p><b>פחות משכנע:</b> "שירות אמין ומקצועי"</p>';l.after(h);
+var m=document.createElement('p');m.className='uq-m';m.setAttribute('role','status');u.after(m);
+var G=/אמי[ןנ]|מקצועי|איכותי|אדיב|מסור|הטוב ביותר|מכל הלב|יחס אישי|שירות מעולה|מחיר(ים)? (הוגנ|נוח|טוב)/,S=/\d|שנ(ה|ים|ות)|שעות|אחריות|בחינם|ללא עלות|רק |היחיד|בלי |עד הבית|תוך|במקום|מתמח|אחרי|מומח/;
+u.addEventListener('input',function(){var v=u.value.trim();m.textContent=v.length>5&&G.test(v)&&!S.test(v)?'כמעט כל עסק כותב את זה. מה אצלכם אחר? אפשר להוסיף זמן, מספר או אחריות.':''})})();
+</script>
 </body>
 </html>

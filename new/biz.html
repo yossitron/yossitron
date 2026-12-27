@@ -180,12 +180,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
-<script src="si.js?v=4.6"></script>
-<script src="cats.js?v=4.6"></script>
-<script src="places.js?v=4.6"></script>
-<script src="med.js?v=2.6"></script>
-<script src="ask.js?v=1.6"></script><script src="sug.js?v=1.6"></script>
-<script src="qsafe.js?v=1.6"></script>
+<script src="si.js?v=4.7"></script>
+<script src="cats.js?v=4.7"></script>
+<script src="places.js?v=4.7"></script>
+<script src="med.js?v=2.7"></script>
+<script src="ask.js?v=1.7"></script><script src="sug.js?v=1.7"></script>
+<script src="qsafe.js?v=1.7"></script>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -263,7 +263,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
 </head>
-<script src="blue.js?v=1.6"></script>
+<script src="blue.js?v=1.7"></script>
 <body>
 <header class="hero">
   <span class="tag">קהילת פלוס מינוס</span>
@@ -384,6 +384,7 @@ function chips(){
   var list=G.concat([OTHER]).filter(function(g){return c[g[0]];});
   var h='<button class="chip'+(cur==='all'?' on':'')+'" aria-pressed="'+(cur==='all')+'" data-k="all">הכול<small>'+all.length+'</small></button>';
   list.forEach(function(g){h+='<button class="chip'+(cur===g[0]?' on':'')+'" aria-pressed="'+(cur===g[0])+'" data-k="'+g[0]+'">'+g[1]+' '+esc(g[2])+'<small>'+c[g[0]]+'</small></button>';});
+  if(BLU){var g1=list.filter(function(g){return g[0]===cur;})[0];h=(g1?'<button type="button" class="chip on" data-k="all" aria-label="הסרת הקטגוריה '+esc(g1[2])+'">'+esc(g1[2])+' <span aria-hidden="true">✕</span></button>':'')+'<button type="button" class="chip b-ca">'+(g1?'קטגוריה אחרת':'כל הקטגוריות')+'</button>';}
   $('chips').innerHTML=h;$('sC').textContent=list.length;$('sN').textContent=all.length;
 }
 
@@ -478,9 +479,10 @@ function render(){if(one)return renderOne();var F=find(q,cur),words=F.words,res=
   if(AD&&!words.length)res=rankPro(res,[],nd).l;
   else if(words.length&&(!F.loose||AD)){var dw=doers(words);res=rankPro(res,words,nd).l;if(!dw){var hi=res.filter(function(b){return score(b,words)>0;});res=hi.concat(res.filter(function(b){return hi.indexOf(b)<0;}));}}
   else if(lc&&(words.length||cur!=='all')){res=res.map(function(b,i){return {b:b,i:i,s:words.length&&(score(b,words)>0||F.loose&&i<8)?1:0,l:locLv(b,lc)};}).sort(function(a,b){return b.s-a.s||b.l-a.l||a.i-b.i;}).map(function(x){return x.b;});}
-  if(AD&&ADV.strict&&lc){var nr=res.filter(function(b){return locLv(b,lc,ADV.how!=='אונליין')>1;});if(nr.length&&nr.length<res.length)nt+='. '+(res.length-nr.length===1?'עסק אחד שלא כתב שהוא עובד באזור לא מוצג':(res.length-nr.length)+' עסקים שלא כתבו שהם עובדים באזור לא מוצגים');if(nr.length){res=nr;also=[];}}
+  if(AD&&BLU){var rq0=res.length;res=reqF(res,ADV.req);if(ADV.req.length)also=[];ADV.no=res.length?0:rq0;}
+  else if(AD&&ADV.strict&&lc){var nr=res.filter(function(b){return locLv(b,lc,ADV.how!=='אונליין')>1;});if(nr.length&&nr.length<res.length)nt+='. '+(res.length-nr.length===1?'עסק אחד שלא כתב שהוא עובד באזור לא מוצג':(res.length-nr.length)+' עסקים שלא כתבו שהם עובדים באזור לא מוצגים');if(nr.length){res=nr;also=[];}}
   if(!AD&&PICK&&PICK.q===q.trim()&&!F.loose){var pf=PICK.p.map(function(ph){return res.filter(function(b){return digits(b.phone).slice(-9)===ph;})[0];}).filter(Boolean);res=pf.concat(res.filter(function(b){return pf.indexOf(b)<0;}));}
-  lastRes=res;askSave();
+  lastRes=res;askSave();startV();
   renderOut(words,res,also);
   if(lc&&res.length&&(words.length||cur!=='all'))$('cnt').innerHTML+=res.some(function(b){return locLv(b,lc)>1;})?'. קודם מי שעובד באזור '+esc(lc):'. אף אחד מהם לא כתב שהוא עובד באזור '+esc(lc)+', כדאי לשאול';if(nt)$('cnt').innerHTML+=nt+'.';if(AD){$('ask2').hidden=true;if(ADV.today&&res.length){var td=res.filter(function(b){var J=advJ(b);return b.X['זמינות']&&J.y.indexOf('שירות באותו יום')>-1&&!J.n.some(function(x){return /^לא סימן שהוא עובד/.test(x);});}).length;$('cnt').innerHTML+=td?' '+(td===1?'עסק אחד סימן':td+' עסקים סימנו')+' שאפשר לקבל מהם שירות באותו יום. אצל השאר כדאי לשאול.':' אף עסק עוד לא סימן שהוא נותן שירות באותו יום, כדאי לשאול.';}}}
 // נכנסו מקישור ששותף: מוצג רק העסק הזה, עם מעבר לכל המאגר
@@ -503,7 +505,7 @@ function fixQ(raw,words){if(/(^| )(ה|ב|ל)?(שן|שיניים|שיני|רכב|
   return f&&rest.length&&rest.length<words.length?rest:null;}
 var TRD=/שיפוצ|אינסטל|שרברב|חשמלאי|מנעולן|מעצב|עיצוב|ניקיון|מוכר|חנות/;
 // מי באמת עושה את זה, לפי מה שכתוב בשם ובשירותים (אותם כללים כמו HPRO בשרת). מציגים את כולם, גם אם זה לא הדבר הראשון שהם כתבו
-var DOES=[[/^(עיצוב|מעצב|מעצבת|מעצבי) אירועים$/,/עיצוב (ו?הפקת |ו?הפקה )?(של )?אירוע|הפקה ועיצוב/,/^$/],[/^(לוגו|לוגואים|מיתוג|(עיצוב|מעצב|מעצבת) לוגו)$/,/מיתוג|שפה גרפית|לוגו/,/שוקולד|בלונים|מארזים|סדר כספי/],[/^(מאמן|מאמנת|מאמנים|אימון|קואצינג|מאמן אישי|מאמנת אישית|אימון אישי|אימון מנטלי)$/,/אימון (אישי|מנטלי)|מאמן|ייעוץ,? אימון/,/כלכלת המשפחה/],[/^(שליחויות|שליח|שליחים|משלוח|משלוחים)$/,/שליחויות|משלוחים/,/איפור/],[/^(ניהול )?כספים$/,/ניהול כספים|מנהלי כספים|פיננס|תזרים/,/תכשיט|משכנת/],[/^(אינסטלטור|אינסטלטורים|שרברב|שרברבים|אינסטלציה)$/,/אינסטל|שרברב|ביוב|פתיחת סתימ/,/חנות/],[/^(חשמלאי|חשמלאים)$/,/חשמלאי|עבודות חשמל|חיבורי חשמל|תיקוני חשמל/,/תיקון מוצרי/],[/^(מנעולן|מנעולנים)$/,/מנעול/,/^$/],[/^סלולר$/,/(תיקון|תיקוני|מעבדת).{0,40}(סלולר|טלפונ|נייד)|סלולר.{0,40}תיקון/,/^$/]];
+var DOES=[[/^(עיצוב|מעצב|מעצבת|מעצבי) אירועים$/,/עיצוב (ו?הפקת |ו?הפקה )?(של )?אירוע|הפקה ועיצוב/,/^$/],[/^(לוגו|לוגואים|מיתוג|(עיצוב|מעצב|מעצבת) לוגו)$/,/מיתוג|שפה גרפית|לוגו/,/שוקולד|בלונים|מארזים|סדר כספי/],[/^(מאמן|מאמנת|מאמנים|אימון|קואצינג|מאמן אישי|מאמנת אישית|אימון אישי|אימון מנטלי)$/,/אימון (אישי|מנטלי)|מאמן|ייעוץ,? אימון/,/כלכלת המשפחה/],[/^(שליחויות|שליח|שליחים|משלוח|משלוחים)$/,/שליחויות|משלוחים/,/איפור/],[/^(ניהול )?כספים$/,/ניהול כספים|מנהלי כספים|פיננס|תזרים/,/תכשיט|משכנת/],[/^(אינסטלטור|אינסטלטורים|שרברב|שרברבים|אינסטלציה)$/,/אינסטל|שרברב|ביוב|פתיחת סתימ/,/חנות/],[/^(חשמלאי|חשמלאים)$/,BLU?/חשמלאי|(עבודות|חיבורי|תיקוני|תקלות|התקנות) חשמל|(פרויקטים|עבודות) בחשמל|חשמל ותקשורת|הנדסת חשמל/:/חשמלאי|עבודות חשמל|חיבורי חשמל|תיקוני חשמל/,/תיקון מוצרי/],[/^(מנעולן|מנעולנים)$/,/מנעול/,/^$/],[/^סלולר$/,/(תיקון|תיקוני|מעבדת).{0,40}(סלולר|טלפונ|נייד)|סלולר.{0,40}תיקון/,/^$/]];
 function doers(words){var wj=words.join(' '),d=DOES.filter(function(x){return x[0].test(wj);})[0];return d?function(b){var c=norm(b.name)+', '+norm(b.services);return d[1].test(c)&&!d[2].test(c);}:null;}
 // החיפוש עצמו (משמש גם את "בקשה לאנשי מקצוע" לפי מה שהמשתמש כותב)
 function specW(words){var s=words.filter(function(w){return !GENW.test(w)&&!CTXW.test(w);});if(s.length)return s;s=words.filter(function(w){return !GENW.test(w);});return s.length?s:words;}
@@ -562,7 +564,8 @@ window.__rqFind=function(t){var F=find(t,'all'),L0=!!F.loose;
   return {res:P.concat(A.filter(function(b){return P.indexOf(b)<0;})),n:P.length,loose:L0};};
 function renderOut(words,res,also){
   var h='',cd=BLU?cardB:card;
-  if(!res.length){h='<div class="empty">'+noMatch(q,'אין לנו עדיין איש מקצוע'+(q.trim()?' בתחום "'+esc(q.trim())+'"':' כזה')+' במאגר','אפשר לנסות מילה אחרת, או <a href="#" class="goai">לתת לציטי לחפש</a>.')+'</div>';}
+  if(!res.length&&advOn()&&ADV.no){var nw=ADV.req.length===1&&ADV.req[0][0]==='פנוי עכשיו',nq=ADV.no===1?'עסק אחד':ADV.no+' עסקים';h='<div class="empty b-no"><b>'+(nw?'עוד אין עסק שסימן שהוא פנוי עכשיו':'אין עדיין עסק שסימן: '+esc(ADV.req.map(function(x){return x[0];}).join(', ')))+'</b><p>'+(nw?'אפשר לראות '+nq+', ולשאול בוואטסאפ מי פנוי. השאלה כבר תהיה כתובה בהודעה.':'יש '+nq+' שמתאימים לשאר מה שביקשת. אפשר לשאול על זה ישירות.')+'</p><button type="button" class="b-more b-lo">'+(ADV.no===1?'להציג אותו':'להציג אותם')+'</button></div>';}
+  else if(!res.length){h='<div class="empty">'+noMatch(q,'אין לנו עדיין איש מקצוע'+(q.trim()?' בתחום "'+esc(q.trim())+'"':' כזה')+(BLU?'':' במאגר'),'אפשר לנסות מילה אחרת, או <a href="#" class="goai">לתת לציטי לחפש</a>.')+'</div>';}
   else if(BLU&&cur==='all'&&!words.length){
     (advOn()?res:mixB(res)).forEach(function(b,i){h+=i<12?cardB(b,i):cardB(b,i).replace('<article class="card bc"','<article class="card bc xm"');});
     if(res.length>12)h+='<button type="button" class="b-more">עוד עסקים</button>';
@@ -586,7 +589,7 @@ function renderOut(words,res,also){
 // סגירה ופתיחה של קבוצות (תחומים) בתוצאות; נשמר במכשיר
 // הקטגוריות סגורות כברירת מחדל; מה שנפתח נשמר רק עד סגירת האפליקציה
 var OPEN={};try{OPEN=JSON.parse(sessionStorage.getItem('biz-open')||'{}')||{};localStorage.removeItem('biz-shut');}catch(e){}
-$('grid').addEventListener('click',function(e){var m=e.target.closest('.b-more');if(m){var L=$('grid').querySelectorAll('.card.xm');[].slice.call(L,0,24).forEach(function(c){c.classList.remove('xm');});if(L.length<=24)m.remove();else $('grid').appendChild(m);if(L[0])L[0].querySelector('.nm').focus({preventScroll:true});return;}
+$('grid').addEventListener('click',function(e){if(e.target.closest('.b-lo')){ADV.req=[];return render();}var m=e.target.closest('.b-more');if(m){var L=$('grid').querySelectorAll('.card.xm');[].slice.call(L,0,24).forEach(function(c){c.classList.remove('xm');});if(L.length<=24)m.remove();else $('grid').appendChild(m);if(L[0])L[0].querySelector('.nm').focus({preventScroll:true});return;}
   var c=BLU&&e.target.closest('.card.bc');if(!c||e.target.closest('a,.b-hb,.fx,.shr'))return;var id=c.querySelector('.shr').dataset.b,P=null;try{P=window.parent!==window&&window.parent.BLUEH;}catch(x){}if(P&&P.file&&P.file(id))return;var f=c.querySelector('.fx');f.hidden=!f.hidden;c.querySelector('.nm').setAttribute('aria-expanded',String(!f.hidden));});
 function secApply(){[].forEach.call($('grid').querySelectorAll('.sec.tg'),function(x){var k=x.getAttribute('data-g'),o=!!OPEN[k];x.setAttribute('aria-expanded',String(o));[].forEach.call($('grid').querySelectorAll('.card[data-g="'+k+'"]'),function(c){c.hidden=!o;});});}
 $('grid').addEventListener('click',function(e){var y=e.target.closest('.also-b');if(y){[].forEach.call($('grid').querySelectorAll('.card.xc'),function(c){c.hidden=false;});y.remove();return;}});
@@ -609,9 +612,19 @@ function fail(){
   [].forEach.call(document.querySelectorAll('.stats b'),function(b){if(b.textContent==='…')b.parentNode.hidden=true;});;
 }
 
-$('chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;oneOff();cur=c.getAttribute('data-k');chips();render();c=document.querySelector('.chip.on');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});window.scrollTo({top:$('grid').offsetTop-170,behavior:'smooth'});});
+/* מסך הפתיחה הכחול: רק שורת החיפוש. העסקים מוצגים אחרי חיפוש, קטגוריה או סינון. al=1: כל העסקים */
+var ALLV=/[?&]al=1/.test(location.search);
+function startV(){document.documentElement.classList.toggle('b-start',BLU&&!ALLV&&!one&&!collabMode&&cur==='all'&&!q.trim()&&!advOn());}
+function catsOpen(){var D=$('bcats');if(!D){D=document.createElement('div');D.id='bcats';D.className='adv';D.tabIndex=-1;D.setAttribute('role','dialog');D.setAttribute('aria-modal','true');D.setAttribute('aria-labelledby','bcT');document.body.appendChild(D);
+    D.addEventListener('keydown',function(e){if(e.key==='Escape')return catsShut();if(e.key==='Tab'){var x=D.querySelectorAll('button'),a=x[0],z=x[x.length-1];if(e.shiftKey&&(document.activeElement===a||document.activeElement===D)){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+    D.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.k){oneOff();ADV=advF=null;q='';$('q').value='';$('sb').classList.remove('has');ALLV=b.dataset.k==='all';cur=b.dataset.k;chips();render();locDraw();}catsShut();if(b.dataset.k)window.scrollTo(0,0);});}
+  var c={},n1=function(n){return n===1?'עסק אחד':n+' עסקים';};all.forEach(function(b){c[b.g[0]]=(c[b.g[0]]||0)+1;});
+  D.innerHTML='<div class="adv-h"><div><h2 id="bcT">כל הקטגוריות</h2></div><button type="button" class="adv-x" aria-label="סגירה">✕</button></div><div class="adv-m"><div class="bcg">'+G.concat([OTHER]).filter(function(g){return c[g[0]];}).map(function(g){return '<button type="button" data-k="'+g[0]+'"><span class="bi" aria-hidden="true">'+(window.BART?BART.svg(g[0]):'')+'</span><span><b>'+esc(g[2])+'</b><small>'+n1(c[g[0]])+'</small></span></button>';}).join('')+'</div><button type="button" class="b-more" data-k="all">כל '+all.length+' העסקים</button></div>';
+  D.hidden=false;document.documentElement.classList.add('adv-o');advUp(true);D.focus({preventScroll:true});}
+function catsShut(){$('bcats').hidden=true;document.documentElement.classList.remove('adv-o');advUp(false);var b=document.querySelector('.b-ca');if(b)b.focus({preventScroll:true});}
+$('chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;if(c.classList.contains('b-ca'))return catsOpen();if(BLU)ALLV=false;oneOff();cur=c.getAttribute('data-k');chips();render();c=document.querySelector('.chip.on');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});window.scrollTo({top:$('grid').offsetTop-170,behavior:'smooth'});});
 var t;$('q').addEventListener('input',function(){oneOff();q=this.value;$('sb').classList.toggle('has',!!q);clearTimeout(t);t=setTimeout(function(){if(all.length)render();},150);});
-$('clr').addEventListener('click',function(){oneOff();clearTimeout(at);cseq++;$('citi').hidden=true;lastAsk='';$('q').value='';q='';$('sb').classList.remove('has');render();$('q').focus();});
+$('clr').addEventListener('click',function(){ALLV=false;oneOff();clearTimeout(at);cseq++;$('citi').hidden=true;lastAsk='';$('q').value='';q='';$('sb').classList.remove('has');render();$('q').focus();});
 window.addEventListener('scroll',function(){$('up').classList.toggle('show',scrollY>700);},{passive:true});
 $('up').addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
 
@@ -801,7 +814,7 @@ $('ask2').addEventListener('click',citi);
 var collabMode=false;
 $('collab').addEventListener('click',function(){collabMode=!collabMode;this.classList.toggle('on',collabMode);
   ADV=null;advSum();locOpen=false;locDraw();$('advB').hidden=collabMode;if(collabMode){this.textContent='🤝 כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
-  else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder='מה מחפשים? למשל: משכנתא, צלם';}});
+  else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder=BLU?'מה מחפשים?':'מה מחפשים? למשל: משכנתא, צלם';}});
 $('cmore').addEventListener('click',function(e){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:BLU&&!collabMode&&lastAsk?cwaL.map(function(x){return {n:x.n,u:bookU(x.u,lastAsk)};}):cwaL}));}catch(x){}if(document.documentElement.classList.contains('emb')&&window.parent!==window){e.preventDefault();window.parent.postMessage({citi:'pmchat'},location.origin);}});
 $('cwa').addEventListener('click',function(e){var b=e.target.closest('[data-mq]');if(!b)return;clearTimeout(at);oneOff();q=lastAsk=b.dataset.mq;cur='all';chips();$('q').value=q;$('sb').classList.add('has');cseq++;$('citi').hidden=true;render();$('cnt').scrollIntoView({behavior:'smooth',block:'center'});});
 $('cx').addEventListener('click',function(){cseq++;window.__medReset&&__medReset();$('citi').hidden=true;});
@@ -811,7 +824,7 @@ function locDraw(){var d=$('loc'),inQ=cityIn(ndOf());d.hidden=!!one||collabMode|
   if(!locOpen){d.innerHTML='<div class="loc-s"><button type="button" class="loc-b" data-o="1">'+PIN+(inQ||LOC?'<span>'+(BLU?'':'מיקום'+(!inQ&&LOC===LOCP?' מהפרופיל':'')+': ')+esc(inQ||LOC)+'</span>'+(inQ?'':' <u>שינוי</u>'):'<span>'+(BLU?'מי קרוב אליי':'לבחור מיקום ולקבל את מי שקרוב')+'</span>')+'</button>'+(!inQ&&LOC?'<button type="button" class="loc-x" aria-label="הסרת המיקום">✕</button>':'')+'</div>';return;}
   d.innerHTML='<div class="loc-p" role="group" aria-label="בחירת מיקום"><b>איפה צריך את השירות?</b><small>כך יופיעו קודם אנשי מקצוע שעובדים באזור.</small><button type="button" class="loc-g">'+PIN+'<span>המיקום שלי עכשיו</span></button>'+(LOCP&&LOCP!==LOC?'<button type="button" class="loc-f">המיקום מהפרופיל: '+esc(LOCP)+'</button>':'')+'<input type="text" id="locI" placeholder="או להקליד עיר או שכונה" maxlength="40" aria-label="עיר או שכונה" enterkeyhint="done"><div class="loc-n" role="status"></div><button type="button" class="loc-k">לא משנה לי המיקום</button></div>';
   citiPlaces.attach($('locI'),{geo:false,skip:['כל הארץ','אונליין'],onPick:locSet});$('locI').addEventListener('focus',function(){var i=this;setTimeout(function(){if(i.isConnected)i.scrollIntoView({block:'start',behavior:'smooth'});},350);});}
-function locSet(v){var c=String(v||'').split(',').pop().trim();c=cityIn(c)||(geoOf(c)?c:'');if(!c){var n=$('loc').querySelector('.loc-n');if(n)n.textContent='לא מצאתי את העיר הזו. אפשר לבחור מהרשימה שנפתחת בהקלדה, או עיר קרובה.';return;}LOC=c;LOCOFF=0;locOpen=false;try{sessionStorage.removeItem('pm-loc-off');if(c===LOCP)localStorage.removeItem('pm-loc');else localStorage.setItem('pm-loc',c);}catch(e){}locGo();}
+function locSet(v){var c=String(v||'').split(',').pop().trim();c=cityIn(c)||(geoOf(c)?c:'');if(!c){var n=$('loc').querySelector('.loc-n');if(n)n.textContent='לא מצאתי את העיר הזו. אפשר לבחור מהרשימה שנפתחת בהקלדה, או עיר קרובה.';return;}LOC=c;LOCOFF=0;locOpen=false;if(BLU)ALLV=true;try{sessionStorage.removeItem('pm-loc-off');if(c===LOCP)localStorage.removeItem('pm-loc');else localStorage.setItem('pm-loc',c);}catch(e){}locGo();}
 function locOff(){LOC='';LOCOFF=1;try{localStorage.removeItem('pm-loc');sessionStorage.setItem('pm-loc-off','1');sessionStorage.setItem('pm-loc-no','1');}catch(e){}LOCNO=1;}
 /* הפרופיל השתנה בזמן שהמאגר פתוח */
 window.addEventListener('storage',function(e){if(e.key!=='citi-prof')return;var was=LOC;locInit();if(LOC!==was&&!locOpen)locGo();});
@@ -849,7 +862,17 @@ function advP(b){if(!advOn())return 0;var p=advFar(b)?-60:0;if(ADV.job&&advHas(b
   if(ADV.how==='אונליין'&&places(b,'').indexOf('אונליין')>-1)p+=8;
   var n=0;ADV.tok.forEach(function(w){if(hitW(b.th,w))n++;});return p+Math.min(9,n*3);}
 function advSum(){var on=advOn(),e=$('advS');e.hidden=!on;document.querySelector('.lrow').classList.toggle('off',on);if(on)e.innerHTML='<b>'+(BLU?'הסינון שלך':'החיפוש המתקדם שלך')+'</b><p>'+ADV.sum.map(esc).join(' · ')+'</p><div><button type="button" class="adv-ed">'+(BLU?'שינוי':'שינוי הפרטים')+'</button><button type="button" class="adv-cl">ניקוי</button></div>';}
-var advF=null,advC='';if(BLU)$('advB').querySelector('span').textContent='סינון';
+/* שעה מסוימת: בהודעה נכתבת השעה עצמה, ולהתאמה משתמשים בחלק היום */
+var HX='שעה מסוימת';function hrT(f){return f.hour===HX?f.ht||'':f.hour;}function hrP(f){if(f.hour!==HX)return f.hour;if(!f.ht)return '';var h=+f.ht.split(':')[0];return h<5||h>=18?'ערב':h<13?'בוקר':'אחר הצהריים';}
+var advF=null,advC='';if(BLU){$('advB').querySelector('span').textContent='סינון';$('q').placeholder='מה מחפשים?';
+  /* הצד שנבחר בראש האתר: לקוח מחפש בעל מקצוע, בעל עסק מחפש ספק או שותף */
+  window.__side=function(v){var B=v==='b';document.documentElement.dataset.side=v;if(!collabMode)$('q').placeholder=B?'ספק או שותף לעסק שלי':'מה מחפשים?';var p=$('bPart');if(B&&!p&&parent!==window){p=document.createElement('button');p.type='button';p.id='bPart';p.className='chip b-ca';p.textContent='שותפים לעסק שלי';p.onclick=function(e){e.stopPropagation();try{parent.BLUEH.part()}catch(x){}};$('chips').after(p)}if(p)p.hidden=!B};
+  try{__side(parent!==window&&parent.document.documentElement.dataset.side||'c')}catch(e){}
+
+  var nwB=document.createElement('button');nwB.type='button';nwB.id='nowB';nwB.className='loc-b';nwB.innerHTML='<i aria-hidden="true"></i><span>פנוי עכשיו</span>';$('advB').parentNode.appendChild(nwB);
+  nwB.addEventListener('click',function(){if(!all.length)return;advOpen();[].forEach.call($('adv').querySelectorAll('[name=when]'),function(x){x.checked=x.value==='עכשיו';});$('advDt').hidden=true;advGo();});}
+/* פנוי עכשיו: רק מי שסימן שירות באותו יום, ולא סימן ימים או שעות אחרים */
+function nowOK(b){var X=b.X,d=new Date(),h=d.getHours(),D=X['ימי עבודה'],H=X['שעות'],w=__ask.GEN[0].o[d.getDay()<5?0:d.getDay()===5?1:2];return (X['זמינות']||[]).indexOf(__ask.GEN[2].o[0])>-1&&(!D||D.indexOf(w)>-1)&&(!H||H.indexOf('חירום בכל שעה')>-1||H.indexOf(h<5||h>=18?'ערב':h<13?'בוקר':'אחר הצהריים')>-1);}
 function advOne(n,L,v){return advRad(n,L,v?[v]:[],'checkbox').replace('<div class="adv-o2"','<div data-one class="adv-o2"');}
 function advRad(n,L,v,type){return '<div class="adv-o2">'+L.map(function(x){var on=type?v.indexOf(x)>-1:v===x;return '<label><input type="'+(type||'radio')+'" name="'+n+'" value="'+esc(x)+'"'+(on?' checked':'')+'>'+esc(x)+'</label>';}).join('')+'</div>';}
 /* התחום שנבחר, ואם לא נבחר: לפי מה שכתבו */
@@ -878,16 +901,16 @@ function sgPick(b){if(b.dataset.sc){$('advWhat').value='';$('adv').querySelector
 function advAuto(){var v=$('advWhat').value.trim();if(!v||advPro())return;var x=sgGet(v)[0];if(x&&x.ex)advSet(x.p,x.j);}
 function advCat(){var f=$('adv').querySelector('form'),c=(f.querySelector('[name=cat]:checked')||{}).value||'';if(c||!all.length)return c;var w=sgFix(f.what.value.trim());if(norm(w).length<3)return '';var F=find(w,'all');return F.res.length&&!F.loose?F.res[0].g[0]:'';}
 /* מי שכבר כתב איזה בעל מקצוע לא נשאל שוב איזה שירות */
-var advW0=0;function advQs(force){var c=advCat(),w0=$('advWhat').value.trim()?1:0;if(c===advC&&w0===advW0&&!force)return;advC=c;advW0=w0;advF.ans=force?advF.ans:{};var Q=(__ask.CAT[c]||[]).filter(function(x){return !(w0&&/^שירות /.test(x.k));});$('advQ').innerHTML=Q.map(function(x,i){return '<fieldset data-l="'+esc(x.k)+'"><legend>'+esc(x.c)+' <small>(לא חובה)</small></legend>'+(x.s&&x.k==='כשרות'?'<p class="adv-n" style="margin:-4px 0 9px">'+esc(x.s)+'</p>':'')+advOne('a'+i,x.co||x.o,advF.ans[x.k]||'')+'</fieldset>';}).join('');$('advQ').hidden=!Q.length;}
+var advW0=0;function advQs(force){var c=advCat(),w0=$('advWhat').value.trim()?1:0,P0=BLU&&advPro();if(P0&&advJL(P0).length)w0=2;/* 2 = כבר נשאל "מה צריך?" לפי המקצוע */if(c===advC&&w0===advW0&&!force)return;advC=c;advW0=w0;advF.ans=force?advF.ans:{};var Q=(__ask.CAT[c]||[]).filter(function(x){return !(w0&&/^שירות /.test(x.k))&&!(w0===2&&/^(סוג עבודה|טיפוח|נושא )/.test(x.k));});if(BLU&&w0===1)Q=Q.map(function(x){return x.k==='סוג עבודה'?Object.assign({},x,{o:x.o.filter(function(y){return !/ניקיון|הובלה|תכנון/.test(y);})}):x;});$('advQ').innerHTML=Q.map(function(x,i){return '<fieldset data-l="'+esc(x.k)+'"><legend>'+esc(x.c)+' <small>(לא חובה)</small></legend>'+(x.s&&x.k==='כשרות'?'<p class="adv-n" style="margin:-4px 0 9px">'+esc(x.s)+'</p>':'')+advOne('a'+i,x.co||x.o,advF.ans[x.k]||'')+'</fieldset>';}).join('');$('advQ').hidden=!Q.length;}
 function advOpen(){var D=$('adv'),L=G.concat([OTHER]).filter(function(g){return all.some(function(b){return b.g[0]===g[0];});});
   if(!advF||!ADV)advF={what:q.trim(),cat:cur==='all'?'':cur,ans:{},where:cityIn(ndOf())||LOC,how:'',when:'',date:'',hour:'',det:'',bud:'',pri:[],strict:false};var f=advF,d=new Date(),td=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-  D.innerHTML='<div class="adv-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><div><h2 id="advT">חיפוש מתקדם במאגר</h2><small>חיפוש פרטי, לא מתפרסם בפורום</small></div><button type="button" class="adv-x" aria-label="סגירת החיפוש המתקדם">✕</button></div><form novalidate><ol class="adv-pg"><li>את מי מחפשים</li><li>איפה ומתי</li><li>פרטי העבודה</li></ol><div class="adv-m" tabindex="-1">'+
+  D.innerHTML='<div class="adv-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><div><h2 id="advT">'+(BLU?'סינון':'חיפוש מתקדם במאגר')+'</h2><small>חיפוש פרטי, לא מתפרסם בפורום</small></div><button type="button" class="adv-x" aria-label="סגירת החיפוש המתקדם">✕</button></div><form novalidate><ol class="adv-pg"><li>את מי מחפשים</li><li>איפה ומתי</li><li>פרטי העבודה</li></ol><div class="adv-m" tabindex="-1">'+
   '<section><div><label class="ql" for="advWhat">מי או מה מחפשים?</label><input type="text" id="advWhat" name="what" maxlength="60" placeholder="מקצוע או רעיון, למשל: תמונות, נזילה" autocomplete="off" enterkeyhint="next" value="'+esc(f.what)+'"><div class="adv-e" id="advE1" role="alert"></div><ul class="adv-sg" id="advSg" aria-label="הצעות לפי מה שהקלדתם"></ul><fieldset id="advJ" style="margin-top:18px" hidden></fieldset><div id="advSn" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div></div>'+
   '<fieldset id="advCt"><legend>או לפי תחום</legend><div class="adv-o2"><label><input type="radio" name="cat" value=""'+(f.cat?'':' checked')+'>כל התחומים</label>'+L.map(function(g){return '<label><input type="radio" name="cat" value="'+g[0]+'"'+(f.cat===g[0]?' checked':'')+'>'+g[1]+' '+esc(g[2])+'</label>';}).join('')+'</div></fieldset></section>'+
   '<section><div><label class="ql" for="advLoc">באיזה אזור?</label><input type="text" id="advLoc" name="where" maxlength="40" placeholder="עיר או אזור, למשל: בית שמש" enterkeyhint="next" value="'+esc(f.where)+'"><div class="adv-e" id="advE2" role="alert"></div><label class="adv-ck"><input type="checkbox" name="strict"'+(f.strict?' checked':'')+'>רק מי שכתב שהוא עובד באזור</label></div>'+
   '<fieldset><legend>איפה השירות?</legend>'+advRad('how',ADVH,f.how)+'</fieldset>'+
-  '<fieldset><legend>למתי?</legend>'+advRad('when',ADVW,f.when)+'<div class="adv-dt" id="advDt"'+(f.when==='תאריך מסוים'?'':' hidden')+'><input type="date" name="date" min="'+td+'" value="'+esc(f.date)+'" aria-label="התאריך"><div class="adv-e" id="advE3" role="alert"></div></div></fieldset>'+
-  '<fieldset><legend>באיזו שעה נוח? <small>(לא חובה)</small></legend>'+advOne('hour',__ask.HOURS,f.hour)+'</fieldset></section>'+
+  '<fieldset><legend>למתי?</legend>'+advRad('when',BLU?['עכשיו'].concat(ADVW):ADVW,f.when)+'<div class="adv-dt" id="advDt"'+(f.when==='תאריך מסוים'?'':' hidden')+'><input type="date" name="date" min="'+td+'" value="'+esc(f.date)+'" aria-label="התאריך"><div class="adv-e" id="advE3" role="alert"></div></div></fieldset>'+
+  '<fieldset><legend>באיזו שעה נוח? <small>(לא חובה)</small></legend>'+advOne('hour',BLU?__ask.HOURS.concat(HX):__ask.HOURS,f.hour)+(BLU?'<div class="adv-dt" id="advHt"'+(f.hour===HX?'':' hidden')+'><input type="time" name="ht" value="'+esc(f.ht||'')+'" aria-label="השעה"></div>':'')+'</fieldset></section>'+
   '<section><div id="advQ" style="display:grid;gap:20px"></div>'+
   '<fieldset><legend>מה הכי חשוב לך? <small>(אפשר כמה)</small></legend>'+advRad('pri',__ask.PRI,f.pri,'checkbox')+'</fieldset>'+
   '<div><label class="ql" for="advDet">עוד פרטים <small>(לא חובה)</small></label><textarea id="advDet" name="det" maxlength="400" placeholder="כל פרט שיעזור לבעל המקצוע להבין את הבקשה">'+esc(f.det)+'</textarea></div>'+
@@ -904,9 +927,15 @@ function advAll(){advI=0;var D=$('adv');if(!D.querySelector('.adv-mo')){var S=D.
     S[1].appendChild(fs('bud'));S[1].appendChild(m);S[1].appendChild(S[2].querySelector('section>.adv-n')||S[2].lastChild);S[2].remove();D.querySelector('.adv-pg').hidden=true;$('advT').textContent='סינון';D.querySelector('.adv-h small').textContent='הפרטים ייכנסו גם להודעה לבעל העסק';D.querySelector('.adv-pv').hidden=false;D.querySelector('.adv-pv').textContent='ניקוי';D.querySelector('.adv-sk').hidden=true;
     var tm=0,up=function(){clearTimeout(tm);tm=setTimeout(advN,120);};D.querySelector('form').addEventListener('input',up);D.querySelector('form').addEventListener('change',up);if(advF&&(advF.how||advF.det||advF.pri.length||Object.keys(advF.ans).length))m.open=true;}
   advN();var M=D.querySelector('.adv-m');M.scrollTop=0;M.focus({preventScroll:true});}
-function advN(){if($('adv').hidden&&!$('advWhat'))return;var f=advKeep(),l=advPl(f.where),P=__sug.pro(f.what),w=P?P.e:f.what?sgFix(f.what):'',c=f.cat||'all',F=find(w,c),R=F.res;if(!R.length&&c!=='all')R=find('',c).res;if(f.strict&&l){var Z=R.filter(function(b){return locLv(b,l,f.how!=='אונליין')>1;});if(Z.length)R=Z;}
-  $('adv').querySelector('.adv-go').textContent=R.length?(R.length===1?'הצגת עסק אחד':'הצגת '+R.length+' עסקים'):'חיפוש';}
-function advNone(f){return !f.what&&!f.cat&&!f.where&&!f.when&&!f.hour&&!f.bud&&!f.how&&!f.det&&!f.pri.length;}
+function advN(){if($('adv').hidden&&!$('advWhat'))return;var f=advKeep(),l=advPl(f.where),P=__sug.pro(f.what),w=P?P.e:f.what?sgFix(f.what):'',c=f.cat||'all',F=find(w,c),R=F.res;if(!R.length&&c!=='all')R=find('',c).res;var Q=advReq(f,l);if(Q.length)R=reqF(R,Q);var nt=$('advNo'),ft=$('adv').querySelector('.adv-go').parentNode;if(!nt){nt=document.createElement('p');nt.id='advNo';nt.setAttribute('role','status');ft.parentNode.insertBefore(nt,ft);}nt.hidden=!!R.length||!Q.length;if(!nt.hidden)nt.textContent='אף עסק עוד לא סימן: '+Q.map(function(x){return x[0];}).join(', ')+'.';
+  $('adv').querySelector('.adv-go').textContent=R.length?(R.length===1?'הצגת עסק אחד':'הצגת '+R.length+' עסקים'):Q.length?'0 עסקים מתאימים':'חיפוש';}
+/* מה שהלקוח דרש: אזור, "הכי חשוב לי" וכשרות. נספר ומוצג רק מי שבאמת סימן את זה */
+var WRK=/instagram|אינסטגרם|behance|dribbble|drive\.google|תיק עבודות|עבודות לדוגמה/i;
+function advReq(f,l){var L=[];if(f.when==='עכשיו')L.push(['פנוי עכשיו',nowOK]);if(f.strict&&l)L.push(['עובד באזור '+l,function(b){return locLv(b,l,f.how!=='אונליין')>1;}]);
+  f.pri.forEach(function(p){var W=__ask.wants({cat:'',ans:{},pri:[p]})[0];L.push([p,function(b){var v=b.X[W.k]||[],tx=[b.name,b.services,b.unique,b.contact].join(' ');if(p==='עבודות לדוגמה')return v.indexOf(p)>-1||WRK.test(tx);return v.some(function(z){return W.ok.indexOf(z)>-1;})||!!(W.re&&W.re!==1&&W.re.test(tx));}]);});
+  var k=f.ans['כשרות'];if(k)L.push(['כשרות: '+k,function(b){return (b.X['כשרות']||[]).indexOf(k)>-1;}]);return L;}
+function reqF(R,Q){return R.filter(function(b){return Q.every(function(x){return x[1](b);});});}
+function advNone(f){return !f.what&&!f.cat&&!f.where&&!f.when&&!hrT(f)&&!f.bud&&!f.how&&!f.det&&!f.pri.length;}
 function advStep(i){if(BLU){if(!i)advAll();return;}advI=i;var D=$('adv');[].forEach.call(D.querySelectorAll('section'),function(x,k){x.hidden=k!==i;});[].forEach.call(D.querySelectorAll('.adv-pg li'),function(x,k){x.classList.toggle('on',k<=i);if(k===i)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current');});
   D.querySelector('.adv-pv').hidden=!i;D.querySelector('.adv-sk').hidden=i===2;D.querySelector('.adv-go').textContent=i===2?'הצגת בעלי מקצוע':'הבא';var m=D.querySelector('.adv-m');m.scrollTop=0;m.focus({preventScroll:true});}
 /* בודק את השלבים עד n. מחזיר את השלב שיש בו משהו לתקן, או 1- */
@@ -917,52 +946,58 @@ function advBad(n){advAuto();var f=advKeep(),bad=function(s,id,m,el){if(advI!==s
   if(!all.length)return bad(0,'advE1','רשימת העסקים עוד נטענת. נסו שוב בעוד רגע.',$('advWhat'));return -1;}
 function advPl(v){var l=String(v||'').split(',').pop().trim();return cityIn(l)||(geoOf(l)?l:'');}
 function advKeep(){var f=$('adv').querySelector('form'),v=function(n){var x=f.querySelector('[name='+n+']:checked');return x?x.value:'';},A={};[].forEach.call($('advQ').querySelectorAll('fieldset'),function(s){var x=s.querySelector(':checked');if(x)A[s.dataset.l]=x.value;});
-  advF={what:f.what.value.replace(/\s+/g,' ').trim(),job:v('job'),cat:v('cat'),ans:A,where:f.where.value.trim(),how:v('how'),when:v('when'),date:f.date.value,hour:v('hour'),det:f.det.value.trim(),bud:v('bud'),pri:[].map.call(f.querySelectorAll('[name=pri]:checked'),function(x){return x.value;}),strict:f.strict.checked};return advF;}
+  advF={what:f.what.value.replace(/\s+/g,' ').trim(),job:v('job'),cat:v('cat'),ans:A,where:f.where.value.trim(),how:v('how'),when:v('when'),date:f.date.value,hour:v('hour'),ht:f.ht?f.ht.value:'',det:f.det.value.trim(),bud:v('bud'),pri:[].map.call(f.querySelectorAll('[name=pri]:checked'),function(x){return x.value;}),strict:f.strict.checked};return advF;}
 function advShut(){clearTimeout(advT0);advUp(false);$('adv').hidden=true;document.documentElement.classList.remove('adv-o');$('advB').focus({preventScroll:true});}
 function advGo(){advQs();if(advBad(2)>=0)return;if(BLU&&advNone(advKeep())){advF=null;ADV=null;q='';cur='all';$('q').value='';$('sb').classList.remove('has');chips();advShut();render();locDraw();return;}var f=advKeep(),l=advPl(f.where),P=advPro(),jb=P&&f.job?advJL(P).filter(function(x){return x.l===f.job;})[0]:null,who=f.what;f=Object.assign({},f);f.what=jb?jb.e:P?P.e:sgFix(f.what);if(!P)who=f.what;
   var c=f.cat||'all',cg=G.concat([OTHER]).filter(function(g){return g[0]===c;})[0],QS=__ask.CAT[advC]||[],qOf=function(k){return QS.filter(function(x){return x.k===k;})[0].c.replace('?','');},when=f.when==='תאריך מסוים'?f.date.split('-').reverse().map(Number).join('.'):f.when,ans=Object.keys(f.ans).map(function(k){return [k,f.ans[k]];}),how=f.how==='לא משנה'?'':f.how;
   /* התחום שנבחר לא מתאים למה שכתבו, אבל יש בתחום אחר */
   if(f.what&&c!=='all'&&!find(f.what,c).res.length){var X=find(f.what,'all');if(X.res.length&&!X.loose){c='all';cg=null;}}
   oneOff();needQ=null;clearTimeout(at);clearTimeout(t);cseq++;locOpen=false;q=f.what;cur=c;
-  ADV={q:q,c:c,l:l,job:jb,who:P?P.p:'',nd:(f.what||(cg?cg[2]:''))+(l?' '+bPl(l):''),strict:f.strict,how:how,want:__ask.wants({cat:advC,ans:f.ans,how:f.how,when:f.when,date:f.date,hour:f.hour,bud:f.bud,pri:f.pri}),today:f.when==='היום',
+  ADV={req:BLU?advReq(f,l):[],no:0,q:q,c:c,l:l,job:jb,who:P?P.p:'',nd:(f.what||(cg?cg[2]:''))+(l?' '+bPl(l):''),strict:f.strict,how:how,want:__ask.wants({cat:advC,ans:f.ans,how:f.how,when:f.when==='עכשיו'?'היום':f.when,date:f.date,hour:hrP(f),bud:f.bud,pri:f.pri}),today:f.when==='היום'||f.when==='עכשיו',
     tok:(ans.map(function(x){return /^(תיקון|לעסק)$|^(כמות|לקוחות|קהל|גיל|קבלת|גודל)|\d/.test(x[1])||/^(כמות|לקוחות|קהל|גיל|קבלת|גודל|מקום|צורת)/.test(x[0])?'':x[1];}).join(' ')+' '+f.det).replace(/[?!.,:;()״"]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!FILL.test(w);}).slice(0,20),
-    sum:[who,jb&&jb.l,cg&&cg[2]].concat(ans.map(function(x){return x[1]+(/^(משתתפים|סועדים)$/.test(x[0])?' '+x[0]:'');}),l,how,when,f.hour,f.bud?'תקציב: '+f.bud:'',f.pri.length?'חשוב: '+f.pri.join(', '):'',clip(f.det,80)).filter(Boolean),
-    msg:[hi0()+'.',(who||cg)&&'אשמח להזמין שירות: '+(who||cg[2]),jb?'מה צריך: '+jb.l:''].concat(ans.map(function(x){return qOf(x[0])+': '+x[1];}),f.det?'פרטים: '+f.det:'',l?'מיקום: '+f.where:'',how?'איפה השירות: '+how:'',when?'למתי: '+when:'',f.hour?'שעה נוחה: '+f.hour:'',f.bud?'תקציב משוער: '+f.bud:'',f.pri.length?'חשוב לי: '+f.pri.join(', '):'',BLU&&when&&!/^(גמיש|החודש)$/.test(when)?'האם זה אפשרי, ומה המחיר?':'מתי אפשר לקבוע, ומה המחיר?').filter(Boolean).join('\n')};
+    sum:[who,jb&&jb.l,cg&&cg[2]].concat(ans.map(function(x){return x[1]+(/^(משתתפים|סועדים)$/.test(x[0])?' '+x[0]:'');}),l,how,when==='עכשיו'?'פנוי עכשיו':when,hrT(f),f.bud?'תקציב: '+f.bud:'',f.pri.length?'חשוב: '+f.pri.join(', '):'',clip(f.det,80)).filter(Boolean),
+    msg:[hi0()+'.',(who||cg)&&'אשמח להזמין שירות: '+(who||cg[2]),jb?'מה צריך: '+jb.l:''].concat(ans.map(function(x){return qOf(x[0])+': '+x[1];}),f.det?'פרטים: '+f.det:'',l?'מיקום: '+f.where:'',how?'איפה השירות: '+how:'',when?'למתי: '+when:'',hrT(f)?'שעה נוחה: '+hrT(f):'',f.bud?'תקציב משוער: '+f.bud:'',f.pri.length?'חשוב לי: '+f.pri.join(', '):'',BLU&&when&&!/^(גמיש|החודש)$/.test(when)?'האם זה אפשרי, ומה המחיר?':'מתי אפשר לקבוע, ומה המחיר?').filter(Boolean).join('\n')};
   if(jb)ADV.jn=find(q,c).res.some(advHas);
   $('q').value=q;$('sb').classList.toggle('has',!!q);if(q)shAdd(q);chips();advShut();$('citi').hidden=true;
   /* שאלה של בריאות: התשובה הקבועה */
   if(q&&window.__med&&__med(q)){ADV=null;render();locDraw();return citi();}
-  render();locDraw();if(!BLU||!lastRes.length)advBox();else{$('citi').hidden=true;$('ctx').innerHTML='';}
+  render();locDraw();if(!BLU||!lastRes.length&&!ADV.no)advBox();else{$('citi').hidden=true;$('ctx').innerHTML='';}
   $('advS').scrollIntoView({block:'start'});window.scrollBy(0,-90);}
 /* שלושת המתאימים ביותר, עם הסיבה וכפתור הזמנה */
 function advBox(){var L=lastRes.slice(0,3),w=L.map(function(b){return {n:b.name.split(' – ')[0],u:wa(b.phone)};}).filter(function(x){return x.u;});if(!w.length)return;var F=find(q,cur),ex=!!F.res.length&&!F.loose,why=ex&&F.words.length?rankPro(lastRes,F.words,ADV.nd).why:'';
   var a=(ex?w.length>1?'אלה המתאימים ביותר לפי מה שמילאת:':'זה העסק שמתאים לפי מה שמילאת:':'לא מצאתי התאמה מדויקת. אלה הכי קרובים למה שמילאת:')+'\n'+L.map(function(b){return '• **'+b.name+'**: '+clip(b.services,90);}).join('\n');
   $('ctx').innerHTML=citiRows(a,w,[],ADV.nd,why||false);$('cwa').innerHTML='';$('cmore').hidden=true;$('citi').hidden=false;}
 $('advB').addEventListener('click',advOpen);
-$('advS').addEventListener('click',function(e){if(e.target.closest('.adv-ed'))return advOpen();if(e.target.closest('.adv-cl')){ADV=advF=null;q='';cur='all';$('q').value='';$('sb').classList.remove('has');$('citi').hidden=true;chips();render();locDraw();}});
+$('advS').addEventListener('click',function(e){if(e.target.closest('.adv-ed'))return advOpen();if(e.target.closest('.adv-cl')){ALLV=false;ADV=advF=null;q='';cur='all';$('q').value='';$('sb').classList.remove('has');$('citi').hidden=true;chips();render();locDraw();}});
 $('adv').addEventListener('click',function(e){var sb=e.target.closest('.adv-sg button');if(sb)return sgPick(sb);if(e.target.closest('.adv-pv')){if(BLU){advF={what:'',cat:'',ans:{},where:'',how:'',when:'',date:'',hour:'',det:'',bud:'',pri:[],strict:false};var A0=ADV;ADV={};advOpen();ADV=A0;return;}return advStep(advI-1);}if(e.target.closest('.adv-sk'))return advGo();if(e.target.closest('.adv-x')){advKeep();if(!ADV)advF=null;advShut();}});
 $('adv').addEventListener('keydown',function(e){if(e.key==='Escape'){advKeep();if(!ADV)advF=null;return advShut();}
   if(e.key==='Tab'){var x=[].filter.call(this.querySelectorAll('button,input,textarea'),function(y){return y.offsetParent;}),a=x[0],z=x[x.length-1];if(e.shiftKey&&(document.activeElement===a||document.activeElement===this)){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
 $('adv').addEventListener('submit',function(e){e.preventDefault();if(BLU||advI===2)return advGo();if(advBad(advI)<0){advQs();advStep(advI+1);}});
 var advT0;$('adv').addEventListener('input',function(e){if(e.target.name==='where')$('advE2').textContent='';if(e.target.name==='what'){$('advE1').textContent='';clearTimeout(advT0);advT0=setTimeout(function(){if(!$('adv').hidden){sgDraw();advQs();}},160);}});
-$('adv').addEventListener('change',function(e){var o1=e.target.closest('[data-one]');if(o1&&e.target.checked)[].forEach.call(o1.querySelectorAll('input'),function(x){if(x!==e.target)x.checked=false;});if(e.target.name==='cat')advQs();if(e.target.name==='date')$('advE3').textContent='';if(e.target.name==='when')$('advDt').hidden=e.target.value!=='תאריך מסוים';});
+$('adv').addEventListener('change',function(e){var o1=e.target.closest('[data-one]');if(o1&&e.target.checked)[].forEach.call(o1.querySelectorAll('input'),function(x){if(x!==e.target)x.checked=false;});if(e.target.name==='cat')advQs();if(e.target.name==='date')$('advE3').textContent='';if(e.target.name==='hour'&&$('advHt')){var hx=$('advHt');hx.hidden=!(e.target.value===HX&&e.target.checked);if(!hx.hidden)hx.firstChild.focus({preventScroll:true});}if(e.target.name==='when')$('advDt').hidden=e.target.value!=='תאריך מסוים';});
 /* היסטוריית חיפושים: נשמרת רק במכשיר הזה. חיפוש של בריאות לא נשמר */
 var SHK='pm-search-hist';
 function shGet(){try{var a=JSON.parse(localStorage.getItem(SHK)||'[]');return Array.isArray(a)?a.filter(function(x){return typeof x==='string'&&x;}):[];}catch(e){return [];}}
 function shPut(a){try{localStorage.setItem(SHK,JSON.stringify(a.slice(0,12)));}catch(e){}}
-function shAdd(t){t=String(t||'').replace(/\s+/g,' ').trim().slice(0,60);if(t.length<2||collabMode||window.__medIs&&__medIs(t))return;shPut([t].concat(shGet().filter(function(x){return x!==t;})));}
-function shDraw(){var v=$('q').value.trim(),L=collabMode?[]:shGet().filter(function(x){return !v||x!==v&&x.indexOf(v)>-1;}).slice(0,6),b=$('sh');b.hidden=!L.length||document.activeElement!==$('q');if(b.hidden)return;
-  b.innerHTML='<div class="sh-h">חיפושים אחרונים<button type="button" class="sh-c">ניקוי הכול</button></div>'+L.map(function(x){return '<div class="sh-r"><button type="button" class="sh-q" data-s="'+esc(x)+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'+esc(x)+'</span></button><button type="button" class="sh-x" data-s="'+esc(x)+'" aria-label="הסרת '+esc(x)+' מההיסטוריה">✕</button></div>';}).join('');}
+function shAdd(t){if(BLU&&all.length&&t&&!shOK(String(t).trim()))return;t=String(t||'').replace(/\s+/g,' ').trim().slice(0,60);if(t.length<2||collabMode||window.__medIs&&__medIs(t))return;shPut([t].concat(shGet().filter(function(x){return x!==t;})));}
+/* הצעות תוך כדי הקלדה: מקצוע, או קטגוריה שלמה */
+function shSug(v){if(!BLU||collabMode||v.length<2)return '';var n=norm(v),S=sgGet(v).filter(function(x){return x.l!==v;}),C=G.filter(function(g){return norm(g[2]).split(/[ ,]/).some(function(w){return w.replace(/^ו/,'').indexOf(n)===0||w.indexOf(n)===0;})&&all.some(function(b){return b.g[0]===g[0];});}).slice(0,2),rw=function(a,t,c){return '<div class="sh-r"><button type="button" class="sh-q" '+a+'><span><b>'+esc(t)+'</b> <small>'+sgN1(c)+'</small></span></button></div>';};
+  return S.map(function(x){return rw('data-s="'+esc(x.l)+'"',x.l,sgInf(x.l).n);}).concat(C.map(function(g){return rw('data-k="'+g[0]+'"','כל התחום: '+g[2],all.filter(function(b){return b.g[0]===g[0];}).length);})).join('');}
+function shDraw(){var v=$('q').value.trim(),SG=shSug(v),L=collabMode?[]:shGet().filter(function(x){return !v||x!==v&&x.indexOf(v)>-1;}),b=$('sh'),n;if(SG)L=[];if(BLU){L=L.filter(shOK);n=L.length;}L=L.slice(0,BLU?shA?12:3:6);b.hidden=!L.length&&!SG||document.activeElement!==$('q');if(b.hidden){shA=0;return;}
+  b.innerHTML=SG||'<div class="sh-h">חיפושים אחרונים<button type="button" class="sh-c">ניקוי הכול</button></div>'+L.map(function(x){return '<div class="sh-r"><button type="button" class="sh-q" data-s="'+esc(x)+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>'+esc(x)+'</span></button><button type="button" class="sh-x" data-s="'+esc(x)+'" aria-label="הסרת '+esc(x)+' מההיסטוריה">✕</button></div>';}).join('')+(BLU&&!SG&&(shA||n>3)?'<button type="button" class="sh-m">'+(shA?'סגירה':'לרשימה המלאה ('+n+')')+'</button>':'');}
+/* בעיצוב הכחול: שלושה אחרונים, והשאר בלחיצה. לא נשמרות מילים חצי כתובות שאין להן תוצאות */
+var shA=0;function shOK(x){return !all.length||sgInf(x).n>0;}
 $('q').addEventListener('focus',shDraw);$('q').addEventListener('click',shDraw);$('q').addEventListener('input',shDraw);
-$('q').addEventListener('blur',function(){shAdd(this.value);setTimeout(shDraw,0);});
+$('q').addEventListener('blur',function(){shAdd(this.value);setTimeout(shDraw,0);setTimeout(function(){if(document.activeElement!==$('q'))H0.classList.remove('b-foc');},250);});$('q').addEventListener('focus',function(){H0.classList.add('b-foc');});var H0=document.documentElement;
 $('sh').addEventListener('mousedown',function(e){e.preventDefault();});
-$('sh').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;var v=x.getAttribute('data-s');
-  if(x.classList.contains('sh-c')){shPut([]);$('q').focus();return shDraw();}
+$('sh').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;if(x.dataset.k){clearTimeout(at);clearTimeout(t);oneOff();q='';$('q').value='';$('sb').classList.remove('has');cur=x.dataset.k;chips();$('q').blur();$('sh').hidden=true;render();return;}var v=x.getAttribute('data-s');
+  if(x.classList.contains('sh-m')){if(shA){shA=0;$('sh').hidden=true;$('q').blur();}else{shA=1;$('q').focus();shDraw();$('sh').scrollTop=0;}return;}
+  if(x.classList.contains('sh-c')){shA=0;shPut([]);$('q').focus();return shDraw();}
   if(x.classList.contains('sh-x')){shPut(shGet().filter(function(y){return y!==v;}));$('q').focus();return shDraw();}
   clearTimeout(at);clearTimeout(t);oneOff();q=v;$('q').value=v;$('sb').classList.add('has');cur='all';chips();$('q').blur();$('sh').hidden=true;render();setTog();if(citiOn){lastAsk='';autoCiti();}else{cseq++;$('citi').hidden=true;}});
 /* הגיעו מהצ'אט עם ציטי: כפתור חזרה, והבקשה המלאה נכנסת להודעת ההזמנה */
 if(/[?&]bk=1/.test(location.search)&&window.parent!==window){$('bkc').hidden=false;document.documentElement.classList.add('has-bk');$('bkc').onclick=function(){$('cmore').click();};}
-var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);
+var p=new URLSearchParams(location.search);cur=p.get('c')||'all';cur={gems:'trade',edu:'other'}[cur]||cur;q=p.get('q')||'';$('q').value=q;$('sb').classList.toggle('has',!!q);startV();
 shAdd(q);locDraw();var autoAsk=p.has('ai')&&!!q.trim();function auto(){if(autoAsk){autoAsk=false;citi();}}
 try{var c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&c.rows&&c.rows.length){load(c.rows);auto();}}catch(e){}
 fetch(API).then(function(r){return r.json();}).then(function(d){
@@ -972,9 +1007,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 }).catch(function(){fail();auto();});
 })();
 </script>
-<script src="lnw.js?v=8.6"></script>
-<script src="rq.js?v=57.6"></script>
-<script src="stkw.js?v=4.6"></script><script src="stlay.js?v=10.6"></script><script src="st.js?v=66.6"></script>
+<script src="lnw.js?v=8.7"></script>
+<script src="rq.js?v=57.7"></script>
+<script src="stkw.js?v=4.7"></script><script src="stlay.js?v=10.7"></script><script src="st.js?v=66.7"></script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
@@ -1001,6 +1036,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
  new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
-<script src="sfx.js?v=1.6"></script>
+<script src="sfx.js?v=1.7"></script>
 </body>
 </html>
