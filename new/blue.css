@@ -344,5 +344,7 @@ html.blue :is(.ahome,.b-sheet) h2:not(.c){padding-inline-start:.1em}
 @media(prefers-contrast:more){html.blue{--li:#102a4fa6;--mu:#102a4f}html.blue .loc-b,html.blue .chip{border-color:var(--ink)}}
 /* כפתורי החיפוש בשתי שורות */
 html.blue .b-br{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}html.blue .b-br #chips{display:contents}html.blue .b-br .adv-b{order:-1;flex:none;background:var(--ink);border-color:var(--ink);color:#fff}html.blue .b-br:has(~.lrow.off) .adv-b,html.blue.one-m .b-br{display:none}
-html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{font-size:16px}@media(max-width:350px){html.blue.emb .b-br{gap:6px}html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{padding-inline:10px!important;gap:5px}}
+html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{font-size:16px}@media(max-width:400px){html.blue.emb .b-br{gap:6px}html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{padding-inline:10px!important;gap:5px;font-size:15px}}@media(max-width:345px){html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{padding-inline:6px!important;font-size:14px}html.blue.emb .b-br .adv-b svg{width:15px}html.blue.emb .b-br{gap:4px}}
+html.blue #bPart[hidden]{display:none}html.blue .b-ca{display:inline-flex;align-items:center;gap:7px}html.blue .b-ca i{width:7px;height:7px;margin-top:-4px;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(45deg)}html.blue .b-br .chip.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 html.blue .st-c{width:78px}html.blue .st-n{max-width:78px;font-size:14px}
+html.blue .b-ca.on i{border-color:#fff}html.blue #bcats .adv-m{padding:16px 16px 28px}
