@@ -211,3 +211,6 @@ html.blue:not([data-site]) :is(.box,.ask){background:var(--sky);border:0;border-
 html.blue.a11y-na :is(.ahome,.b-sheet,.b-nv) *,html.blue.a11y-na .b-sheet,html.blue.a11y-na .ah-vw::before{animation:none!important;transition:none!important;scale:none!important}
 /* האתר החדש (new/): קישור לגרסה הקודמת */
 html.blue .ahome .b-ov{margin:0;padding:4px 20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px;background:#dcebf8;font-size:16px}html.blue .ahome .b-ov a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:700}
+/* דף עסק: השירותים ללקוחות בולטים, ואחריהם "מתאים ל" ו"שיתופי פעולה" בבועות נפרדות */
+html.blue .b-sheet .b-up{width:100%;margin-top:12px}html.blue .b-one .sv{background:var(--ink);color:#fff;padding:20px}html.blue .b-one .sv h3{font-size:22px}html.blue .b-one .sv p{font-size:19px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}html.blue .b-one .bx+.bx{margin-top:14px}html.blue .b-one blockquote{background:#fff;border:1.5px solid var(--li);margin:14px 0 0}html.blue .b-one .co{background:var(--but);margin-top:14px!important}html.blue .b-one .co .b-lk{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;color:var(--red);font-weight:700;text-decoration:none}
+html.blue .b-sheet .bd:has(>.b-one){padding-top:0!important}
