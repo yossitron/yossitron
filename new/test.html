@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="font" type="font/woff2" href="fonts/gveret-hebrew.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/assistant-hebrew.woff2" crossorigin>
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +20,6 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- קישור בדיקה: test.html?k=<קוד>[&go=st|fo|rq]. הקוד נבדק בשרת (srv/live.js, רשימת TST). -->
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#17123F;color:#fff;font:400 17px/1.6 Heebo,Arial,sans-serif}
@@ -44,8 +44,9 @@ button{font:800 17px/1.2 Rubik,Heebo,sans-serif;border:0;border-radius:14px;padd
 a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #FFD24A;outline-offset:2px}
 #say{min-height:1.6em;margin-top:10px;font-weight:700}
 </style>
+<script src="blue.js?v=1.17"></script>
 </head>
-<body>
+<body class="pg-test">
 <main>
  <div class="top"><img src="img/app/citi-shh.webp" alt="" width="37" height="120"><h1 id="t" tabindex="-1">בודקים את ההזמנה…</h1><p id="s" role="status">רק רגע.</p><button type="button" class="cta" id="re" hidden>לנסות שוב</button></div>
  <div id="ok" hidden>
