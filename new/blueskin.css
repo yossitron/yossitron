@@ -1,0 +1,90 @@
+/* ציטי, המראה "רך וצבעוני" (כיוון 1 שיוסי בחר). נטען אחרי blue.css ומשנה רק מראה: פונט, צבעים, פינות וצללים. מבנה וסדר נשארים ב־blue.css.
+   פונט: Fredoka (רישיון פתוח OFL), מאוחסן אצלנו ב־fonts/. CitiH = אותו פונט במשקל קבוע לכותרות, במקום כתב היד */
+@font-face{font-family:CitiF;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-hebrew.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:CitiF;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:CitiH;font-weight:100 900;font-display:swap;size-adjust:80%;src:url(fonts/fredoka-hebrew-h.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:CitiH;font-weight:100 900;font-display:swap;size-adjust:80%;src:url(fonts/fredoka-latin-h.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+html.blue:root{--red:#1a66c9;--navy2:#1a66c9;--mark:#1a66c9;--wa:#1a66c9;--sky:#d4e8ff;--but:#d4e8ff;--pk:#e8f2fd;--pale:#e8f2fd;--pg:#e8f2fd;--li:#102a4f1f;--line:#102a4f1f;--sh:0 6px 20px #2b6cb01f;--ye:#ffe48f;--gr:#c9f0e4;--pu:#ddd8ff;--hw:CitiH,Assistant,Arial,sans-serif;--bd:CitiF,Assistant,Arial,sans-serif}
+html.blue.a11y-hc:root{--li:#102a4f;--line:#102a4f}
+html.blue :is(body,button,input,textarea,select){font-family:var(--bd)}
+/* רקע תכלת רך בכל מסך, ומשטחים לבנים מעוגלים מעליו */
+html.blue:not([data-site]),html.blue:not([data-site]) body,html.blue .ahome:not(#x),html.blue .ahome .b-top,html.blue.app .chatpop,html.blue.app #chatpop .chath,html.blue .b-sheet,html.blue .b-sheet .bd,html.blue.appboot,html.blue.appboot::after,html.blue #csp,html.blue :is(.fpan,.hpan):not(#x),html.blue .fpan .fo-top,html.blue .hph{background:var(--pg)!important}
+html.blue.app #chatpop .chath,html.blue .ahome .b-top,html.blue .fpan .fo-top,html.blue .hph{border-bottom-color:transparent!important}
+/* מתג לקוחות / העסק שלי וכפתור הפרופיל: לבנים, בלי מסגרת כהה */
+html.blue :is(.chath,.b-top) .ah-vw{border-color:transparent!important;background:#fff!important;box-shadow:var(--sh)}html.blue.app #chatpop .chath .pbtn>:is(img,svg),html.blue .b-mn>:is(img,svg){border-color:transparent!important;background:#fff!important;box-shadow:var(--sh)}
+/* שורת חיפוש, צ'אט וכפתורי בחירה */
+html.blue .ahome .b-f,html.blue.app .chatpop #chatform{border-color:transparent!important;background:#fff!important;box-shadow:var(--sh)!important}html.blue.app .chatpop #chatform:focus-within,html.blue .ahome .b-f:focus-within{border-color:var(--red)!important}
+html.blue .search input{border-color:transparent!important;box-shadow:var(--sh)!important}html.blue .search input:focus{border-color:var(--red)!important}html.blue .search:not(#x)::before{background:var(--pg)!important}
+html.blue .ahome .b-ch button,html.blue .cqr{background:#fff!important;border-color:transparent!important}html.blue .b-br :is(button,.chip):not([aria-pressed=true],[aria-expanded=true],.on){border-color:transparent!important;background-color:#fff!important}
+html.blue .b-bt{font-weight:600}html.blue .b-bt.o{background:#fff;border-color:transparent}
+/* דף הבית: אריחים לבנים עם ציור על רקע צבעוני רך, צבע אחר לכל אריח */
+html.blue .ahome .b-gr li:nth-child(n) button{background:#fff;color:var(--ink);border-radius:26px;box-shadow:var(--sh)}html.blue .b-gr li:nth-child(n) .im{background:var(--sky);margin:8px 8px 0;border-radius:20px}html.blue .b-gr li:nth-child(4n+2) .im{background:var(--ye)}html.blue .b-g:nth-of-type(even) .b-gr li:nth-child(odd) .im,html.blue .b-gr li:nth-child(4n+3) .im{background:var(--gr)}html.blue .b-g:nth-of-type(even) .b-gr li:nth-child(even) .im,html.blue .b-gr li:nth-child(4n) .im{background:var(--pu)}
+html.blue .ahome .b-gr small{color:var(--mu)}html.blue .ahome .b-g>h3{border-bottom:0;padding-bottom:0}
+html.blue .ahome .b-si li button{border-radius:26px;box-shadow:var(--sh)}
+html.blue .ahome .b-dk{background:var(--red);border-radius:36px;margin-inline:10px}html.blue .ahome .b-rd{border-radius:28px;margin:12px 10px 0}html.blue .ahome .b-hw.b-fold{background:#fff;border-radius:28px;margin:12px 10px}html.blue .b-hw.b-fold .b-oh i{background:var(--sky)}html.blue .ahome .b-as{background:none}
+html.blue .b-dr .b{stroke:#f2a900}html.blue .b-dr .k{fill:#f2a900}
+html.blue .b-pic:not(#x),html.blue .b-rl li:nth-child(even) .b-pic:not(#x){background:var(--sky)}html.blue .b-rl li:nth-child(4n+2) .b-pic:not(#x){background:var(--ye)}html.blue .b-rl li:nth-child(4n+3) .b-pic:not(#x){background:var(--gr)}html.blue .b-rl li:nth-child(4n) .b-pic:not(#x){background:var(--pu)}html.blue .b-pic em{color:var(--ink)!important}
+html.blue .b-st>*{border-radius:28px!important}html.blue .b-st .q1{background:var(--gr)}html.blue .b-st .q2{background:var(--ye);color:var(--ink)}html.blue .b-st .q3{box-shadow:var(--sh)}
+html.blue .b-fr{border-radius:26px!important;box-shadow:var(--sh)}html.blue .ahome .b-ft{background:#123a78;border-top:0;border-radius:36px 36px 0 0}
+/* כרטיסי העסקים */
+html.blue article.card.bc,html.blue article.card.bc:nth-of-type(n){border:0!important;border-radius:26px!important;box-shadow:var(--sh)!important}
+html.blue article.card.bc>.bi,html.blue article.card.bc:nth-of-type(even)>.bi{width:60px;height:60px;top:15px;border-radius:20px;background:var(--sky);padding:9px}html.blue article.card.bc:nth-of-type(4n+2)>.bi{background:var(--ye)}html.blue article.card.bc:nth-of-type(4n+3)>.bi{background:var(--gr)}html.blue article.card.bc:nth-of-type(4n)>.bi{background:var(--pu)}
+html.blue article.card.bc>.bx1{padding-block:15px;padding-inline:88px 74px;min-height:90px}html.blue article.card.bc>.bx1 button.nm{font-size:19px!important;font-weight:600!important}html.blue article.card.bc button.nm .bn:not(.ow){font-weight:500;color:var(--red)}
+html.blue article.card.bc>.bx1 .bw .btn.wa{width:46px;height:46px;margin-top:-23px;background:var(--red)!important;color:#fff!important}
+/* בחירת קטגוריה */
+html.blue #bcats .bcg button{border-color:transparent;border-radius:20px}html.blue #bcats .bcg button:nth-child(4n+2) .bi{background:var(--ye)}html.blue #bcats .bcg button:nth-child(4n+3) .bi{background:var(--gr)}html.blue #bcats .bcg button:nth-child(4n) .bi{background:var(--pu)}
+/* תיק העסק */
+html.blue .b-sheet .b-one .pg{background:none;padding:12px 16px 50px}html.blue .b-one .b-hr{flex-direction:column;text-align:center;gap:10px}html.blue .b-one .b-sy{width:104px;height:104px;border-radius:34px;background:var(--ye);padding:16px}html.blue .b-one .b-wh{justify-content:center}
+html.blue .b-sheet .b-one .b-ow{font:600 27px/1.15 var(--bd)}html.blue .b-sheet .b-one h2:not(#x){font:600 27px/1.15 var(--bd)!important}html.blue .b-sheet .b-one .b-ow+h2:not(#x){font:500 19px/1.3 var(--bd)!important;color:var(--red)}
+html.blue .b-sheet .b-one .b-wa{border-radius:30px;min-height:56px;font-size:19px}html.blue .b-one .b-ac{gap:10px;margin:12px 0 0}html.blue .b-sheet .b-one .b-ac>*{background:#fff;border-radius:22px;min-height:72px;font-weight:500}
+html.blue .b-one .pg>.bx:not(#x):not(#y){background:#fff;border:0;border-radius:24px;padding:16px 18px;margin-top:12px!important}html.blue .b-sheet .b-one .bx h3{font-size:18px!important;font-weight:600!important}html.blue .b-one .mo{border-top:0}
+/* צ'אט */
+html.blue .cbub.bot{background:#fff!important;border-radius:24px 24px 6px 24px!important;box-shadow:var(--sh)!important}html.blue .cbub:not(.bot){background:var(--red)!important;border-radius:24px 24px 24px 6px!important}
+/* רווחים: כל המסך באותו רקע, אז לא צריך ריווח כפול בין חלקים */
+html.blue .ahome section:not(.b-he,.b-rd,.b-fold,.b-dk){padding-block:26px!important}html.blue .ahome .b-dk{padding-block:40px!important;overflow:hidden;overflow:clip}html.blue .ahome .b-ft{margin-top:26px}@media(min-width:760px){html.blue .ahome section:not(.b-he,.b-rd,.b-fold){padding-block:48px!important}html.blue .ahome :is(.b-dk,.b-rd,.b-hw.b-fold){margin-inline:auto;max-width:1160px}}
+html.blue :is(.ahome,.b-sheet) .b-bt.o{background:#fff;box-shadow:var(--sh)}html.blue .ahome #b-mb .b-bt.o{background:none;box-shadow:inset 0 0 0 2px #fff}
+/* חלון בחירת הקטגוריות */
+html.blue #bcats,html.blue #bcats :is(.adv-h,.adv-m){background:var(--pg)!important}html.blue #bcats .bcg [aria-pressed=true]{background:var(--red)}html.blue #bcats .bcg [aria-pressed=true] small{color:#fff}html.blue #bcats .bcg [aria-pressed=true] .bi{background:#fff!important}
+/* פורום, פרופיל, התראות: כרטיסים לבנים */
+html.blue .fpan .fo-dl>*,html.blue .fpan .fo-dl li{border-radius:24px!important}html.blue .fpan .fo-chip:not(.on){background:#fff!important;border-color:transparent!important}html.blue .fpan .fo-chip.on{background:var(--red)!important;border-color:var(--red)!important}
+html.blue .fpan :is(input:not([type=checkbox],[type=radio]),select,textarea){border-color:#102a4f55!important;border-radius:18px!important}
+/* שאלות נפוצות */
+html.blue #qa-s{border-color:transparent!important;box-shadow:var(--sh)}html.blue #qa-c button:not([aria-pressed=true]){border-color:transparent!important;background:#fff!important}html.blue #qa-list details{background:#fff!important;border:0!important;border-radius:22px!important;margin-bottom:10px!important;padding-inline:2px}
+/* שיחה ששותפה */
+html.blue body>.hd{background:none;color:var(--ink)}html.blue .hd h1{font:400 34px/1.15 var(--hw)}html.blue .hd p{color:var(--mu)}html.blue .log{border-radius:26px;box-shadow:var(--sh);color:var(--ink)}html.blue .b.u{background:var(--red)}html.blue .b.a{background:var(--pg);border:0;color:var(--ink)}html.blue .b .w{font-family:var(--bd)}html.blue .b .bz{background:#fff;border-color:var(--red)}html.blue .cta .p{background:var(--red);color:#fff;box-shadow:none;border-radius:30px;font-family:var(--bd)}html.blue .cta .s{background:#fff;color:var(--ink);border:0;border-radius:30px;font-family:var(--bd)}
+html.blue main>.log+.cta{background:none!important;padding:0!important;border-radius:0}html.blue body>.hd{border-bottom:0!important}
+/* חלון הסינון */
+html.blue #adv,html.blue .adv,html.blue .adv :is(.adv-h,.adv-m){background:var(--pg)!important}html.blue .adv-h{border-bottom-color:transparent}html.blue .adv :is(input:not([type=checkbox],[type=radio]),select){background-color:#fff!important;border-color:transparent!important;border-radius:20px!important;box-shadow:var(--sh)}html.blue .adv :is(input,select):focus{border-color:var(--red)!important}html.blue .adv-m .chip:not([aria-pressed=true],.on),html.blue .adv-m button:not([aria-pressed=true],[aria-checked=true],.on,.bc-al){border-color:transparent;background-color:#fff}
+html.blue #advCt>.adv-cx>summary:not(#x):not(#y),html.blue #advCt.adv-cx>summary{border-color:transparent!important;border-radius:20px!important;background-color:#fff!important;box-shadow:var(--sh)}html.blue .adv :is(.adv-o2 label,label.adv-ck):not(:has(:checked)){border-color:transparent!important;background-color:#fff!important}
+html.blue .b-one .al button{background:#fff!important;border-color:transparent!important}
+html.blue .crt-go{background:var(--red)}html.blue .crt-f input{border-radius:18px}html.blue .fo-seg button:not([aria-pressed=true]){border-color:transparent}html.blue .fpan :is(.fo-cta,.fo-nd [type=submit]){border-radius:30px!important}
+html.blue .fpan .fo-dl li>*{border-color:transparent!important}
+/* הודעה קצרה בדיון: שלא תיכנס מתחת לכפתור התשובה */
+html.blue .fpan :is(.fo-bb,.fo-b){min-width:150px}
+/* == צבעי תחומים: נוצר ב־tools/topic-colors.py, לא עורכים ידנית == */
+html.blue :is(.bi,.im,.b-sy,.b-pic):not(#x):not(#y):has(>.b-dr){background:var(--tc)!important}
+html.blue :has(>.b-dr[data-col=events]),html.blue .fpan [data-tf="אירועים, צילום ומוזיקה"],html.blue .fpan .fo-chip:is([data-f="אירועים, צילום ומוזיקה"],[data-f="לקוחות · אירועים, צילום ומוזיקה"]),html.blue .fpan [data-tf="אירועים ושמחות"],html.blue .fpan .fo-chip:is([data-f="אירועים ושמחות"],[data-f="לקוחות · אירועים ושמחות"]){--tc:#ffe1aa}
+html.blue :has(>.b-dr[data-col=health]),html.blue .fpan [data-tf="בריאות וטיפול"],html.blue .fpan .fo-chip:is([data-f="בריאות וטיפול"],[data-f="לקוחות · בריאות וטיפול"]){--tc:#cfffda}
+html.blue :has(>.b-dr[data-col=beauty]),html.blue .fpan [data-tf="טיפוח ויופי"],html.blue .fpan .fo-chip:is([data-f="טיפוח ויופי"],[data-f="לקוחות · טיפוח ויופי"]){--tc:#ffc0c1}
+html.blue :has(>.b-dr[data-col=build]),html.blue .fpan [data-tf="בנייה, שיפוצים ובית"],html.blue .fpan .fo-chip:is([data-f="בנייה, שיפוצים ובית"],[data-f="לקוחות · בנייה, שיפוצים ובית"]),html.blue .fpan [data-tf="הבית ושיפוצים"],html.blue .fpan .fo-chip:is([data-f="הבית ושיפוצים"],[data-f="לקוחות · הבית ושיפוצים"]){--tc:#e9d0c8}
+html.blue :has(>.b-dr[data-col=tech]),html.blue .fpan [data-tf="טכנולוגיה ודיגיטל"],html.blue .fpan .fo-chip:is([data-f="טכנולוגיה ודיגיטל"],[data-f="לקוחות · טכנולוגיה ודיגיטל"]),html.blue .fpan [data-tf="מחשבים וסלולר"],html.blue .fpan .fo-chip:is([data-f="מחשבים וסלולר"],[data-f="לקוחות · מחשבים וסלולר"]){--tc:#c5d8ee}
+html.blue :has(>.b-dr[data-col=food]),html.blue .fpan [data-tf="מזון וקייטרינג"],html.blue .fpan .fo-chip:is([data-f="מזון וקייטרינג"],[data-f="לקוחות · מזון וקייטרינג"]),html.blue .fpan [data-tf="אוכל ואירוח"],html.blue .fpan .fo-chip:is([data-f="אוכל ואירוח"],[data-f="לקוחות · אוכל ואירוח"]){--tc:#ffded8}
+html.blue :has(>.b-dr[data-col=trade]),html.blue .fpan [data-tf="מסחר, מתנות, אופנה ויודאיקה"],html.blue .fpan .fo-chip:is([data-f="מסחר, מתנות, אופנה ויודאיקה"],[data-f="לקוחות · מסחר, מתנות, אופנה ויודאיקה"]),html.blue .fpan [data-tf="קניות ומתנות"],html.blue .fpan .fo-chip:is([data-f="קניות ומתנות"],[data-f="לקוחות · קניות ומתנות"]){--tc:#ffe0ff}
+html.blue :has(>.b-dr[data-col=fin]),html.blue .fpan [data-tf="פיננסים, משכנתאות וביטוח"],html.blue .fpan .fo-chip:is([data-f="פיננסים, משכנתאות וביטוח"],[data-f="לקוחות · פיננסים, משכנתאות וביטוח"]),html.blue .fpan [data-tf="כסף ומשכנתאות"],html.blue .fpan .fo-chip:is([data-f="כסף ומשכנתאות"],[data-f="לקוחות · כסף ומשכנתאות"]){--tc:#bbeebd}
+html.blue :has(>.b-dr[data-col=biz]),html.blue .fpan [data-tf="ייעוץ עסקי ומכירות"],html.blue .fpan .fo-chip:is([data-f="ייעוץ עסקי ומכירות"],[data-f="לקוחות · ייעוץ עסקי ומכירות"]){--tc:#bbe9ff}
+html.blue :has(>.b-dr[data-col=law]),html.blue .fpan [data-tf="משפטים וזכויות"],html.blue .fpan .fo-chip:is([data-f="משפטים וזכויות"],[data-f="לקוחות · משפטים וזכויות"]),html.blue .fpan [data-tf="זכויות ומשפט"],html.blue .fpan .fo-chip:is([data-f="זכויות ומשפט"],[data-f="לקוחות · זכויות ומשפט"]){--tc:#efc4f9}
+html.blue :has(>.b-dr[data-col=re]),html.blue .fpan [data-tf="נדל״ן ותיווך"],html.blue .fpan .fo-chip:is([data-f="נדל״ן ותיווך"],[data-f="לקוחות · נדל״ן ותיווך"]){--tc:#e4ecc9}
+html.blue :has(>.b-dr[data-col=mkt]),html.blue .fpan [data-tf="שיווק, מיתוג ותוכן"],html.blue .fpan .fo-chip:is([data-f="שיווק, מיתוג ותוכן"],[data-f="לקוחות · שיווק, מיתוג ותוכן"]){--tc:#ffcfec}
+html.blue :has(>.b-dr[data-col=travel]),html.blue .fpan [data-tf="תיירות ונופש"],html.blue .fpan .fo-chip:is([data-f="תיירות ונופש"],[data-f="לקוחות · תיירות ונופש"]),html.blue .fpan [data-tf="חופשות ונסיעות"],html.blue .fpan .fo-chip:is([data-f="חופשות ונסיעות"],[data-f="לקוחות · חופשות ונסיעות"]){--tc:#b4ffff}
+html.blue :has(>.b-dr[data-col=kids]),html.blue .fpan [data-tf="ילדים ולימודים"],html.blue .fpan .fo-chip:is([data-f="ילדים ולימודים"],[data-f="לקוחות · ילדים ולימודים"]){--tc:#a4fcf4}
+html.blue :has(>.b-dr[data-col=other]),html.blue .fpan [data-tf="אחר"],html.blue .fpan .fo-chip:is([data-f="אחר"],[data-f="לקוחות · אחר"]),html.blue .fpan [data-tf="נושא אחר"],html.blue .fpan .fo-chip:is([data-f="נושא אחר"],[data-f="לקוחות · נושא אחר"]){--tc:#e0e6ed}
+html.blue :has(>.b-dr[data-col=adv]){--tc:#c7d1ff}
+html.blue :has(>.b-dr[data-col=rq]){--tc:#ffefdb}
+html.blue :has(>.b-dr[data-col=rec]){--tc:#94e9db}
+html.blue :has(>.b-dr[data-col=fo]){--tc:#eadcff}
+html.blue :has(>.b-dr[data-col=prof]){--tc:#96e3ff}
+html.blue :has(>.b-dr[data-col=need]){--tc:#ffca9c}
+html.blue :has(>.b-dr[data-col=co]){--tc:#c5ddcc}
+html.blue :has(>.b-dr[data-col=serv]){--tc:#e3f0ff}
+html.blue :has(>.b-dr[data-col=idea]){--tc:#f8f9b6}
+html.blue .fpan .fo-chip:not(.on)[data-f]{background:var(--tc,#fff)!important}html.blue .fpan .fo-dcard[data-tf] .fo-dcb>:first-child:not(img){background:var(--tc,var(--sky))!important;color:var(--ink)!important}

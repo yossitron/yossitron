@@ -9,8 +9,8 @@
   "orientation": "portrait",
   "lang": "he",
   "dir": "rtl",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#e8f2fd",
+  "theme_color": "#e8f2fd",
   "icons": [
     {
       "src": "img/app/citi-192.png",

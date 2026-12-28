@@ -180,12 +180,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
-<script src="si.js?v=4.13"></script>
-<script src="cats.js?v=4.13"></script>
-<script src="places.js?v=4.13"></script>
-<script src="med.js?v=2.13"></script>
-<script src="ask.js?v=1.13"></script><script src="sug.js?v=1.13"></script>
-<script src="qsafe.js?v=1.13"></script>
+<script src="si.js?v=4.14"></script>
+<script src="cats.js?v=4.14"></script>
+<script src="places.js?v=4.14"></script>
+<script src="med.js?v=2.14"></script>
+<script src="ask.js?v=1.14"></script><script src="sug.js?v=1.14"></script>
+<script src="qsafe.js?v=1.14"></script>
 <script>/* בעיצוב הכחול: כל מה שנטען בתוך האפליקציה הוא תצוגה פנימית, גם אם הכתובת איבדה את embed ברענון */if(/[?&]embed=1/.test(location.search)||function(){try{return parent!==window&&parent.document.documentElement.classList.contains('blue')}catch(e){return false}}()){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -263,7 +263,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
 </head>
-<script src="blue.js?v=1.13"></script>
+<script src="blue.js?v=1.14"></script>
 <script>/* בעיצוב הכחול החיפוש נמצא רק בתוך האפליקציה, עם הראש והסרגל. מי שהגיע לעמוד הנפרד עובר לשם עם אותו חיפוש. קישור לעסק אחד (b=) נשאר עמוד בפני עצמו */
 (function(){var s=location.search;if(!document.documentElement.classList.contains('blue')||window.parent!==window||/[?&](embed|b|solo)=/.test(s))return;window.__toApp=1;try{var p=new URLSearchParams(s),o='';['c','q','ai','al','sv','remind'].forEach(function(k){if(p.has(k))o+='&'+k+'='+encodeURIComponent(p.get(k)||'1')});sessionStorage.setItem('citi-dirp',o)}catch(e){}document.documentElement.style.visibility='hidden';location.replace('index.html?app=1#go-dirp')})()</script>
 <body>
@@ -374,10 +374,11 @@ function card(b,i){
   return h+'</div></article>';
 }
 
-/* העיצוב הכחול: כרטיס קצר. לחיצה פותחת את תיק העסק (bluehome.js בחלון הראשי), ובלי חלון ראשי את כל הפרטים במקום */
-function cardB(b,i){var full=card(b,i),w=(/<a class="btn wa".*?<\/a>/.exec(full)||[''])[0],pl=places(b,'').slice(0,2).join(', '),pr=(b.X['עבודה מתחילה מ']||[])[0],av=(b.X['זמינות']||[])[0],nm=b.name.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u200D\uFE0F]/gu,'').replace(/\s{2,}/g,' ').trim();
-  return '<article class="card bc"'+(digits(b.phone)?' data-ph="'+digits(b.phone)+'"':'')+'><div class="bi" aria-hidden="true">'+(window.BART?BART.svg(b.g[0]):'')+'</div><div class="bx1"><div class="top"><button type="button" class="nm">'+esc(nm)+'</button><button type="button" class="shr" data-b="'+bid(b)+'" hidden></button></div><p class="sv">'+esc(b.services)+'</p>'+
-  '<p class="bm">'+esc([b.g[2],pl,pr&&'מחיר התחלתי: '+pr].filter(Boolean).join(' · '))+'</p>'+advFit(b)+'<div class="bw">'+w+(av?'<span class="fr">'+esc(AVT[av]||av)+'</span>':'')+'</div></div><div class="fx" hidden>'+full+'</div></article>';}
+var PIN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+/* העיצוב הכחול: כרטיס קצר בסדר קבוע: בעל העסק, שם העסק, שירותים, קטגוריה, מיקום. לחיצה פותחת את תיק העסק (bluehome.js בחלון הראשי), ובלי חלון ראשי את כל הפרטים במקום */
+function cardB(b,i){var full=card(b,i),w=(/<a class="btn wa".*?<\/a>/.exec(full)||[''])[0],pl=places(b,'').slice(0,2).join(', '),pr=(b.X['עבודה מתחילה מ']||[])[0],av=(b.X['זמינות']||[])[0],nm=b.name.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u200D\uFE0F]/gu,'').replace(/\s{2,}/g,' ').trim(),W=window.BART?BART.who(nm):{o:'',b:nm};
+  return '<article class="card bc"'+(digits(b.phone)?' data-ph="'+digits(b.phone)+'"':'')+'><div class="bi" aria-hidden="true">'+(window.BART?BART.svg(b.g[0]):'')+'</div><div class="bx1"><div class="top"><button type="button" class="nm">'+(W.o?'<span class="ow">'+esc(W.o)+'</span> ':'')+(W.b?'<span class="bn'+(W.o?'':' ow')+'">'+esc(W.b)+'</span>':'')+'</button><button type="button" class="shr" data-b="'+bid(b)+'" hidden></button></div><p class="sv">'+esc(b.services)+'</p>'+
+  '<p class="bm"><span class="ca">'+esc(b.g[2])+'</span>'+(pl?'<span class="lo">'+PIN+esc(pl)+'</span>':'')+'</p>'+(pr?'<p class="bm">מחיר התחלתי: '+esc(pr)+'</p>':'')+advFit(b)+'<div class="bw">'+w+(av?'<span class="fr">'+esc(AVT[av]||av)+'</span>':'')+'</div></div><div class="fx" hidden>'+full+'</div></article>';}
 var AVT={'באותו יום':'אפשר באותו יום','תוך כמה ימים':'פנוי תוך כמה ימים','תוך שבוע':'פנוי תוך שבוע'};
 /* סדר שמתחלף כל יום, מכל התחומים. מי שעובד באזור שנבחר מופיע קודם */
 function mixB(L){var d=new Date(new Date().toDateString())/864e5|0,lc=LOC,Q={},O=[];L.map(function(b){return [lc?-locLv(b,lc):0,hs(bid(b)+d),b];}).sort(function(a,b){return a[0]-b[0]||(a[1]<b[1]?-1:1);}).forEach(function(x){var k=x[0]+x[2].g[0];Q[k]=(Q[k]||0)+1;O.push([x[0],Q[k],x[1],x[2]]);});return O.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||(a[2]<b[2]?-1:1);}).map(function(x){return x[3];});}
@@ -594,7 +595,7 @@ function renderOut(words,res,also){
 // הקטגוריות סגורות כברירת מחדל; מה שנפתח נשמר רק עד סגירת האפליקציה
 var OPEN={};try{OPEN=JSON.parse(sessionStorage.getItem('biz-open')||'{}')||{};localStorage.removeItem('biz-shut');}catch(e){}
 $('grid').addEventListener('click',function(e){if(e.target.closest('.b-lo')){ADV.req=[];return render();}var m=e.target.closest('.b-more');if(m){var L=$('grid').querySelectorAll('.card.xm');[].slice.call(L,0,24).forEach(function(c){c.classList.remove('xm');});if(L.length<=24)m.remove();else $('grid').appendChild(m);if(L[0])L[0].querySelector('.nm').focus({preventScroll:true});return;}
-  var c=BLU&&e.target.closest('.card.bc');if(!c||e.target.closest('a,.b-hb,.fx,.shr'))return;var id=c.querySelector('.shr').dataset.b,P=null;try{P=window.parent!==window&&window.parent.BLUEH;}catch(x){}if(P&&P.file&&P.file(id))return;var f=c.querySelector('.fx');f.hidden=!f.hidden;c.querySelector('.nm').setAttribute('aria-expanded',String(!f.hidden));});
+  var c=BLU&&e.target.closest('.card.bc');if(!c||e.target.closest('a,.b-hb,.fx,.shr,.st-on'))return;var id=c.querySelector('.shr').dataset.b,P=null;try{P=window.parent!==window&&window.parent.BLUEH;}catch(x){}if(P&&P.file&&P.file(id))return;var f=c.querySelector('.fx');f.hidden=!f.hidden;c.querySelector('.nm').setAttribute('aria-expanded',String(!f.hidden));});
 function secApply(){[].forEach.call($('grid').querySelectorAll('.sec.tg'),function(x){var k=x.getAttribute('data-g'),o=!!OPEN[k];x.setAttribute('aria-expanded',String(o));[].forEach.call($('grid').querySelectorAll('.card[data-g="'+k+'"]'),function(c){c.hidden=!o;});});}
 $('grid').addEventListener('click',function(e){var y=e.target.closest('.also-b');if(y){[].forEach.call($('grid').querySelectorAll('.card.xc'),function(c){c.hidden=false;});y.remove();return;}});
 $('grid').addEventListener('click',function(e){var x=e.target.closest('.sec.tg');if(!x)return;var k=x.getAttribute('data-g');if(OPEN[k])delete OPEN[k];else OPEN[k]=1;try{sessionStorage.setItem('biz-open',JSON.stringify(OPEN));}catch(er){}secApply();});
@@ -1040,9 +1041,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 }).catch(function(){fail();auto();});
 })();
 </script>
-<script src="lnw.js?v=8.13"></script>
-<script src="rq.js?v=57.13"></script>
-<script src="stkw.js?v=4.13"></script><script src="stlay.js?v=10.13"></script><script src="st.js?v=66.13"></script>
+<script src="lnw.js?v=8.14"></script>
+<script src="rq.js?v=57.14"></script>
+<script src="stkw.js?v=4.14"></script><script src="stlay.js?v=10.14"></script><script src="st.js?v=66.14"></script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
@@ -1069,6 +1070,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
  new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
-<script src="sfx.js?v=1.13"></script>
+<script src="sfx.js?v=1.14"></script>
 </body>
 </html>
