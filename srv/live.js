@@ -276,7 +276,67 @@ function chFb_(p) {
 }
 // הפורום ובקשות המחיר: עד הפתיחה לכולם רק המנהל ומי שקיבל את קישור הבדיקה, גם בשרת. לפתיחה: FO_OPEN = true (ובאתר CITI_SOON, SOON)
 const FO_OPEN = false;
-const FO_SHUT = /^(fpost|fsub|freq|fciti|fedit|fundo|frq)$/;
+// שימוש בפורום כבעל עסק (דיון עסקי, תחום חדש, תשובה לאחרים, פנייה פרטית): רק חשבון מאומת שהעסק שלו במאגר עם כל הפרטים.
+// לקוח מאומת שואל בפורום הלקוחות ובלוח "דרושים", וממשיך בדיון שלו. כבוי עד "מאשר" של יוסי; להפעלה: true, יחד עם העיצוב הכחול
+const FO_BIZ_FULL = true;
+// מה חסר בשורת העסק. המייל לא נבדק כאן: בלעדיו אין התאמה בין החשבון לעסק
+function bfMiss_(r) {
+  const v = i => String(r[i] || '').replace(/^'/, '').trim(), m = [];
+  if (!v(2)) m.push('name');
+  if (!v(1) || /^תמונה/.test(v(1))) m.push('field');
+  if (edNorm_(r[3]).length < 9) m.push('phone');
+  if (!v(4)) m.push('services');
+  if (!/אזור(ים)?:\s*[^\s·]/.test(v(6))) m.push('area');
+  return m;
+}
+function bfOk_(u) { return stBizAll_(u).some(b => !b.miss.length); }
+function bfTopic_(id) { return foRows_(FY_T).filter(r => String(r[0]) === String(id || ''))[0] || null; }
+// true = חסום. חשבון לא מאומת לא מטופל כאן: הפעולות עצמן מחזירות auth
+function bfStop_(p) {
+  if (!/^(fpost|fsub|freq|ffield|fciti)$/.test(p.mode || '')) return false;
+  const u = foWho_(p.token);
+  if (!u || u.adm || (!FO_BIZ_FULL && !fqIs_(u))) return false; // לקוח בלי אימות מוגבל תמיד, גם כשהמתג כבוי
+  if (p.mode === 'fpost' || p.mode === 'fciti') { const t = bfTopic_(p.topic); return !!t && String(t[7]) !== u.id && !bfOk_(u); }
+  if (p.mode !== 'ffield') {
+    const t = p.parent ? bfTopic_(p.parent) : null, f = String(p.parent ? (t ? t[1] : '') : p.field || '').split(' · ')[0].trim();
+    if (f === 'לקוחות' || f === 'דרושים') return false;
+  }
+  return !bfOk_(u);
+}
+// ===== לקוח שואל בלי אימות: רק שם. מזהה שמתחיל ב־q_, בלי מייל, בלי שם עסק ובלי תג אימות =====
+const FQ_OK = /^(fquick|fsub|fpost|fciti|fme|fedit|fundo|fmydel|fment|fwseen|fhide|fjoin|fver|fgoogle)$/;
+function fqIs_(u) { return !!u && /^q_/.test(String(u.id)); }
+function fqNew_(p) {
+  if (p.website) return out({ ok: true });
+  const n = foTxt_(p.name, 40).replace(/\s+/g, ' ');
+  if (n.length < 2) return out({ ok: false, error: 'missing' });
+  if (/ציטי|מנהל|הנהלת|פלוס מינוס|citi|admin|https?:|www\.|\d{7}/i.test(n)) return out({ ok: false, error: 'name' });
+  if (!foRate_('fqk_h', 30, 3600) || !foRate_('fqk_d', 120, 86400)) return out({ ok: false, error: 'limit' }); // לכל האתר יחד, נגד הצפה
+  const tok = Utilities.getUuid() + Utilities.getUuid().slice(0, 8), id = 'q_' + foId_();
+  foSheet_(FY_U).appendRow([id, n, '', 'לקוחות', '', '', new Date(), 's' + rmSign_('fo|' + tok), '']);
+  foBust_();
+  return out({ ok: true, token: tok, id: id, n: n });
+}
+// פעולה של לקוח בלי אימות: true/שם שגיאה = חסום
+function fqStop_(p) {
+  if (!p.token || /^(fquick|fver|fgoogle|fjoin)$/.test(p.mode || '')) return '';
+  const u = foWho_(p.token);
+  if (!fqIs_(u)) return '';
+  if (!FQ_OK.test(p.mode || '')) return 'auth';
+  if (/^(fsub|fpost|fedit)$/.test(p.mode) && /https?:|www\.|\b\S+\.(co\.il|com|net|org)\b|\d[\d\s-]{7,}\d/i.test(String(p.title || '') + ' ' + String(p.text || ''))) return 'links';
+  return '';
+}
+// לקוח שאימת אחר כך במייל: השאלות שלו עוברות לחשבון המאומת
+function fqMove_(old, id) {
+  const u = foWho_(old);
+  if (!fqIs_(u) || !id || id === u.id) return;
+  [[FY_T, 7], [FY_M, 3]].forEach(x => { const sh = foSheet_(x[0]); foRows_(x[0]).forEach((r, i) => { if (String(r[x[1]]) === u.id) sh.getRange(i + 2, x[1] + 1).setValue(id); }); });
+  const i = foRows_(FY_U).findIndex(r => String(r[0]) === u.id);
+  if (i >= 0) foSheet_(FY_U).getRange(i + 2, 8).setValue('הוחלף');
+  try { CacheService.getScriptCache().put('fokick_' + u.id, '1', 21600); } catch (e) {}
+  foBust_();
+}
+const FO_SHUT = /^(fpost|fsub|freq|fciti|fedit|fundo|frq|fquick)$/;
 function preOk_(p) { if (tstKey_(p.k)) return true; const u = p.token ? foWho_(p.token) : null; return !!u && (u.adm || !!tstUser_(u)); }
 function stCan_(u) {
   if (!u) return false;
@@ -315,7 +375,7 @@ function stBizAll_(u) {
   if (!u) return [];
   const me = foRows_(FY_U).filter(r => String(r[0]) === u.id)[0] || [], mail = String(me[2] || '').trim().toLowerCase();
   if (!mail) return [];
-  return edAll_().filter(x => edMailOf_(x.r) === mail).map(o => ({ n: String(o.r[2] || ''), ph: edNorm_(o.r[3]), f: String(o.r[1] || '') }));
+  return edAll_().filter(x => edMailOf_(x.r) === mail).map(o => ({ n: String(o.r[2] || ''), ph: edNorm_(o.r[3]), f: String(o.r[1] || ''), miss: bfMiss_(o.r) }));
 }
 // העסק שממנו עולה הסטטוס: זה שנבחר (ph), ואם לא נבחר: הראשון
 function stBiz_(u, ph) {
@@ -451,7 +511,7 @@ if (!__stG0) {
   __stG0 = doGet; __stP0 = doPost;
   doGet = function (e) {
     const p = (e && e.parameter) || {};
-    if (p.stb) { try { const u = foWho_(p.token); return out(u ? { ok: true, b: stBizAll_(u).map(x => ({ n: x.n, ph: x.ph })) } : { ok: false, error: 'auth' }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
+    if (p.stb) { try { const u = foWho_(p.token); return out(u ? { ok: true, b: stBizAll_(u).map(x => ({ n: x.n, ph: x.ph, miss: x.miss })) } : { ok: false, error: 'auth' }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.tst) { try { const u = p.token ? foWho_(p.token) : null, t = tstAdd_(u, p.k); return out({ ok: true, test: !!t, till: t ? t.till : '', u: !!u }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.stc) { try { const u = foWho_(p.token), can = stCan_(u); return out({ ok: true, can: can, u: can ? String(u.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) : '' }); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if ((p.forum || p.ft) && !FO_OPEN && !preOk_(p)) return out(p.ft ? { ok: false, error: 'closed' } : { ok: true, topics: [], members: {}, ics: {}, pp: {} });
@@ -462,6 +522,12 @@ if (!__stG0) {
   doPost = function (e) {
     const p = (e && e.parameter) || {};
     if (!FO_OPEN && FO_SHUT.test(p.mode || '') && !preOk_(p)) return out({ ok: false, error: 'closed' });
+    try {
+      const q = fqStop_(p); if (q) return out({ ok: false, error: q });
+      if (bfStop_(p)) return out({ ok: false, error: 'bizfull' });
+      if (p.mode === 'fquick') return fqNew_(p);
+    } catch (x) { return out({ ok: false, error: 'srv' }); }
+    if (p.oq && /^(fver|fgoogle)$/.test(p.mode || '')) { const r = __stP0(e); try { const j = JSON.parse(r.getContent()); if (j.ok && j.id) fqMove_(p.oq, j.id); } catch (x) {} return r; }
     if (p.mode === 'chfb') { try { return chFb_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.mode === 'tstfb') { try { return tstFb_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.mode === 'frq' && !p.website) { try { const u = foWho_(p.token); if (u && !u.adm && (tstKey_(p.k) || tstUser_(u))) return tstRq_(p, u); } catch (x) { return out({ ok: false, error: 'srv' }); } }
