@@ -266,6 +266,14 @@ function tstFb_(p) {
   MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'משוב מבדיקה: ' + (ab || 'כללי') + (n ? ' – ' + n : ''), body: x + '\n\nמאת: ' + (n || 'לא צוין') + '\nמכשיר: ' + cl(p.ua, 200) });
   return out({ ok: true });
 }
+// דירוג שיחה עם ציטי: נשמר בגיליון בלשונית נפרדת. רק הדירוג, הסיבות והמשפט הקצר. בלי שם, בלי מכשיר ובלי תוכן השיחה
+function chFb_(p) {
+  const cl = (x, n) => String(x || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n).replace(/^(?=[=+\-@])/, "'"), s = Number(p.s);
+  if (!(s >= 1 && s <= 5) || s % 1) return out({ ok: false, error: 'empty' });
+  if (!foRate_('chfb', 200, 86400)) return out({ ok: false, error: 'limit' });
+  jrTab_('משוב על ציטי', ['תאריך', 'כוכבים', 'סיבות', 'משפט קצר', 'סוג השיחה']).appendRow([new Date(), s, cl(p.r, 80), cl(p.x, 140), { yo: 'ייעוץ עסקי', pm: 'אנשי מקצוע', co: 'שיתופי פעולה' }[p.m] || '']);
+  return out({ ok: true });
+}
 // הפורום ובקשות המחיר: עד הפתיחה לכולם רק המנהל ומי שקיבל את קישור הבדיקה, גם בשרת. לפתיחה: FO_OPEN = true (ובאתר CITI_SOON, SOON)
 const FO_OPEN = false;
 const FO_SHUT = /^(fpost|fsub|freq|fciti|fedit|fundo|frq)$/;
@@ -454,6 +462,7 @@ if (!__stG0) {
   doPost = function (e) {
     const p = (e && e.parameter) || {};
     if (!FO_OPEN && FO_SHUT.test(p.mode || '') && !preOk_(p)) return out({ ok: false, error: 'closed' });
+    if (p.mode === 'chfb') { try { return chFb_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.mode === 'tstfb') { try { return tstFb_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.mode === 'frq' && !p.website) { try { const u = foWho_(p.token); if (u && !u.adm && (tstKey_(p.k) || tstUser_(u))) return tstRq_(p, u); } catch (x) { return out({ ok: false, error: 'srv' }); } }
     if (p.mode === 'myrq') { try { return rqMine_(p); } catch (x) { return out({ ok: false, error: 'srv' }); } }
