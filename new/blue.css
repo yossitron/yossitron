@@ -36,7 +36,7 @@ html.blue .ahome .ah-vw button{position:relative;min-height:44px;padding:0 13px;
 html.blue .ah-vn,html.blue .ahome .ah-rn{display:inline-block;position:static;margin-inline-start:6px;background:var(--red);color:#fff;border-radius:12px;font:600 14px/22px var(--bd);min-width:22px;padding:0 6px;text-align:center}
 /* פתיחה */
 html.blue .ahome .b-he{padding:36px 0 0!important;overflow:hidden;overflow:clip}html.blue .b-hi{font-weight:600;color:var(--red)}
-html.blue #b-sub{font-size:20px;line-height:1.45;max-width:30ch;margin:16px auto 24px}html.blue .ahome #ah-t{outline:0!important}
+html.blue #b-sub{font-size:20px;line-height:1.45;max-width:30ch;margin:16px auto 24px;text-wrap:balance}html.blue .ahome #ah-t{outline:0!important}
 html.blue :is(.ahome) .b-f{display:flex;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:60px;padding:5px;max-width:620px;margin:0 auto;box-shadow:none}
 html.blue .ahome .b-f input{flex:1;width:100%;height:48px;border:0;outline:0!important;background:none;box-shadow:none;padding:0 18px;font:400 19px var(--bd);color:var(--ink)}html.blue .b-f input::placeholder{color:var(--mu);opacity:1}
 html.blue .ahome .b-f:focus-within{box-shadow:0 0 0 4px #8fc0ea}html.blue .ahome .b-f button{width:48px;height:48px;min-height:0;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
@@ -218,7 +218,7 @@ html.blue .card{animation:bEn linear both!important;animation-timeline:view()!im
 @media(prefers-reduced-motion:reduce){html.blue .card,html.blue :is(.ahome,.b-sheet,.b-nv) *,html.blue .b-sheet,html.blue .ah-vw::before{animation:none!important;transition:none!important;scale:none!important}}
 html.blue.a11y-na .card,html.blue.a11y-na :is(.ahome,.b-sheet,.b-nv) *,html.blue.a11y-na .b-sheet,html.blue.a11y-na .ah-vw::before{animation:none!important;transition:none!important;scale:none!important}
 /* האתר החדש (new/): קישור לגרסה הקודמת */
-html.blue .ahome .b-ov{margin:0;padding:4px 20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px;background:#dcebf8;font-size:16px}html.blue .ahome .b-ov a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:700}
+html.blue .ahome .b-ov{margin:0;max-width:none;padding:4px 20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px;background:#dcebf8;font-size:16px}html.blue .ahome .b-ov a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:700}
 /* דף עסק: השירותים ללקוחות בולטים, ואחריהם "מתאים ל" ו"שיתופי פעולה" בבועות נפרדות */
 html.blue .b-sheet .b-up{width:100%;margin-top:12px}html.blue .b-one .sv{background:var(--ink);color:#fff;padding:20px}html.blue .b-one .sv h3{font-size:22px}html.blue .b-one .sv p{font-size:19px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}html.blue .b-one .bx+.bx{margin-top:14px}html.blue .b-one blockquote{background:#fff;border:1.5px solid var(--li);margin:14px 0 0}html.blue .b-one .co{background:var(--but);margin-top:14px!important}html.blue .b-one .co .b-lk{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;color:var(--red);font-weight:700;text-decoration:none}
 html.blue .b-sheet .bd:has(>.b-one){padding-top:0!important}
