@@ -5,14 +5,14 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/gveret-hebrew.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/assistant-hebrew.woff2" crossorigin><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://wa.me mailto:">
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>הצטרפות למאגר העסקים | קהילת פלוס מינוס</title>
+<title>הצטרפות לציטי של קהילת פלוס מינוס</title>
 <meta property="og:title" content="יש לכם עסק? שהקהילה תמצא אתכם">
-<meta property="og:description" content="כרטיס עסק במאגר של ציטי, והמלצה עליכם לחברי קהילת פלוס מינוס.">
+<meta property="og:description" content="כרטיס עסק בציטי, והמלצה עליכם לחברי קהילת פלוס מינוס.">
 <meta property="og:image" content="https://yossitron.github.io/yossitron/new/img/share/og-citi.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="טופס הצטרפות למאגר העסקים של קהילת פלוס מינוס. העסק שלכם יופיע במאגר ובהמלצות של ציטי.">
+<meta name="description" content="טופס הצטרפות לציטי של קהילת פלוס מינוס. העסק שלכם יופיע בחיפוש ובהמלצות של ציטי.">
 <style>
 :root{--navy:#17123F;--navy2:#2A2366;--mark:#FFD24A;--bg:#F5F6FB;--line:#DCDFEA;--ink:#22223A;--muted:#5C5F78;--ok:#1E9E5A;--err:#C62F3A}
 *{box-sizing:border-box}
@@ -130,13 +130,13 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 .fq{position:relative}.fq[hidden]{display:none}.fq input{padding-left:52px}.fq #fqA{position:absolute;left:5px;top:5px;bottom:5px;width:44px;padding:0;background:none;box-shadow:none;border-radius:9px;display:grid;place-items:center;color:var(--navy)}.fq #fqA:active{transform:none}.fq #fqA svg{width:20px;height:20px;transition:transform .2s}.fq #fqA[aria-expanded=true] svg{transform:rotate(180deg)}.fq #fqA:focus-visible{outline:3px solid #7C6BFF}
 .fql{position:absolute;z-index:20;top:calc(100% + 6px);right:0;left:0;max-height:min(330px,46vh);overflow:auto;overscroll-behavior:contain;background:#fff;border:1.5px solid #CFC5F5;border-radius:14px;box-shadow:0 14px 34px rgba(23,18,63,.2);padding:6px}.fql[hidden]{display:none}.fqh{font-size:13.5px;font-weight:700;color:#5B5876;padding:8px 10px 5px}.fqo{min-height:46px;padding:8px 10px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.35}.fqo b{font-size:16px;color:var(--navy)}.fqo small{font-size:13.5px;color:#5B5876}.fqo:hover,.fqo[aria-selected=true]{background:#FFF3CC}#fqN:empty{display:none}
 </style>
-<script src="blue.js?v=1.22"></script>
+<script src="blue.js?v=1.23"></script>
 </head>
 <body>
 <header class="hero">
   <a class="bk b-only" href="index.html?app=1" style="display:none">‹ חזרה לציטי</a>
   <span class="tag">קהילת פלוס מינוס</span>
-  <h1>הצטרפות למאגר העסקים</h1>
+  <h1>הצטרפות לציטי</h1>
   <p>ממלאים פעם אחת, ולקוחות מהקהילה מתחילים למצוא אתכם.</p>
   <div class="perks"><span>✓ חשיפה לחברי הקהילה</span><span>✓ פניות ישירות לוואטסאפ</span><span>✓ רעיונות לשיתופי פעולה</span></div>
 </header>
@@ -144,12 +144,12 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 <main>
 <div class="card" id="card">
 <div class="modes" role="tablist">
-  <button type="button" id="mNew" class="on" role="tab">➕ עסק חדש<small>הצטרפות ראשונה למאגר</small></button>
-  <button type="button" id="mUpd" role="tab">✏️ עדכון פרטים<small>העסק כבר במאגר</small></button>
+  <button type="button" id="mNew" class="on" role="tab">➕ עסק חדש<small>הצטרפות ראשונה לציטי</small></button>
+  <button type="button" id="mUpd" role="tab">✏️ עדכון פרטים<small>העסק כבר בציטי</small></button>
 </div>
 <div class="upd upbox" id="look">
   <b>מצאו את העסק שלכם</b><br>
-  הקלידו את מספר הטלפון או המייל של העסק, כמו שהם מופיעים במאגר.
+  הקלידו את מספר הטלפון או המייל של העסק, כמו שהם מופיעים בציטי.
   <div class="qrow"><input id="q" aria-label="טלפון או מייל של העסק" type="text" inputmode="email" maxlength="80" placeholder="050-1234567 או mail@example.com" autocomplete="off"><button type="button" id="qgo">חיפוש</button></div>
   <div id="qres" aria-live="polite"></div>
 </div>
@@ -192,7 +192,7 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
       <div><label for="email">מייל <span class="req" id="emreq">*</span></label>
         <span class="hint">לקבלת קוד אימות בעדכון פרטים.</span>
         <input id="email" name="email" type="email" maxlength="120" placeholder="name@example.com" autocomplete="email" dir="ltr">
-        <label class="shm"><input type="checkbox" id="showmail"> להציג את המייל במאגר</label></div>
+        <label class="shm"><input type="checkbox" id="showmail"> להציג את המייל בציטי</label></div>
       <div><label for="contact">אתר או טלפון נוסף</label>
         <input id="contact" name="contact" maxlength="200" placeholder="www.example.co.il · 02-1234567"></div>
       <div class="arw"><span class="arl" id="arl">איפה אתם נותנים שירות? <span class="req">*</span></span>
@@ -228,7 +228,7 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
   <fieldset id="mxF">
     <legend><b>3</b>פרטים שעוזרים ללקוחות לבחור</legend>
     <div class="mxi">
-      <p><b>לא חובה, ולוקח בערך דקה.</b> לקוחות מחפשים לפי ימים, זמינות, סוג העבודה ועוד. ככל שתסמנו יותר, ציטי ידע מתי להציע דווקא אתכם. התשובות יוצגו במאגר.</p>
+      <p><b>לא חובה, ולוקח בערך דקה.</b> לקוחות מחפשים לפי ימים, זמינות, סוג העבודה ועוד. ככל שתסמנו יותר, ציטי ידע מתי להציע דווקא אתכם. התשובות יוצגו בציטי.</p>
       <div class="mxb" aria-hidden="true"><i id="mxBar"></i></div><span class="mxc" id="mxC" role="status"></span>
       <button type="button" class="mxo" id="mxO" aria-expanded="false" aria-controls="mxW">למילוי הפרטים</button>
     </div>
@@ -250,10 +250,10 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 
   <div class="consent">
     <input type="checkbox" id="consent" name="consent" value="כן" required>
-    <label for="consent">אישור: פרטי העסק יופיעו במאגר העסקים של קהילת פלוס מינוס ובהמלצות של ציטי, כולל קישור לוואטסאפ במספר שמסרתי. <span class="req">*</span></label>
+    <label for="consent">אישור: פרטי העסק יופיעו בציטי של קהילת פלוס מינוס ובהמלצות של ציטי, כולל קישור לוואטסאפ במספר שמסרתי. <span class="req">*</span></label>
   </div>
 
-  <div style="margin-top:22px"><button type="submit" id="go">הצטרפות למאגר</button></div>
+  <div style="margin-top:22px"><button type="submit" id="go">הצטרפות לציטי</button></div>
   <p class="jcs">בשליחה מאשרים את <a href="terms.html" target="_blank">התנאים</a> ואת <a href="privacy.html" target="_blank">מדיניות הפרטיות</a></p>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
 </form>
@@ -278,8 +278,8 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     UPD = u; card.classList.toggle('is-upd', u); card.classList.remove('unl', 'nom');
     mNew.classList.toggle('on', !u); mUpd.classList.toggle('on', u);
     document.getElementById('mode').value = u ? 'update' : '';
-    go.textContent = u ? 'שמירת העדכון' : 'הצטרפות למאגר';
-    document.querySelector('h1').textContent = u ? 'עדכון פרטים במאגר העסקים' : 'הצטרפות למאגר העסקים';
+    go.textContent = u ? 'שמירת העדכון' : 'הצטרפות לציטי';
+    document.querySelector('h1').textContent = u ? 'עדכון פרטים בציטי' : 'הצטרפות לציטי';
     document.querySelector('.hero p').textContent = u ? 'מוצאים את העסק, מאמתים שהוא שלכם, ומעדכנים את מה שצריך.' : 'ממלאים פעם אחת, ולקוחות מהקהילה מתחילים למצוא אתכם.';
     if (!u) { f.reset(); document.getElementById('bid').value = ''; document.getElementById('btok').value = ''; }
     document.getElementById('geo').value = ''; if (!u && window.__hood) __hood.set([]);
@@ -299,7 +299,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     // האזור מהפרופיל: העיר מסומנת, והשכונה נכנסת לשורה (מחכים שחלק האזורים בטופס ייטען)
     if (P.area) (function tryArea(n) { if (!(window.__areas && window.__hood && __hood.put)) { if (n < 40) setTimeout(function () { tryArea(n + 1); }, 100); return; } var A = String(P.area).trim(), ct = A.split(',').pop().trim(), pk = __areas.pick(ct); if (A !== pk) __hood.put(A); })(0);
     if (P.field) { var sel = f.elements.field, o = [].filter.call(sel.options, function (x) { return x.value === P.field || x.text === P.field; })[0]; if (o) sel.value = o.value; }
-    var n = document.createElement('div'); n.className = 'upnote'; n.textContent = 'רישום עסק נוסף שלכם במאגר. מילאנו את מה שכתבתם בפרופיל – בודקים, משלימים את מה שחסר ושולחים. אפשר להשתמש באותו מייל.';
+    var n = document.createElement('div'); n.className = 'upnote'; n.textContent = 'רישום עסק נוסף שלכם. מילאנו את מה שכתבתם בפרופיל – בודקים, משלימים את מה שחסר ושולחים. אפשר להשתמש באותו מייל.';
     f.insertBefore(n, f.querySelector('fieldset'));
   })();
   var GEOQ = /[?&]geo=1/.test(location.search), Q0 = new URLSearchParams(location.search).get('q');
@@ -331,10 +331,10 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
       var L = [['תחום', BIZ.field], ['טלפון', BIZ.phone], ['שירותים', BIZ.services], ['קהל יעד', BIZ.audience], ['פרטים', BIZ.contact], ['מה מייחד', BIZ.unique], ['שת"פ עם', BIZ.collab], ['התאמה', String(BIZ.x || '').replace(/ \| /g, ' · ')]];
       var h = '<div class="bcard"><h3>' + $e(BIZ.name) + '</h3><dl>' + L.filter(function (x) { return String(x[1] || '').trim(); }).map(function (x) { return '<dt>' + x[0] + '</dt><dd' + (x[0] === 'טלפון' ? ' dir="ltr" style="text-align:right"' : '') + '>' + $e(x[1]) + '</dd>'; }).join('') + '</dl></div>';
       if (d.mail) h += '<div class="vbox" id="vb">כדי לשמור על העסק שלכם, נשלח קוד אימות למייל <b dir="ltr">' + $e(d.mail) + '</b>.<br><button type="button" class="sbtn" id="send">שלחו לי קוד</button><div id="vstep"></div></div>';
-      else h += '<div class="vbox">לעסק הזה עוד אין מייל לאימות. כדי לעדכן פרטים צריך להזין מייל. אחרי אישור מנהל המאגר, המייל הזה ישמש לעדכונים בעתיד.<br><button type="button" class="sbtn" id="edit">לעריכת הפרטים</button></div>';
+      else h += '<div class="vbox">לעסק הזה עוד אין מייל לאימות. כדי לעדכן פרטים צריך להזין מייל. אחרי אישור מנהל האתר, המייל הזה ישמש לעדכונים בעתיד.<br><button type="button" class="sbtn" id="edit">לעריכת הפרטים</button></div>';
       qres.innerHTML = h;
       if (d.mail) document.getElementById('send').onclick = send;
-      else document.getElementById('edit').onclick = function () { card.classList.add('nom'); unlock('', 'חובה להזין מייל. העדכון יעבור לאישור מנהל המאגר, ואחרי האישור תוכלו לעדכן בעצמכם עם קוד למייל.'); };
+      else document.getElementById('edit').onclick = function () { card.classList.add('nom'); unlock('', 'חובה להזין מייל. העדכון יעבור לאישור מנהל האתר, ואחרי האישור תוכלו לעדכן בעצמכם עם קוד למייל.'); };
     }).catch(function () { qres.innerHTML = '<div class="qerr">החיפוש נכשל. בדקו את החיבור ונסו שוב.</div>'; });
   }
   document.getElementById('qgo').onclick = function () { find(); };
@@ -360,7 +360,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
       document.getElementById('vb').innerHTML = '<span class="qok">✓ אומת. ערכו את הפרטים למטה ולחצו "שמירת העדכון".</span>' +
         '<button type="button" class="jrt" aria-expanded="false" onclick="var o=this.classList.toggle(\'on\');this.setAttribute(\'aria-expanded\',o);this.nextElementSibling.hidden=!o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>ניהול הרישום<svg class="jc2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="jr" hidden>' +
         '<button type="button" class="jro" data-k="dup"><span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span><span class="jt"><b>איחוד רישום כפול</b><small>העסק מופיע פעמיים? מאחדים בלי לאבד פרטים</small></span><svg class="jc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-        '<button type="button" class="jro rm" data-k="rm"><span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 8l-4 4 4 4"/><path d="M5 12h10"/></svg></span><span class="jt"><b>הסרה מהמאגר</b><small>העסק לא יופיע יותר במאגר ובהמלצות</small></span><svg class="jc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+        '<button type="button" class="jro rm" data-k="rm"><span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 8l-4 4 4 4"/><path d="M5 12h10"/></svg></span><span class="jt"><b>הסרה מציטי</b><small>העסק לא יופיע יותר בחיפוש ובהמלצות</small></span><svg class="jc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>' +
         '<div class="jrp" id="jrp" hidden></div></div>';
       jrInit(d.token);
       unlock(d.token, '');
@@ -377,20 +377,20 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         if (was) { pn.hidden = true; return; }
         b.classList.add('on'); b.after(pn); pn.hidden = false;
         pn.innerHTML = k === 'dup'
-          ? '<p>הרישום של <b>' + $e(BIZ.name) + '</b> יישאר, והרישום הכפול יימחק. פרטים שחסרים אצלכם יעברו מהכפול.</p><label for="jro">איך קוראים לרישום הכפול?</label><input id="jro" placeholder="שם העסק או מספר טלפון (אפשר להשאיר ריק)"><label for="jrn">הערה <span style="font-weight:400;color:#8C86A3">(לא חובה)</span></label><input id="jrn" maxlength="300" placeholder="למשל: רישום ישן מלפני שנה"><button type="button" class="go2">שליחת בקשה לאיחוד</button><div id="jrm"></div>' + '<div class="jsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>כל בקשה נבדקת ומאושרת ידנית על ידי מנהל המאגר. תקבלו מייל כשהיא תבוצע.</span></div>'
-          : '<p>העסק <b>' + $e(BIZ.name) + '</b> יוסר מהמאגר ומההמלצות של ציטי. תמיד אפשר להצטרף מחדש.</p><label for="jrn">רוצים לספר למה? <span style="font-weight:400;color:#8C86A3">(לא חובה)</span></label><input id="jrn" maxlength="300" placeholder="זה עוזר לנו להשתפר"><button type="button" class="go2 rm">כן, להסיר את העסק</button><div id="jrm"></div>' + '<div class="jsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>כל בקשה נבדקת ומאושרת ידנית על ידי מנהל המאגר. תקבלו מייל כשהיא תבוצע.</span></div>';
+          ? '<p>הרישום של <b>' + $e(BIZ.name) + '</b> יישאר, והרישום הכפול יימחק. פרטים שחסרים אצלכם יעברו מהכפול.</p><label for="jro">איך קוראים לרישום הכפול?</label><input id="jro" placeholder="שם העסק או מספר טלפון (אפשר להשאיר ריק)"><label for="jrn">הערה <span style="font-weight:400;color:#8C86A3">(לא חובה)</span></label><input id="jrn" maxlength="300" placeholder="למשל: רישום ישן מלפני שנה"><button type="button" class="go2">שליחת בקשה לאיחוד</button><div id="jrm"></div>' + '<div class="jsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>כל בקשה נבדקת ומאושרת ידנית על ידי מנהל האתר. תקבלו מייל כשהיא תבוצע.</span></div>'
+          : '<p>העסק <b>' + $e(BIZ.name) + '</b> יוסר מהחיפוש ומההמלצות של ציטי. תמיד אפשר להצטרף מחדש.</p><label for="jrn">רוצים לספר למה? <span style="font-weight:400;color:#8C86A3">(לא חובה)</span></label><input id="jrn" maxlength="300" placeholder="זה עוזר לנו להשתפר"><button type="button" class="go2 rm">כן, להסיר את העסק</button><div id="jrm"></div>' + '<div class="jsec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>כל בקשה נבדקת ומאושרת ידנית על ידי מנהל האתר. תקבלו מייל כשהיא תבוצע.</span></div>';
         var g = pn.querySelector('.go2'), m = document.getElementById('jrm'), o = document.getElementById('jro');
         (o || document.getElementById('jrn')).focus();
         g.onclick = function () {
           g.disabled = true; m.innerHTML = '<div style="margin-top:8px">שולחים...</div>';
           api({ mode: 'jrreq', kind: k, token: tok, other: o ? o.value.trim() : '', note: document.getElementById('jrn').value.trim() }, true).then(function (d) {
             if (d.ok) {
-              pn.innerHTML = '<div class="jrok"><span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>הבקשה נשלחה</b>' + (k === 'dup' ? 'מצאנו את הרישום הכפול: <b style="display:inline;font-size:inherit">' + $e(d.dup) + '</b>. אחרי האישור הוא יימחק, ופרטים שחסרים אצלכם יעברו לרישום שלכם.' : 'אחרי האישור העסק יוסר מהמאגר.') + ' נעדכן אתכם במייל.</div></div>';
+              pn.innerHTML = '<div class="jrok"><span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>הבקשה נשלחה</b>' + (k === 'dup' ? 'מצאנו את הרישום הכפול: <b style="display:inline;font-size:inherit">' + $e(d.dup) + '</b>. אחרי האישור הוא יימחק, ופרטים שחסרים אצלכם יעברו לרישום שלכם.' : 'אחרי האישור העסק יוסר מציטי.') + ' נעדכן אתכם במייל.</div></div>';
               [].forEach.call(box.querySelectorAll(':scope>button'), function (x) { x.disabled = true; });
               return;
             }
             g.disabled = false;
-            m.innerHTML = '<div class="qerr">' + ({ nodup: 'לא מצאנו רישום כזה. נסו את השם כמו שהוא מופיע במאגר, או מספר טלפון.', limit: 'נשלחו כבר כמה בקשות היום. נסו שוב מחר.', auth: 'האימות פג תוקף. חפשו את העסק שוב ואמתו עם קוד חדש.' }[d.error] || 'השליחה נכשלה. נסו שוב.') + '</div>';
+            m.innerHTML = '<div class="qerr">' + ({ nodup: 'לא מצאנו רישום כזה. נסו את השם כמו שהוא מופיע בציטי, או מספר טלפון.', limit: 'נשלחו כבר כמה בקשות היום. נסו שוב מחר.', auth: 'האימות פג תוקף. חפשו את העסק שוב ואמתו עם קוד חדש.' }[d.error] || 'השליחה נכשלה. נסו שוב.') + '</div>';
           }).catch(function () { g.disabled = false; m.innerHTML = '<div class="qerr">השליחה נכשלה. בדקו את החיבור ונסו שוב.</div>'; });
         };
       };
@@ -432,7 +432,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
     if ((!UPD || card.classList.contains('nom')) && !em.value.trim()) { em.classList.add('bad'); bad = bad || em; }
     if (em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { em.classList.add('bad'); bad = bad || em; }
     if (bad) { say('נא למלא את השדות המסומנים', 1); bad.focus(); return; }
-    if (!f.elements.consent.checked) { say('נא לאשר את ההופעה במאגר', 1); f.elements.consent.focus(); return; }
+    if (!f.elements.consent.checked) { say('נא לאשר את ההופעה בציטי', 1); f.elements.consent.focus(); return; }
     if (!/^https:\/\/script\.google\.com\//.test(SHEET_API)) { say('הטופס עוד לא מחובר לגיליון. נסו שוב בקרוב.', 1); return; }
     if (window.__more) __more.sync();
     var data = new URLSearchParams(new FormData(f));
@@ -450,7 +450,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         say('');
         var dq = document.getElementById('dupq') || go.parentNode.insertAdjacentElement('beforebegin', document.createElement('div'));
         dq.id = 'dupq'; dq.className = 'dupq'; dq.setAttribute('role', 'alert');
-        dq.innerHTML = '<b>יש כבר במאגר עסק בשם דומה</b><p></p><div class="dupb"><button type="button" class="dy">כן, זה העסק שלי</button><button type="button" class="dn">לא, זה עסק אחר</button></div>';
+        dq.innerHTML = '<b>יש כבר בציטי עסק בשם דומה</b><p></p><div class="dupb"><button type="button" class="dy">כן, זה העסק שלי</button><button type="button" class="dn">לא, זה עסק אחר</button></div>';
         dq.querySelector('p').textContent = '"' + (d.name || '') + '". זה העסק שלכם?';
         dq.querySelector('.dy').onclick = function () { dq.remove(); setMode(true); q.value = d.q || ph.value; find(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
         dq.querySelector('.dn').onclick = function () { dq.remove(); f.elements.nodup.value = '1'; f.requestSubmit ? f.requestSubmit(go) : go.click(); };
@@ -464,8 +464,8 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         var dc = document.getElementById('dupq') || go.parentNode.insertAdjacentElement('beforebegin', document.createElement('div'));
         dc.id = 'dupq'; dc.className = 'dupq'; dc.setAttribute('role', 'alert');
         dc.innerHTML = '<b></b><p></p><div class="dupb"><button type="button" class="dy">כן, לשמור כך</button><button type="button" class="dn">לא, לתקן</button></div>';
-        dc.querySelector('b').textContent = W.length === 2 ? 'המספר והמייל האלה כבר רשומים לעסק אחר' : W.length ? W[0] + ' הזה כבר רשום לעסק אחר' : 'יש כבר במאגר עסק בשם דומה';
-        dc.querySelector('p').textContent = (NM.length ? 'במאגר: ' + NM.join(', ') + '. ' : '') + (W.length ? 'שני העסקים שלכם?' : 'זה עסק אחר?') + ' העסק הקיים לא ישתנה.';
+        dc.querySelector('b').textContent = W.length === 2 ? 'המספר והמייל האלה כבר רשומים לעסק אחר' : W.length ? W[0] + ' הזה כבר רשום לעסק אחר' : 'יש כבר בציטי עסק בשם דומה';
+        dc.querySelector('p').textContent = (NM.length ? 'בציטי: ' + NM.join(', ') + '. ' : '') + (W.length ? 'שני העסקים שלכם?' : 'זה עסק אחר?') + ' העסק הקיים לא ישתנה.';
         dc.querySelector('.dy').onclick = function () { dc.remove(); f.elements.dupok.value = '1'; f.requestSubmit ? f.requestSubmit(go) : go.click(); };
         dc.querySelector('.dn').onclick = function () { dc.remove(); var el = f.elements[K[0] === 'mail' ? 'email' : K[0]] || ph; el.focus(); el.select(); };
         dc.scrollIntoView({ block: 'center', behavior: 'smooth' }); dc.querySelector('.dy').focus({ preventScroll: true });
@@ -478,8 +478,8 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         if (stuck) { say('לא הצלחנו להוסיף עכשיו. נסו שוב בעוד כמה דקות.', 1); return; }
         var dp = document.getElementById('dupq') || go.parentNode.insertAdjacentElement('beforebegin', document.createElement('div'));
         dp.id = 'dupq'; dp.className = 'dupq'; dp.setAttribute('role', 'alert');
-        dp.innerHTML = d.twin ? '<b>העסק הזה כבר רשום במאגר</b><p></p><div class="dupb"><button type="button" class="dy">לעדכון העסק</button><button type="button" class="dn">לשנות את השם</button></div>'
-          : '<b>' + (byM ? 'המייל הזה כבר רשום במאגר' : 'המספר הזה כבר רשום במאגר') + '</b><p></p><div class="dupb"><button type="button" class="dy">להוסיף כעסק חדש</button><button type="button" class="dn">לעדכן את הקיים</button></div>';
+        dp.innerHTML = d.twin ? '<b>העסק הזה כבר רשום בציטי</b><p></p><div class="dupb"><button type="button" class="dy">לעדכון העסק</button><button type="button" class="dn">לשנות את השם</button></div>'
+          : '<b>' + (byM ? 'המייל הזה כבר רשום בציטי' : 'המספר הזה כבר רשום בציטי') + '</b><p></p><div class="dupb"><button type="button" class="dy">להוסיף כעסק חדש</button><button type="button" class="dn">לעדכן את הקיים</button></div>';
         dp.querySelector('p').textContent = d.twin ? 'אותו מספר ואותו שם. אם זה עסק נוסף, כתבו לו שם אחר.'
           : (N.length ? 'רשום עליו: ' + N.join(', ') + '. ' : '') + 'יש לכם עסק נוסף, או שרוצים לעדכן את העסק הקיים?';
         var upd = function () { dp.remove(); setMode(true); q.value = byM ? em.value.trim() : ph.value; find(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
@@ -492,7 +492,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         var byMail = d.by === 'mail', p = byMail ? em.value.trim() : ph.value; setMode(true); q.value = p; find();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         var ex = document.getElementById('exm') || document.getElementById('look').insertAdjacentElement('afterbegin', document.createElement('div'));
-        ex.id = 'exm'; ex.className = 'qerr'; ex.style.cssText = 'margin:0 0 10px;font-weight:700'; ex.textContent = (byMail ? 'המייל הזה כבר רשום לעסק במאגר.' : 'המספר הזה כבר במאגר.') + ' כדי לעדכן את הפרטים צריך לאמת שזה העסק שלכם.';
+        ex.id = 'exm'; ex.className = 'qerr'; ex.style.cssText = 'margin:0 0 10px;font-weight:700'; ex.textContent = (byMail ? 'המייל הזה כבר רשום לעסק בציטי.' : 'המספר הזה כבר בציטי.') + ' כדי לעדכן את הפרטים צריך לאמת שזה העסק שלכם.';
         return;
       }
       if (d.error === 'needcode') { say('צריך לאמת עם קוד מהמייל. חפשו שוב את העסק ושלחו קוד.', 1); return; }
@@ -501,17 +501,17 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
       try { var B = {}; ['name', 'field', 'phone', 'services', 'audience', 'contact'].forEach(function (k) { var v = (data.get(k) || '').trim(); if (v) B[k] = v.slice(0, 600); }); localStorage.setItem('citi-biz', JSON.stringify(B)); } catch (er) {}
       // נשלח מיקום (ולא מחכה לאישור): המשימה "עדכון מיקום העסק" יורדת מההתראות
       try { if (data.get('geo') && !d.pending) { var gp = String(data.get('phone') || '').replace(/\D/g, ''); if (gp.indexOf('972') === 0) gp = '0' + gp.slice(3); localStorage.setItem('citi-geo-ok', gp); } } catch (er) {}
-      var t = d.pending ? ['תודה, הבקשה התקבלה!', 'העדכון יופיע במאגר אחרי אישור של מנהל המאגר.']
-        : UPD ? ['תודה, הפרטים עודכנו!', 'תוך כמה דקות הפרטים החדשים יופיעו במאגר ובהמלצות של ציטי.']
-        : ['תודה, העסק נוסף למאגר!', 'תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.'];
-      card.innerHTML = '<div class="done"><div class="ic">✓</div><h2>' + t[0] + '</h2><p>' + t[1] + '</p><a href="' + (document.documentElement.classList.contains('blue') ? 'index.html?app=1#go-pros">לחיפוש העסקים' : 'biz.html">למאגר העסקים') + '</a></div>';
+      var t = d.pending ? ['תודה, הבקשה התקבלה!', 'העדכון יופיע בציטי אחרי אישור של מנהל האתר.']
+        : UPD ? ['תודה, הפרטים עודכנו!', 'תוך כמה דקות הפרטים החדשים יופיעו בחיפוש ובהמלצות של ציטי.']
+        : ['תודה, העסק נוסף לציטי!', 'תוך כמה דקות ציטי יתחיל להמליץ עליכם לחברי הקהילה.'];
+      card.innerHTML = '<div class="done"><div class="ic">✓</div><h2>' + t[0] + '</h2><p>' + t[1] + '</p><a href="' + (document.documentElement.classList.contains('blue') ? 'index.html?app=1#go-pros">לחיפוש העסקים' : 'biz.html">לכל העסקים') + '</a></div>';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }).catch(function () { go.disabled = false; say('השליחה נכשלה. בדקו את החיבור ונסו שוב.', 1); });
   });
 })();
 </script>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}</style>
-<script src="places.js?v=4.22"></script><script src="si.js?v=4.22"></script><script src="cats.js?v=4.22"></script><script src="ask.js?v=1.22"></script><script src="sug.js?v=1.22"></script><script src="fields.js?v=1.22"></script>
+<script src="places.js?v=4.23"></script><script src="si.js?v=4.23"></script><script src="cats.js?v=4.23"></script><script src="ask.js?v=1.23"></script><script src="sug.js?v=1.23"></script><script src="fields.js?v=1.23"></script>
 <script>
 /* פרטים להתאמה מדויקת: אותן שאלות כמו בחיפוש המתקדם (ask.js). הכול לא חובה */
 (function () {
@@ -667,7 +667,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
   });
 })();
 </script>
-<script src="sfx.js?v=1.22"></script>
+<script src="sfx.js?v=1.23"></script>
 <script>
 /* עיצוב כחול: עזרה לכתוב משפט משכנע ב"מה מייחד אתכם", כי הוא מוצג בדף הבית */
 (function(){if(!document.documentElement.classList.contains('blue'))return;var u=document.getElementById('unique');if(!u)return;var w=u.parentNode,l=w.querySelector('label');

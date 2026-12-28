@@ -44,7 +44,7 @@ button{font:800 17px/1.2 Rubik,Heebo,sans-serif;border:0;border-radius:14px;padd
 a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #FFD24A;outline-offset:2px}
 #say{min-height:1.6em;margin-top:10px;font-weight:700}
 </style>
-<script src="blue.js?v=1.22"></script>
+<script src="blue.js?v=1.23"></script>
 </head>
 <body class="pg-test">
 <main>
@@ -56,7 +56,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible
   <a class="go" id="l-rq" href="index.html?app=1#go-rq"><img src="img/fo/hand.webp" alt=""><span><b>בקשת זמינות ומחיר</b><small>בקשה אחת לכמה אנשי מקצוע</small></span></a>
   <h2>טוב לדעת</h2>
   <div class="box"><ul>
-   <li id="acc">כדי להעלות סטטוס, לכתוב בפורום או לשלוח בקשה צריך להתחבר לחשבון עם המייל. להעלאת סטטוס העסק צריך להיות רשום במאגר.</li>
+   <li id="acc">כדי להעלות סטטוס, לכתוב בפורום או לשלוח בקשה צריך להתחבר לחשבון עם המייל. להעלאת סטטוס העסק צריך להיות רשום בציטי.</li>
    <li>סטטוסים והודעות בפורום נשמרים באמת, וכל הבודקים רואים אותם. אפשר למחוק סטטוס בכל רגע.</li>
    <li>בקשת מחיר לא נשלחת לעסקים. מקבלים דוגמה למייל שלכם.</li>
    <li>מצאתם משהו לא ברור או תקלה? חוזרים לקישור הזה וכותבים לנו כאן למטה.</li>
@@ -90,7 +90,7 @@ function run(){
   try{localStorage.setItem('citi-test',k);['citi-test-c','citi-test-off'].forEach(function(x){localStorage.removeItem(x)});sessionStorage.removeItem('citi-st')}catch(e){return say('הדפדפן חוסם שמירה','כדאי לפתוח את הקישור בחלון רגיל, לא בגלישה בסתר.')}
   if(go)return location.href=$(go).href;
   say('ברוכים הבאים לבדיקה','נפתחו לכם חידושים שעוד אף אחד לא רואה. נשמח שתנסו הכול ותגידו מה דעתכם.');
-  $('ok').hidden=false;$('nw').hidden=!!me.token;if(me.token)$('acc').textContent='אתם מחוברים'+(me.n?' בתור '+me.n:'')+'. להעלאת סטטוס העסק צריך להיות רשום במאגר.';
+  $('ok').hidden=false;$('nw').hidden=!!me.token;if(me.token)$('acc').textContent='אתם מחוברים'+(me.n?' בתור '+me.n:'')+'. להעלאת סטטוס העסק צריך להיות רשום בציטי.';
  }).catch(function(){say('אין תשובה מהשרת','כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.',1)})}
 $('re').onclick=run;run();
 $('f').onsubmit=function(e){e.preventDefault();var x=$('x').value.trim(),b=$('fs');if(x.length<3){$('say').textContent='כתבו כמה מילים לפני השליחה.';$('x').focus();return}
