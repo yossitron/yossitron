@@ -178,12 +178,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
-<script src="si.js?v=4.26"></script>
-<script src="cats.js?v=4.26"></script>
-<script src="places.js?v=4.26"></script>
-<script src="med.js?v=2.26"></script>
-<script src="ask.js?v=1.26"></script><script src="sug.js?v=1.26"></script>
-<script src="qsafe.js?v=1.26"></script>
+<script src="si.js?v=4.27"></script>
+<script src="cats.js?v=5.27"></script>
+<script src="places.js?v=4.27"></script>
+<script src="med.js?v=2.27"></script>
+<script src="ask.js?v=1.27"></script><script src="sug.js?v=1.27"></script>
+<script src="qsafe.js?v=1.27"></script>
 <script>/* בעיצוב הכחול: כל מה שנטען בתוך האפליקציה הוא תצוגה פנימית, גם אם הכתובת איבדה את embed ברענון */if(/[?&]embed=1/.test(location.search)||function(){try{return parent!==window&&parent.document.documentElement.classList.contains('blue')}catch(e){return false}}()){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -261,7 +261,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
 </head>
-<script src="blue.js?v=1.26"></script>
+<script src="blue.js?v=1.27"></script>
 <script>/* בעיצוב הכחול החיפוש נמצא רק בתוך האפליקציה, עם הראש והסרגל. מי שהגיע לעמוד הנפרד עובר לשם עם אותו חיפוש. קישור לעסק אחד (b=) נשאר עמוד בפני עצמו */
 (function(){var s=location.search;if(!document.documentElement.classList.contains('blue')||window.parent!==window||/[?&](embed|b|solo)=/.test(s))return;window.__toApp=1;try{var p=new URLSearchParams(s),o='';['c','q','ai','al','sv','remind'].forEach(function(k){if(p.has(k))o+='&'+k+'='+encodeURIComponent(p.get(k)||'1')});sessionStorage.setItem('citi-dirp',o)}catch(e){}document.documentElement.style.visibility='hidden';location.replace('index.html?app=1#go-dirp')})()</script>
 <body>
@@ -357,7 +357,7 @@ var SHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 var WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.2 1.3 15.2 0 12 0 5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>';
 
 function card(b,i){
-  var g=b.g,w=wa(b.phone),tel=digits(b.phone);
+  var g=b.g,nb=CTN(b.phone,b.contact),w=wa(BLU?nb.w:b.phone),tel=digits(b.phone);
   if(w&&advOn()&&!coMsg(b))w=bookU(w,ADV.nd);else if(w){var am=askMsg(b);if(am)w=w.split('?')[0]+'?text='+encodeURIComponent(am);}
   var h='<article class="card"'+(tel?' data-ph="'+tel+'"':'')+' style="--c:'+g[3]+';animation-delay:'+Math.min(i,12)*25+'ms">';
   h+='<div class="top"><div class="av" aria-hidden="true">'+g[1]+'</div><div><div class="nm">'+esc(b.name.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u200D\uFE0F]/gu,'').replace(/\s{2,}/g,' ').trim())+'</div><div class="cat">'+esc(g[2])+'</div></div><button type="button" class="shr" data-b="'+bid(b)+'" aria-label="שיתוף הפרופיל של '+esc(b.name)+'">'+SHI+'שיתוף</button></div>';
@@ -368,7 +368,7 @@ function card(b,i){
   h+=ctHtml(b.contact)+advFit(b)+moreHtml(b);
   h+='<div class="btns">';
   if(w)h+='<a class="btn wa" href="'+w+'" target="_blank" rel="noopener">'+WA+'וואטסאפ</a>';
-  if(tel.length>=9)h+='<a class="btn tel" href="tel:'+tel+'">חיוג</a>';
+  if(tel.length>=9)h+='<a class="btn tel" href="tel:'+(BLU?nb.t:tel)+'">חיוג</a>';
   return h+'</div></article>';
 }
 
@@ -621,7 +621,7 @@ function load(rows){
   var PM={name:'פישל רוזנפלד – פלוס מינוס',field:'פיננסים וייעוץ עסקי',phone:'02-800-3559',services:'ייעוץ וליווי כלכלי למשפחות ולעסקים; פלטפורמת פלוס מינוס לניהול פיננסי – תמונה כלכלית מלאה, בניית תקציב והחלטות לפי נתונים',audience:'משפחות ועצמאים שרוצים שליטה בכסף; רו״ח, יועצי משכנתאות וסוכני ביטוח',contact:'app.plus-m.co.il',unique:'מייסד ומנהל קבוצת ״פלוס מינוס – קהילת העצמאים״'};
   if(!rows.some(function(r){return /פישל רוזנפלד/.test(r.name||'');}))rows=[PM].concat(rows);
   var order={};G.forEach(function(g,i){order[g[0]]=i;});order.other=99;
-  all=rows.filter(function(r){return r.name&&!/^(לא ידוע|בדיקה$)/.test(r.name.trim())&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){
+  all=rows.filter(function(r){return r.name&&!/^(לא ידוע|בדיקה$)/.test(r.name.trim())&&String(r.services||'').trim()&&digits(r.phone).length>=9;}).map(function(r){CTN(r.phone,r.contact);
     r.g=grp(r);r.X=__ask.parse(r.x);var raw=r.name;if(window.nmFix)r.name=nmFix(raw);r.hay=norm([raw,r.name,r.field,r.g[2],r.services,r.audience,r.unique,r.contact,r.collab].join(' '));r.tn=fin(raw+' '+r.name);r.ts=fin(r.services);r.tm=fin([raw,r.name,r.services,r.unique].join(' , '));r.th=fin([raw,r.name,r.services,r.unique,r.audience].join(' , '));return r;
   }).sort(function(a,b){return (order[a.g[0]]-order[b.g[0]])||a.name.localeCompare(b.name,'he');});
   chips();render();if(q&&document.activeElement!==$('q'))setTimeout(function(){locDraw();locAsk();},300);
@@ -1121,9 +1121,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 }).catch(function(){fail();auto();});
 })();
 </script>
-<script src="rd.js?v=2.26"></script><script src="lnw.js?v=8.26"></script>
-<script src="rq.js?v=57.26"></script>
-<script src="stkw.js?v=4.26"></script><script>(function(){function go(){["stlay.js?v=10.26","st.js?v=66.26"].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)})}function top(n){try{if(window.parent!==window&&!parent.citiSt&&n<25)return setTimeout(function(){top(n+1)},200)}catch(e){}go()}function idle(){(window.requestIdleCallback||setTimeout)(function(){top(0)},{timeout:1500})}document.readyState==='complete'?idle():addEventListener('load',idle)})()</script>
+<script src="rd.js?v=2.27"></script><script src="lnw.js?v=8.27"></script>
+<script src="rq.js?v=57.27"></script>
+<script src="stkw.js?v=4.27"></script><script>(function(){function go(){["stlay.js?v=10.27","st.js?v=66.27"].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)})}function top(n){try{if(window.parent!==window&&!parent.citiSt&&n<25)return setTimeout(function(){top(n+1)},200)}catch(e){}go()}function idle(){(window.requestIdleCallback||setTimeout)(function(){top(0)},{timeout:1500})}document.readyState==='complete'?idle():addEventListener('load',idle)})()</script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
@@ -1150,6 +1150,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
  new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
-<script src="sfx.js?v=1.26"></script>
+<script src="sfx.js?v=1.27"></script>
 </body>
 </html>
