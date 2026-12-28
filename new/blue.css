@@ -453,3 +453,7 @@ html.blue .cp-l a{flex:none;min-height:44px;display:flex;align-items:center;padd
 /* שני הפורומים זהים: אותו ריווח ואותו סימון בחירה בשאלות הנפוצות, ובחיפוש רואים רק את התוצאות */
 html.blue .fpan .qa-fo .fo-chips{margin-bottom:12px}html.blue .fpan .qa-fo .fo-chip.on{background:var(--sky)!important;border:1px solid var(--ink)!important;color:var(--ink)!important;box-shadow:none!important}
 html.blue .fpan .fo-res:has(.fo-lr)~:is(.fo-h,.fo-dl,.fo-tl,.fo-empty){display:none}html.blue .fpan .fo-ppl .fo-hint{margin-top:14px}
+
+/* סינון מדויק: כל הארץ / אונליין, ומי שלא כתב איפה הוא עובד */
+html.blue .adv-pl{display:flex;gap:8px;margin-top:10px}html.blue .adv-pl button{min-height:44px;padding:7px 18px;border:0;border-radius:50px;background:#fff;color:var(--ink);font:600 17px var(--bd);cursor:pointer}html.blue .adv-pl button[aria-pressed=true]{background:var(--ink);color:#fff}html.blue .adv-e button{min-height:44px;margin-inline-start:6px;padding:4px 14px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:700 16px var(--bd);cursor:pointer}html.blue .adv-o2 label[hidden]{display:none!important}
+html.blue .b-lu{grid-column:1/-1;display:block;width:100%;min-height:56px;margin-top:6px;padding:10px 16px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:400 16px/1.45 var(--bd);cursor:pointer}html.blue .b-lu span{display:block;color:var(--red);font-weight:700}
