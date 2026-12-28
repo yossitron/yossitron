@@ -178,12 +178,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
-<script src="si.js?v=4.21"></script>
-<script src="cats.js?v=4.21"></script>
-<script src="places.js?v=4.21"></script>
-<script src="med.js?v=2.21"></script>
-<script src="ask.js?v=1.21"></script><script src="sug.js?v=1.21"></script>
-<script src="qsafe.js?v=1.21"></script>
+<script src="si.js?v=4.22"></script>
+<script src="cats.js?v=4.22"></script>
+<script src="places.js?v=4.22"></script>
+<script src="med.js?v=2.22"></script>
+<script src="ask.js?v=1.22"></script><script src="sug.js?v=1.22"></script>
+<script src="qsafe.js?v=1.22"></script>
 <script>/* בעיצוב הכחול: כל מה שנטען בתוך האפליקציה הוא תצוגה פנימית, גם אם הכתובת איבדה את embed ברענון */if(/[?&]embed=1/.test(location.search)||function(){try{return parent!==window&&parent.document.documentElement.classList.contains('blue')}catch(e){return false}}()){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -261,7 +261,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
 </head>
-<script src="blue.js?v=1.21"></script>
+<script src="blue.js?v=1.22"></script>
 <script>/* בעיצוב הכחול החיפוש נמצא רק בתוך האפליקציה, עם הראש והסרגל. מי שהגיע לעמוד הנפרד עובר לשם עם אותו חיפוש. קישור לעסק אחד (b=) נשאר עמוד בפני עצמו */
 (function(){var s=location.search;if(!document.documentElement.classList.contains('blue')||window.parent!==window||/[?&](embed|b|solo)=/.test(s))return;window.__toApp=1;try{var p=new URLSearchParams(s),o='';['c','q','ai','al','sv','remind'].forEach(function(k){if(p.has(k))o+='&'+k+'='+encodeURIComponent(p.get(k)||'1')});sessionStorage.setItem('citi-dirp',o)}catch(e){}document.documentElement.style.visibility='hidden';location.replace('index.html?app=1#go-dirp')})()</script>
 <body>
@@ -374,9 +374,9 @@ function card(b,i){
 
 var PIN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 /* העיצוב הכחול: כרטיס קצר בסדר קבוע: בעל העסק, שם העסק, שירותים, קטגוריה, מיקום. לחיצה פותחת את תיק העסק (bluehome.js בחלון הראשי), ובלי חלון ראשי את כל הפרטים במקום */
-function cardB(b,i){var full=card(b,i),w=(/<a class="btn wa".*?<\/a>/.exec(full)||[''])[0],pl=places(b,'').slice(0,2).join(', '),pr=(b.X['עבודה מתחילה מ']||[])[0],av=(b.X['זמינות']||[])[0],nm=b.name.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u200D\uFE0F]/gu,'').replace(/\s{2,}/g,' ').trim(),W=window.BART?BART.who(nm):{o:'',b:nm},sv=window.BART?BART.svc(W,b.services):b.services;
+function cardB(b,i){var full=card(b,i),w=(/<a class="btn wa".*?<\/a>/.exec(full)||[''])[0],pl=places(b,'').slice(0,2).join(', '),pr=(b.X['עבודה מתחילה מ']||[])[0],av=(b.X['זמינות']||[])[0],nm=b.name.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u200D\uFE0F]/gu,'').replace(/\s{2,}/g,' ').trim(),W=window.BART?BART.who(nm):{o:'',b:nm},sv=window.BART?BART.svc(W,b.services):b.services,ft=advFit(b);
   return '<article class="card bc"'+(digits(b.phone)?' data-ph="'+digits(b.phone)+'"':'')+'><div class="bi" aria-hidden="true">'+(window.BART?BART.svg(b.g[0]):'')+'</div><div class="bx1"><div class="top"><button type="button" class="nm">'+(W.o?'<span class="ow">'+esc(W.o)+'</span> ':'')+(W.b?'<span class="bn'+(W.o?'':' ow')+'">'+esc(W.b)+'</span>':'')+'</button><button type="button" class="shr" data-b="'+bid(b)+'" hidden></button></div><p class="sv">'+esc(sv)+'</p>'+
-  '<p class="bm bk"><span class="ca" data-tc="'+esc(b.g[0])+'">'+esc(b.g[2])+'</span>'+(pl?'<span class="lo">'+PIN+esc(pl)+'</span>':'')+'</p>'+(pr?'<p class="bm">מחיר התחלתי: '+esc(pr)+'</p>':'')+coLn(b)+advFit(b)+'<div class="bw">'+w+(av?'<span class="fr">'+esc(AVT[av]||av)+'</span>':'')+'</div></div><div class="fx" hidden>'+full+'</div></article>';}
+  '<p class="bm bk"><span class="ca" data-tc="'+esc(b.g[0])+'">'+esc(b.g[2])+'</span>'+(pl?'<span class="lo">'+PIN+esc(pl)+'</span>':'')+'</p>'+(pr?'<p class="bm">מחיר התחלתי: '+esc(pr)+'</p>':'')+coLn(b)+ft+'<div class="bw">'+w+(av&&!(/שירות באותו יום/.test(ft)&&av==='באותו יום')?'<span class="fr">'+esc(AVT[av]||av)+'</span>':'')+'</div></div><div class="fx" hidden>'+full+'</div></article>';}
 var AVT={'באותו יום':'אפשר באותו יום','תוך כמה ימים':'פנוי תוך כמה ימים','תוך שבוע':'פנוי תוך שבוע'};
 /* סדר שמתחלף כל יום, מכל התחומים. מי שעובד באזור שנבחר מופיע קודם */
 function mixB(L){var d=new Date(new Date().toDateString())/864e5|0,lc=LOC,Q={},O=[];L.map(function(b){return [lc?-locLv(b,lc):0,hs(bid(b)+d),b];}).sort(function(a,b){return a[0]-b[0]||(a[1]<b[1]?-1:1);}).forEach(function(x){var k=x[0]+x[2].g[0];Q[k]=(Q[k]||0)+1;O.push([x[0],Q[k],x[1],x[2]]);});return O.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||(a[2]<b[2]?-1:1);}).map(function(x){return x[3];});}
@@ -495,13 +495,13 @@ function render(){if(one)return renderOne();var F=find(q,cur),words=F.words,res=
   if(AD&&!words.length)res=rankPro(res,[],nd).l;
   else if(words.length&&(!F.loose||AD)){var dw=doers(words);res=rankPro(res,words,nd).l;if(!dw){var hi=res.filter(function(b){return score(b,words)>0;});res=hi.concat(res.filter(function(b){return hi.indexOf(b)<0;}));}}
   else if(lc&&(words.length||cur!=='all'||AD&&BLU)){res=res.map(function(b,i){return {b:b,i:i,s:words.length&&(score(b,words)>0||F.loose&&i<8)?1:0,l:locLv(b,lc)};}).sort(function(a,b){return b.s-a.s||b.l-a.l||a.i-b.i;}).map(function(x){return x.b;});}
-  if(AD&&BLU){var rq0=res.length,RS0=res;res=reqF(res,ADV.req);if(ADV.req.length)also=[];/* אף עסק עוד לא סימן שהוא פנוי: מציגים מיד את מי שאפשר לשאול, בלי עוד מסך באמצע */if(!res.length&&rq0&&ADV.req.length===1&&ADV.req[0][0]==='פנוי עכשיו'){ADV.req=[];ADV.nw=1;res=RS0;}ADV.no=res.length?0:rq0;}
+  if(AD&&BLU){var rq0=res.length,RS0=res;res=reqF(res,ADV.req);if(ADV.req.length)also=[];/* זמינים עכשיו: קודם מי שכתב שהוא זמין היום, אחריו מי שעוד לא כתב מתי. מי שכתב שהיום הוא לא זמין יורד */if(ADV.now&&res.length){var N0=res,T0=res.map(function(b,i){return {b:b,i:i,t:nowT(b)};}),N1=T0.filter(function(x){return x.t;}).sort(function(a,b){return b.t-a.t||a.i-b.i;});ADV.nh=0;ADV.nt=N1.filter(function(x){return x.t>2;}).length;if(N1.length){res=N1.map(function(x){return x.b;});ADV.nh=N0.length-N1.length;}also=[];}ADV.no=res.length?0:rq0;}
   else if(AD&&ADV.strict&&lc){var nr=res.filter(function(b){return locLv(b,lc,ADV.how!=='אונליין')>1;});if(nr.length&&nr.length<res.length)nt+='. '+(res.length-nr.length===1?'עסק אחד שלא כתב שהוא עובד באזור לא מוצג':(res.length-nr.length)+' עסקים שלא כתבו שהם עובדים באזור לא מוצגים');if(nr.length){res=nr;also=[];}}
   if(!AD&&PICK&&PICK.q===q.trim()&&!F.loose){var pf=PICK.p.map(function(ph){return res.filter(function(b){return digits(b.phone).slice(-9)===ph;})[0];}).filter(Boolean);res=pf.concat(res.filter(function(b){return pf.indexOf(b)<0;}));}
   CO=coGet(lc);coK=coKey();if(CO){if(!words.length&&cur==='all'&&!(AD&&ADV.job)){var c0=res.filter(coIn);if(c0.length){res=coSort(AD?c0:mixB(c0));CO.list=1;also=[];}}else if(!words.length)res=coSort(res);if(citiOn||CO.list&&CO.kn&&res.length<5)CO.of=CO.offer.filter(function(x){return res.indexOf(x.b)<0&&also.indexOf(x.b)<0;});}
   lastRes=res;askSave();startV();
   renderOut(words,res,also);
-  if(BLU&&lc&&res.length&&res.some(function(b){return locLv(b,lc)>1;})){var hd=hoodOf(lc);$('cnt').innerHTML+=hd&&res.some(function(b){return locLv(b,lc)===4;})?'. קודם '+esc(hd)+', אחר כך אזור '+esc(lc):'. קודם אזור '+esc(lc)+(hd?'. אף אחד מהם לא כתב '+esc(hd)+', אפשר לשאול':'');}else if(lc&&res.length&&(words.length||cur!=='all'))$('cnt').innerHTML+=res.some(function(b){return locLv(b,lc)>1;})?'. קודם מי שעובד באזור '+esc(lc):'. אף אחד מהם לא כתב שהוא עובד באזור '+esc(lc)+', כדאי לשאול';if(nt)$('cnt').innerHTML+=nt+'.';if(AD){if(BLU&&res.length&&!/\.\s*$/.test($('cnt').textContent))$('cnt').innerHTML+='.';$('ask2').hidden=true;if(ADV.today&&res.length){var td=res.filter(function(b){var J=advJ(b);return b.X['זמינות']&&J.y.indexOf('שירות באותו יום')>-1&&!J.n.some(function(x){return /^לא סימן שהוא עובד/.test(x);});}).length;$('cnt').innerHTML+=td?' '+(td===1?'עסק אחד סימן':td+' עסקים סימנו')+' שאפשר לקבל מהם שירות באותו יום.'+(BLU&&td===res.length?'':' אצל השאר כדאי לשאול.'):(ADV.nw?' אף עסק עוד לא סימן שהוא זמין עכשיו, אפשר לשאול בוואטסאפ.':' אף עסק עוד לא סימן שהוא נותן שירות באותו יום, כדאי לשאול.');}}}
+  if(BLU&&lc&&res.length&&res.some(function(b){return locLv(b,lc)>1;})){var hd=hoodOf(lc);$('cnt').innerHTML+=hd&&res.some(function(b){return locLv(b,lc)===4;})?'. קודם '+esc(hd)+', אחר כך אזור '+esc(lc):'. קודם אזור '+esc(lc)+(hd?'. אף אחד מהם לא כתב '+esc(hd)+', אפשר לשאול':'');}else if(lc&&res.length&&(words.length||cur!=='all'))$('cnt').innerHTML+=res.some(function(b){return locLv(b,lc)>1;})?'. קודם מי שעובד באזור '+esc(lc):'. אף אחד מהם לא כתב שהוא עובד באזור '+esc(lc)+', כדאי לשאול';if(nt)$('cnt').innerHTML+=nt+'.';if(AD){if(BLU&&res.length&&!/\.\s*$/.test($('cnt').textContent))$('cnt').innerHTML+='.';$('ask2').hidden=true;if(ADV.now&&res.length){$('cnt').innerHTML='<b>'+(ADV.nt===1?'עסק אחד</b> כתב שהוא זמין היום':ADV.nt?ADV.nt+' עסקים</b> כתבו שהם זמינים היום':'אף עסק</b> עוד לא כתב שהוא זמין היום')+(res.length>ADV.nt?'. '+(res.length-ADV.nt===1?'עסק אחד עוד לא עדכן':(res.length-ADV.nt)+' עסקים עוד לא עדכנו')+' מתי, ואפשר לשאול בוואטסאפ.':'.')+(lc?' בכל קבוצה קודם אזור '+esc(lc)+'.':'')+nt;}else if(ADV.today&&res.length){var td=res.filter(function(b){var J=advJ(b);return b.X['זמינות']&&J.y.indexOf('שירות באותו יום')>-1&&!J.n.some(function(x){return /^לא סימן שהוא עובד/.test(x);});}).length;$('cnt').innerHTML+=td?' '+(td===1?'עסק אחד סימן':td+' עסקים סימנו')+' שאפשר לקבל מהם שירות באותו יום.'+(BLU&&td===res.length?'':' אצל השאר כדאי לשאול.'):' אף עסק עוד לא סימן שהוא נותן שירות באותו יום, כדאי לשאול.';}}}
 // נכנסו מקישור ששותף: מוצג רק העסק הזה, עם מעבר לכל המאגר
 function renderOne(){document.documentElement.classList.add('one-m');var r=byId(one);lastRes=r;$('ask2').hidden=true;$('rqb').hidden=true;$('cnt').textContent='';
   $('grid').innerHTML='<div class="one"><b>'+(r.length?'הגעתם לפרופיל של עסק מהמאגר':'העסק הזה כבר לא מופיע במאגר')+'</b><button type="button" class="one-b">לכל העסקים</button></div>'+r.map(card).join('');}
@@ -581,18 +581,18 @@ window.__rqFind=function(t){var F=find(t,'all'),L0=!!F.loose;
   return {res:P.concat(A.filter(function(b){return P.indexOf(b)<0;})),n:P.length,loose:L0};};
 function renderOut(words,res,also){
   var h='',cd=BLU?cardB:card;
-  if(!res.length&&advOn()&&ADV.no){var nw=ADV.req.length===1&&ADV.req[0][0]==='פנוי עכשיו',nq=ADV.no===1?'עסק אחד':ADV.no+' עסקים';h='<div class="empty b-no"><b>'+(nw?'עדיין אין עסק שסימן שהוא זמין עכשיו':'אין עדיין עסק שסימן: '+esc(ADV.req.map(function(x){return x[0];}).join(', ')))+'</b><p>'+(nw?'אפשר לראות '+nq+', ולשאול בוואטסאפ מי פנוי. השאלה כבר תהיה כתובה בהודעה.':'יש '+nq+' שמתאימים לשאר מה שביקשת. אפשר לשאול על זה ישירות.')+'</p><button type="button" class="b-more b-lo">'+(ADV.no===1?'להציג אותו':'להציג אותם')+'</button></div>';}
+  if(!res.length&&advOn()&&ADV.no){var nw=0,nq=ADV.no===1?'עסק אחד':ADV.no+' עסקים';h='<div class="empty b-no"><b>'+(nw?'עדיין אין עסק שסימן שהוא זמין עכשיו':'אין עדיין עסק שסימן: '+esc(ADV.req.map(function(x){return x[0];}).join(', ')))+'</b><p>'+(nw?'אפשר לראות '+nq+', ולשאול בוואטסאפ מי פנוי. השאלה כבר תהיה כתובה בהודעה.':'יש '+nq+' שמתאימים לשאר מה שביקשת. אפשר לשאול על זה ישירות.')+'</p><button type="button" class="b-more b-lo">'+(ADV.no===1?'להציג אותו':'להציג אותם')+'</button></div>';}
   else if(!res.length){h='<div class="empty">'+noMatch(q,'אין לנו עדיין איש מקצוע'+(q.trim()?' בתחום "'+esc(q.trim())+'"':' כזה')+(BLU?'':' במאגר'),'אפשר לנסות מילה אחרת, או <a href="#" class="goai">לתת לציטי לחפש</a>.')+'</div>';}
   else if(BLU&&cur==='all'&&!words.length){
     if(CO&&CO.list&&!CO.kn)h+='<p class="b-gp1">'+(CO.st==='new'?'כשנדע מה העסק שלכם, יוצגו כאן רק מי שמתאימים לו.':'כשנדע יותר על מה שהעסק עושה, יוצגו כאן רק מי שמתאימים לו.')+' <button type="button" class="b-lk b-cp">לפרטי העסק</button></p>';
-    var oh=0;(advOn()||CO&&CO.list?res:mixB(res)).forEach(function(b,i){if(!oh&&CO&&CO.list&&i&&CO.open.indexOf(b)>-1){oh=1;h+='<h2 class="b-gh'+(i<12?'':' xm')+'">פתוחים לשיתוף פעולה עם כל עסק</h2>';}h+=i<12?cardB(b,i):cardB(b,i).replace('<article class="card bc"','<article class="card bc xm"');});
+    var oh=0;(advOn()||CO&&CO.list?res:mixB(res)).forEach(function(b,i){if(!oh&&CO&&CO.list&&i&&CO.open.indexOf(b)>-1){oh=1;h+='<h2 class="b-gh'+(i<12?'':' xm')+'">פתוחים לשיתוף פעולה עם כל עסק</h2>';}h+=nowH(i,res.length,i>=12);h+=i<12?cardB(b,i):cardB(b,i).replace('<article class="card bc"','<article class="card bc xm"');});
     if(res.length>12)h+='<button type="button" class="b-more">עוד עסקים</button>';
   }
   else if(cur==='all'&&!words.length){
     var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<button type="button" class="sec tg" data-g="'+esc(last)+'" aria-expanded="true">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span><i class="chev" aria-hidden="true"></i></button>';}h+=card(b,i).replace('<article class="card"','<article class="card" data-g="'+esc(b.g[0])+'"');});
   } else {
     var sc=words.length?res.map(function(b){return score(b,words);}):[],split=sc.length&&sc[0]>0?sc.findIndex(function(x){return x===0;}):-1;
-    var gh='',mu=BLU&&!words.length&&!locOf(ndOf())&&cur.indexOf(',')>0;res.forEach(function(b,i){if(mu&&b.g[0]!==gh){gh=b.g[0];h+='<h2 class="b-gh">'+esc(b.g[2])+'</h2>';}if(i===split)h+='<div class="sec more">✨ עוד עסקים שיכולים להיות רלוונטיים בשבילכם</div>';h+=cd(b,i);});
+    var gh='',mu=BLU&&!(ADV&&ADV.now)&&!words.length&&!locOf(ndOf())&&cur.indexOf(',')>0;res.forEach(function(b,i){if(mu&&b.g[0]!==gh){gh=b.g[0];h+='<h2 class="b-gh">'+esc(b.g[2])+'</h2>';}if(i===split)h+='<div class="sec more">✨ עוד עסקים שיכולים להיות רלוונטיים בשבילכם</div>';if(BLU)h+=nowH(i,res.length);h+=cd(b,i);});
   }
   if(also.length){var gn=also[0].g[2];
     h+='<div class="also"><div class="also-t"><b>מי שחיפשו "'+esc(q.trim())+'" חיפשו גם</b><small>אנשי מקצוע נוספים מתחום '+esc(gn)+'</small></div><button type="button" class="also-b">להצגת עוד '+also.length+' עסקים</button></div>';
@@ -915,8 +915,14 @@ var advF=null,advC='';if(BLU){$('advB').querySelector('span').textContent='סי�
   var bR=document.createElement('div');bR.className='b-br';$('loc').parentNode.before(bR);bR.append($('advB'),$('chips'),$('loc'),nwB);
 
   nwB.addEventListener('click',function(){if(!all.length)return;advRe({when:advOn()&&advF.when==='עכשיו'?'':'עכשיו',date:''});});}
-/* פנוי עכשיו: רק מי שסימן שירות באותו יום, ולא סימן ימים או שעות אחרים */
-function nowOK(b){var X=b.X,d=new Date(),h=d.getHours(),D=X['ימי עבודה'],H=X['שעות'],w=__ask.GEN[0].o[d.getDay()<5?0:d.getDay()===5?1:2];return (X['זמינות']||[]).indexOf(__ask.GEN[2].o[0])>-1&&(!D||D.indexOf(w)>-1)&&(!H||H.indexOf('חירום בכל שעה')>-1||H.indexOf(h<5||h>=18?'ערב':h<13?'בוקר':'אחר הצהריים')>-1);}
+/* זמינים עכשיו. 4: כתב "באותו יום" והשעה מתאימה. 3: זמין עוד היום. 2: כתב ימים או שעות שמתאימים להיום, בלי לכתוב כמה מהר. 1: עוד לא כתב כלום. 0: כתב שהיום לא */
+function nowT(b){var X=b.X,G=__ask.GEN,d=new Date(),h=d.getHours(),c=h<5||h>=18?2:h<13?0:1,D=X['ימי עבודה']||[],H=X['שעות']||[],Z=X['זמינות']||[],w=G[0].o[d.getDay()<5?0:d.getDay()===5?1:2];
+  if(D.length&&D.indexOf(w)<0||Z.length&&Z.indexOf(G[2].o[0])<0)return 0;
+  var hi=H.map(function(x){return G[1].o.indexOf(x);}),on=!hi.length||hi.indexOf(3)>-1||hi.indexOf(c)>-1;
+  if(!on&&!hi.some(function(x){return x>c;}))return 0;
+  return Z.length?on?4:3:D.length||H.length?2:1;}
+/* כותרת בין שתי הקבוצות, רק כשיש גם וגם */
+function nowH(i,n,x){return ADV&&ADV.now&&ADV.nt&&ADV.nt<n&&(!i||i===ADV.nt)?'<h2 class="b-gh'+(x?' xm':'')+'">'+(i?'עוד לא כתבו מתי הם זמינים':'זמינים היום')+'</h2>':'';}
 function advOne(n,L,v){return advRad(n,L,v?[v]:[],'checkbox').replace('<div class="adv-o2"','<div data-one class="adv-o2"');}
 function advRad(n,L,v,type){return '<div class="adv-o2">'+L.map(function(x){var on=type?v.indexOf(x)>-1:v===x;return '<label><input type="'+(type||'radio')+'" name="'+n+'" value="'+esc(x)+'"'+(on?' checked':'')+'>'+esc(x)+'</label>';}).join('')+'</div>';}
 /* התחום שנבחר, ואם לא נבחר: לפי מה שכתבו */
@@ -978,7 +984,7 @@ function advN(){advCl();if($('adv').hidden&&!$('advWhat'))return;var f=advKeep()
   $('adv').querySelector('.adv-go').textContent=R.length?(R.length===1?'הצגת עסק אחד':'הצגת '+R.length+' עסקים'):Q.length?'0 עסקים מתאימים':'חיפוש';}
 /* מה שהלקוח דרש: אזור, "הכי חשוב לי" וכשרות. נספר ומוצג רק מי שבאמת סימן את זה */
 var WRK=/instagram|אינסטגרם|behance|dribbble|drive\.google|תיק עבודות|עבודות לדוגמה/i;
-function advReq(f,l){var L=[];if(f.when==='עכשיו')L.push(['פנוי עכשיו',nowOK]);if(f.strict&&l)L.push(['עובד באזור '+l,function(b){return locLv(b,l,f.how!=='אונליין')>1;}]);
+function advReq(f,l){var L=[];if(f.strict&&l)L.push(['עובד באזור '+l,function(b){return locLv(b,l,f.how!=='אונליין')>1;}]);
   f.pri.forEach(function(p){var W=__ask.wants({cat:'',ans:{},pri:[p]})[0];L.push([p,function(b){var v=b.X[W.k]||[],tx=[b.name,b.services,b.unique,b.contact].join(' ');if(p==='עבודות לדוגמה')return v.indexOf(p)>-1||WRK.test(tx);return v.some(function(z){return W.ok.indexOf(z)>-1;})||!!(W.re&&W.re!==1&&W.re.test(tx));}]);});
   var k=f.ans['כשרות'];if(k)L.push(['כשרות: '+k,function(b){return (b.X['כשרות']||[]).indexOf(k)>-1;}]);return L;}
 function reqF(R,Q){return R.filter(function(b){return Q.every(function(x){return x[1](b);});});}
@@ -1000,7 +1006,7 @@ function advGo(){advQs();if(advBad(2)>=0)return;if(BLU&&advNone(advKeep())){advF
   /* התחום שנבחר לא מתאים למה שכתבו, אבל יש בתחום אחר */
   if(f.what&&c!=='all'&&!find(f.what,c).res.length){var X=find(f.what,'all');if(X.res.length&&!X.loose){c='all';cg=null;}}
   oneOff();needQ=null;clearTimeout(at);clearTimeout(t);cseq++;locOpen=false;q=f.what;cur=c;
-  ADV={req:BLU?advReq(f,l):[],no:0,q:q,c:c,l:l,job:jb,who:P?P.p:'',nd:(f.what||(cg?cg[2]:''))+(l?' '+bPl(l):''),strict:f.strict,how:how,want:__ask.wants({cat:advC,ans:f.ans,how:f.how,when:f.when==='עכשיו'?'היום':f.when,date:f.date,hour:hrP(f),bud:f.bud,pri:f.pri}),today:f.when==='היום'||f.when==='עכשיו',
+  ADV={now:BLU&&f.when==='עכשיו',nt:0,nh:0,req:BLU?advReq(f,l):[],no:0,q:q,c:c,l:l,job:jb,who:P?P.p:'',nd:(f.what||(cg?cg[2]:''))+(l?' '+bPl(l):''),strict:f.strict,how:how,want:__ask.wants({cat:advC,ans:f.ans,how:f.how,when:f.when==='עכשיו'?'היום':f.when,date:f.date,hour:hrP(f),bud:f.bud,pri:f.pri}),today:f.when==='היום'||f.when==='עכשיו',
     tok:(ans.map(function(x){return /^(תיקון|לעסק)$|^(כמות|לקוחות|קהל|גיל|קבלת|גודל)|\d/.test(x[1])||/^(כמות|לקוחות|קהל|גיל|קבלת|גודל|מקום|צורת)/.test(x[0])?'':x[1];}).join(' ')+' '+f.det).replace(/[?!.,:;()״"]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!FILL.test(w);}).slice(0,20),
     sum:[who,jb&&jb.l,cg&&cg[2]].concat(ans.map(function(x){return x[1]+(/^(משתתפים|סועדים)$/.test(x[0])?' '+x[0]:'');}),l,how,when==='עכשיו'?'פנוי עכשיו':when,hrT(f),f.bud?'תקציב: '+f.bud:'',f.pri.length?'חשוב: '+f.pri.join(', '):'',clip(f.det,80)).filter(Boolean),
     msg:[hi0()+'.',(who||cg)&&'אשמח להזמין שירות: '+(who||cg[2]),jb?'מה צריך: '+jb.l:''].concat(ans.map(function(x){return qOf(x[0])+': '+x[1];}),f.det?'פרטים: '+f.det:'',l?'מיקום: '+(l&&hoodOf(l)&&String(f.where).indexOf(',')<0?hoodOf(l)+', ':'')+f.where:'',how?'איפה השירות: '+how:'',when?'למתי: '+when:'',hrT(f)?'שעה נוחה: '+hrT(f):'',f.bud?'תקציב משוער: '+f.bud:'',f.pri.length?'חשוב לי: '+f.pri.join(', '):'',BLU&&when&&!/^(גמיש|החודש)$/.test(when)?'האם זה אפשרי, ומה המחיר?':'מתי אפשר לקבוע, ומה המחיר?').filter(Boolean).join('\n')};
@@ -1054,9 +1060,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 }).catch(function(){fail();auto();});
 })();
 </script>
-<script src="rd.js?v=2.21"></script><script src="lnw.js?v=8.21"></script>
-<script src="rq.js?v=57.21"></script>
-<script src="stkw.js?v=4.21"></script><script>(function(){function go(){["stlay.js?v=10.21","st.js?v=66.21"].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)})}function top(n){try{if(window.parent!==window&&!parent.citiSt&&n<25)return setTimeout(function(){top(n+1)},200)}catch(e){}go()}function idle(){(window.requestIdleCallback||setTimeout)(function(){top(0)},{timeout:1500})}document.readyState==='complete'?idle():addEventListener('load',idle)})()</script>
+<script src="rd.js?v=2.22"></script><script src="lnw.js?v=8.22"></script>
+<script src="rq.js?v=57.22"></script>
+<script src="stkw.js?v=4.22"></script><script>(function(){function go(){["stlay.js?v=10.22","st.js?v=66.22"].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)})}function top(n){try{if(window.parent!==window&&!parent.citiSt&&n<25)return setTimeout(function(){top(n+1)},200)}catch(e){}go()}function idle(){(window.requestIdleCallback||setTimeout)(function(){top(0)},{timeout:1500})}document.readyState==='complete'?idle():addEventListener('load',idle)})()</script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
@@ -1083,6 +1089,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
  new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
-<script src="sfx.js?v=1.21"></script>
+<script src="sfx.js?v=1.22"></script>
 </body>
 </html>
