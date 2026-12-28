@@ -178,12 +178,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
-<script src="si.js?v=4.23"></script>
-<script src="cats.js?v=4.23"></script>
-<script src="places.js?v=4.23"></script>
-<script src="med.js?v=2.23"></script>
-<script src="ask.js?v=1.23"></script><script src="sug.js?v=1.23"></script>
-<script src="qsafe.js?v=1.23"></script>
+<script src="si.js?v=4.24"></script>
+<script src="cats.js?v=4.24"></script>
+<script src="places.js?v=4.24"></script>
+<script src="med.js?v=2.24"></script>
+<script src="ask.js?v=1.24"></script><script src="sug.js?v=1.24"></script>
+<script src="qsafe.js?v=1.24"></script>
 <script>/* בעיצוב הכחול: כל מה שנטען בתוך האפליקציה הוא תצוגה פנימית, גם אם הכתובת איבדה את embed ברענון */if(/[?&]embed=1/.test(location.search)||function(){try{return parent!==window&&parent.document.documentElement.classList.contains('blue')}catch(e){return false}}()){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -261,7 +261,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
 </head>
-<script src="blue.js?v=1.23"></script>
+<script src="blue.js?v=1.24"></script>
 <script>/* בעיצוב הכחול החיפוש נמצא רק בתוך האפליקציה, עם הראש והסרגל. מי שהגיע לעמוד הנפרד עובר לשם עם אותו חיפוש. קישור לעסק אחד (b=) נשאר עמוד בפני עצמו */
 (function(){var s=location.search;if(!document.documentElement.classList.contains('blue')||window.parent!==window||/[?&](embed|b|solo)=/.test(s))return;window.__toApp=1;try{var p=new URLSearchParams(s),o='';['c','q','ai','al','sv','remind'].forEach(function(k){if(p.has(k))o+='&'+k+'='+encodeURIComponent(p.get(k)||'1')});sessionStorage.setItem('citi-dirp',o)}catch(e){}document.documentElement.style.visibility='hidden';location.replace('index.html?app=1#go-dirp')})()</script>
 <body>
@@ -275,7 +275,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <div class="bar">
   <div class="wrap">
     <div class="search" id="sb">
-      <span class="ic">🔍</span>
+      <span class="ic"></span>
       <input id="q" type="search" placeholder="מה מחפשים? למשל: משכנתא, צלם" autocomplete="off" enterkeyhint="search" aria-label="חיפוש עסק">
       <button class="clr" id="clr" aria-label="ניקוי החיפוש">✕</button>
       <button class="ai" id="ai" type="button" role="switch" aria-checked="false" aria-label="סיוע ציטי בחיפוש"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128"><span class="al">ציטי<small id="togTxt">לא פעיל</small></span></button>
@@ -284,9 +284,9 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
     <div class="lrow"><div class="loc" id="loc" hidden></div><button type="button" class="loc-b adv-b" id="advB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>חיפוש מתקדם</span></button></div>
     <div class="adv-s" id="advS" hidden></div>
     <div class="chips" id="chips" role="group" aria-label="תחומים"></div>
-    <button class="collab" id="collab" type="button">🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ</button>
+    <button class="collab" id="collab" type="button">יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ</button>
     <div class="meta"><span id="cnt"></span><button class="ask2" id="ask2" type="button" hidden><img class="cb s" src="img/citi-badge.webp" alt="">מה ציטי ממליץ?</button></div>
-    <button class="rqb" id="rqb" type="button" hidden>📨 בקשת זמינות ומחיר מכמה אנשי מקצוע</button>
+    <button class="rqb" id="rqb" type="button" hidden>בקשת זמינות ומחיר מכמה אנשי מקצוע</button>
     <button class="opnr" id="opnr" type="button" hidden><span id="opnT">בקשות פתוחות מלקוחות</span> <b id="opnN"></b><i aria-hidden="true">‹</i></button>
   </div>
 </div>
@@ -303,7 +303,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
   <section class="cta">
     <h2>יש לכם עסק? הצטרפו לציטי</h2>
     <p>ממלאים פעם אחת, ולקוחות מתחילים למצוא אתכם, כאן ובהמלצות של ציטי.</p>
-    <div class="go"><a href="join.html">➕ הוספת העסק שלי</a><a class="alt" href="index.html?pm"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128">לשאול את ציטי</a></div>
+    <div class="go"><a href="join.html">הוספת העסק שלי</a><a class="alt" href="index.html?pm"><img class="cb s" src="img/citi-badge.webp" alt="" width="128" height="128">לשאול את ציטי</a></div>
   </section>
 </main>
 <footer>המידע נמסר על ידי בעלי העסקים. מומלץ לבדוק התאמה לפני התקשרות.<br>© יוסי ציטרון. כל הזכויות שמורות · <a href="terms.html" target="_top">תנאי שימוש</a> · <a href="privacy.html" target="_top">פרטיות</a></footer>
@@ -363,12 +363,12 @@ function card(b,i){
   h+='<div class="top"><div class="av" aria-hidden="true">'+g[1]+'</div><div><div class="nm">'+esc(b.name.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u200D\uFE0F]/gu,'').replace(/\s{2,}/g,' ').trim())+'</div><div class="cat">'+esc(g[2])+'</div></div><button type="button" class="shr" data-b="'+bid(b)+'" aria-label="שיתוף הפרופיל של '+esc(b.name)+'">'+SHI+'שיתוף</button></div>';
   if(b.services)h+='<div class="sv">'+esc(b.services)+'</div>';
   if(b.audience)h+='<div class="row"><b>למי:</b> '+esc(b.audience)+'</div>';
-  if(b.unique)h+='<div class="uq">✨ '+esc(b.unique)+'</div>';
-  if(b.collab)h+='<div class="row"><b>🤝 מחפש שת״פ עם:</b> '+esc(b.collab)+'</div>';
+  if(b.unique)h+='<div class="uq">'+esc(b.unique)+'</div>';
+  if(b.collab)h+='<div class="row"><b>מחפש שת״פ עם:</b> '+esc(b.collab)+'</div>';
   h+=ctHtml(b.contact)+advFit(b)+moreHtml(b);
   h+='<div class="btns">';
   if(w)h+='<a class="btn wa" href="'+w+'" target="_blank" rel="noopener">'+WA+'וואטסאפ</a>';
-  if(tel.length>=9)h+='<a class="btn tel" href="tel:'+tel+'">📞 חיוג</a>';
+  if(tel.length>=9)h+='<a class="btn tel" href="tel:'+tel+'">חיוג</a>';
   return h+'</div></article>';
 }
 
@@ -593,7 +593,7 @@ function renderOut(words,res,also){
     var last='';res.forEach(function(b,i){if(b.g[0]!==last){last=b.g[0];var n=res.filter(function(x){return x.g[0]===last;}).length;h+='<button type="button" class="sec tg" data-g="'+esc(last)+'" aria-expanded="true">'+b.g[1]+' '+esc(b.g[2])+' <span class="n">'+n+'</span><i class="chev" aria-hidden="true"></i></button>';}h+=card(b,i).replace('<article class="card"','<article class="card" data-g="'+esc(b.g[0])+'"');});
   } else {
     var sc=words.length?res.map(function(b){return score(b,words);}):[],split=sc.length&&sc[0]>0?sc.findIndex(function(x){return x===0;}):-1;
-    var gh='',mu=BLU&&!(ADV&&ADV.now)&&!words.length&&!locOf(ndOf())&&cur.indexOf(',')>0;res.forEach(function(b,i){if(mu&&b.g[0]!==gh){gh=b.g[0];h+='<h2 class="b-gh">'+esc(b.g[2])+'</h2>';}if(i===split)h+='<div class="sec more">✨ עוד עסקים שיכולים להיות רלוונטיים בשבילכם</div>';if(BLU)h+=nowH(i,res.length);h+=cd(b,i);});
+    var gh='',mu=BLU&&!(ADV&&ADV.now)&&!words.length&&!locOf(ndOf())&&cur.indexOf(',')>0;res.forEach(function(b,i){if(mu&&b.g[0]!==gh){gh=b.g[0];h+='<h2 class="b-gh">'+esc(b.g[2])+'</h2>';}if(i===split)h+='<div class="sec more">עוד עסקים שיכולים להיות רלוונטיים בשבילכם</div>';if(BLU)h+=nowH(i,res.length);h+=cd(b,i);});
   }
   if(also.length){var gn=also[0].g[2];
     h+='<div class="also"><div class="also-t"><b>מי שחיפשו "'+esc(q.trim())+'" חיפשו גם</b><small>אנשי מקצוע נוספים מתחום '+esc(gn)+'</small></div><button type="button" class="also-b">להצגת עוד '+also.length+' עסקים</button></div>';
@@ -857,8 +857,8 @@ $('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefau
 $('ask2').addEventListener('click',citi);
 var collabMode=false;
 $('collab').addEventListener('click',function(){collabMode=!collabMode;this.classList.toggle('on',collabMode);
-  ADV=null;advSum();locOpen=false;locDraw();$('advB').hidden=collabMode;if(collabMode){this.textContent='🤝 כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
-  else{this.textContent='🤝 יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder=BLU?'מה מחפשים?':'מה מחפשים? למשל: משכנתא, צלם';}});
+  ADV=null;advSum();locOpen=false;locDraw();$('advB').hidden=collabMode;if(collabMode){this.textContent='כתבו מה העסק שלכם ולחצו על חיפוש (לביטול: לחיצה כאן)';$('q').value='';q='';render();$('q').placeholder='מה העסק שלכם? למשל: צלם אירועים';$('q').focus();}
+  else{this.textContent='יש לכם עסק? ציטי ימצא לכם שותפים לשת״פ';$('q').placeholder=BLU?'מה מחפשים?':'מה מחפשים? למשל: משכנתא, צלם';}});
 $('cmore').addEventListener('click',function(e){try{if(chist.length)localStorage.setItem('pm-citi-hand',JSON.stringify({at:Date.now(),hist:chist,wa:BLU&&!collabMode&&lastAsk?cwaL.map(function(x){return {n:x.n,u:bookU(x.u,lastAsk)};}):cwaL}));}catch(x){}if(document.documentElement.classList.contains('emb')&&window.parent!==window){e.preventDefault();window.parent.postMessage({citi:'pmchat'},location.origin);}});
 $('cwa').addEventListener('click',function(e){var b=e.target.closest('[data-mq]');if(!b)return;clearTimeout(at);oneOff();q=lastAsk=b.dataset.mq;cur='all';chips();$('q').value=q;$('sb').classList.add('has');cseq++;$('citi').hidden=true;render();$('cnt').scrollIntoView({behavior:'smooth',block:'center'});});
 $('cx').addEventListener('click',function(){cseq++;window.__medReset&&__medReset();$('citi').hidden=true;});
@@ -1074,9 +1074,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 }).catch(function(){fail();auto();});
 })();
 </script>
-<script src="rd.js?v=2.23"></script><script src="lnw.js?v=8.23"></script>
-<script src="rq.js?v=57.23"></script>
-<script src="stkw.js?v=4.23"></script><script>(function(){function go(){["stlay.js?v=10.23","st.js?v=66.23"].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)})}function top(n){try{if(window.parent!==window&&!parent.citiSt&&n<25)return setTimeout(function(){top(n+1)},200)}catch(e){}go()}function idle(){(window.requestIdleCallback||setTimeout)(function(){top(0)},{timeout:1500})}document.readyState==='complete'?idle():addEventListener('load',idle)})()</script>
+<script src="rd.js?v=2.24"></script><script src="lnw.js?v=8.24"></script>
+<script src="rq.js?v=57.24"></script>
+<script src="stkw.js?v=4.24"></script><script>(function(){function go(){["stlay.js?v=10.24","st.js?v=66.24"].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)})}function top(n){try{if(window.parent!==window&&!parent.citiSt&&n<25)return setTimeout(function(){top(n+1)},200)}catch(e){}go()}function idle(){(window.requestIdleCallback||setTimeout)(function(){top(0)},{timeout:1500})}document.readyState==='complete'?idle():addEventListener('load',idle)})()</script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
@@ -1103,6 +1103,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
  new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
-<script src="sfx.js?v=1.23"></script>
+<script src="sfx.js?v=1.24"></script>
 </body>
 </html>
