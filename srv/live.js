@@ -117,7 +117,11 @@ function foMsg_(u, p) {
   }
   if (x.length < 2) return out({ ok: false, error: 'empty' });
   if (!foRate_('fom_' + u.id, 12, 600)) return out({ ok: false, error: 'limit' });
-  const sh = foSheet_(FY_T), rows = foRows_(FY_T), i = rows.findIndex(r => String(r[0]) === tid && String(r[5]) === 'פתוח');
+  const lk = LockService.getScriptLock(); // שתי תגובות באותו רגע לא דורסות זו את המונה של זו
+  try { lk.waitLock(10000); } catch (e) { return out({ ok: false, error: 'busy' }); }
+  let rows, i, M, repOk, id;
+  try {
+  const sh = foSheet_(FY_T); rows = foRows_(FY_T); i = rows.findIndex(r => String(r[0]) === tid && String(r[5]) === 'פתוח');
   if (i < 0) return out({ ok: false, error: 'notfound' });
   // לוח "דרושים": מי שאינו בעל עסק מאומת מהתחום (ואינו מי שפרסם או מנהל) – נשמר בשמו בלבד, בלי תג אימות ובלי שם העסק
   const tf = String(rows[i][1] || '');
@@ -126,11 +130,12 @@ function foMsg_(u, p) {
   const cat = tf.split(' · ')[1] || '', b = rqbBiz_(u);
   if (!b.ok || (cat && cat !== 'אחר' && b.cats.indexOf(cat) < 0)) { wid = 'anon_' + u.id; wb = ''; }
   }
-  const M = fxM_(), rep = String(p.rep || ''), repOk = rep && M.some(r => String(r[0]) === rep && String(r[1]) === tid) ? rep : '';
-  const now = new Date(), id = foId_();
+  M = fxM_(); const rep = String(p.rep || ''); repOk = rep && M.some(r => String(r[0]) === rep && String(r[1]) === tid) ? rep : '';
+  const now = new Date(); id = foId_();
   foSheet_(FY_M).appendRow([id, tid, wn, wid, wb, x, now, 'מוצג', '', repOk, fxMent_(p.ment, u.id), '']);
   sh.getRange(i + 2, 10, 1, 2).setValues([[(Number(rows[i][9]) || 0) + 1, now]]);
   foBust_();
+  } finally { SpreadsheetApp.flush(); lk.releaseLock(); }
   try { ntReply_(u, rows[i], M, repOk, x); } catch (e) {}
   return out({ ok: true, id });
 }
@@ -180,7 +185,7 @@ const NT_SAVE = '<br><br><span style="font-size:13px;color:#666">כדי שהמי
   '<a href="https://yossitron.github.io/yossitron/citi.vcf" style="color:#2E2A6B;font-weight:700">שמירת ציטי באנשי הקשר</a>' +
   '. ואם מייל הגיע לספאם, לוחצים בו על "זה לא ספאם".</span>';
 function ntSend_(to, subject, title, body, btn) {
-  if (!to || !mailCap_()) return;
+  if (!to || !foRate_('ntmail_day', 50, 86400) || !mailCap_()) return; // התראות: עד 50 ביום, כדי שתמיד יישאר מקום לקודי אימות
   const html = rmMail_(title, body + NT_SAVE, btn ? [btn] : []);
   try { MailApp.sendEmail({ to: to, name: NT_FROM, subject: String(subject).replace(/[^\u0000-\u2000\u0590-\u05FF\s]/g, '').trim(), htmlBody: html, body: ntText_(html) }); } catch (e) {}
 }
@@ -303,6 +308,50 @@ function bfStop_(p) {
   }
   return !bfOk_(u);
 }
+// דיון חדש: כמו חלק 27, ובנוסף נעילה בזמן הכתיבה ותקרה יומית למיילים ליוסי, כדי שהצפה בפורום לא תגמור את מכסת המיילים של קודי האימות
+function foSub_(u, p) {
+  const par = String(p.parent || ''), title = foTxt_(p.title, 80), first = foTxt_(p.text, 1500);
+  if (title.length < 3) return out({ ok: false, error: 'title' });
+  const lk = LockService.getScriptLock();
+  try { lk.waitLock(10000); } catch (e) { return out({ ok: false, error: 'busy' }); }
+  let f = '', where = '', sim = [], id = '';
+  const force = p.force === '1';
+  try {
+    const all = foAll_().topics;
+    if (par) {
+      const pt = all.filter(x => x.id === par && x.k === 'main')[0];
+      if (!pt) return out({ ok: false, error: 'notfound' });
+      f = pt.f; where = pt.t + ' (' + foWhere_(pt.f) + ')';
+    } else {
+      f = foTxt_(p.field, 60);
+      if (f.length < 2) return out({ ok: false, error: 'notfound' });
+      where = foWhere_(f);
+    }
+    sim = all.filter(x => x.f === f && x.k === 'sub').map(x => ({ id: x.id, t: x.t, k: x.k, p: x.p, s: foSim_(title, x.t) }))
+      .filter(x => x.s >= 0.6).sort((a, b) => b.s - a.s).slice(0, 3);
+    if (sim.length && !force) return out({ ok: false, similar: sim });
+    if (!foRate_('fos_' + u.id, 5, 3600)) return out({ ok: false, error: 'limit' });
+    const now = new Date(); id = foId_();
+    foSheet_(FY_T).appendRow([id, f, title, 'תת', par, 'פתוח', u.n + (u.b ? ' – ' + u.b : ''), u.id, now, first ? 1 : 0, now]);
+    if (first) foSheet_(FY_M).appendRow([foId_(), id, u.n, u.id, u.b, first, now, 'מוצג']);
+    foBust_();
+  } finally { SpreadsheetApp.flush(); lk.releaseLock(); }
+  const dup = force && sim.length;
+  try {
+    if (foRate_('fomail_day', 15, 86400)) {
+      const del = ScriptApp.getService().getUrl() + '?fodel=' + encodeURIComponent(id) + '&t=' + rmSign_('fodel|' + id);
+      MailApp.sendEmail({ to: foMail_(), subject: (dup ? 'דיון שדומה לקיים: ' : 'דיון חדש בפורום: ') + title,
+        htmlBody: rmMail_(dup ? 'נפתח דיון דומה לקיים' : 'דיון חדש בפורום',
+          '<b>' + rmEsc_(title) + '</b><br>ב: ' + rmEsc_(where) + '<br>נפתח ע"י: ' + rmEsc_(u.n) + (u.b ? ' – ' + rmEsc_(u.b) : '') +
+          (first ? '<br><br>' + rmEsc_(first).replace(/\n/g, '<br>') : '') +
+          (dup ? '<br><br><b>ציטי הציע דיונים דומים, ונבחר לפתוח בכל זאת:</b><br>' + sim.map(x => '• ' + rmEsc_(x.t)).join('<br>') : '') +
+          '<br><br><span style="color:#666;font-size:13px">נשלחים עד 15 מיילים כאלה ביום. את כל הדיונים רואים בפורום.</span>',
+          [['פתיחת הדיון', FO_SITE + '#fo-t-' + encodeURIComponent(id)], ['מחיקת הדיון', del]]) });
+    }
+  } catch (e) {}
+  return out({ ok: true, id });
+}
+
 // ===== לקוח שואל בלי אימות: רק שם. מזהה שמתחיל ב־q_, בלי מייל, בלי שם עסק ובלי תג אימות =====
 const FQ_OK = /^(fquick|fsub|fpost|fciti|fme|fedit|fundo|fmydel|fment|fwseen|fhide|fjoin|fver|fgoogle)$/;
 function fqIs_(u) { return !!u && /^q_/.test(String(u.id)); }
@@ -317,22 +366,35 @@ function fqNew_(p) {
   foBust_();
   return out({ ok: true, token: tok, id: id, n: n });
 }
+// מזהה טלפון, מייל או כתובת אתר בכל צורת כתיבה (נקודות, סוגריים, +972, ספרות רחבות). תאריכים ומחירים עוברים
+function fqLink_(x) {
+  let t = String(x || ''); try { t = t.normalize('NFKC'); } catch (e) {}
+  t = t.replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g, '').replace(/[־‐‑‒–—−]/g, '-');
+  if (/https?:|www\s*\.|[^\s@]+\s*@\s*[^\s@]+\s*\.\s*[a-z]{2,}/i.test(t)) return true;
+  if (/[a-z0-9-](?:\s?\.\s?(?:co\.il|org\.il|net\.il|com|net|org)|\.(?:il|io|me|ly|gg|tv|info|biz|shop|store|site|online|app|link|page|xyz|club|live|dev|gl|to))(?![a-z0-9])/i.test(t)) return true;
+  t = t.replace(/(^|[^\d.\/-])\d{1,2}([.\/-])\d{1,2}\2\d{2,4}(?![\d.\/-]*\d)/g, '$1 ; ');
+  return /(?:^|[^\d])(?:\+?\s?972|0)(?:[\s().+-]{0,3}\d){8,10}(?!\d)/.test(t) || /(?:^|[^\d])1[\s-]?[5789]00(?:[\s().-]{0,3}\d){6}(?!\d)/.test(t);
+}
 // פעולה של לקוח בלי אימות: true/שם שגיאה = חסום
 function fqStop_(p) {
   if (!p.token || /^(fquick|fver|fgoogle|fjoin)$/.test(p.mode || '')) return '';
   const u = foWho_(p.token);
+  // טלפון או קישור: אסור לכל לקוח, גם מאומת. עסק מאומת עם פרטים מלאים ומנהל יכולים
+  if (u && !u.adm && /^(fsub|fpost|fedit)$/.test(p.mode || '') && fqLink_(String(p.title || '') + ' \n ' + String(p.text || '')) && (fqIs_(u) || !bfOk_(u))) return 'links';
   if (!fqIs_(u)) return '';
   if (!FQ_OK.test(p.mode || '')) return 'auth';
-  if (/^(fsub|fpost|fedit)$/.test(p.mode) && /https?:|www\.|\b\S+\.(co\.il|com|net|org)\b|\d[\d\s-]{7,}\d/i.test(String(p.title || '') + ' ' + String(p.text || ''))) return 'links';
   return '';
 }
 // לקוח שאימת אחר כך במייל: השאלות שלו עוברות לחשבון המאומת
 function fqMove_(old, id) {
   const u = foWho_(old);
   if (!fqIs_(u) || !id || id === u.id) return;
+  const lk = LockService.getScriptLock(); lk.waitLock(15000);
+  try {
   [[FY_T, 7], [FY_M, 3]].forEach(x => { const sh = foSheet_(x[0]); foRows_(x[0]).forEach((r, i) => { if (String(r[x[1]]) === u.id) sh.getRange(i + 2, x[1] + 1).setValue(id); }); });
   const i = foRows_(FY_U).findIndex(r => String(r[0]) === u.id);
   if (i >= 0) foSheet_(FY_U).getRange(i + 2, 8).setValue('הוחלף');
+  } finally { SpreadsheetApp.flush(); lk.releaseLock(); }
   try { CacheService.getScriptCache().put('fokick_' + u.id, '1', 21600); } catch (e) {}
   foBust_();
 }
@@ -506,6 +568,12 @@ function rqMine_(p) {
   return out({ ok: true, rq: L, biz: B.map(b => b.n) });
 }
 // מחברים את הסטטוסים לשרת הקיים בלי לגעת בו: בקשה של סטטוס מטופלת כאן, כל השאר ממשיך כרגיל
+var __foA0;
+if (!__foA0) {
+  __foA0 = foAll_;
+  // רשימת האנשים בפורום היא של בעלי עסקים. שמות של לקוחות לא נשלחים לאף אחד
+  foAll_ = function () { const o = __foA0(); if (o && o.members) delete o.members['לקוחות']; return o; };
+}
 var __stG0, __stP0;
 if (!__stG0) {
   __stG0 = doGet; __stP0 = doPost;
