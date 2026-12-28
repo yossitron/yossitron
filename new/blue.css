@@ -249,7 +249,7 @@ html.blue article.card.bc .bx1 .shr{display:none}
 /* המשפט של העסק */
 html.blue .ahome .q3 .kq{margin:0 0 10px;color:var(--red);font:700 16px/1.3 var(--bd)}html.blue .ahome .q3 blockquote{font-size:23px;line-height:1.35;font-weight:700;text-wrap:pretty}
 /* פתיחת החיפוש: רק שורת החיפוש, בלי רשימה */
-html.blue.b-start:not(.b-only) :is(#grid,#cnt,#ask2,#citi,#opnr){display:none!important}
+html.blue.b-start:not(.b-only) :is(#ask2,#citi,#opnr){display:none!important}
 html.blue #chips .chip{min-height:44px}html.blue #sh .sh-q small{color:var(--mu);font-weight:400;font-size:15px}html.blue #sh .sh-q b{font-weight:700}
 html.blue .bcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}html.blue .bcg button{display:flex;flex-direction:column;text-align:start;padding:0;border:1.5px solid var(--li);border-radius:18px;overflow:hidden;background:#fff;color:var(--ink);font-family:var(--bd);cursor:pointer}html.blue .bcg .bi{height:86px;width:100%}html.blue .bcg button:nth-child(even) .bi{background:#7fbcee}html.blue .bcg .bi svg{height:70px;width:auto}html.blue .bcg button>span:last-child{padding:10px 12px 12px;display:block}html.blue .bcg b{display:block;font-size:17px;line-height:1.25}html.blue .bcg small{display:block;margin-top:3px;font-size:15px;color:var(--mu)}html.blue #bcats .b-more{margin:16px 0 4px}
 html.blue #advNo{margin:0;padding:12px 18px;background:#fff6d6;color:var(--ink);font:600 16px/1.4 var(--bd)}html.blue #advNo[hidden]{display:none}html.blue #advHt input{min-height:48px;font:600 18px var(--bd)}
@@ -344,7 +344,7 @@ html.blue :is(.ahome,.b-sheet) h2:not(.c){padding-inline-start:.1em}
 @media(prefers-contrast:more){html.blue{--li:#102a4fa6;--mu:#102a4f}html.blue .loc-b,html.blue .chip{border-color:var(--ink)}}
 /* כפתורי החיפוש בשתי שורות */
 html.blue .b-br{display:flex;flex-wrap:nowrap;gap:8px;margin-top:10px}html.blue .b-br #chips{display:contents}html.blue .b-br .adv-b{order:-1;flex:none;background:var(--ink);border-color:var(--ink);color:#fff}html.blue.one-m .b-br{display:none}html.blue .adv-s .adv-ed{display:none}
-html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{font-size:16px}@media(max-width:400px){html.blue.emb .b-br{gap:6px}html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{padding-inline:10px!important;gap:5px;font-size:15px}}@media(max-width:345px){html.blue.emb .b-br .chip,html.blue.emb .b-br .adv-b{padding-inline:6px!important;font-size:14px}html.blue.emb .b-br .adv-b svg{width:15px}html.blue.emb .b-br{gap:4px}}
+html.blue .b-br .chip,html.blue .b-br .adv-b{font-size:16px}@media(max-width:400px){html.blue .b-br{gap:6px}html.blue .b-br .chip,html.blue .b-br .adv-b{padding-inline:10px!important;gap:5px;font-size:15px}}@media(max-width:345px){html.blue .b-br .chip,html.blue .b-br .adv-b{padding-inline:6px!important;font-size:14px}html.blue .b-br .adv-b svg{width:15px}html.blue .b-br{gap:4px}}
 html.blue #bPart[hidden]{display:none}html.blue .b-ca{display:inline-flex;align-items:center;gap:7px}html.blue .b-ca i{width:7px;height:7px;margin-top:-4px;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(45deg)}html.blue .b-br .chip.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 html.blue .st-c{width:78px}html.blue .st-n{max-width:78px;font-size:14px}
 html.blue .b-ca.on i{border-color:#fff}html.blue #bcats .adv-m{padding:16px 16px 28px}
@@ -368,13 +368,13 @@ html.blue.app .a11y-fab,html.blue.app:not(.b-cst) .add-fab{display:none!importan
 html.blue .lrow{display:none!important}html.blue .b-br .loc{margin:0;flex:none}html.blue .b-br .loc[hidden],html.blue .b-br.off :is(.loc,#nowB){display:none!important}
 html.blue .b-br .b-ca{flex:none}html.blue .b-br :is(.loc-b,.chip){white-space:nowrap}html.blue #nowB s{text-decoration:none}
 html.blue .b-br:has(.loc-p){flex-wrap:wrap}html.blue .b-br .loc:has(.loc-p){order:9!important;flex:1 0 100%!important}
-html.blue.emb .b-br{gap:6px}html.blue.emb .b-br :is(.chip,.loc-b){font-size:16px;padding-inline:11px!important;gap:6px}html.blue.emb .b-br .loc-s:has(.loc-x) .loc-b{padding-inline-end:2px!important}html.blue.emb .b-br .loc-x{width:32px}
-@media(max-width:520px){html.blue.emb .b-br:not(.two) :is(.adv-b,.loc-b) svg{display:none}}
-@media(max-width:400px){html.blue.emb .b-br:not(.two){gap:5px}html.blue.emb .b-br:not(.two) :is(.chip,.loc-b){font-size:15px;padding-inline:9px!important}}
-html.blue.emb .b-br.two{flex-wrap:wrap;gap:8px}html.blue.emb .b-br.two::before{content:"";order:1;flex:0 0 100%;height:0;margin-top:-8px}
-html.blue.emb .b-br.two :is(.chip,.loc-b){font-size:17px;min-height:50px;padding-inline:8px!important;justify-content:center;flex:1 1 auto}html.blue.emb .b-br.two .b-ca{flex-grow:2}
-html.blue.emb .b-br.two :is(.loc,#nowB,#bPart){order:2;flex:1 1 auto}html.blue.emb .b-br.two .loc-s{width:100%}html.blue.emb .b-br.two .loc-x{height:47px;flex:none}
-@media(max-width:345px){html.blue.emb .b-br.two :is(.chip,.loc-b){font-size:16px;gap:5px}html.blue.emb .b-br.two{gap:6px}html.blue.emb .b-br.two::before{margin-top:-6px}}
+html.blue .b-br{gap:6px}html.blue .b-br :is(.chip,.loc-b){font-size:16px;padding-inline:11px!important;gap:6px}html.blue .b-br .loc-s:has(.loc-x) .loc-b{padding-inline-end:2px!important}html.blue .b-br .loc-x{width:32px}
+@media(max-width:520px){html.blue .b-br:not(.two) :is(.adv-b,.loc-b) svg{display:none}}
+@media(max-width:400px){html.blue .b-br:not(.two){gap:5px}html.blue .b-br:not(.two) :is(.chip,.loc-b){font-size:15px;padding-inline:9px!important}}
+html.blue .b-br.two{flex-wrap:wrap;gap:8px}html.blue .b-br.two::before{content:"";order:1;flex:0 0 100%;height:0;margin-top:-8px}
+html.blue .b-br.two :is(.chip,.loc-b){font-size:17px;min-height:50px;padding-inline:8px!important;justify-content:center;flex:1 1 auto}html.blue .b-br.two .b-ca{flex-grow:2}
+html.blue .b-br.two :is(.loc,#nowB,#bPart){order:2;flex:1 1 auto}html.blue .b-br.two .loc-s{width:100%}html.blue .b-br.two .loc-x{height:47px;flex:none}
+@media(max-width:345px){html.blue .b-br.two :is(.chip,.loc-b){font-size:16px;gap:5px}html.blue .b-br.two{gap:6px}html.blue .b-br.two::before{margin-top:-6px}}
 /* בסינון: תחום ו"עוד פרטים" הם כפתורים שנפתחים ונסגרים */
 html.blue .adv-mo{border-top:0;padding-top:0}html.blue :is(.adv-cx,.adv-mo)>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:6px 18px;border:1.5px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);font:600 18px var(--bd);cursor:pointer}html.blue :is(.adv-cx,.adv-mo)>summary::-webkit-details-marker{display:none}
 html.blue .adv-mo>summary{background:var(--sky);border-color:var(--sky);font-weight:700}html.blue .adv-mo>summary small{color:var(--ink)}html.blue .adv-cx.on>summary{background:var(--ink);color:#fff}
@@ -385,3 +385,16 @@ html.blue .stv-ps{flex:none;width:44px;height:44px;margin-inline-start:auto;bord
 html.blue .stv-prev::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m9 6 6 6-6 6%27/%3E%3C/svg%3E")!important}html.blue .stv-next::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m15 6-6 6 6 6%27/%3E%3C/svg%3E")!important}
 @media(hover:none){html.blue .stv-nav:not(:focus-visible)::after{display:none!important}}
 html.blue .ste-sq input:focus-visible{outline:0!important}
+/* כל הבחירות נראות אותו דבר: כהה = נבחר */
+html.adv-qt #adv{display:none!important}
+html.blue .b-br .adv-b:not(.on){background:#fff;color:var(--ink)}
+html.blue .b-br :is(#nowB,.adv-b).on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}html.blue .b-br #nowB.on i{background:#5fe39b}
+html.blue .b-br .loc-s.on:has(.loc-x),html.blue .b-br .loc-s.on:not(:has(.loc-x)) .loc-b{background:var(--ink);border-color:var(--ink)}html.blue .b-br .loc-s.on :is(.loc-b,.loc-x){color:#fff}
+/* כרטיס קטן: סמל, שם, שורת שירותים, ובצד לב ווואטסאפ */
+html.blue article.card.bc{grid-template-columns:58px minmax(0,1fr);position:relative}html.blue article.card.bc>.bi{padding:8px}html.blue article.card.bc>.bi .b-dr{max-height:44px}
+html.blue article.card.bc>.bx1{padding:10px 12px;padding-inline-end:58px;min-height:104px;box-sizing:border-box}html.blue article.card.bc>.bx1 .top{padding:0}html.blue article.card.bc>.bx1 button.nm{font-size:18px!important}
+html.blue article.card.bc>.bx1 .sv{margin-top:2px;font-size:16px!important;line-height:1.35!important}html.blue article.card.bc>.bx1 .bm{margin-top:4px;font-size:15px;line-height:1.3}
+html.blue article.card.bc>.bx1 .bw{margin-top:0}html.blue article.card.bc>.bx1 .fr{margin-top:6px}
+html.blue article.card.bc>.bx1 .bw .btn.wa{position:absolute;inset-inline-end:8px;top:54px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:0!important;line-height:0!important;gap:0;display:flex;align-items:center;justify-content:center}html.blue article.card.bc>.bx1 .bw .btn.wa svg{width:22px;height:22px;margin:0}
+/* קישורים מתחת לתשובה בצ'אט: כפתור בהיר עם טקסט כהה (קודם היה כחול על כחול) */
+html.blue .cbub.bot .clinks a.clink{background:#fff!important;border:1.5px solid var(--ink)!important;border-radius:22px!important;color:var(--ink)!important;font:600 16px/1.35 var(--bd)!important;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px!important;text-decoration:none!important;box-shadow:none!important;overflow-wrap:anywhere}
