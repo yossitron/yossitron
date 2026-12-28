@@ -43,7 +43,7 @@
 .mem-c:hover .mem-back{border-color:#FFC846}
 .mem-face{transform:rotateY(180deg);background:#FFF8E6;color:#2A1A0E;font-weight:700;font-size:clamp(12px,2.9vw,15.5px);line-height:1.3;border:2px solid transparent}
 .mem-face small{font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;line-height:1.5}
-.mem-p small{background:#F0476B;color:#fff}.mem-s small{background:#2E9E5E;color:#fff}
+.mem-p small{background:#C62449;color:#fff}.mem-s small{background:#1F7A45;color:#fff}
 .mem-c.ok .mem-face{border-color:#58D68D;box-shadow:0 0 0 3px rgba(88,214,141,.35)}
 .mem-c.ok{cursor:default}
 .mem-c.no .mem-face{border-color:#F0476B}
