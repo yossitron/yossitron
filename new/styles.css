@@ -1475,6 +1475,7 @@ html.app .appsw button[aria-selected=true] svg{color:#fff}
 .vc-copy,.vc-x{min-height:48px;border:0;border-radius:13px;font:800 16px Heebo,sans-serif;cursor:pointer}
 .vc-copy{background:#17123F;color:#FFD24A}.vc-x{background:#ECEAF4;color:#17123F}
 .vc-st{min-height:1.4em;font-weight:700;color:#1F8A4C!important}
+/*a11y:start (אחרי שינוי כאן: node tools/a11ycss.js)*/
 /* 16.12 – נגישות: כפתור זכוכית מגדלת בתחתית + חלון */
 .a11y-b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:700 14px Heebo,sans-serif;cursor:pointer}
 .appsite-r{display:flex;align-items:center;gap:4px}.appsite-r a{display:inline-flex;align-items:center}.appsite .a11y-b{min-height:30px;padding:3px 10px;border:0;background:none;color:#6B6E85;font:600 13px Heebo,sans-serif;gap:4px}.appsite .a11y-b svg{width:16px;height:16px}
@@ -1503,6 +1504,10 @@ html.a11y-hc{filter:contrast(1.35) saturate(1.15)}
 html.a11y-ln a{text-decoration:underline!important;text-underline-offset:3px}html.a11y-ln a:not(.btn){outline:1px dashed currentColor;outline-offset:2px}
 html.a11y-na *,html.a11y-na *::before,html.a11y-na *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a11y-rf body,html.a11y-rf body *:not(svg):not(path){font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.01em}
+.a11y-zc{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 14px}
+.a11y-zc button{width:46px;height:46px;border-radius:50%;border:2px solid #17123F;background:#fff;color:#17123F;font:800 26px/1 Rubik,Heebo,sans-serif;cursor:pointer;display:grid;place-items:center}
+.a11y-zc output{min-width:64px;text-align:center;font:800 20px Rubik,Heebo,sans-serif;color:#17123F}
+/*a11y:end*/
 /* 16.12 – לשונית אנשי מקצוע: מאגר (כמו biz.html) או שיחה עם ציטי */
 .pmv{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}.pmv[hidden]{display:none}
 .pmv button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:12px;background:none;color:rgba(255,255,255,.82);font:700 clamp(12.5px,3.7vw,15px) Heebo,sans-serif;cursor:pointer;line-height:1.2;padding:4px 7px;white-space:nowrap;transition:background .15s,color .15s}
@@ -1692,9 +1697,6 @@ html.rq-on .add-fab,html.rq-on .a11y-fab{display:none!important}
 .fo .fo-bts legend{width:100%}
 .fo .fo-bts .fo-bt{display:inline-flex;width:auto;margin:0;padding:6px 11px;min-height:0;font-size:14px}
 .fo .fo-bts .fo-bt input{width:16px;height:16px;min-height:0;padding:0;margin:0;border-radius:4px;flex:none}
-.a11y-zc{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 14px}
-.a11y-zc button{width:46px;height:46px;border-radius:50%;border:2px solid #17123F;background:#fff;color:#17123F;font:800 26px/1 Rubik,Heebo,sans-serif;cursor:pointer;display:grid;place-items:center}
-.a11y-zc output{min-width:64px;text-align:center;font:800 20px Rubik,Heebo,sans-serif;color:#17123F}
 .fo-bznote{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:#FFF7DC;border:1px solid #E8C25A;color:#5A4300;font-size:13.5px;font-weight:600}
 .fo-rqwa{display:block;width:100%;margin:0 0 12px;padding:11px 14px;border:0;border-radius:14px;background:#1FA855;color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}
 .fo-anon{display:grid;place-items:center;background:#E6E3EF;color:#6B6880;font-weight:800}

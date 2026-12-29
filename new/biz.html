@@ -68,7 +68,7 @@ h1 em{font-style:normal;color:var(--mark)}
 .loc-p input{width:100%;box-sizing:border-box;margin-top:9px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
 .loc-f{display:block;width:100%;margin-top:9px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:15px;border-radius:12px;padding:11px}#locI{scroll-margin-top:84px}
 .loc-n{font-size:13.5px;color:#5E5A78;margin-top:8px}.loc-n:empty{display:none}.loc-k{display:block;margin:6px auto 0;border:0;background:none;color:#5E5A78;font-size:14.5px;text-decoration:underline;padding:10px}
-.cr-d{font-size:14.5px;line-height:1.5;margin-top:4px;color:#4A4570}.cr-p{margin:0 0 6px}
+.cr-d{font-size:14.5px;line-height:1.5;margin-top:4px;color:#4A4570}.cr-p{margin:0 0 6px}.gl{margin:10px 0 0;font-size:14px;line-height:1.5}
 .citi .was:empty{display:none}
 .citi .was a.tel{background:#FFC83D;color:#17123F}
 .citi .was button{background:#fff;color:var(--navy);border:1px solid #D5D8E6;font:700 14px Heebo,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer}
@@ -178,12 +178,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <style>.si{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.17em;flex:none;stroke-width:2}.si-heart{stroke-width:1.5}</style>
-<script src="si.js?v=4.27"></script>
-<script src="cats.js?v=5.27"></script>
-<script src="places.js?v=4.27"></script>
-<script src="med.js?v=2.27"></script>
-<script src="ask.js?v=1.27"></script><script src="sug.js?v=1.27"></script>
-<script src="qsafe.js?v=1.27"></script>
+<script src="si.js?v=4.28"></script>
+<script src="cats.js?v=5.28"></script>
+<script src="places.js?v=4.28"></script>
+<script src="gl.js?v=1.28"></script><script src="med.js?v=2.28"></script>
+<script src="ask.js?v=1.28"></script><script src="sug.js?v=1.28"></script>
+<script src="qsafe.js?v=1.28"></script>
 <script>/* בעיצוב הכחול: כל מה שנטען בתוך האפליקציה הוא תצוגה פנימית, גם אם הכתובת איבדה את embed ברענון */if(/[?&]embed=1/.test(location.search)||function(){try{return parent!==window&&parent.document.documentElement.classList.contains('blue')}catch(e){return false}}()){document.documentElement.classList.add('emb');
 /* באפליקציה: בקשת זמינות ומחיר נפתחת מתפריט ה־+ של האפליקציה */
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.citi!=='rqopen')return;var b=document.getElementById('rqb');if(b)b.click();var tx=e.data.t;if(tx)setTimeout(function(){var n=document.getElementById('rqf-need');if(n&&!n.value){n.value=tx;n.dispatchEvent(new Event('input',{bubbles:true}))}},120)})}</script>
@@ -261,7 +261,8 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
 </head>
-<script src="blue.js?v=1.27"></script>
+<link rel="stylesheet" href="a11y.css?v=1.28">
+<script src="blue.js?v=1.28"></script>
 <script>/* בעיצוב הכחול החיפוש נמצא רק בתוך האפליקציה, עם הראש והסרגל. מי שהגיע לעמוד הנפרד עובר לשם עם אותו חיפוש. קישור לעסק אחד (b=) נשאר עמוד בפני עצמו */
 (function(){var s=location.search;if(!document.documentElement.classList.contains('blue')||window.parent!==window||/[?&](embed|b|solo)=/.test(s))return;window.__toApp=1;try{var p=new URLSearchParams(s),o='';['c','q','ai','al','sv','remind'].forEach(function(k){if(p.has(k))o+='&'+k+'='+encodeURIComponent(p.get(k)||'1')});sessionStorage.setItem('citi-dirp',o)}catch(e){}document.documentElement.style.visibility='hidden';location.replace('index.html?app=1#go-dirp')})()</script>
 <body>
@@ -836,6 +837,8 @@ function citi(){
     cwaL=wa;var used=[];if(lcC&&!dA&&!gen)a=byLoc(a,wa,lcC);if(wa.length)$('ctx').innerHTML=citiRows(a,wa,used,need,dA?why||false:collabMode||gen?false:'');
     if(used.length&&!dA&&!gen&&!collabMode&&!lastLoose&&t===q.trim()){PICK={q:t,p:used.map(function(x){return digits(x.u.split('?')[0].replace(/.*wa\.me\//,'')).slice(-9);})};render();}
     $('cwa').innerHTML=wa.filter(function(x){return used.indexOf(x)<0;}).map(function(x){return '<a href="'+esc(BLU&&!collabMode&&!gen?bookU(x.u,need):x.u)+'" target="_blank" rel="noopener">'+WA+esc(x.n.slice(0,30))+'</a>';}).join('');
+    /* גילוי נאות (gl.js), רק כשבאמת מוצגת המלצה */
+    var gl=(wa.length||dA)&&window.citiGL?citiGL(a):'';if(gl)$('ctx').insertAdjacentHTML('beforeend','<p class="gl">'+esc(gl)+' <a href="terms.html#order" target="_blank" rel="noopener">איך ציטי ממליץ</a></p>');
   }).catch(function(e){
     if(my!==cseq)return;
     var why=typeof e==='string'?e:(e&&e.name==='AbortError'?'timeout':(e===0?'empty':'net'));
@@ -1121,9 +1124,9 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 }).catch(function(){fail();auto();});
 })();
 </script>
-<script src="rd.js?v=2.27"></script><script src="lnw.js?v=8.27"></script>
-<script src="rq.js?v=57.27"></script>
-<script src="stkw.js?v=4.27"></script><script>(function(){function go(){["stlay.js?v=10.27","st.js?v=66.27"].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)})}function top(n){try{if(window.parent!==window&&!parent.citiSt&&n<25)return setTimeout(function(){top(n+1)},200)}catch(e){}go()}function idle(){(window.requestIdleCallback||setTimeout)(function(){top(0)},{timeout:1500})}document.readyState==='complete'?idle():addEventListener('load',idle)})()</script>
+<script src="rd.js?v=2.28"></script><script src="lnw.js?v=8.28"></script>
+<script src="rq.js?v=57.28"></script>
+<script src="stkw.js?v=4.28"></script><script>(function(){function go(){["stlay.js?v=10.28","st.js?v=66.28"].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=false;document.body.appendChild(s)})}function top(n){try{if(window.parent!==window&&!parent.citiSt&&n<25)return setTimeout(function(){top(n+1)},200)}catch(e){}go()}function idle(){(window.requestIdleCallback||setTimeout)(function(){top(0)},{timeout:1500})}document.readyState==='complete'?idle():addEventListener('load',idle)})()</script>
 <style>.opnr{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border:1.5px solid #E8C25A;border-radius:14px;background:#FFF7DC;color:#17123F;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:right}.opnr b{background:#D98A00;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.opnr i{margin-inline-start:auto;font-style:normal;font-size:20px}.opnr b:empty,.opnr b[hidden]{display:none}</style>
 <script>/* בקשות פתוחות מלקוחות (לוח "דרושים" בפורום): לבעלי עסקים, מסונן לתחום שלהם אם ידוע */
 (function(){var b=document.getElementById('opnr');if(!b)return;var me='';try{var J=function(k){return JSON.parse(localStorage.getItem(k)||'null')||{}};me=J('citi-forum').f||J('citi-prof').f||J('citi-biz').field||''}catch(e){}
@@ -1150,6 +1153,7 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
  new MutationObserver(up).observe(document.body,{childList:true,attributes:true,attributeFilter:['hidden'],subtree:true});up();addEventListener('pagehide',function(){R.classList.remove('no-add')})})();
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
-<script src="sfx.js?v=1.27"></script>
+<script src="sfx.js?v=1.28"></script>
+<script src="a11y.js?v=6.28"></script>
 </body>
 </html>
