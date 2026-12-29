@@ -70,7 +70,7 @@ h1 em{font-style:normal;color:var(--mark)}
 .loc-p input{width:100%;box-sizing:border-box;margin-top:9px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
 .loc-f{display:block;width:100%;margin-top:9px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:15px;border-radius:12px;padding:11px}#locI{scroll-margin-top:84px}
 .loc-n{font-size:13.5px;color:#5E5A78;margin-top:8px}.loc-n:empty{display:none}.loc-k{display:block;margin:6px auto 0;border:0;background:none;color:#5E5A78;font-size:14.5px;text-decoration:underline;padding:10px}
-.cr-d{font-size:14.5px;line-height:1.5;margin-top:4px;color:#4A4570}.cr-p{margin:0 0 6px}
+.cr-d{font-size:14.5px;line-height:1.5;margin-top:4px;color:#4A4570}.cr-p{margin:0 0 6px}.gl{margin:10px 0 0;font-size:14px;line-height:1.5}
 .citi .was:empty{display:none}
 .citi .was a.tel{background:#FFC83D;color:#17123F}
 .citi .was button{background:#fff;color:var(--navy);border:1px solid #D5D8E6;font:700 14px Heebo,sans-serif;padding:8px 14px;border-radius:12px;cursor:pointer}
@@ -183,7 +183,7 @@ input,textarea,select,[contenteditable],#chatlog,.fo-dv,.fo-x,.fo-xb,.fo-msgs{-w
 <script src="si.js?v=4"></script>
 <script src="cats.js?v=4"></script>
 <script src="places.js?v=4"></script>
-<script src="med.js?v=2"></script>
+<script src="gl.js?v=1"></script><script src="med.js?v=2"></script>
 <script src="ask.js?v=1"></script><script src="sug.js?v=1"></script>
 <script src="qsafe.js?v=1"></script>
 <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add('emb');
@@ -262,6 +262,7 @@ html.emb .citi{border-radius:16px;padding:14px;border-width:1.5px}</style>
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/app/favicon-192.png">
+<link rel="stylesheet" href="a11y.css?v=1">
 </head>
 <body>
 <header class="hero">
@@ -751,6 +752,8 @@ function citi(){
     cwaL=wa;var used=[];if(lcC&&!dA&&!gen)a=byLoc(a,wa,lcC);if(wa.length)$('ctx').innerHTML=citiRows(a,wa,used,need,dA?why||false:collabMode||gen?false:'');
     if(used.length&&!dA&&!gen&&!collabMode&&!lastLoose&&t===q.trim()){PICK={q:t,p:used.map(function(x){return digits(x.u.split('?')[0].replace(/.*wa\.me\//,'')).slice(-9);})};render();}
     $('cwa').innerHTML=wa.filter(function(x){return used.indexOf(x)<0;}).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+WA+esc(x.n.slice(0,30))+'</a>';}).join('');
+    /* גילוי נאות (gl.js), רק כשבאמת מוצגת המלצה */
+    var gl=(wa.length||dA)&&window.citiGL?citiGL(a):'';if(gl)$('ctx').insertAdjacentHTML('beforeend','<p class="gl">'+esc(gl)+' <a href="terms.html#order" target="_blank" rel="noopener">איך ציטי ממליץ</a></p>');
   }).catch(function(e){
     if(my!==cseq)return;
     var why=typeof e==='string'?e:(e&&e.name==='AbortError'?'timeout':(e===0?'empty':'net'));
@@ -969,5 +972,6 @@ fetch(API).then(function(r){return r.json();}).then(function(d){
 (function(){if(window.parent===window)return;var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;if(!document.documentElement.classList.contains('emb'))return;try{parent.postMessage({citi:'dscr',y:Math.round(scrollY)},location.origin)}catch(e){}})},{passive:true})})();
 </script>
 <script src="sfx.js?v=1"></script>
+<script src="a11y.js?v=6"></script>
 </body>
 </html>
