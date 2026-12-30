@@ -145,6 +145,7 @@ html.blue :has(>.b-dr[data-col=prof]),html.blue :is(.ca,.b-avi.t,.ig-tx)[data-tc
 html.blue :has(>.b-dr[data-col=need]),html.blue :is(.ca,.b-avi.t,.ig-tx)[data-tc=need]{--tc:#ffca9c}
 html.blue :has(>.b-dr[data-col=co]),html.blue :is(.ca,.b-avi.t,.ig-tx)[data-tc=co]{--tc:#c5ddcc}
 html.blue :has(>.b-dr[data-col=serv]),html.blue :is(.ca,.b-avi.t,.ig-tx)[data-tc=serv]{--tc:#e3f0ff}
+html.blue :has(>.b-dr[data-col=ig]){--tc:#ffd3df}
 html.blue :has(>.b-dr[data-col=idea]),html.blue :is(.ca,.b-avi.t,.ig-tx)[data-tc=idea]{--tc:#f8f9b6}
 html.blue .fpan .fo-chip.on[data-f]{background:var(--ts,var(--sky))!important;border-color:var(--ink)!important;color:var(--ink)!important}/* חלון בחירת התחומים: ריבוע הציור בצבע של התחום; הבחירה עצמה מסומנת בתכלת אחיד (בקשה של יוסי) */html.blue #bcats .bcg button[aria-pressed=true]:not(#x){background:#a9d3ff!important;border-color:var(--ink)!important;color:var(--ink)!important}html.blue #bcats .bcg button[aria-pressed=true]:not(#x) small{color:var(--ink)!important}html.blue #bcats .bcg button[aria-pressed=true] .bi:not(#x):not(#y):not(#z){background:#fff!important}
 html.blue .fpan .fo-chip:not(.on)[data-f]{background:var(--tc,#fff)!important}html.blue .fpan .fo-dcard[data-tf] .fo-dcb>:first-child:not(img){background:var(--tc,var(--sky))!important;color:var(--ink)!important}
