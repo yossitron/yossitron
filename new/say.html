@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://wa.me mailto:">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noai, noimageai"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#e8f2fd">
+<title>כמה מילים על העבודה | ציטי</title>
+<style>
+@font-face{font-family:A;font-weight:200 800;font-display:swap;src:url(fonts/assistant-hebrew.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA}
+@font-face{font-family:A;font-weight:200 800;font-display:swap;src:url(fonts/assistant-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:H;font-display:swap;src:url(fonts/gveret-hebrew.woff2) format("woff2");unicode-range:U+0590-05FF}
+@font-face{font-family:H;font-display:swap;src:url(fonts/gveret-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}body{margin:0;background:#e8f2fd;color:#102a4f;font:400 18px/1.55 A,Arial,sans-serif}main{max-width:520px;margin:0 auto;padding:36px 20px 60px}
+h1{margin:0 0 8px;font:400 40px/1.15 H,A,Arial,sans-serif;overflow-wrap:anywhere}p{margin:0 0 14px}.mu{color:#4c6380;font-size:16px}label{display:block;margin:18px 0 0;font-weight:700}
+textarea,input[type=text]{display:block;width:100%;margin-top:6px;padding:13px 15px;border:1.5px solid #6b7f99;border-radius:16px;background:#fff;color:#102a4f;font:400 18px/1.5 A,Arial,sans-serif}textarea{resize:vertical}
+.ck{display:flex;gap:10px;align-items:flex-start;min-height:44px;font-weight:400}.ck input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:#1a66c9}
+button{display:block;width:100%;min-height:52px;margin-top:20px;border:0;border-radius:40px;background:#1a66c9;color:#fff;font:700 19px A,Arial,sans-serif;cursor:pointer}button:disabled{background:#4c6380}
+:focus-visible{outline:3px solid #102a4f;outline-offset:2px}#ms{margin-top:14px;font-weight:600}.bad{color:#a3201c}a{color:#1a66c9}
+</style></head><body><main>
+<h1 id="h" tabindex="-1">כמה מילים על העבודה</h1><p id="s" role="status">טוענים…</p>
+<form id="f" hidden novalidate>
+<p>מה עשו בשבילכם, ואיך זה היה? שניים או שלושה משפטים מספיקים.</p>
+<label for="x">מה שתכתבו</label><textarea id="x" rows="5" maxlength="260" required></textarea>
+<label for="n">שם פרטי (לא חובה)</label><input type="text" id="n" maxlength="20" autocomplete="given-name">
+<p class="mu" style="margin-top:14px">העסק ומנהל האתר יראו את מה שכתבתם. אם זה יאושר, זה יופיע באתר ציטי לכולם. לא כותבים טלפון, קישור או פרטים אישיים.</p>
+<label class="ck"><input type="checkbox" id="c"><span>אני לקוח או לקוחה של העסק, ואפשר לפרסם את המילים שלי</span></label>
+<button id="b">שליחה</button></form>
+<p id="ms" role="status" aria-live="polite"></p><p class="mu"><a href="privacy.html">מדיניות הפרטיות</a></p>
+</main><script>
+(function(){var API='https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqWQXZUsWE2wWb1vePjD13jblHJtKoqiGsKUkrgAfFdn0L1jA/exec',$=function(i){return document.getElementById(i)},t='',
+ER={link:'הקישור כבר לא עובד. אפשר לבקש מהעסק קישור חדש.',used:'כבר כתבו דרך הקישור הזה. תודה.',max:'העסק הזה לא מקבל כרגע תגובות נוספות.',links:'בלי טלפון ובלי קישור, בבקשה.',short:'אפשר לכתוב עוד כמה מילים?',limit:'יש עומס. אפשר לנסות שוב מחר.',busy:'השרת עמוס. אפשר לנסות שוב.'};
+try{t=decodeURIComponent(location.hash.slice(1))}catch(x){}
+function go(o){o.mode='bxsay';o.t=t;return fetch(API,{method:'POST',body:new URLSearchParams(o)}).then(function(r){return r.json()})}
+function ms(m,bad){$('ms').textContent=m;$('ms').className=bad?'bad':''}
+if(!t)return void($('s').textContent=ER.link);
+go({q:1}).then(function(j){if(!j||!j.ok)return void($('s').textContent=ER[j&&j.error]||'לא הצלחנו לפתוח את הקישור. אפשר לנסות שוב מאוחר יותר.');$('s').hidden=true;$('h').textContent='איך היה עם '+j.n+'?';$('f').hidden=false}).catch(function(){$('s').textContent='אין חיבור. אפשר לרענן ולנסות שוב.'});
+$('f').addEventListener('submit',function(e){e.preventDefault();var x=$('x').value.trim();if(x.length<10){ms(ER.short,1);return $('x').focus()}if(!$('c').checked){ms('צריך לסמן שאתם לקוחות של העסק ושאפשר לפרסם.',1);return $('c').focus()}$('b').disabled=true;ms('שולחים…');
+go({x:x,n:$('n').value.trim()}).then(function(j){if(j&&j.ok){$('f').hidden=true;ms('');$('h').textContent='תודה!';$('s').hidden=false;$('s').textContent='קיבלנו. אחרי אישור, המילים שלכם יופיעו באתר.';return $('h').focus()}$('b').disabled=false;ms(ER[j&&j.error]||'לא הצלחנו לשלוח. אפשר לנסות שוב.',1)}).catch(function(){$('b').disabled=false;ms('אין חיבור. אפשר לנסות שוב.',1)})})})();
+</script></body></html>

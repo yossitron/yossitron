@@ -260,7 +260,7 @@ html.blue #nowB{flex:none;display:inline-flex;align-items:center;gap:8px;white-s
 html.blue #sh{border:1.5px solid var(--li);border-radius:22px;box-shadow:0 14px 34px #102a4f2e;padding:6px 8px;max-height:min(48vh,330px);overflow-y:auto;overscroll-behavior:contain;outline:0}
 html.blue .sh-h{position:sticky;top:-6px;z-index:1;background:#fff;padding:4px 12px;color:var(--mu);font:600 16px var(--bd)}html.blue .sh-c{min-height:44px;color:var(--red);font:600 16px var(--bd)}
 html.blue .sh-q{min-height:46px;color:var(--ink);font:400 18px var(--bd)}html.blue .sh-q svg,html.blue .sh .sh-x{color:var(--mu)}html.blue .sh-f{position:sticky;bottom:-6px;display:flex;justify-content:space-between;background:#fff;border-top:1px solid var(--li)}html.blue .sh-f button{min-height:48px;padding:0 12px;color:var(--red);font:700 17px var(--bd)}html.blue .sh-f button:only-child{flex:1}
-html.blue:not(.b-start) :is(#stStrip,.st-hd),html.blue.b-foc :is(#stStrip,.st-hd){display:none!important}html.blue:has(#sh:not([hidden])) .empty{visibility:hidden}
+html.blue :is(#stStrip,.st-hd){display:none!important}html.blue:has(#sh:not([hidden])) .empty{visibility:hidden}
 html.blue .st-hd b{color:var(--ink);font:700 19px var(--bd)}html.blue .st-hd small{color:var(--mu);font:400 15px var(--bd)}html.blue .st-n{color:var(--ink);font:600 15px var(--bd)}html.blue .st-r{background:none!important;border:3px solid var(--red)!important}html.blue .st-c.seen .st-r{border-color:#cfdbe8!important}html.blue .st-plus{background:var(--red)!important;color:#fff!important;border-color:#fff!important}
 
 /* מסך ציטי: עצות ושיחה בלבד. המאגר ב"חיפוש", הפורום בסרגל */
