@@ -511,6 +511,7 @@ var SHEET_API = 'https://script.google.com/macros/s/AKfycbzYocPgMMOC9LeAF38EquqW
         return;
       }
       if (d.error === 'needcode') { say('צריך לאמת עם קוד מהמייל. חפשו שוב את העסק ושלחו קוד.', 1); return; }
+      if (d.error === 'samemail') { say('המספר הזה כבר רשום לעסק אחר. כדי להוסיף עליו עסק נוסף, כתבו את המייל שנרשם עם העסק הקיים.', 1); return; }
       if (!d.ok) { say('השליחה נכשלה. נסו שוב.', 1); return; }
       // שומרים בטלפון את פרטי העסק, כדי שהפרופיל של ציטי יתמלא מהם אוטומטית
       try { var B = {}; ['name', 'field', 'phone', 'services', 'audience', 'contact'].forEach(function (k) { var v = (data.get(k) || '').trim(); if (v) B[k] = v.slice(0, 600); }); B.at = Date.now(); localStorage.setItem('citi-biz', JSON.stringify(B)); } catch (er) {}
